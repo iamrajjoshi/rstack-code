@@ -28,6 +28,12 @@ describe("buildBackdropDots", () => {
     }
   });
 
+  it("moves with time", () => {
+    const still = buildBackdropDots(200, 120, 3);
+    expect(Array.from(buildBackdropDots(200, 120, 3).dots)).toEqual(Array.from(still.dots));
+    expect(Array.from(buildBackdropDots(200, 120, 4).dots)).not.toEqual(Array.from(still.dots));
+  });
+
   it("keeps the middle, where the composer sits, lighter than the edges", () => {
     const perColumn = countByColumn(240, 150);
     const sum = (from: number, to: number) =>

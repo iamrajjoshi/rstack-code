@@ -39,11 +39,19 @@ export interface BackdropDots {
 
 /**
  * A dithered landscape: ridges rise at both edges and dip under the centered
- * composer, with a small cloud band on the left. Deterministic for a grid size.
+ * composer, with a small cloud band on the left. Deterministic for a grid size
+ * and time; advancing `seconds` rolls waves through the ridges and drifts the cloud.
+ * Pass the previous result's `dots` as `reuse` to avoid reallocating every frame.
  */
-export function buildBackdropDots(cols: number, rows: number): BackdropDots {
+export function buildBackdropDots(
+  cols: number,
+  rows: number,
+  seconds = 0,
+  reuse?: Float32Array,
+): BackdropDots {
   if (cols <= 0 || rows <= 0) return { dots: new Float32Array(0), count: 0 };
-  const dots = new Float32Array(cols * rows * BACKDROP_DOT_STRIDE);
+  const size = cols * rows * BACKDROP_DOT_STRIDE;
+  const dots = reuse?.length === size ? reuse : new Float32Array(size);
   let count = 0;
   const push = (col: number, row: number, alpha: number, accent: boolean) => {
     const offset = count * BACKDROP_DOT_STRIDE;
@@ -57,12 +65,17 @@ export function buildBackdropDots(cols: number, rows: number): BackdropDots {
   for (let col = 0; col < cols; col += 1) {
     const u = cols === 1 ? 0.5 : col / (cols - 1);
     const edge = Math.abs(u * 2 - 1) ** 1.6;
+    // Two swells travelling in opposite directions, taller toward the edges.
+    const swell =
+      (0.022 * Math.sin(col / 16 - seconds * 0.9) + 0.014 * Math.sin(col / 6.5 + seconds * 1.3)) *
+      (0.5 + edge);
     // Fixed feature size in cells, so wider windows reveal more terrain instead of stretching it.
     const height =
       rows *
-      (0.04 +
-        0.1 * ridge(col / 34) +
-        edge * (0.1 + 0.36 * ridge(col / 21 + 7)) +
+      (0.05 +
+        0.1 * ridge(col / 34 + seconds * 0.04) +
+        edge * (0.1 + 0.36 * ridge(col / 21 + 7 - seconds * 0.03)) +
+        swell +
         // Per-column jitter breaks the ridge into a skyline of dotted bars.
         0.035 * hash(col * 1.7 + 11));
     const columnAlpha = 0.4 + 0.6 * hash(col * 3.1 + 5);
@@ -81,11 +94,11 @@ export function buildBackdropDots(cols: number, rows: number): BackdropDots {
   // The cloud lives in the side margin; narrow windows have none to spare beside the composer.
   if (cols < CLOUD_MIN_COLS) return { dots, count };
   const cloudCols = 38;
-  const cloudRow = Math.floor(rows * 0.42);
-  const cloudStart = Math.floor(cols * 0.015);
+  const cloudRow = Math.floor(rows * 0.42 + 1.5 * Math.sin(seconds * 0.25));
+  const cloudStart = Math.floor(cols * 0.015 + 3 * (1 + Math.sin(seconds * 0.11)));
   for (let c = 0; c < cloudCols; c += 1) {
     const span = Math.sin((c / cloudCols) * Math.PI);
-    const thickness = Math.round(span * (2 + 5 * valueNoise(c / 5 + 300)));
+    const thickness = Math.round(span * (2 + 5 * valueNoise(c / 5 + 300 + seconds * 0.2)));
     for (let r = -thickness; r <= 1; r += 1) {
       const col = cloudStart + c;
       const row = cloudRow + r;
