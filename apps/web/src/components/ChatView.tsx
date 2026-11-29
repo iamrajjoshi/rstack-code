@@ -309,6 +309,7 @@ import {
 import { useEnvironmentShellHasSnapshot } from "../state/shell";
 import { ChatComposer, type ChatComposerHandle } from "./chat/ChatComposer";
 import { DraftHeroHeadline } from "./chat/DraftHeroHeadline";
+import { DraftHeroBackdrop } from "./chat/DraftHeroBackdrop";
 import { RecentSessions } from "./chat/RecentSessions";
 import { ExpandedImageDialogHost, openExpandedImagePreview } from "./chat/ExpandedImageDialog";
 import {
@@ -3809,6 +3810,8 @@ export default function ChatView(props: ChatViewProps) {
                 />
               )}
             </div>
+
+            {isDraftHeroState && !embedded ? <DraftHeroBackdrop /> : null}
 
             <div
               {...workspaceAreaProps(
