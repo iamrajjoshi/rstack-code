@@ -13,6 +13,7 @@ import { environmentPresentations } from "../../state/presentation";
 import { serverEnvironment } from "../../state/server";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { UsageRow, type UsageTone } from "./ThreadDetailsUsage";
+import { APP_BASE_NAME } from "~/branding";
 
 const toneOf = (level: HostPressureLevel | undefined): UsageTone =>
   level === "severe" ? "error" : level === "elevated" ? "warning" : null;
@@ -101,7 +102,7 @@ export function ThreadDetailsMachineLoad({
             value={gt("{free} free", { free: formatBytes(diskFree) })}
             tooltip={
               <span className="text-foreground">
-                {gt("Where T3 Code keeps its data and worktrees")}
+                {gt("Where {app} keeps its data and worktrees", { app: APP_BASE_NAME })}
               </span>
             }
           />

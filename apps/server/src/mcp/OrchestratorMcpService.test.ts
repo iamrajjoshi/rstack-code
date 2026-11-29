@@ -3180,7 +3180,12 @@ describe("OrchestratorMcpService provider resolution", () => {
           Layer.mock(ScheduledTaskService.ScheduledTaskService)({}),
         );
         const layerService = OrchestratorMcpService.layer.pipe(
-          Layer.provide(Layer.mock(ThreadLaunchService.ThreadLaunchService)({})),
+          // A git project, so a worktree needs the parent's commit.
+          Layer.provide(
+            Layer.mock(ThreadLaunchService.ThreadLaunchService)({
+              isNonGitProject: () => Effect.succeed(false),
+            }),
+          ),
           Layer.provide(
             Layer.mock(GitVcsDriver.GitVcsDriver)(
               input.resolveCommit === undefined ? {} : { resolveCommit: input.resolveCommit },

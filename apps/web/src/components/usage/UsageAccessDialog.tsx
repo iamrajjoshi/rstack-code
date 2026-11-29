@@ -12,7 +12,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";
@@ -33,6 +33,7 @@ import {
 } from "../ui/dialog";
 import { Switch } from "../ui/switch";
 import { toastManager } from "../ui/toast";
+import { APP_BASE_NAME } from "~/branding";
 
 export interface UsageAccessPrompt {
   readonly environmentId: EnvironmentId;
@@ -197,7 +198,12 @@ function UsageAccessTitle() {
 }
 
 function UsageAccessIntro() {
-  return <T>T3 Code reads these from each agent, system-wide. Pick which agents to allow.</T>;
+  return (
+    <T>
+      <Var>{APP_BASE_NAME}</Var> reads these from each agent, system-wide. Pick which agents to
+      allow.
+    </T>
+  );
 }
 
 function UsageAccessActions({ choices }: { readonly choices: UsageAccessChoices }) {

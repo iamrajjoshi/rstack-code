@@ -190,6 +190,9 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
 }
 
 const STATUS_ICON: Record<SidebarThreadStatus, { icon: typeof CircleDashedIcon; color: string }> = {
+  connecting: { icon: CircleDashedIcon, color: "text-muted-foreground" },
+  reconnecting: { icon: CircleDashedIcon, color: "text-muted-foreground" },
+  offline: { icon: CircleDotDashedIcon, color: "text-muted-foreground" },
   preparing: { icon: CircleDashedIcon, color: "text-info-foreground" },
   working: { icon: CircleDashedIcon, color: "text-info-foreground" },
   waiting: { icon: CircleDotDashedIcon, color: "text-muted-foreground" },
@@ -233,6 +236,9 @@ function SidebarChildThreadRow(props: {
   const status = resolveSidebarRowStatus({ ...thread, lastVisitedAt });
   const isUnread = status === "ready" && hasUnseenCompletion({ ...thread, lastVisitedAt });
   const statusLabel = {
+    connecting: gt("Connecting"),
+    reconnecting: gt("Reconnecting"),
+    offline: gt("Offline"),
     preparing: gt("Setting up"),
     working: gt("Working", { $context: "thread status" }),
     waiting: gt("Waiting", { $context: "thread status" }),

@@ -4200,7 +4200,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           revealRef={routeRowThreadKey === threadKey ? revealActiveRow : undefined}
                           isRouteThread={routeThreadKey === threadKey}
                           openChildThreadKey={
-                            routeRowThreadKey === threadKey && routeThreadIsNested ? routeThreadKey : null
+                            routeRowThreadKey === threadKey && routeThreadIsNested
+                              ? routeThreadKey
+                              : null
                           }
                           readOpensPullRequestsInRightPanel={readOpensPullRequestsInRightPanel}
                           jumpLabel={showJumpHints ? (jumpLabelByKey.get(threadKey) ?? null) : null}

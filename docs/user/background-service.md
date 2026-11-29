@@ -72,7 +72,7 @@ Run `t3 service status` on the host to see the log path and health checks:
 | `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run T3 Code as root. |
 | `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                           |
 | `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status rstack-code.service`, then run `t3 service install`.                                                      |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status rstack-code.service`, then run `t3 service install`.                                                 |
 | `restart-pending`                      | Run `t3 service restart` to switch to the newly installed version.                                                                              |
 
 For T3 Connect issues, see [T3 Connect troubleshooting](./t3-connect-troubleshooting.md).

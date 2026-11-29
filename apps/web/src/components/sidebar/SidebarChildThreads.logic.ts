@@ -48,6 +48,10 @@ function ownRollupKind(thread: ChildThreadStatusInput): ChildThreadRollupKind {
     return "input";
   }
   switch (resolveSidebarThreadStatus(thread)) {
+    // A child on an unreachable machine has not finished as far as the parent can tell.
+    case "connecting":
+    case "reconnecting":
+    case "offline":
     case "approval":
     case "input":
     case "request":

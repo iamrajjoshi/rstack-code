@@ -27,13 +27,13 @@ In the desktop app, change **Settings → About → Update track** to switch con
 
 ## Update a connected server manually
 
-| Situation                           | Action                                                                                                |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Background service / desktop server | Click **Update server** in **Settings → Environments** (desktop hosts relaunch automatically).        |
-| Installed `t3` CLI                  | Run `t3 update <version>` on the host (then `t3 service restart` if you declined the restart prompt). |
-| SSH server from the desktop app     | Confirm **Update**; the app stops that server and starts its own version on the host.                 |
+| Situation                           | Action                                                                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Background service / desktop server | Click **Update server** in **Settings → Environments** (desktop hosts relaunch automatically).                                                               |
+| Installed `t3` CLI                  | Run `t3 update <version>` on the host (then `t3 service restart` if you declined the restart prompt).                                                        |
+| SSH server from the desktop app     | Confirm **Update**; the app stops that server and starts its own version on the host.                                                                        |
 | No installed `t3`                   | Install the client's version: `curl -fsSL https://raw.githubusercontent.com/iamrajjoshi/rstack-code/main/scripts/install.sh \| T3CODE_VERSION=<version> sh`. |
-| Package manager (Nix, AUR)          | Update via your package manager.                                                                      |
+| Package manager (Nix, AUR)          | Update via your package manager.                                                                                                                             |
 
 Each server checks npm/Homebrew/pnpm using its own local registry and proxy settings.
 
