@@ -7,6 +7,7 @@ Use a separate thread for each task. Choose **New worktree** when a task needs i
 - **Web and desktop**: **New thread** opens the project picker when you have multiple open projects (unless the sidebar is filtered to one project). `Shift`-click to start in the current project. To reuse an existing worktree, choose **New thread in this worktree** from the branch toolbar.
 - **Mobile**: **New thread** uses the current, filtered, or last-opened project. Disable **Settings → General → Use last project** to pick every time.
 - **Defaults**: New threads inherit your last model and mode unless the project sets its own model default.
+- **Recent threads** (web/desktop): The new-thread screen lists your most recently active threads below the composer, the current project's first, with the same status words as the sidebar. Click one to open it, or right-click for its menu. Turn it off in **Settings → Appearance → Recent sessions on the new thread screen**.
 
 ### Start without a project
 

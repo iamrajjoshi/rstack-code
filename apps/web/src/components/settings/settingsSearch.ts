@@ -414,6 +414,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("latex tex katex equations formulas markdown")],
   },
   {
+    id: "recent-sessions",
+    title: msg("Recent sessions on the new thread screen"),
+    to: "/settings/appearance",
+    searchTerms: [msg("recent threads history home new thread draft list")],
+  },
+  {
     id: "panel-animations",
     title: msg("Panel animations"),
     to: "/settings/appearance",

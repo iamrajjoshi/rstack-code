@@ -410,6 +410,34 @@ export function AppearanceSettingsPanel() {
             />
           }
         />
+        <SettingsRow
+          {...searchableSetting("recent-sessions")}
+          description={gt(
+            "List recently active threads below the composer when starting a thread.",
+          )}
+          resetAction={
+            settings.recentSessionsOnNewThread !==
+            DEFAULT_UNIFIED_SETTINGS.recentSessionsOnNewThread ? (
+              <SettingResetButton
+                ariaLabel={gt("Reset recent sessions to default")}
+                onClick={() =>
+                  updateSettings({
+                    recentSessionsOnNewThread: DEFAULT_UNIFIED_SETTINGS.recentSessionsOnNewThread,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.recentSessionsOnNewThread}
+              onCheckedChange={(checked) =>
+                updateSettings({ recentSessionsOnNewThread: Boolean(checked) })
+              }
+              aria-label={gt("Show recent sessions on the new thread screen")}
+            />
+          }
+        />
         <AdvancedSettings
           targetIds={[
             searchableSetting("panel-animations").id,

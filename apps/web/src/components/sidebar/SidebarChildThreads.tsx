@@ -45,6 +45,11 @@ import {
   visibleChildThreads,
 } from "./SidebarChildThreads.logic";
 import type { SidebarProviderEntry } from "./SidebarThreadRow";
+import {
+  SIDEBAR_THREAD_STATUS_COLOR,
+  useChildThreadRollupSummary,
+  useSidebarThreadStatusLabels,
+} from "./sidebarThreadStatus";
 
 // A cycle in lineage can't happen, but a bad row must not recurse forever.
 const MAX_DEPTH = 8;
@@ -79,6 +84,7 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   const { rollup, kindByKey } = summarizeChildThreads(children, descendants);
   const openAncestry = openThreadAncestry(props.openThreadKey, descendants);
   const expanded = resolveChildThreadsExpanded(stored, rollup, openAncestry.size > 0);
+  const summary = useChildThreadRollupSummary(rollup);
   // The shell sends only a parent's newest idle children; the rest come with its family.
   const loadsFamily = expanded && showAll && omitted > 0;
   const { environmentId, threadId } = props.parentRef;
@@ -97,34 +103,6 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   });
   const moreCount = showAll ? 0 : hidden + omitted;
   const toggleId = `children:${parentKey}`;
-  const summary = [
-    rollup.working > 0
-      ? gt("{count, plural, one {{count} working} other {{count} working}}", {
-          count: rollup.working,
-          $context: "sidebar subagent rollup",
-        })
-      : null,
-    rollup.input > 0
-      ? gt("{count, plural, one {{count} needs input} other {{count} need input}}", {
-          count: rollup.input,
-          $context: "sidebar subagent rollup",
-        })
-      : null,
-    rollup.failed > 0
-      ? gt("{count, plural, one {{count} failed} other {{count} failed}}", {
-          count: rollup.failed,
-          $context: "sidebar subagent rollup",
-        })
-      : null,
-    rollup.done > 0
-      ? gt("{count, plural, one {{count} done} other {{count} done}}", {
-          count: rollup.done,
-          $context: "sidebar subagent rollup",
-        })
-      : null,
-  ]
-    .filter((part) => part !== null)
-    .join(" · ");
   return (
     <div className="ms-3 border-s border-sidebar-border/70 ps-1">
       <button
@@ -189,19 +167,19 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   );
 }
 
-const STATUS_ICON: Record<SidebarThreadStatus, { icon: typeof CircleDashedIcon; color: string }> = {
-  connecting: { icon: CircleDashedIcon, color: "text-muted-foreground" },
-  reconnecting: { icon: CircleDashedIcon, color: "text-muted-foreground" },
-  offline: { icon: CircleDotDashedIcon, color: "text-muted-foreground" },
-  preparing: { icon: CircleDashedIcon, color: "text-info-foreground" },
-  working: { icon: CircleDashedIcon, color: "text-info-foreground" },
-  waiting: { icon: CircleDotDashedIcon, color: "text-muted-foreground" },
-  approval: { icon: ShieldQuestionIcon, color: "text-warning-foreground" },
-  input: { icon: MessageCircleQuestionIcon, color: "text-indigo-600 dark:text-indigo-300" },
-  request: { icon: UserRoundIcon, color: "text-guest-foreground" },
-  limited: { icon: CircleAlertIcon, color: "text-warning-foreground" },
-  failed: { icon: CircleAlertIcon, color: "text-error-foreground" },
-  ready: { icon: CircleCheckIcon, color: "text-sidebar-muted-foreground" },
+const STATUS_ICON: Record<SidebarThreadStatus, typeof CircleDashedIcon> = {
+  connecting: CircleDashedIcon,
+  reconnecting: CircleDashedIcon,
+  offline: CircleDotDashedIcon,
+  preparing: CircleDashedIcon,
+  working: CircleDashedIcon,
+  waiting: CircleDotDashedIcon,
+  approval: ShieldQuestionIcon,
+  input: MessageCircleQuestionIcon,
+  request: UserRoundIcon,
+  limited: CircleAlertIcon,
+  failed: CircleAlertIcon,
+  ready: CircleCheckIcon,
 };
 
 function SidebarChildThreadRow(props: {
@@ -213,7 +191,7 @@ function SidebarChildThreadRow(props: {
   readonly onContextMenu: ChildThreadContextMenu;
   readonly depth: number;
 }) {
-  const gt = useGT();
+  const statusLabels = useSidebarThreadStatusLabels();
   const messages = useMessages();
   const { thread } = props;
   const threadRef = scopeThreadRef(thread.environmentId, thread.id);
@@ -235,21 +213,9 @@ function SidebarChildThreadRow(props: {
   const lastVisitedAt = resolveThreadLastVisitedAt(thread.lastVisitedAt, localLastVisitedAt);
   const status = resolveSidebarRowStatus({ ...thread, lastVisitedAt });
   const isUnread = status === "ready" && hasUnseenCompletion({ ...thread, lastVisitedAt });
-  const statusLabel = {
-    connecting: gt("Connecting"),
-    reconnecting: gt("Reconnecting"),
-    offline: gt("Offline"),
-    preparing: gt("Setting up"),
-    working: gt("Working", { $context: "thread status" }),
-    waiting: gt("Waiting", { $context: "thread status" }),
-    approval: gt("Approval", { $context: "thread status: needs approval" }),
-    input: gt("Input", { $context: "thread status: needs user input" }),
-    request: gt("Request", { $context: "thread status: guest request" }),
-    limited: gt("Limited", { $context: "thread status: usage limited" }),
-    failed: gt("Failed", { $context: "thread status" }),
-    ready: gt("Done", { $context: "thread status" }),
-  }[status];
-  const { icon: StatusIcon, color } = STATUS_ICON[status];
+  const statusLabel = statusLabels[status];
+  const StatusIcon = STATUS_ICON[status];
+  const color = SIDEBAR_THREAD_STATUS_COLOR[status];
   const providerEntry =
     props.providerEntryByInstanceId.get(
       thread.runtime?.providerInstanceId ?? thread.modelSelection.instanceId,

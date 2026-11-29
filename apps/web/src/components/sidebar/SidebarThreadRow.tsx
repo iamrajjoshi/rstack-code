@@ -186,7 +186,7 @@ function PendingSyncLabel() {
 
 // Subscribes to the minute tick itself, so only the label re-renders each
 // minute. The minute is passed as the clock so it is the formatter's input.
-function RelativeTimeLabel(props: { timestamp: string | null }) {
+export function RelativeTimeLabel(props: { timestamp: string | null }) {
   const nowMinute = useNowMinute();
   const m = useMessages();
   return props.timestamp === null
@@ -195,7 +195,7 @@ function RelativeTimeLabel(props: { timestamp: string | null }) {
 }
 
 /** The composer's coordinator icon, so a coordinator row reads as one at a glance. */
-function CoordinatorMarker() {
+export function CoordinatorMarker() {
   const gt = useGT();
   return (
     <NetworkIcon
@@ -247,7 +247,7 @@ function terminalProcessLabel(count: number, resolve: MessageResolver): string {
   );
 }
 
-function SidebarProviderIcon(props: {
+export function SidebarProviderIcon(props: {
   thread: SidebarThreadSummary;
   providerEntryByInstanceId: ReadonlyMap<string, SidebarProviderEntry>;
 }) {
