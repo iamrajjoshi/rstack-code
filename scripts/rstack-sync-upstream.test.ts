@@ -5,7 +5,14 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
-import { mergeCatalogs, mergeSizes, pathRule, type SyncReport } from "./rstack-sync-upstream.ts";
+import {
+  mergeCatalogs,
+  mergeSizes,
+  pathRule,
+  renderIssueBody,
+  type SyncReport,
+  type SyncStatus,
+} from "./rstack-sync-upstream.ts";
 
 const SCRIPT = NodePath.join(import.meta.dirname, "rstack-sync-upstream.ts");
 
@@ -40,6 +47,14 @@ describe("mergeCatalogs", () => {
   it("reports a key both sides changed differently", () => {
     const result = mergeCatalogs({ k: "x" }, { k: "fork" }, { k: "upstream" });
     expect(result.conflicts).toEqual(["k"]);
+  });
+
+  it("keeps a key the fork dropped when upstream retranslated it", () => {
+    // The fork reworded the source string (to `{app}`), so its key changed.
+    expect(mergeCatalogs({ old: "T3 Code" }, { new: "{app}" }, { old: "T3-Code" })).toEqual({
+      merged: { new: "{app}" },
+      conflicts: [],
+    });
   });
 
   it("accepts the same change on both sides, including JSX entries", () => {
@@ -137,5 +152,118 @@ it("applies the path rules and leaves only real conflicts", () => {
     expect(sh(repo, "show", "HEAD:src.ts")).toContain("<<<<<<<");
   } finally {
     NodeFS.rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+const runScript = (repo: string, ...args: string[]) =>
+  NodeChildProcess.spawnSync(process.execPath, [SCRIPT, ...args], {
+    cwd: repo,
+    encoding: "utf8",
+    // Regeneration needs the real workspace; these repositories only test the git side.
+    env: { ...process.env, RSTACK_SYNC_VP: "true" },
+  });
+
+it("merges up to the newest clean upstream commit with --partial, and status reports the rest", () => {
+  const repo = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "rstack-sync-"));
+  try {
+    sh(repo, "init", "--quiet", "--initial-branch=main");
+    sh(repo, "config", "user.email", "test@example.com");
+    sh(repo, "config", "user.name", "test");
+    write(repo, "apps/server/package.json", '{ "version": "0.1.10" }\n');
+    write(repo, "src.ts", "base\n");
+    sh(repo, "add", "--all");
+    sh(repo, "commit", "--quiet", "-m", "base");
+
+    sh(repo, "switch", "--quiet", "-c", "upstream");
+    write(repo, "apps/server/package.json", '{ "version": "0.1.11" }\n');
+    write(repo, "clean.ts", "upstream\n");
+    sh(repo, "add", "--all");
+    sh(repo, "commit", "--quiet", "-m", "clean upstream");
+    const clean = sh(repo, "rev-parse", "HEAD");
+    write(repo, "src.ts", "upstream\n");
+    sh(repo, "add", "--all");
+    sh(repo, "commit", "--quiet", "-m", "conflicting upstream");
+    const conflicting = sh(repo, "rev-parse", "HEAD");
+
+    sh(repo, "switch", "--quiet", "main");
+    write(repo, "src.ts", "fork\n");
+    sh(repo, "add", "--all");
+    sh(repo, "commit", "--quiet", "-m", "fork");
+
+    const partial = runScript(repo, "merge", "--remote", ".", "--ref", "upstream", "--partial");
+    expect(partial.status, partial.stderr).toBe(0);
+    const report: SyncReport = JSON.parse(
+      NodeFS.readFileSync(NodePath.join(repo, ".git/rstack-sync.json"), "utf8"),
+    );
+    expect(report.status).toBe("merged");
+    expect(report.target).toBe(clean);
+    expect(report.blocked).toMatchObject({
+      target: conflicting,
+      commits: 2,
+      conflicts: [{ path: "src.ts", forkCommits: [expect.stringMatching(/ fork$/u)] }],
+    });
+    expect(sh(repo, "rev-parse", "HEAD^2")).toBe(clean);
+    expect(sh(repo, "show", "HEAD:src.ts")).toBe("fork");
+
+    const idle: SyncStatus = JSON.parse(
+      runScript(repo, "status", "--json", "--no-fetch", "--remote", ".", "--ref", "upstream")
+        .stdout,
+    );
+    expect(idle).toMatchObject({
+      upstream: conflicting,
+      behind: 1,
+      lastMergedUpstream: clean,
+      lastMergedVersion: "0.1.11",
+      mergeInProgress: false,
+      conflicts: [],
+      lastReport: { status: "merged", target: clean },
+    });
+
+    expect(runScript(repo, "merge", "--remote", ".", "--ref", "upstream").status).toBe(1);
+    const midway: SyncStatus = JSON.parse(
+      runScript(repo, "status", "--json", "--no-fetch", "--remote", ".", "--ref", "upstream")
+        .stdout,
+    );
+    expect(midway).toMatchObject({
+      mergeInProgress: true,
+      merging: conflicting,
+      conflicts: [{ path: "src.ts", forkCommits: [expect.stringMatching(/ fork$/u)] }],
+    });
+  } finally {
+    NodeFS.rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+it("gives the commands to finish a blocked partial sync", () => {
+  const report: SyncReport = {
+    status: "merged",
+    upstreamRef: "main",
+    target: "c".repeat(40),
+    forkTip: "f".repeat(40),
+    mergeBase: "b".repeat(40),
+    commits: 3,
+    upstreamVersion: "0.1.12",
+    conflicts: [],
+    autoResolved: [],
+    workflowsKeptOut: { changed: [], added: [] },
+    blocked: {
+      target: "d".repeat(40),
+      commits: 5,
+      upstreamVersion: "0.1.13",
+      conflicts: [{ path: "src.ts", forkCommits: ["1234567890 fork change"] }],
+    },
+  };
+  const body = renderIssueBody(report, { runUrl: "https://example.test/run" });
+  expect(body).toContain("merged upstream only up to `cccccccccc`");
+  expect(body).toContain(`compare/${"c".repeat(40)}...${"d".repeat(40)}`);
+  expect(body).toContain("- `src.ts`\n  - 1234567890 fork change");
+  for (const command of [
+    `node scripts/rstack-sync-upstream.ts merge --ref ${"d".repeat(40)}`,
+    "node scripts/rstack-sync-upstream.ts status --json --no-fetch",
+    "node scripts/rstack-sync-upstream.ts continue",
+    "node scripts/rstack-sync-upstream.ts gate",
+    "git push origin HEAD:main",
+  ]) {
+    expect(body).toContain(command);
   }
 });

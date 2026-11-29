@@ -52,6 +52,9 @@ jobs:
       ISSUE_TITLE: Upstream sync needs attention
       ISSUE_LABEL: rstack-sync
     steps:
+      # Its post-job cleanup logs "No url found for submodule path '.repos/alchemy-effect/...'":
+      # upstream vendors .repos/ with gitlinks and no .gitmodules. Harmless; nothing here uses
+      # submodules (see .github/actions/drop-checkout-credentials).
       - name: Checkout main
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -89,7 +92,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          args=(merge --ref "$UPSTREAM_REF" --report "$REPORT" --on-conflict commit)
+          # --partial: when upstream's tip conflicts, merge the newest upstream commit that merges
+          # cleanly instead, so main keeps moving; the report keeps the tip's conflicts.
+          args=(merge --ref "$UPSTREAM_REF" --report "$REPORT" --on-conflict commit --partial)
           if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
           set +e
           node scripts/rstack-sync-upstream.ts "${args[@]}"
@@ -99,6 +104,7 @@ jobs:
           if [[ "$code" -gt 1 ]]; then exit "$code"; fi
           echo "status=$(jq -r .status "$REPORT")" >> "$GITHUB_OUTPUT"
           echo "short=$(jq -r '.target[0:10]' "$REPORT")" >> "$GITHUB_OUTPUT"
+          echo "blocked=$(jq -r '.blocked != null' "$REPORT")" >> "$GITHUB_OUTPUT"
 
       - id: gate
         name: Gate the merge
@@ -148,20 +154,66 @@ jobs:
             echo "::warning::Could not push $branch; the issue lists the local commands instead."
           fi
 
+      # Attempt branches are this workflow's own (rstack-sync/<sha>); rstack-sync/manual-* belong
+      # to people and are never touched. Keep only the newest attempt, and none once main is synced.
+      - name: Prune old attempt branches
+        if: >-
+          always() && env.DRY_RUN != 'true' &&
+          (steps.attempt.outputs.branch != '' || steps.push.outputs.pushed == 'true')
+        continue-on-error: true
+        shell: bash
+        env:
+          KEEP: ${{ steps.attempt.outputs.branch }}
+        run: |
+          set -euo pipefail
+          git ls-remote --heads origin 'refs/heads/rstack-sync/*' | cut -f2 | sed 's|^refs/heads/||' |
+            while read -r branch; do
+              case "$branch" in
+                rstack-sync/manual-*|"$KEEP") continue ;;
+              esac
+              git push --quiet origin --delete "$branch" || echo "::warning::Could not delete $branch"
+            done
+
+      - id: issues
+        name: Check that issues are enabled
+        if: always() && env.DRY_RUN != 'true' && steps.check.outcome == 'success'
+        shell: bash
+        run: |
+          set -uo pipefail
+          enabled="$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues 2>/dev/null || echo unknown)"
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [[ "$enabled" != "true" ]]; then
+            echo "::warning::Issues are unavailable on $GITHUB_REPOSITORY ($enabled); the report goes to the job summary only."
+          fi
+
+      # Conflicts, a failed gate, or a partial merge that still leaves upstream's tip unmerged.
       - name: Open or update the attention issue
-        if: steps.attempt.outcome == 'success'
+        if: >-
+          always() && env.DRY_RUN != 'true' &&
+          (steps.attempt.outcome == 'success' ||
+          (steps.push.outputs.pushed == 'true' && steps.merge.outputs.blocked == 'true'))
+        continue-on-error: true
         shell: bash
         env:
           BRANCH: ${{ steps.attempt.outputs.branch }}
+          ISSUES: ${{ steps.issues.outputs.enabled }}
         run: |
           set -euo pipefail
           args=(issue-body --from "$REPORT" --run-url "$RUN_URL")
           if [[ -n "$BRANCH" ]]; then args+=(--branch "$BRANCH"); fi
           node scripts/rstack-sync-upstream.ts "${args[@]}" > "$RUNNER_TEMP/issue.md"
+          {
+            echo "### $ISSUE_TITLE"
+            echo ""
+            cat "$RUNNER_TEMP/issue.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$ISSUES" != "true" ]]; then exit 0; fi
           gh label create "$ISSUE_LABEL" --repo "$GITHUB_REPOSITORY" --color D93F0B \
-            --description "Automatic upstream sync" --force > /dev/null
-          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$ISSUE_LABEL" \
-            --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')"
+            --description "Automatic upstream sync" --force > /dev/null ||
+            echo "::warning::Could not create the $ISSUE_LABEL label."
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$ISSUE_LABEL" \
+            --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[].number')"
+          number="$(head -n 1 <<< "$numbers")"
           if [[ -n "$number" ]]; then
             gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/issue.md"
           else
@@ -171,13 +223,16 @@ jobs:
 
       - name: Close the attention issue
         if: >-
-          env.DRY_RUN != 'true' &&
-          (steps.check.outputs.changed == 'false' || steps.push.outputs.pushed == 'true')
+          always() && env.DRY_RUN != 'true' && steps.issues.outputs.enabled == 'true' &&
+          (steps.check.outputs.changed == 'false' ||
+          (steps.push.outputs.pushed == 'true' && steps.merge.outputs.blocked != 'true'))
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$ISSUE_LABEL" \
-            --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')"
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$ISSUE_LABEL" \
+            --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[].number')"
+          number="$(head -n 1 <<< "$numbers")"
           if [[ -n "$number" ]]; then
             gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
               --comment "Synced: main now contains upstream $(git rev-parse --short=10 FETCH_HEAD). $RUN_URL"

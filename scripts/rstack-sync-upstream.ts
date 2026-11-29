@@ -3,14 +3,18 @@
 // rstack-code: merges upstream T3 Code into the fork with fixed path rules, then gates the result.
 // The scheduled workflow and a person finishing a merge by hand run this same file.
 //
-//   node scripts/rstack-sync-upstream.ts merge [--ref main] [--dry-run]   merge, apply rules, commit
-//   node scripts/rstack-sync-upstream.ts continue                          after resolving conflicts
-//   node scripts/rstack-sync-upstream.ts gate                              checks for the merge commit
+//   node scripts/rstack-sync-upstream.ts merge [--ref main] [--dry-run] [--partial]
+//                                                     merge, apply rules, commit
+//   node scripts/rstack-sync-upstream.ts continue     after resolving conflicts
+//   node scripts/rstack-sync-upstream.ts gate         checks for the merge commit
+//   node scripts/rstack-sync-upstream.ts status [--json] [--no-fetch]
+//                                                     how far behind, and any merge in progress
 //
 // Path rules (see docs/operations/rstack-fork.md#upstream-sync):
 //   .github/workflows/**   always the fork's version; upstream additions are never added
 //   pnpm-lock.yaml         upstream's version, then regenerated
-//   i18n catalogs          merged key by key, then en.json regenerated
+//   i18n catalogs          merged key by key (a key the fork dropped stays dropped), then
+//                          en.json regenerated
 //   mobile theme outputs   upstream's version, then regenerated
 //   agentContextBudget     upstream's sizes plus the fork's growth, then checked by its test
 // Any other conflict stops for a person.
@@ -65,6 +69,9 @@ export function mergeCatalogs(base: Catalog, ours: Catalog, theirs: Catalog) {
     if (!oursChanged) pick = "theirs";
     else if (!theirsChanged) pick = "ours";
     else if (inOurs === inTheirs && (!inOurs || same(ours[key], theirs[key]))) pick = "theirs";
+    // Keys hash their source string, so the fork dropped this one by rewording the string (often
+    // to `{app}`); upstream's new translation of the old string has nothing left to translate.
+    else if (inBase && !inOurs) pick = "ours";
     else {
       conflicts.push(key);
       continue;
@@ -96,6 +103,20 @@ export interface CheckResult {
   readonly ok: boolean;
 }
 
+export interface ConflictEntry {
+  path: string;
+  forkCommits: string[];
+  detail?: string;
+}
+
+/** With `--partial`: the requested upstream commit that conflicted, merged only up to `target`. */
+export interface BlockedTarget {
+  target: string;
+  commits: number;
+  upstreamVersion: string;
+  conflicts: ConflictEntry[];
+}
+
 export interface SyncReport {
   status: "up-to-date" | "merged" | "conflicts" | "dry-run";
   upstreamRef: string;
@@ -104,11 +125,12 @@ export interface SyncReport {
   mergeBase: string;
   commits: number;
   upstreamVersion: string;
-  conflicts: Array<{ path: string; forkCommits: string[]; detail?: string }>;
+  conflicts: ConflictEntry[];
   autoResolved: Array<{ path: string; rule: PathRule }>;
   workflowsKeptOut: { changed: string[]; added: string[] };
   mergeCommit?: string;
   checks?: CheckResult[];
+  blocked?: BlockedTarget;
 }
 
 const run = (command: string, args: ReadonlyArray<string>, allowFail = false) => {
@@ -127,7 +149,10 @@ const gitOk = (...args: string[]) => run("git", ["-c", "core.quotePath=false", .
 const lines = (text: string) => text.split("\n").filter((line) => line.length > 0);
 const short = (sha: string) => sha.slice(0, 10);
 
-const vpBin = () => (NodeFS.existsSync("node_modules/.bin/vp") ? "node_modules/.bin/vp" : "vp");
+// RSTACK_SYNC_VP lets the tests run the git side without a workspace to regenerate.
+const vpBin = () =>
+  process.env.RSTACK_SYNC_VP ??
+  (NodeFS.existsSync("node_modules/.bin/vp") ? "node_modules/.bin/vp" : "vp");
 const vp = (...args: string[]) => {
   console.log(`> vp ${args.join(" ")}`);
   const result = NodeChildProcess.spawnSync(vpBin(), args, { stdio: "inherit" });
@@ -211,7 +236,7 @@ function recordConflicts(report: SyncReport) {
     return {
       path: file,
       forkCommits: lines(
-        git("log", "--oneline", `${report.target}..${report.forkTip}`, "--", file),
+        git("log", "--oneline", "--no-merges", `${report.target}..${report.forkTip}`, "--", file),
       ),
       ...(detail ? { detail } : {}),
     };
@@ -252,7 +277,7 @@ function commitMerge(report: SyncReport) {
     "--quiet",
     "--no-verify",
     "-m",
-    `:wrench: chore[upstream]: merge pingdotgg/t3code ${short(report.target)} (upstream ${report.upstreamVersion})`,
+    `:recycle: ref[upstream]: merge upstream ${report.upstreamRef} (${short(report.target)}, ${report.upstreamVersion})`,
   );
   report.status = "merged";
   report.mergeCommit = git("rev-parse", "HEAD");
@@ -268,7 +293,46 @@ function merge(options: Options) {
     );
   }
   git("fetch", "--quiet", "--no-tags", options.remote, options.ref);
-  const target = git("rev-parse", "FETCH_HEAD^{commit}");
+  return mergeTarget(options, git("rev-parse", "FETCH_HEAD^{commit}"));
+}
+
+/** True when merging `rev` into HEAD conflicts only in files the path rules resolve. */
+function mergesCleanly(rev: string) {
+  const result = run(
+    "git",
+    ["merge-tree", "--write-tree", "--name-only", "--no-messages", "HEAD", rev],
+    true,
+  );
+  if (result.ok) return true;
+  return lines(result.stdout)
+    .slice(1)
+    .every((file) => pathRule(file) !== undefined);
+}
+
+/**
+ * The newest commit on upstream's first-parent history before `target` that merges without a
+ * real conflict, found by bisection: conflicts only accumulate as upstream moves on.
+ */
+function newestCleanUpstreamCommit(mergeBase: string, target: string) {
+  const candidates = lines(
+    git("rev-list", "--first-parent", "--reverse", `${mergeBase}..${target}`),
+  ).slice(0, -1);
+  let low = 0;
+  let high = candidates.length - 1;
+  let found: string | undefined;
+  while (low <= high) {
+    const middle = Math.floor((low + high) / 2);
+    if (mergesCleanly(candidates[middle]!)) {
+      found = candidates[middle];
+      low = middle + 1;
+    } else {
+      high = middle - 1;
+    }
+  }
+  return found;
+}
+
+function mergeTarget(options: Options, target: string): SyncReport {
   const forkTip = git("rev-parse", "HEAD");
   const mergeBase = git("merge-base", "HEAD", target);
   const report: SyncReport = {
@@ -322,6 +386,28 @@ function merge(options: Options) {
   restoreForkWorkflows();
   applyConflictRules(report);
   recordConflicts(report);
+
+  if (report.conflicts.length > 0 && options.partial && !options.dryRun) {
+    // Merge as much of upstream as merges cleanly, so main keeps moving while a person resolves
+    // the rest; the report keeps the requested commit's conflicts for them.
+    git("merge", "--abort");
+    const blocked: BlockedTarget = {
+      target,
+      commits: report.commits,
+      upstreamVersion: report.upstreamVersion,
+      conflicts: report.conflicts,
+    };
+    const partial = newestCleanUpstreamCommit(mergeBase, target);
+    if (partial === undefined) {
+      console.log("No earlier upstream commit merges cleanly; reporting the conflicts.");
+      return mergeTarget({ ...options, partial: false }, target);
+    }
+    console.log(`Conflicts at ${short(target)}; merging up to ${short(partial)} instead.`);
+    const result = mergeTarget({ ...options, partial: false }, partial);
+    result.blocked = blocked;
+    saveState(result, options.report);
+    return result;
+  }
 
   if (options.dryRun) {
     report.status = report.conflicts.length > 0 ? "conflicts" : "dry-run";
@@ -391,20 +477,115 @@ function printReport(report: SyncReport) {
     console.log(`  CONFLICT ${conflict.path}${conflict.detail ? ` (${conflict.detail})` : ""}`);
     for (const commit of conflict.forkCommits) console.log(`      ${commit}`);
   }
+  if (report.blocked) {
+    console.log(
+      `  merged only up to ${short(report.target)}: ${short(report.blocked.target)} conflicts in ${report.blocked.conflicts.length} files`,
+    );
+  }
 }
 
-export function renderIssueBody(report: SyncReport, context: { runUrl: string; branch?: string }) {
-  const range = `${short(report.mergeBase)}..${short(report.target)}`;
+export interface SyncStatus {
+  upstreamRef: string;
+  upstream: string;
+  upstreamVersion: string;
+  /** Upstream commits `HEAD` does not contain. */
+  behind: number;
+  /** The newest upstream commit `HEAD` contains. */
+  lastMergedUpstream: string;
+  lastMergedVersion: string;
+  mergeInProgress: boolean;
+  /** The upstream commit being merged, while a merge is in progress. */
+  merging?: string;
+  conflicts: ConflictEntry[];
+  /** The last `merge`/`continue`/`gate` report in this checkout, if any. */
+  lastReport?: Pick<SyncReport, "status" | "target" | "checks" | "blocked">;
+}
+
+/** Machine-readable state for a person or agent picking up a sync in this checkout. */
+function status(options: Options & { readonly fetch: boolean }): SyncStatus {
+  let upstream: string;
+  if (options.fetch) {
+    git("fetch", "--quiet", "--no-tags", options.remote, options.ref);
+    upstream = git("rev-parse", "FETCH_HEAD^{commit}");
+  } else {
+    const tracking = `refs/remotes/${options.remote}/${options.ref}`;
+    const known = gitOk("rev-parse", "--verify", "--quiet", tracking);
+    upstream = git("rev-parse", `${known ? tracking : options.ref}^{commit}`);
+  }
+  const mergeInProgress = gitOk("rev-parse", "--verify", "--quiet", "MERGE_HEAD");
+  const lastMergedUpstream = git("merge-base", "HEAD", upstream);
+  const saved = NodeFS.existsSync(statePath()) ? loadState() : undefined;
+  const conflicts = mergeInProgress
+    ? unmergedPaths().map((file) => ({
+        path: file,
+        forkCommits: lines(git("log", "--oneline", "--no-merges", "MERGE_HEAD..HEAD", "--", file)),
+      }))
+    : [];
+  return {
+    upstreamRef: options.ref,
+    upstream,
+    upstreamVersion: upstreamVersionAt(upstream),
+    behind: Number(git("rev-list", "--count", `HEAD..${upstream}`)),
+    lastMergedUpstream,
+    lastMergedVersion: upstreamVersionAt(lastMergedUpstream),
+    mergeInProgress,
+    ...(mergeInProgress ? { merging: git("rev-parse", "MERGE_HEAD") } : {}),
+    conflicts,
+    ...(saved
+      ? {
+          lastReport: {
+            status: saved.status,
+            target: saved.target,
+            ...(saved.checks ? { checks: saved.checks } : {}),
+            ...(saved.blocked ? { blocked: saved.blocked } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+function renderStatus(state: SyncStatus) {
   const out = [
-    `The scheduled upstream sync could not update \`main\`. Run: ${context.runUrl}`,
-    "",
-    `- Upstream range: \`${range}\` (${report.commits} commits, upstream version ${report.upstreamVersion})`,
-    `- Fork tip: \`${short(report.forkTip)}\``,
+    `Upstream ${state.upstreamRef}: ${short(state.upstream)} (${state.upstreamVersion}), ${state.behind} commits behind`,
+    `Last merged upstream: ${short(state.lastMergedUpstream)} (${state.lastMergedVersion})`,
   ];
-  if (context.branch) out.push(`- Attempt pushed to \`${context.branch}\``);
-  if (report.conflicts.length > 0) {
-    out.push("", "### Conflicts", "");
-    for (const conflict of report.conflicts) {
+  if (state.mergeInProgress) {
+    out.push(
+      `Merge of ${short(state.merging ?? "")} in progress, ${state.conflicts.length} files unresolved`,
+    );
+    for (const conflict of state.conflicts) out.push(`  ${conflict.path}`);
+  }
+  return out.join("\n");
+}
+
+const UPSTREAM_REPOSITORY = "https://github.com/pingdotgg/t3code";
+
+export function renderIssueBody(report: SyncReport, context: { runUrl: string; branch?: string }) {
+  // What is left to merge: the blocked commit after a partial merge, else this run's target.
+  const blocked = report.blocked;
+  const remaining = blocked?.target ?? report.target;
+  const from = blocked ? report.target : report.mergeBase;
+  const out = [
+    blocked
+      ? `The upstream sync merged upstream only up to \`${short(report.target)}\`; the rest conflicts. Run: ${context.runUrl}`
+      : `The scheduled upstream sync could not update \`main\`. Run: ${context.runUrl}`,
+    "",
+    `- Upstream range left to merge: [\`${short(from)}..${short(remaining)}\`](${UPSTREAM_REPOSITORY}/compare/${from}...${remaining}) (${blocked?.commits ?? report.commits} commits, upstream version ${blocked?.upstreamVersion ?? report.upstreamVersion})`,
+    `- Upstream commit to merge: \`${remaining}\``,
+    `- Fork tip before this run: \`${short(report.forkTip)}\``,
+  ];
+  if (blocked) out.push(`- \`main\` now contains upstream \`${report.target}\``);
+  if (context.branch) {
+    out.push(`- Attempt with conflict markers: \`${context.branch}\` (to read; never merge it)`);
+  }
+  const conflicts = blocked?.conflicts ?? report.conflicts;
+  if (conflicts.length > 0) {
+    out.push(
+      "",
+      `### Conflicts (${conflicts.length} files, with the fork commits that touch each)`,
+      "",
+    );
+    for (const conflict of conflicts) {
       out.push(`- \`${conflict.path}\`${conflict.detail ? ` (${conflict.detail})` : ""}`);
       for (const commit of conflict.forkCommits.slice(0, 10)) out.push(`  - ${commit}`);
     }
@@ -418,13 +599,19 @@ export function renderIssueBody(report: SyncReport, context: { runUrl: string; b
     "",
     "### Finish locally",
     "",
+    "Merge, never rebase. Resolve each file by keeping upstream's new behaviour and re-applying the",
+    "fork commits listed under it (docs/operations/rstack-fork.md, Upstream sync).",
+    "",
     "```bash",
     "git switch main && git pull --ff-only",
     "git remote get-url upstream || git remote add upstream https://github.com/pingdotgg/t3code.git",
     "vp i",
-    `node scripts/rstack-sync-upstream.ts merge --ref ${report.target}`,
-    "# resolve the files listed, git add them, then:",
+    `node scripts/rstack-sync-upstream.ts merge --ref ${remaining}`,
+    "node scripts/rstack-sync-upstream.ts status --json --no-fetch   # what is still unresolved",
+    "# resolve the files listed and git add them; continue regenerates, commits and runs the gate:",
     "node scripts/rstack-sync-upstream.ts continue",
+    "# after committing fixes for anything the gate reports, run it again:",
+    "node scripts/rstack-sync-upstream.ts gate",
     "git push origin HEAD:main",
     "```",
     "",
@@ -446,6 +633,11 @@ export function renderSummary(report: SyncReport, pushed: string) {
     `- Result: ${report.status}${failed.length > 0 ? `, failing checks: ${failed.join(", ")}` : ""}`,
     `- Resolved by rule: ${report.autoResolved.length}, conflicts: ${report.conflicts.length}`,
     `- Upstream workflows kept out: ${report.workflowsKeptOut.changed.length} changed, ${report.workflowsKeptOut.added.length} added`,
+    ...(report.blocked
+      ? [
+          `- Partial: \`${short(report.blocked.target)}\` conflicts in ${report.blocked.conflicts.length} files, so this merged up to \`${short(report.target)}\``,
+        ]
+      : []),
     `- Pushed: ${pushed}`,
   ].join("\n");
 }
@@ -455,6 +647,7 @@ interface Options {
   readonly remote: string;
   readonly dryRun: boolean;
   readonly onConflict: "leave" | "commit";
+  readonly partial: boolean;
   readonly report?: string;
 }
 
@@ -470,6 +663,7 @@ function main(argv: ReadonlyArray<string>) {
     remote: option("--remote") ?? "upstream",
     dryRun: args.includes("--dry-run"),
     onConflict: option("--on-conflict") === "commit" ? "commit" : "leave",
+    partial: args.includes("--partial"),
     ...(reportOption ? { report: NodePath.resolve(reportOption) } : {}),
   };
   switch (command) {
@@ -481,6 +675,11 @@ function main(argv: ReadonlyArray<string>) {
       return continueMerge(options);
     case "gate":
       return gate(options);
+    case "status": {
+      const state = status({ ...options, fetch: !args.includes("--no-fetch") });
+      console.log(args.includes("--json") ? JSON.stringify(state, null, 2) : renderStatus(state));
+      return true;
+    }
     case "issue-body":
     case "summary": {
       const report: SyncReport = JSON.parse(
@@ -498,7 +697,7 @@ function main(argv: ReadonlyArray<string>) {
     }
     default:
       console.error(
-        "Usage: rstack-sync-upstream.ts merge|continue|gate|issue-body|summary [options]",
+        "Usage: rstack-sync-upstream.ts merge|continue|gate|status|issue-body|summary [options]",
       );
       return false;
   }

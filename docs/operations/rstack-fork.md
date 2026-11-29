@@ -190,7 +190,8 @@ locally:
    merge never changes workflow files. Other upstream automation (`.github/actions`,
    `.github/scripts`) is taken, since `rstack-release.yml` and `check:changed` use it.
    `pnpm-lock.yaml` takes upstream's copy and is regenerated (`vp install --lockfile-only`). The
-   i18n catalogs merge key by key and `i18n:generate` rewrites each `en.json`. The mobile theme
+   i18n catalogs merge key by key (a key the fork dropped by rewording its string to `{app}` stays
+   dropped) and `i18n:generate` rewrites each `en.json`. The mobile theme
    outputs are regenerated (`vp run --filter @t3tools/mobile generate`).
    `agentContextBudget.json` takes upstream's sizes plus the fork's growth, and its test confirms
    them. Any other conflict stops the run.
@@ -201,18 +202,25 @@ locally:
    `raj--rstack--fork-setup` while it still equals the old `main`), then **rstack release** with
    the desktop app at the next fork version.
 
-When the merge conflicts or the gate fails, `main` stays as it was. The attempt goes to
-`rstack-sync/<upstream sha>` (for conflicts, the merge with the rules applied and the remaining
-conflict markers committed; never merge that branch), and one open issue, **Upstream sync needs
-attention** (label `rstack-sync`), lists the range, each conflicted file with the fork commits
-that touch it, failing checks, and the commands to finish. Later runs update that issue, and the
-first sync that succeeds closes it. To finish by hand:
+When upstream's tip conflicts, the run (`merge --partial`) merges the newest commit on upstream's
+first-parent history that merges cleanly instead, gates, pushes and releases that, so `main` keeps
+moving while the rest waits for a person. Only when nothing newer merges cleanly, or the gate
+fails, does `main` stay as it was. The attempt then goes to `rstack-sync/<upstream sha>` (for
+conflicts, the merge with the rules applied and the remaining conflict markers committed; never
+merge that branch); the run deletes its older `rstack-sync/*` attempts, and all of them after a
+sync that leaves nothing behind, but never `rstack-sync/manual-*`. One open issue, **Upstream sync
+needs attention** (label `rstack-sync`), lists the range left to merge, each conflicted file with
+the fork commits that touch it, failing checks, and the commands to finish; with issues disabled
+the same text goes to the run's summary. Later runs update that issue, and the first sync that
+leaves nothing behind closes it. To finish by hand:
 
 ```bash
 git switch main && git pull --ff-only
 node scripts/rstack-sync-upstream.ts merge --ref <upstream sha>   # same rules; stops at real conflicts
+node scripts/rstack-sync-upstream.ts status --json --no-fetch     # behind count, merge state, unresolved files
 # resolve and git add the listed files
 node scripts/rstack-sync-upstream.ts continue                    # regenerates, commits, runs the gate
+node scripts/rstack-sync-upstream.ts gate                        # again, after committing fixes
 git push origin HEAD:main
 ```
 
