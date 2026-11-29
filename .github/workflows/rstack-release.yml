@@ -209,7 +209,8 @@ jobs:
     name: Desktop macOS arm64
     needs: preflight
     if: inputs.desktop
-    runs-on: macos-15
+    # Upstream's native speech helper needs the macOS 26 SDK.
+    runs-on: macos-26
     timeout-minutes: 90
     env:
       VERSION: ${{ needs.preflight.outputs.version }}
@@ -298,10 +299,8 @@ jobs:
   release:
     name: Publish GitHub release
     needs: [preflight, cli_archive, desktop]
-    # Publishes without the desktop when it was not requested, never after a failed one.
-    if: >-
-      !cancelled() && needs.cli_archive.result == 'success' &&
-      (needs.desktop.result == 'success' || needs.desktop.result == 'skipped')
+    # The server archives publish even when the desktop build fails, so remote hosts can update.
+    if: ${{ !cancelled() && needs.cli_archive.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -350,7 +349,8 @@ jobs:
           if [[ "$PRERELEASE" == "true" ]]; then flags=(--prerelease --latest=false); fi
           shopt -s nullglob
           # electron-updater reads latest-mac.yml and downloads the zip it names.
-          desktop=(*.dmg *.zip *.blockmap latest-mac.yml)
+          desktop=(*.dmg *.zip *.blockmap)
+          if [[ -f latest-mac.yml ]]; then desktop+=(latest-mac.yml); fi
           gh release create "v$VERSION" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SHA" \
