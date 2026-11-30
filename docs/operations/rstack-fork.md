@@ -69,7 +69,7 @@ the passkey Associated Domains entitlement. In the Apple Developer portal:
 4. App Store Connect, Users and Access, Integrations: an API key with Developer access. Download
    `AuthKey_<KEY ID>.p8` (only offered once) and note the Issuer ID.
 
-`CLERK_PASSKEY_RP_DOMAINS` is a domain you control, written as `webcredentials:<domain>`. In-app
+`CLERK_PASSKEY_RP_DOMAINS` is a bare domain you control, such as `example.com`, with no scheme or prefix. In-app
 browser passkeys only work when that domain serves an `apple-app-site-association` naming
 `<TEAM ID>.com.iamrajjoshi.rstackcode`; signing works either way.
 
