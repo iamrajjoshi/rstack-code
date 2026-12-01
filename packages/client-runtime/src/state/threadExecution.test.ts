@@ -30,6 +30,7 @@ import {
   deriveProviderSubagentStatus,
   deriveProviderExtensionStatuses,
   deriveResumableRunId,
+  deriveRetryableRunId,
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
   pendingProviderStartup,
@@ -350,6 +351,14 @@ describe("thread execution presentation", () => {
       lastErrorClass: null,
     });
     expect(deriveResumableRunId(providerError, deriveThreadRuntime(providerError))).toBeNull();
+    expect(deriveRetryableRunId(projection, deriveThreadRuntime(projection))).toBeNull();
+    expect(deriveRetryableRunId(providerError, deriveThreadRuntime(providerError))).toBe(failed.id);
+    expect(
+      deriveRetryableRunId(
+        { ...providerError, runs: [{ ...failed, status: "interrupted" as const }, queued] },
+        null,
+      ),
+    ).toBeNull();
   });
 
   it("keeps live activity attached to an executing run when a newer run is queued", () => {

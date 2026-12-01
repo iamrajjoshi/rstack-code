@@ -81,6 +81,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { Tool } from "effect/ai";
 import { formatClaudeResumeCompactionQuestion } from "@t3tools/shared/claudeCompaction";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+import { isTransientProviderFailure } from "@t3tools/shared/orchestrationV2ThreadError";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
@@ -10207,6 +10208,13 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       expected: "Claude API is overloaded (529). Try again shortly.",
     },
     {
+      name: "an HTTP 503 server error",
+      isError: true,
+      result: "API Error: 503 Service unavailable.",
+      apiErrorStatus: 503,
+      expected: "API Error: 503 Service unavailable.",
+    },
+    {
       name: "an HTTP 429 rate limit",
       isError: true,
       result: "API Error: 429 Specific rate limit detail.",
@@ -10301,6 +10309,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         terminal.failure.class,
         apiErrorStatus === 429 ? "usage_limit" : "provider_error",
       );
+      assert.equal(isTransientProviderFailure(terminal.failure), apiErrorStatus >= 500);
     }).pipe(
       Effect.provide(
         Layer.mergeAll(

@@ -51,6 +51,7 @@ function ResumeButton(props: {
     currentRouteThreadKeyRef: { current: "environment:test:thread:a" },
     activeThread: { id: threadA } as never,
     resumableRunId: RunId.make("run:interrupted"),
+    retryableRunId: null,
     hasHeldQueuedRuns: false,
     canResume: true,
     isSendBusy: false,

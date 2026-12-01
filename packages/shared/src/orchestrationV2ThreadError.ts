@@ -44,6 +44,26 @@ export function latestRootProviderFailureItem(
   return latest;
 }
 
+/** An overload, server error or dropped connection that the same request may not hit again. */
+export function isTransientProviderFailure(failure: OrchestrationV2ProviderFailure): boolean {
+  return (
+    failure.retryable !== false &&
+    (failure.class === "transport_error" ||
+      (failure.class === "provider_error" && failure.retryable === true))
+  );
+}
+
+/** The latest run, when it failed and a continuation can retry it; usage limits recover on their own. */
+export function retryableFailedRun(
+  runs: ReadonlyArray<OrchestrationV2Run>,
+  turnItems: ReadonlyArray<FailureScanTurnItem>,
+  worktreePath: string | null,
+): OrchestrationV2Run | null {
+  const run = latestExecutedRun(runs);
+  if (run?.status !== "failed" || orchestrationV2WorktreePending(worktreePath, runs)) return null;
+  return latestRootProviderFailure(run, turnItems)?.class === "usage_limit" ? null : run;
+}
+
 export function threadErrorSummary(
   failure: OrchestrationV2ProviderFailure | null,
   sessionError: string | null,

@@ -3,6 +3,7 @@ import {
   latestRootProviderFailure,
   latestRootProviderFailureItem,
   latestUnheldRun,
+  retryableFailedRun,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
 } from "@t3tools/shared/orchestrationV2ThreadError";
@@ -456,15 +457,49 @@ export function deriveResumableRunId(
     (run?.status === "failed" &&
       runtime?.lastErrorClass === "usage_limit" &&
       latestRootProviderFailure(run, projection.turnItems)?.class === "usage_limit");
-  if (!resumable) return null;
-  // Without native resume the server can only resend a message the provider never received.
-  if (
-    runProviderSession(projection, run)?.capabilities.turns.supportsNativeResume === false &&
-    unsentManualContinuationSource({ manualContinuationOfRunId: run.id }, projection) === undefined
-  ) {
-    return null;
-  }
-  return run.id;
+  return resumable && canContinueRun(projection, run) ? run.id : null;
+}
+
+/** The failed run Retry continues; a usage limit has its own recovery and Resume. */
+export function deriveRetryableRunId(
+  projection: Pick<
+    ThreadStructure,
+    | "thread"
+    | "runs"
+    | "turnItems"
+    | "attempts"
+    | "providerTurns"
+    | "providerThreads"
+    | "providerSessions"
+    | "runtimeRequests"
+  >,
+  runtime: Pick<ThreadStructureRuntime, "lastErrorClass"> | null,
+): RunId | null {
+  if (runtime?.lastErrorClass === "usage_limit") return null;
+  const run = retryableFailedRun(
+    projection.runs,
+    projection.turnItems,
+    projection.thread.worktreePath,
+  );
+  return run !== null &&
+    canContinueRun(projection, run) &&
+    !projection.runtimeRequests.some((request) => request.status === "pending")
+    ? run.id
+    : null;
+}
+
+// Without native resume the server can only resend a message the provider never received.
+function canContinueRun(
+  projection: Pick<
+    ThreadStructure,
+    "runs" | "attempts" | "providerTurns" | "providerThreads" | "providerSessions"
+  >,
+  run: ThreadStructure["runs"][number],
+): boolean {
+  return (
+    runProviderSession(projection, run)?.capabilities.turns.supportsNativeResume !== false ||
+    unsentManualContinuationSource({ manualContinuationOfRunId: run.id }, projection) !== undefined
+  );
 }
 
 function runProviderSession(

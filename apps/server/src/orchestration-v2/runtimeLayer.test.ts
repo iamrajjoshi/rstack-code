@@ -1,6 +1,7 @@
 import { PullRequestProviderError } from "@t3tools/source-control-core/server/PullRequestProvider";
 import { PullRequestUnavailableError, SourceControlProviderKind } from "@t3tools/contracts";
 import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
+import { transientRetryCommand } from "./transientFailureRetry.ts";
 import { createOrchestrationV2TurnItemVisibility } from "@t3tools/shared/orchestrationV2Timeline";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
@@ -23,6 +24,7 @@ import {
   TurnItemId,
   type ModelSelection,
   type OrchestrationV2DomainEvent,
+  type OrchestrationV2ProviderFailure,
   type OrchestrationV2Run,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2RuntimeRequest,
@@ -14019,6 +14021,209 @@ it.layer(layerSharedApplicationDataPlaneTest)("shared application data plane", (
           (SELECT COUNT(*) FROM orchestration_v2_command_receipts) AS count
       `;
       assert.equal(retiredWrites[0]?.count, 0);
+    }),
+  );
+});
+
+it.layer(layerTest)("failed-run retry", (it) => {
+  const seedFailedRun = Effect.fnUntraced(function* (input: {
+    readonly key: string;
+    readonly status: "failed" | "interrupted";
+    readonly failure?: OrchestrationV2ProviderFailure;
+    readonly messageId?: string;
+  }) {
+    const orchestrator = yield* Orchestrator.OrchestratorV2;
+    const events = yield* EventSink.EventSinkV2;
+    const threadId = ThreadId.make(`failed-retry:${input.key}`);
+    const projectId = ProjectId.make(`failed-retry:project:${input.key}`);
+    const now = yield* DateTime.now;
+    yield* seedProject({
+      projectId,
+      title: "Retry project",
+      workspaceRoot: process.cwd(),
+      defaultModelSelection: modelSelection,
+      createdAt: DateTime.formatIso(now),
+    });
+    yield* orchestrator.dispatch({
+      type: "thread.create",
+      commandId: CommandId.make(`failed-retry:create:${input.key}`),
+      threadId,
+      projectId,
+      title: "Failed thread",
+      modelSelection,
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      createdBy: "user",
+      creationSource: "web",
+    });
+    yield* orchestrator.dispatch({
+      type: "message.dispatch",
+      commandId: CommandId.make(`failed-retry:start:${input.key}`),
+      threadId,
+      messageId: MessageId.make(input.messageId ?? `failed-retry:start:${input.key}`),
+      text: "Start work.",
+      attachments: [],
+      dispatchMode: { type: "defer_start" },
+      createdBy: "user",
+      creationSource: "web",
+    });
+    const [source] = (yield* orchestrator.getThreadProjection(threadId)).runs as [
+      OrchestrationV2Run,
+    ];
+    yield* events.write({
+      events: [
+        {
+          id: EventId.make(`failed-retry:end:${input.key}`),
+          type: "run.updated",
+          threadId,
+          occurredAt: now,
+          payload: { ...source, status: input.status, completedAt: now },
+        },
+        ...(input.failure === undefined
+          ? []
+          : [
+              {
+                id: EventId.make(`failed-retry:error:${input.key}`),
+                type: "turn-item.updated" as const,
+                threadId,
+                occurredAt: now,
+                payload: {
+                  id: TurnItemId.make(`failed-retry:error:${input.key}`),
+                  type: "error" as const,
+                  threadId,
+                  runId: source.id,
+                  nodeId: source.rootNodeId,
+                  providerThreadId: null,
+                  providerTurnId: null,
+                  nativeItemRef: null,
+                  parentItemId: null,
+                  ordinal: 2,
+                  status: "failed" as const,
+                  title: "Provider error",
+                  startedAt: now,
+                  completedAt: now,
+                  updatedAt: now,
+                  failure: input.failure,
+                },
+              },
+            ]),
+      ],
+    });
+    return { threadId, source };
+  });
+
+  const overloaded: OrchestrationV2ProviderFailure = {
+    class: "provider_error",
+    message: "Claude API is overloaded (529). Try again shortly.",
+    code: "api_error_529",
+    retryable: true,
+  };
+
+  it.effect("retries a turn an overload failed by continuing that run", () =>
+    Effect.gen(function* () {
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const { threadId, source } = yield* seedFailedRun({
+        key: "overloaded",
+        status: "failed",
+        failure: overloaded,
+      });
+      const retry = transientRetryCommand(yield* orchestrator.getThreadProjection(threadId));
+      assert.isNotNull(retry);
+      if (retry === null) return;
+      assert.equal(retry.delayMs, 10_000);
+      assert.equal(retry.command.manualContinuationOfRunId, source.id);
+      yield* orchestrator.dispatch(retry.command);
+      const after = yield* orchestrator.getThreadProjection(threadId);
+      assert.lengthOf(after.runs, 2);
+      assert.equal(after.runs[1]?.manualContinuationOfRunId, source.id);
+      assert.equal(
+        after.messages.find((message) => message.id === retry.command.messageId)?.notification
+          ?.summary,
+        "Retrying after a provider error (1/3)",
+      );
+      // The continuation is now the latest run, so the failed run is not retried again.
+      assert.isNull(transientRetryCommand(after));
+    }),
+  );
+
+  it.effect.each([
+    { name: "a usage limit", status: "failed", failure: { ...overloaded, class: "usage_limit" } },
+    { name: "an interrupted turn", status: "interrupted", failure: undefined },
+    {
+      name: "a non-transient provider error",
+      status: "failed",
+      failure: { ...overloaded, code: "api_error_400", retryable: null },
+    },
+    {
+      name: "the last allowed attempt",
+      status: "failed",
+      failure: overloaded,
+      messageId: "transient-retry:3:earlier-run",
+    },
+  ] as const)("does not automatically retry $name", (input) =>
+    Effect.gen(function* () {
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const { threadId } = yield* seedFailedRun({
+        key: input.name.replaceAll(" ", "-"),
+        status: input.status,
+        ...(input.failure === undefined ? {} : { failure: input.failure }),
+        ...("messageId" in input ? { messageId: input.messageId } : {}),
+      });
+      assert.isNull(transientRetryCommand(yield* orchestrator.getThreadProjection(threadId)));
+    }),
+  );
+
+  it.effect("continues a chain of automatic retries up to the cap", () =>
+    Effect.gen(function* () {
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const { threadId } = yield* seedFailedRun({
+        key: "second-attempt",
+        status: "failed",
+        failure: { ...overloaded, class: "transport_error", retryable: null },
+        messageId: "transient-retry:2:earlier-run",
+      });
+      const retry = transientRetryCommand(yield* orchestrator.getThreadProjection(threadId));
+      assert.equal(retry?.delayMs, 40_000);
+      assert.match(String(retry?.command.messageId), /^transient-retry:3:/u);
+    }),
+  );
+
+  it.effect("Retry re-runs a failed turn exactly once", () =>
+    Effect.gen(function* () {
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const { threadId, source } = yield* seedFailedRun({
+        key: "manual",
+        status: "failed",
+        failure: { ...overloaded, code: "api_error_400", retryable: null },
+      });
+      const retry = (suffix: string) => ({
+        type: "message.dispatch" as const,
+        commandId: CommandId.make(`failed-retry:manual:${suffix}`),
+        threadId,
+        messageId: MessageId.make(`failed-retry:manual:${suffix}`),
+        manualContinuationOfRunId: source.id,
+        text: "Continue where you left off.",
+        attachments: [],
+        dispatchMode: { type: "start_immediately" as const },
+        createdBy: "user" as const,
+        creationSource: "web" as const,
+      });
+      yield* orchestrator.dispatch(retry("first"));
+      const after = yield* orchestrator.getThreadProjection(threadId);
+      assert.lengthOf(after.runs, 2);
+      assert.equal(after.runs[1]?.manualContinuationOfRunId, source.id);
+      assert.equal(
+        after.messages.find((message) => message.id === retry("first").messageId)?.notification
+          ?.summary,
+        "Resumed thread",
+      );
+      assert.equal(
+        (yield* orchestrator.dispatch(retry("second")).pipe(Effect.exit))._tag,
+        "Failure",
+      );
+      assert.lengthOf((yield* orchestrator.getThreadProjection(threadId)).runs, 2);
     }),
   );
 });
