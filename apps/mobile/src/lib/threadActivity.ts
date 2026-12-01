@@ -81,6 +81,8 @@ import {
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   mcpAppFromToolItem,
+  wrapUpFromToolItem,
+  type WrapUp,
 } from "@t3tools/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react-native";
@@ -199,6 +201,13 @@ type RawThreadFeedEntry =
       readonly text: string;
     }
   | {
+      readonly type: "wrap-up";
+      readonly id: string;
+      readonly createdAt: string;
+      readonly runId: RunId | null;
+      readonly wrapUp: WrapUp;
+    }
+  | {
       readonly type: "mcp-app";
       readonly id: string;
       readonly createdAt: string;
@@ -215,7 +224,10 @@ export type ThreadFeedEntry = ThreadFeedEntryContent & {
 };
 
 type ThreadFeedEntryContent =
-  | Extract<RawThreadFeedEntry, { type: "message" | "html-render" | "sent-message" | "mcp-app" }>
+  | Extract<
+      RawThreadFeedEntry,
+      { type: "message" | "html-render" | "sent-message" | "wrap-up" | "mcp-app" }
+    >
   | {
       readonly type: "activity-group";
       readonly id: string;
@@ -1212,9 +1224,22 @@ function feedEntryFoldRunId(entry: ThreadFeedEntry, runlessKey: RunId | null): R
   return entry.type === "activity-group" ||
     entry.type === "html-render" ||
     entry.type === "sent-message" ||
+    entry.type === "wrap-up" ||
     entry.type === "mcp-app"
     ? (entry.runId ?? runlessKey)
     : null;
+}
+
+/** The latest wrap-up with reply buttons, unless a user message already came after it. */
+export function latestReplyableWrapUpId(
+  feed: ReadonlyArray<ThreadFeedEntry | { readonly type: "guest-pending" | "pending-fold" }>,
+): string | null {
+  for (let index = feed.length - 1; index >= 0; index -= 1) {
+    const entry = feed[index]!;
+    if (entry.type === "wrap-up") return entry.wrapUp.actions === undefined ? null : entry.id;
+    if (entry.type === "message" && entry.message.role === "user") return null;
+  }
+  return null;
 }
 
 function finalAnswerIds(feed: ReadonlyArray<ThreadFeedEntry>): ReadonlySet<MessageId> {
@@ -1523,6 +1548,7 @@ function staysOutOfFold(entry: ThreadFeedEntry): boolean {
   return (
     entry.type === "html-render" ||
     entry.type === "sent-message" ||
+    entry.type === "wrap-up" ||
     entry.type === "mcp-app" ||
     (entry.type === "activity-group" &&
       entry.activities.some(
@@ -2670,6 +2696,23 @@ export function buildThreadFeed(
         createdAt,
         runId: item.runId,
         text: sentMessage,
+      };
+      projectedEntriesCache.set(row, { attemptId, locale, entries: [entry] });
+      entries.push(entry);
+      entryRows.push(index);
+      continue;
+    }
+    const wrapUp =
+      item.type === "dynamic_tool" && item.status === "completed"
+        ? wrapUpFromToolItem(item)
+        : undefined;
+    if (wrapUp !== undefined) {
+      const entry: RawThreadFeedEntry = {
+        type: "wrap-up",
+        id: `wrap-up:${row.visibility}:${row.sourceThreadId}:${row.sourceItemId}`,
+        createdAt,
+        runId: item.runId,
+        wrapUp,
       };
       projectedEntriesCache.set(row, { attemptId, locale, entries: [entry] });
       entries.push(entry);

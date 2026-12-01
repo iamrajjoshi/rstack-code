@@ -754,6 +754,17 @@ function ThreadDetailBody(
       );
     }
   };
+  const replyToWrapUp = async (label: string) => {
+    try {
+      return (await props.onSendCommand(label)) !== null;
+    } catch (error) {
+      Dialog.alert(
+        gt("Could not send the reply"),
+        error instanceof Error ? error.message : gt("Try again."),
+      );
+      return false;
+    }
+  };
   const [goalCommandPending, setGoalCommandPending] = useState(false);
   const runGoalCommand = async (command: string) => {
     if (goalCommandPending || !props.canOperateThread) return;
@@ -1625,6 +1636,7 @@ function ThreadDetailBody(
                   skills={selectedProviderSkills}
                   onCiteAssistantText={canCiteAssistantText ? handleCiteAssistantText : undefined}
                   onUseArtifactTemplate={handleUseArtifactTemplate}
+                  onReplyToWrapUp={props.canOperateThread ? replyToWrapUp : undefined}
                 />
               </ColumnWidth>
             </WorkspaceMutationIdProvider>

@@ -1,5 +1,13 @@
 import { OrchestratorMcpFailure } from "@t3tools/contracts";
-import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@t3tools/shared/toolOutput";
+import {
+  SEND_TO_USER_MAX_LENGTH,
+  SEND_TO_USER_TOOL_NAME,
+  WRAP_UP_ACTION_LABEL_MAX_LENGTH,
+  WRAP_UP_ASK_MAX_LENGTH,
+  WRAP_UP_MAX_ACTIONS,
+  WRAP_UP_RECAP_MAX_LENGTH,
+  WRAP_UP_TOOL_NAME,
+} from "@t3tools/shared/toolOutput";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 
@@ -37,4 +45,48 @@ const SendToUserTool = Tool.make(SEND_TO_USER_TOOL_NAME, {
   // Claude Code defers MCP tools behind ToolSearch; Anthropic says to declare this from the first request.
   .annotate(Tool.Meta, { "anthropic/alwaysLoad": true });
 
-export const MessageToolkit = Toolkit.make(SendToUserTool);
+const boundedText = (max: number) =>
+  Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(max));
+
+const WrapUpInput = Schema.Struct({
+  recap: boundedText(WRAP_UP_RECAP_MAX_LENGTH).annotate({
+    description: "2-3 plain sentences: what is now true, then what is not done or verified.",
+  }),
+  ask: Schema.optional(boundedText(WRAP_UP_ASK_MAX_LENGTH)).annotate({
+    description: "One short question, only when the next move is the user's call.",
+  }),
+  actions: Schema.optional(
+    Schema.Array(
+      Schema.Struct({
+        label: boundedText(WRAP_UP_ACTION_LABEL_MAX_LENGTH).annotate({
+          description: "1-3 words, sent as the user's reply.",
+        }),
+      }),
+    ).check(Schema.isMinLength(1), Schema.isMaxLength(WRAP_UP_MAX_ACTIONS)),
+  ).annotate({ description: "Answers to `ask`, recommended first. Requires `ask`." }),
+});
+
+const WrapUpTool = Tool.make(WRAP_UP_TOOL_NAME, {
+  description:
+    "Show a short recap card when a turn that changed files or ran multi-step work is done. Call it once, then write your final reply. Add `ask` and 1-2 `actions` only when the user must decide what happens next; each action is a one-tap reply.",
+  parameters: WrapUpInput,
+  success: Schema.Struct({
+    wrapUp: WrapUpInput,
+    message: Schema.String,
+  }),
+  failure: OrchestratorMcpFailure,
+  failureMode: "return",
+  dependencies: [
+    McpInvocationContext.McpInvocationContext,
+    ThreadManagementService.ThreadManagementService,
+  ],
+})
+  .annotate(Tool.Title, "Wrap up the turn")
+  .annotate(Tool.Readonly, true)
+  .annotate(Tool.Destructive, false)
+  .annotate(Tool.Idempotent, false)
+  .annotate(Tool.OpenWorld, false)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromOutsideClientsAndSubagents)
+  .annotate(Tool.Meta, { "anthropic/alwaysLoad": true });
+
+export const MessageToolkit = Toolkit.make(SendToUserTool, WrapUpTool);

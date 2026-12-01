@@ -74,6 +74,62 @@ describe("resolveAssistantMessageCopyState", () => {
   });
 });
 
+describe("wrap-up reply buttons", () => {
+  const at = "2026-11-30T00:00:00Z";
+  const runId = RunId.make("wrap-run");
+  const wrapUp = (id: string, withActions = true): TimelineEntry => ({
+    id,
+    kind: "wrap-up",
+    createdAt: at,
+    runId,
+    wrapUp: {
+      recap: "Fixed the parser. Nothing is committed.",
+      ...(withActions
+        ? { ask: "Commit it?", actions: [{ label: "Yes" }, { label: "Not now" }] }
+        : {}),
+    },
+  });
+  const userMessage: TimelineEntry = {
+    kind: "message",
+    id: "user",
+    createdAt: at,
+    message: {
+      id: MessageId.make("user"),
+      role: "user",
+      text: "Yes",
+      runId: null,
+      streaming: false,
+      createdAt: at,
+      updatedAt: at,
+    },
+  };
+  const replyable = (
+    timelineEntries: TimelineEntry[],
+    runningRunId: RunId | null = null,
+  ): Record<string, boolean> =>
+    Object.fromEntries(
+      deriveMessagesTimelineRows({
+        timelineEntries,
+        latestRun: null,
+        runningRunId,
+        isWorking: runningRunId !== null,
+        activeTurnStartedAt: null,
+        turnDiffSummaries: [],
+        supportsConversationRollback: false,
+      }).flatMap((row) => (row.kind === "wrap-up" ? [[row.id, row.replyable]] : [])),
+    );
+
+  it("offers replies only on the latest wrap-up of an idle, unanswered thread", () => {
+    expect(replyable([wrapUp("old"), wrapUp("new")])).toEqual({ old: false, new: true });
+    expect(replyable([wrapUp("old"), wrapUp("new")], runId)).toEqual({ old: false, new: false });
+    expect(replyable([wrapUp("answered"), userMessage])).toEqual({ answered: false });
+    expect(replyable([wrapUp("old"), wrapUp("recap-only", false)])).toEqual({
+      old: false,
+      "recap-only": false,
+    });
+  });
+});
+
 describe("deriveMessagesTimelineRows", () => {
   it.each([
     ["html-render", "reply-run", true],

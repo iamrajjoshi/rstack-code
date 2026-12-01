@@ -464,6 +464,44 @@ it.effect("captures send_to_user results for providers that drop MCP outputs", (
   ),
 );
 
+it.effect("wrap_up echoes a bounded recap, question, and at most two replies", () =>
+  Effect.gen(function* () {
+    const server = yield* McpServer.McpServer;
+    const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
+    const call = (args: object) =>
+      server
+        .callTool({ name: "wrap_up", arguments: args })
+        .pipe(
+          Effect.provideService(McpInvocationContext.McpInvocationContext, scope),
+          Effect.provideService(McpSchema.McpServerClient, client),
+        );
+    const wrapUp = {
+      recap: "Fixed the parser. Tests pass; nothing is committed.",
+      ask: "Commit it?",
+      actions: [{ label: "Yes, commit" }, { label: "Not now" }],
+    };
+    expect((yield* call(wrapUp)).isError).not.toBe(true);
+    expect(yield* mcpSessions.takeToolResult(threadId, "wrap_up", wrapUp)).toEqual({ wrapUp });
+
+    for (const invalid of [
+      { recap: "x".repeat(301) },
+      { recap: "Done.", ask: "x".repeat(101) },
+      { recap: "Done.", ask: "Next?", actions: [{ label: "x".repeat(25) }] },
+      { recap: "Done.", ask: "Next?", actions: [{ label: "A" }, { label: "B" }, { label: "C" }] },
+    ]) {
+      expect(yield* Effect.flip(call(invalid))).toMatchObject({ _tag: "InvalidParams" });
+    }
+  }).pipe(
+    Effect.provide(
+      McpHttpServer.layerMessageToolkit.pipe(
+        Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
+        Layer.provideMerge(McpProviderSessions.layer),
+        Layer.provide(McpToolAccessTestkit.liveThreadsLayer),
+      ),
+    ),
+  ),
+);
+
 it.effect("records only failed calls of tools that hand off no work", () => {
   // Recording runs detached from the tool response, so the first event is awaited.
   const recorded = Deferred.makeUnsafe<{ event: string; properties: object }>();

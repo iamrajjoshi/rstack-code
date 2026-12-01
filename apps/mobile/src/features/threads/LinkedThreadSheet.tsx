@@ -42,6 +42,7 @@ import { useMarkdownPreviewStyles } from "../files/FileMarkdownPreview";
 import type { LinkedThreadRouteParams } from "./linkedThreadRoute";
 import { ReadOnlyComposerBar } from "./ReadOnlyComposerBar";
 import { ThreadInspectorHeader, type ThreadInspectorPresentation } from "./thread-inspector-header";
+import { ThreadWrapUpCard } from "./ThreadWrapUpCard";
 import { useOpenLinkedThread } from "./useOpenLinkedThread";
 
 function ActivityRow(props: {
@@ -170,6 +171,9 @@ function LinkedThreadEntry(props: {
   // A message the agent sent with a tool reads as its own words, as on the thread screen.
   if (entry.type === "sent-message") {
     return <SelectableMarkdownText markdown={entry.text} textStyle={styles.nativeTextStyle} />;
+  }
+  if (entry.type === "wrap-up") {
+    return <ThreadWrapUpCard wrapUp={entry.wrapUp} onReply={null} />;
   }
   if (entry.type !== "message" || entry.message.text.trim() === "") return null;
   return entry.message.role === "user" ? (

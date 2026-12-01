@@ -1511,6 +1511,26 @@ describe("HTML renders in the timeline", () => {
     expect(turn(send("running")).some((entry) => entry.kind === "sent-message")).toBe(false);
   });
 
+  it("shows a wrap-up card through the turn fold, and only once completed", () => {
+    const wrapUp = {
+      recap: "Fixed it. Not committed.",
+      ask: "Commit?",
+      actions: [{ label: "Yes" }],
+    };
+    const call = (status: OrchestrationV2TurnItem["status"]): OrchestrationV2TurnItem => ({
+      ...base("wrap", 2),
+      status,
+      type: "dynamic_tool",
+      toolName: "mcp__t3-code__wrap_up",
+      input: wrapUp,
+      ...(status === "completed" ? { output: { structuredContent: { wrapUp }, content: [] } } : {}),
+    });
+    const entries = turn(call("completed"));
+    expect(entries.find((entry) => entry.kind === "wrap-up")).toMatchObject({ runId, wrapUp });
+    expect(rowsFor(entries, false)).toEqual(["message", "turn-fold", "wrap-up", "message"]);
+    expect(turn(call("running")).some((entry) => entry.kind === "wrap-up")).toBe(false);
+  });
+
   it("hosts a captured MCP app after its tool row, from any provider's tool", () => {
     const mcpApp = {
       attachmentId: "render-thread-app-html",

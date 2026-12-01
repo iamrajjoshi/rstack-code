@@ -25,6 +25,7 @@ import {
   createThreadFeedCache,
   deriveThreadFeedPresentation,
   messageFoldRunId,
+  latestReplyableWrapUpId,
   type ThreadFeedCache,
   type ThreadFeedEntry,
   type ThreadFeedLatestRun,
@@ -70,6 +71,36 @@ it("shows a captured MCP app for a failed deferred write", () => {
     { type: "activity-group" },
     { type: "mcp-app", app: mcpApp },
   ]);
+});
+
+it("offers wrap-up replies only on the latest card that no user message answered", () => {
+  const wrapUp = (id: string, ordinal: number, withActions = true): OrchestrationV2TurnItem => {
+    const card = {
+      recap: "Fixed it. Not committed.",
+      ...(withActions ? { ask: "Commit?", actions: [{ label: "Yes" }, { label: "Not now" }] } : {}),
+    };
+    return {
+      ...base(id, "2026-08-29T00:00:02.000Z", ordinal),
+      type: "dynamic_tool",
+      toolName: "mcp__t3-code__wrap_up",
+      input: card,
+      output: { structuredContent: { wrapUp: card } },
+    };
+  };
+  const feed = buildThreadFeed([projected(wrapUp("old", 1), 0), projected(wrapUp("new", 2), 1)]);
+  expect(feed).toMatchObject([
+    { type: "wrap-up", id: "wrap-up:local:thread-1:old" },
+    { type: "wrap-up", wrapUp: { ask: "Commit?" } },
+  ]);
+  expect(latestReplyableWrapUpId(feed)).toBe("wrap-up:local:thread-1:new");
+  const answered = buildThreadFeed([
+    projected(wrapUp("old", 1), 0),
+    projected(userMessage("2026-08-29T00:00:03.000Z"), 1),
+  ]);
+  expect(latestReplyableWrapUpId(answered)).toBeNull();
+  expect(latestReplyableWrapUpId(buildThreadFeed([projected(wrapUp("bare", 1, false), 0)]))).toBe(
+    null,
+  );
 });
 
 it("keeps an MCP app call's tool activity beside its app card", () => {

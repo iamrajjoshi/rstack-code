@@ -99,6 +99,10 @@ Enable **Settings → Labs → Suggest next prompt** (web and desktop) to show a
 - Each suggestion uses one cached request against your plan's usage. Claude skips suggestions on the first turn and near usage limits.
 - Codex requires CLI version 0.165+ (update in **Settings → Providers**). Open Claude threads pick up the setting after restarting.
 
+## One-tap replies
+
+When an agent finishes a turn that changed files or ran several steps, it can end with a short recap card. If the next move is your call, the card asks one question with one or two reply buttons, the agent's recommendation first. Tapping a button sends its label as your next message. Buttons appear only on the latest card, once the agent has stopped and before you reply some other way. Subagents report to their parent thread instead.
+
 ## Edit an earlier prompt
 
 On web and desktop, select **Edit from here** under a sent message to rewind the conversation to before that message and return it to the composer:

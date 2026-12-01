@@ -11,6 +11,7 @@ import { APP_BASE_NAME } from "~/branding";
 import { captureAssistantMessageOpening } from "~/lib/assistantTextSelection";
 import { responseContextRecord } from "~/lib/composerContextRecords";
 import { Button } from "../ui/button";
+import { toastManager } from "../ui/toast";
 import { ProposedPlanCard } from "./ProposedPlanCard";
 import { HtmlRenderFrame } from "./HtmlRenderFrame";
 import { McpAppFrame } from "./McpAppFrame";
@@ -125,6 +126,56 @@ export function SentMessageTimelineRow({
           onImageExpand={ctx.onImageExpand}
         />
       </AssistantCitationSource>
+    </div>
+  );
+}
+
+/** The recap `wrap_up` ended a turn with; its buttons send their label as the user's reply. */
+export function WrapUpTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "wrap-up" }> }) {
+  const ctx = use(TimelineRowCtx);
+  const gt = useGT();
+  const [sending, setSending] = useState(false);
+  const send = ctx.canOperateThread && row.replyable ? ctx.onSendAppMessage : undefined;
+  const reply = async (label: string) => {
+    if (!send) return;
+    setSending(true);
+    try {
+      await send(label);
+    } catch (error) {
+      setSending(false);
+      toastManager.add({
+        type: "error",
+        title: gt("Could not send the reply"),
+        ...(error instanceof Error ? { description: error.message } : {}),
+      });
+    }
+  };
+
+  return (
+    <div className="min-w-0 px-1 py-0.5">
+      <div className="rounded-xl border border-border/80 bg-card/70 px-3.5 py-3 text-sm">
+        <p className="whitespace-pre-wrap break-words text-foreground" data-thread-find-text="true">
+          {row.wrapUp.recap}
+        </p>
+        {row.wrapUp.ask ? (
+          <p className="mt-2 font-medium break-words text-foreground">{row.wrapUp.ask}</p>
+        ) : null}
+        {send && row.wrapUp.actions ? (
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {row.wrapUp.actions.map(({ label }, index) => (
+              <Button
+                key={label}
+                size="sm"
+                variant={index === 0 ? "default" : "outline"}
+                disabled={sending}
+                onClick={() => void reply(label)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

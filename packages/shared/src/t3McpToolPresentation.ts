@@ -457,6 +457,7 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
+  wrap_up: tool(["Wrap up", "Wrapping up", "Wrapped up", "the turn"], "send-to-user"),
   board_checkin: tool(["Check in", "Checking in", "Checked in", "on the board"], "board"),
   board_post: tool(["Post", "Posting", "Posted", "to the board"], "board"),
   board_reply: tool(["Reply", "Replying", "Replied", "on the board"], "board"),

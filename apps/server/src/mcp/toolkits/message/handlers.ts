@@ -10,6 +10,12 @@ const handlers = {
       message: "Shown to the user. Don't repeat it.",
     }),
   ),
+  wrap_up: McpToolAccess.actsAsCaller((input) =>
+    Effect.succeed({
+      wrapUp: input,
+      message: "Shown to the user as a card. Write your final reply now, without repeating it.",
+    }),
+  ),
 } satisfies McpToolAccess.Handlers<typeof MessageToolkit.tools>;
 
 export const layer = McpToolAccess.toLayer(MessageToolkit, handlers);
