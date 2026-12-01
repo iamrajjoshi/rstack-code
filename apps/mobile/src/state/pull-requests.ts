@@ -1,4 +1,8 @@
 import {
+  sameWatchedPullRequestKeys,
+  watchedPullRequestKeys,
+} from "@t3tools/client-runtime/pull-request-next-step";
+import {
   createPullRequestEnvironmentAtoms,
   editHeldPullRequestListEntries,
   createPullRequestStackAtomFamily,
@@ -18,6 +22,11 @@ import {
   type PullRequestListPages,
   type PullRequestStatsCache,
 } from "../features/pull-requests/pullRequestList";
+import { environmentThreadShells } from "./threads";
+
+export const watchedPullRequestKeysAtom = Atom.make((get) =>
+  watchedPullRequestKeys(get(environmentThreadShells.threadShellsAtom)),
+).pipe(Atom.withEquality(sameWatchedPullRequestKeys));
 
 export const pullRequestListPagesKey = (target: {
   readonly environmentId: EnvironmentId;

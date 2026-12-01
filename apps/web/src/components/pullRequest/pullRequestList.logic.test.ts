@@ -19,6 +19,7 @@ import {
   matchesPullRequestQuery,
   mergePullRequestLists,
   pullRequestEntryKey,
+  pullRequestEntryNextStep,
   pullRequestListAnsweredEmpty,
   groupPullRequestsByInvolvement,
   pullRequestStatsBatches,
@@ -436,6 +437,45 @@ describe("blocked-on-me ranking", () => {
         newerFailing,
       ]).map((row) => row.number),
     ).toEqual([1, 3, 9, 2, 5, 6, 4, 8, 7]);
+  });
+});
+
+describe("needs-you ranking", () => {
+  it("labels and ranks rows by who acts next, with a watching agent taking the author's blockers", () => {
+    const mine = { author: { login: "bilal", name: null, avatarUrl: null } };
+    const ready = entry({ ...mine, number: 1, reviewDecision: "approved", checksState: "passing" });
+    const failing = entry({ ...mine, number: 2, checksState: "failing" });
+    const watchedFailing = entry({ ...mine, number: 3, checksState: "failing" });
+    const waiting = entry({ ...mine, number: 4, checksState: "passing" });
+    const reviewRequested = entry({ number: 5, viewerReviewRequested: true });
+    const others = entry({ number: 6, checksState: "failing" });
+    const watched = new Set(["github.com/pingdotgg/t3code#3"]);
+    const nextStepOf = (row: EnvironmentPullRequestEntry) =>
+      pullRequestEntryNextStep(row, VIEWERS, watched);
+
+    expect(
+      [ready, failing, watchedFailing, waiting, reviewRequested, others].map(nextStepOf),
+    ).toEqual([
+      "ready-to-merge",
+      "failing-checks",
+      "agent-watching",
+      "waiting-on-review",
+      "review-requested",
+      null,
+    ]);
+    const groups = [
+      {
+        key: "others" as const,
+        label: "",
+        entries: [others, waiting, watchedFailing, reviewRequested, failing, ready],
+      },
+    ];
+    expect(
+      sortPullRequestGroups(groups, "next", "", undefined, "all", nextStepOf)[0]?.entries.map(
+        (row) => row.number,
+      ),
+    ).toEqual([1, 5, 2, 3, 4, 6]);
+    expect(sortPullRequestGroups(groups, "next", "fix", undefined, "all", nextStepOf)).toBe(groups);
   });
 });
 

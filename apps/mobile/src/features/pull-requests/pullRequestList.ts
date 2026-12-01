@@ -1,5 +1,11 @@
+import {
+  pullRequestNextStep,
+  pullRequestNextStepRank,
+  type PullRequestNextStep,
+} from "@t3tools/client-runtime/pull-request-next-step";
 import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-project-filter";
 import { parsePullRequestQuery } from "@t3tools/client-runtime/pull-request-query";
+import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
 import {
   ProjectId,
   resolvePullRequestAuthorFilter,
@@ -414,6 +420,18 @@ export function pullRequestLabelColors(
   return colors;
 }
 
+export function pullRequestListNextStep(
+  entry: PullRequestListEntry & { environmentId?: string },
+  viewers: PullRequestListResult["viewers"],
+  watched: ReadonlySet<string>,
+) {
+  const viewer = viewers[entry.environmentId ? `${entry.environmentId} ${entry.host}` : entry.host];
+  return pullRequestNextStep(entry, {
+    authored: !!viewer && entry.author?.login.toLowerCase() === viewer.toLowerCase(),
+    agentWatching: watched.size > 0 && watched.has(threadPullRequestKeyOf(entry)),
+  });
+}
+
 export function filterPullRequestList<
   Entry extends PullRequestListEntry & { environmentId?: string },
 >(
@@ -423,6 +441,7 @@ export function filterPullRequestList<
   query: string,
   localSearchHosts: ReadonlySet<string>,
   connectedEnvironmentIds?: ReadonlySet<string>,
+  watched: ReadonlySet<string> = new Set(),
 ) {
   const normalize = (value: string) => value.toLowerCase();
   const parsed = parsePullRequestQuery(query);
@@ -473,12 +492,15 @@ export function filterPullRequestList<
     const held = unique.get(key);
     if (!held || (!reachable(held) && reachable(entry))) unique.set(key, entry);
   }
+  const rank = (entry: Entry) =>
+    pullRequestNextStepRank(pullRequestListNextStep(entry, viewers, watched));
   return [...unique.values()].sort((a, b) =>
     controls.sort === "created"
       ? compareTimestamps(b.createdAt, a.createdAt)
       : controls.sort === "oldest"
         ? compareTimestamps(a.updatedAt, b.updatedAt)
-        : compareTimestamps(b.updatedAt, a.updatedAt),
+        : (controls.sort === "next" ? rank(a) - rank(b) : 0) ||
+          compareTimestamps(b.updatedAt, a.updatedAt),
   );
 }
 
@@ -515,6 +537,28 @@ export function pullRequestListReviewStatus(
       tint: "accent-icon-muted",
     } as const;
   return null;
+}
+
+const NEXT_STEP_PRESENTATION = {
+  "ready-to-merge": { label: msg("Ready to merge"), tone: "text-adaptive-emerald-600-400" },
+  "review-requested": { label: msg("Review requested"), tone: "text-warning-foreground" },
+  conflicts: {
+    label: msg("Conflicts", { $context: "pull request status" }),
+    tone: "text-danger-foreground",
+  },
+  "changes-requested": { label: msg("Changes requested"), tone: "text-danger-foreground" },
+  "failing-checks": { label: msg("Failing checks"), tone: "text-danger-foreground" },
+  "agent-watching": { label: msg("Agent watching"), tone: "text-adaptive-blue-600-400" },
+  "checks-running": { label: msg("Checks running"), tone: "text-foreground-muted" },
+  "waiting-on-review": { label: msg("Waiting on review"), tone: "text-foreground-muted" },
+} as const satisfies Record<PullRequestNextStep, { label: string; tone: string }>;
+
+export function pullRequestNextStepPresentation(
+  step: PullRequestNextStep,
+  resolve: MessageResolver = m,
+) {
+  const presentation = NEXT_STEP_PRESENTATION[step];
+  return { label: resolve(presentation.label), tone: presentation.tone };
 }
 
 export function pullRequestListDiffStatsLabel(

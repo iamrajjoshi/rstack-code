@@ -10,6 +10,7 @@ import {
 import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
 
 export const PullRequestListSort = Schema.Literals([
+  "next",
   "ready",
   "blocked",
   "updated",

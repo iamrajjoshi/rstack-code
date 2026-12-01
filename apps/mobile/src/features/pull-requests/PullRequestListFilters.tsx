@@ -39,6 +39,7 @@ const CHECKS = {
 };
 const CHECKS_TITLES = { passing: msg("Passing checks"), failing: msg("Failing checks") };
 const SORTS = {
+  next: msg("Needs you"),
   updated: msg("Recently updated"),
   created: msg("Newest created"),
   oldest: msg("Oldest updated"),

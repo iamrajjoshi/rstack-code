@@ -26,6 +26,10 @@ import {
   type ThreadPullRequestLink,
 } from "@t3tools/contracts";
 import {
+  sameWatchedPullRequestKeys,
+  watchedPullRequestKeys,
+} from "@t3tools/client-runtime/pull-request-next-step";
+import {
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
 } from "@t3tools/client-runtime/thread-pull-requests";
@@ -559,6 +563,10 @@ const savedPullRequestSummariesAtom = Atom.make((get) => {
   }
   return summaries;
 });
+
+export const watchedPullRequestKeysAtom = Atom.make((get) =>
+  watchedPullRequestKeys(get(environmentThreadShells.threadShellsAtom)),
+).pipe(Atom.withEquality(sameWatchedPullRequestKeys), Atom.withLabel("web-watched-pull-requests"));
 
 const savedPullRequestSummaryAtom = Atom.family((key: string) =>
   Atom.make((get) => get(savedPullRequestSummariesAtom).get(key) ?? null).pipe(

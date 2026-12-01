@@ -21,7 +21,13 @@ import type {
   PullRequestSummary,
 } from "@t3tools/contracts";
 
+import {
+  pullRequestNextStep,
+  pullRequestNextStepRank,
+  type PullRequestNextStep,
+} from "@t3tools/client-runtime/pull-request-next-step";
 import { isStalePullRequestReply } from "@t3tools/client-runtime/pull-request-reply";
+import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
 import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
@@ -286,6 +292,17 @@ export function pullRequestEntryViewer(
 function isAuthoredByViewer(entry: ScopedEntry, viewers: PullRequestViewers): boolean {
   const viewer = pullRequestEntryViewer(entry, viewers);
   return viewer !== null && normalize(entry.author?.login) === viewer;
+}
+
+export function pullRequestEntryNextStep(
+  entry: ScopedEntry,
+  viewers: PullRequestViewers,
+  watched: ReadonlySet<string>,
+): PullRequestNextStep | null {
+  return pullRequestNextStep(entry, {
+    authored: isAuthoredByViewer(entry, viewers),
+    agentWatching: watched.size > 0 && watched.has(threadPullRequestKeyOf(entry)),
+  });
 }
 
 export function matchesPullRequestQuery(entry: PullRequestListEntry, query: string): boolean {
@@ -851,9 +868,18 @@ export function sortPullRequestGroups<Entry extends PullRequestListEntry>(
   searchText: string,
   hasMeasuredSize: (entry: Entry) => boolean = (entry) => entry.additions + entry.deletions > 0,
   involvement: PullRequestInvolvement = "all",
+  nextStepOf: (entry: Entry) => PullRequestNextStep | null = () => null,
 ): ReadonlyArray<PullRequestGroup<Entry>> {
   const sortWithinGroups = (rank: (entries: ReadonlyArray<Entry>) => ReadonlyArray<Entry>) =>
     groups.map((group) => ({ ...group, entries: rank(group.entries) }));
+
+  if (sort === "next") {
+    return searchText.trim().length === 0
+      ? sortWithinGroups((entries) =>
+          rankByTierThenRecency(entries, (entry) => pullRequestNextStepRank(nextStepOf(entry))),
+        )
+      : groups;
+  }
 
   if (sort === "ready") {
     return searchText.trim().length === 0

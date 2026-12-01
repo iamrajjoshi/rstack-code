@@ -1003,6 +1003,7 @@ export function PullRequestsPage() {
     displayGroups,
     shownCount,
     hostActionsOf,
+    nextStepOf,
     closeSweepRows,
     listedPullRequestsBySurface,
   } = usePullRequestDisplayGroups({
@@ -1316,6 +1317,7 @@ export function PullRequestsPage() {
           onSelect={selectEntry}
           onIntent={prefetchEntry}
           hostActionsOf={hostActionsOf}
+          nextStepOf={nextStepOf}
           onActed={onSpeedAction}
           closingKeys={closingKeys}
           sweepingKeys={closeSweepKeys}

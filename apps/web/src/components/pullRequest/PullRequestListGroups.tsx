@@ -1,3 +1,4 @@
+import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
 import type { EnvironmentId, PullRequestAction } from "@t3tools/contracts";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";
@@ -66,6 +67,7 @@ export function PullRequestListGroups({
   onSelect,
   onIntent,
   hostActionsOf,
+  nextStepOf,
   onActed,
   closingKeys,
   sweepingKeys,
@@ -86,6 +88,7 @@ export function PullRequestListGroups({
   onSelect: (entry: PullRequestRowTarget) => void;
   onIntent: (entry: PullRequestRowTarget | null) => void;
   hostActionsOf: (entry: EnvironmentPullRequestEntry) => ReadonlySet<PullRequestAction>;
+  nextStepOf: (entry: EnvironmentPullRequestEntry) => PullRequestNextStep | null;
   onActed: (result: PullRequestSpeedActionResult) => void;
   closingKeys: ReadonlySet<string>;
   sweepingKeys: ReadonlySet<string>;
@@ -131,6 +134,7 @@ export function PullRequestListGroups({
                   onSelect={onSelect}
                   onIntent={onIntent}
                   hostActions={hostActionsOf(entry)}
+                  nextStep={nextStepOf(entry)}
                   onActed={onActed}
                   closing={closingKeys.has(entryKey)}
                   sweeping={sweepingKeys.has(entryKey)}

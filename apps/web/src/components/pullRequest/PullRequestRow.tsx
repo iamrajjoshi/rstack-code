@@ -1,3 +1,4 @@
+import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
 import type { PullRequestAction } from "@t3tools/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
@@ -26,7 +27,11 @@ import {
   PullRequestRowLines,
 } from "./PullRequestListRow";
 import { PullRequestPrivateMark } from "./PullRequestDetailLayout";
-import { PullRequestLabelChip, PullRequestReviewDecisionGlyph } from "./pullRequestPresentation";
+import {
+  PullRequestLabelChip,
+  PullRequestNextStepChip,
+  PullRequestReviewDecisionGlyph,
+} from "./pullRequestPresentation";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const LABEL_SLOTS = [
@@ -84,6 +89,7 @@ function PullRequestRowImpl({
   onSelect,
   onIntent,
   hostActions,
+  nextStep = null,
   onActed,
   closing = false,
   sweeping = false,
@@ -102,6 +108,7 @@ function PullRequestRowImpl({
   /** The row the pointer or focus rests on, or null when it leaves. */
   onIntent?: (entry: PullRequestRowTarget | null) => void;
   hostActions: ReadonlySet<PullRequestAction>;
+  nextStep?: PullRequestNextStep | null;
   onActed: (result: PullRequestSpeedActionResult) => void;
   closing?: boolean;
   sweeping?: boolean;
@@ -184,6 +191,7 @@ function PullRequestRowImpl({
           }
           status={
             <>
+              {nextStep === null ? null : <PullRequestNextStepChip step={nextStep} />}
               {entry.stack ? (
                 <PullRequestStackPopover
                   environmentId={entry.environmentId}

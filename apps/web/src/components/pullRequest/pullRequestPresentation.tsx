@@ -11,6 +11,7 @@ import type {
   ScopedThreadRef,
 } from "@t3tools/contracts";
 import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
+import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
 import {
   CircleCheckIcon,
   CircleDashedIcon,
@@ -110,6 +111,30 @@ export function PullRequestReviewDecisionGlyph({
       <presentation.Icon aria-hidden className={cn("size-3.5", presentation.toneClassName)} />
       <span className="sr-only">{m(presentation.label)}</span>
     </SharedTooltipTrigger>
+  );
+}
+
+const NEXT_STEP_PRESENTATION = {
+  "ready-to-merge": { label: msg("Ready to merge"), variant: "success" },
+  "review-requested": { label: msg("Review requested"), variant: "warning" },
+  conflicts: { label: msg("Conflicts", { $context: "pull request status" }), variant: "error" },
+  "changes-requested": { label: msg("Changes requested"), variant: "error" },
+  "failing-checks": { label: msg("Failing checks"), variant: "error" },
+  "agent-watching": { label: msg("Agent watching"), variant: "info" },
+  "checks-running": { label: msg("Checks running"), variant: "secondary" },
+  "waiting-on-review": { label: msg("Waiting on review"), variant: "secondary" },
+} as const satisfies Record<
+  PullRequestNextStep,
+  { label: string; variant: "success" | "warning" | "error" | "info" | "secondary" }
+>;
+
+export function PullRequestNextStepChip({ step }: { step: PullRequestNextStep }) {
+  const m = useMessages();
+  const presentation = NEXT_STEP_PRESENTATION[step];
+  return (
+    <Badge size="sm" variant={presentation.variant}>
+      {m(presentation.label)}
+    </Badge>
   );
 }
 

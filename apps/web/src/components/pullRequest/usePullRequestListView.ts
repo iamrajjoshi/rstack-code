@@ -9,9 +9,11 @@ import {
   type PullRequestListResult,
   type PullRequestListState,
 } from "@t3tools/contracts";
+import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useState } from "react";
 
 import { useAllEnvironmentShellsBootstrapped, useProjects } from "~/state/entities";
+import { watchedPullRequestKeysAtom } from "~/state/pullRequests";
 import { useEnvironments } from "~/state/environments";
 import {
   applyPullRequestOverrides,
@@ -20,6 +22,7 @@ import {
   matchesPullRequestFilters,
   readPullRequestDiffStat,
   pullRequestEntryKey,
+  pullRequestEntryNextStep,
   pullRequestEntryViewer,
   pullRequestEnvironmentSetKey,
   pullRequestHostActions,
@@ -285,6 +288,9 @@ export function usePullRequestDisplayGroups({
     });
   }
   const hosts = hostsState.hosts;
+  const watched = useAtomValue(watchedPullRequestKeysAtom);
+  const nextStepOf = (entry: EnvironmentPullRequestEntry) =>
+    pullRequestEntryNextStep(entry, viewers, watched);
   const displayGroups = (() => {
     const enriched = groups.map((group) => {
       const overridden = applyPullRequestOverrides(
@@ -317,6 +323,7 @@ export function usePullRequestDisplayGroups({
         entry.additions + entry.deletions > 0 ||
         readPullRequestDiffStat(statsByRow, entry) !== undefined,
       involvement,
+      nextStepOf,
     );
   })();
   const shownCount = displayGroups.reduce((count, group) => count + group.entries.length, 0);
@@ -339,6 +346,7 @@ export function usePullRequestDisplayGroups({
     displayGroups,
     shownCount,
     hostActionsOf,
+    nextStepOf,
     closeSweepRows,
     listedPullRequestsBySurface,
   };

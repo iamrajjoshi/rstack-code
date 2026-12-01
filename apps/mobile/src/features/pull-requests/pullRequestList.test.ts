@@ -22,6 +22,7 @@ import {
   pullRequestListFacets,
   pullRequestListHead,
   pullRequestListInput,
+  pullRequestListNextStep,
   scopedPullRequestListKey,
   shownPullRequestListPages,
   pullRequestListRowsAreEqual,
@@ -378,6 +379,40 @@ describe("mobile PR scan and filters", () => {
     expect(pick(new Set(["server"]))).toEqual(["server"]);
     expect(pick(new Set(["laptop", "server"]))).toEqual(["laptop"]);
     expect(pick(new Set())).toEqual(["laptop"]);
+  });
+  it("sorts by who acts next, a watching agent taking the author's blockers", () => {
+    const rows = [
+      entry(1),
+      entry(2, { checksState: "failing" }),
+      entry(3, { checksState: "failing" }),
+      entry(4, { author: { login: "someone", name: null, avatarUrl: null } }),
+      entry(5, { reviewDecision: "approved", checksState: "passing" }),
+      entry(6, {
+        author: { login: "someone", name: null, avatarUrl: null },
+        viewerReviewRequested: true,
+      }),
+    ];
+    const viewers = { "github.com": "octocat" };
+    const watched = new Set(["github.com/org/repo#3"]);
+    expect(rows.map((row) => pullRequestListNextStep(row, viewers, watched))).toEqual([
+      "waiting-on-review",
+      "failing-checks",
+      "agent-watching",
+      null,
+      "ready-to-merge",
+      "review-requested",
+    ]);
+    expect(
+      filterPullRequestList(
+        rows,
+        { ...DEFAULT_PR_LIST_CONTROLS, sort: "next" },
+        viewers,
+        "",
+        new Set(),
+        undefined,
+        watched,
+      ).map((row) => row.number),
+    ).toEqual([5, 6, 2, 3, 1, 4]);
   });
 });
 

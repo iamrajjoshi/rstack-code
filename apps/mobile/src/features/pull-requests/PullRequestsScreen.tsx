@@ -24,6 +24,7 @@ import { NativePrimaryColumnContext } from "../../native/v5-workspace-context";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
 import { useWorkspaceState } from "../../state/workspace";
 import { useProjects } from "../../state/entities";
+import { watchedPullRequestKeysAtom } from "../../state/pull-requests";
 import { environmentPresentations } from "../../state/presentation";
 import { PullRequestListRow } from "./PullRequestListRow";
 import {
@@ -41,6 +42,7 @@ import {
   filterPullRequestList,
   pullRequestListFacets,
   pullRequestListInput,
+  pullRequestListNextStep,
   pullRequestListRowsAreEqual,
   scopedPullRequestListKey as pullRequestKey,
   type EnvironmentPullRequestListEntry,
@@ -187,6 +189,7 @@ export function PullRequestsScreen(
   const sidebar = props.sidebar === true || (primaryColumn !== null && paneRole === "sidebar");
   const selectedKey = props.selectedPullRequestKey ?? primaryColumn?.selectedPullRequestKey;
   const connectedKey = connectedTargets.map((target) => target.environmentId).join("\n");
+  const watched = useAtomValue(watchedPullRequestKeysAtom);
   const entries = useMemo(
     () =>
       filterPullRequestList(
@@ -196,8 +199,9 @@ export function PullRequestsScreen(
         query,
         result.data.localSearchHosts,
         new Set(connectedKey.split("\n")),
+        watched,
       ),
-    [result.entries, controls, query, result.data, connectedKey],
+    [result.entries, controls, query, result.data, connectedKey, watched],
   );
   const facets = pullRequestListFacets(result.entries);
   const [knownFacets, setKnownFacets] = useState({ environmentId, source: facets, ...facets });
@@ -266,6 +270,7 @@ export function PullRequestsScreen(
   const renderPullRequest = ({ item }: { readonly item: EnvironmentPullRequestListEntry }) => (
     <PullRequestListRow
       item={item}
+      nextStep={pullRequestListNextStep(item, result.data?.viewers ?? {}, watched)}
       onSelect={selectPullRequest}
       getActions={actions}
       onAction={select}
@@ -279,7 +284,7 @@ export function PullRequestsScreen(
       <LegendList
         ref={listRef}
         data={entries}
-        extraData={`${selectedKey}:${busyKey}`}
+        extraData={`${selectedKey}:${busyKey}:${[...watched].join(" ")}`}
         keyExtractor={pullRequestKey}
         itemsAreEqual={pullRequestListRowsAreEqual}
         estimatedItemSize={88}
