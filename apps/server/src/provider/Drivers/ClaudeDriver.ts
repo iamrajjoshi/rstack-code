@@ -235,6 +235,16 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
       () =>
         probeClaudeCapabilities(effectiveConfig, processEnv, stateDir).pipe(
           Effect.flatMap((capabilities) =>
+            (capabilities.subscriptionType && !processEnv.CLAUDE_CODE_OAUTH_TOKEN?.trim()
+              ? ClaudeResetCredits.readClaudeMaxPlan(accountConfigPath)
+              : Effect.undefined
+            ).pipe(
+              Effect.map((plan) =>
+                plan ? { ...capabilities, subscriptionType: plan } : capabilities,
+              ),
+            ),
+          ),
+          Effect.flatMap((capabilities) =>
             readOrganizationId.pipe(
               Effect.map((workspaceId) => ({
                 _tag: "fresh" as const,

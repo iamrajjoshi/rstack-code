@@ -259,3 +259,31 @@ effectIt.layer(NodeServices.layer)("consumeClaudeResetCredit", (it) => {
     }),
   );
 });
+
+effectIt.layer(NodeServices.layer)("readClaudeMaxPlan", (it) => {
+  it.effect("names the Max tier from the saved profile and nothing else", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const accountConfigPath = path.join(yield* fs.makeTempDirectoryScoped(), ".claude.json");
+      const planFor = (oauthAccount: Record<string, string>) =>
+        fs
+          .writeFileString(accountConfigPath, JSON.stringify({ oauthAccount }))
+          .pipe(Effect.andThen(ClaudeResetCredits.readClaudeMaxPlan(accountConfigPath)));
+      expect(
+        yield* planFor({
+          organizationType: "claude_max",
+          organizationRateLimitTier: "default_claude_max_20x",
+        }),
+      ).toBe("max20");
+      expect(
+        yield* planFor({
+          organizationType: "claude_max",
+          organizationRateLimitTier: "default_claude_max_5x",
+        }),
+      ).toBe("max");
+      expect(yield* planFor({ organizationType: "claude_team" })).toBeUndefined();
+      expect(yield* planFor({})).toBeUndefined();
+    }),
+  );
+});

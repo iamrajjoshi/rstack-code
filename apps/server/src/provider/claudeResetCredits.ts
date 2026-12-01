@@ -26,6 +26,8 @@ const Config = Schema.Struct({
     Schema.Struct({
       organizationUuid: Schema.optional(Schema.String),
       accountUuid: Schema.optional(Schema.Unknown),
+      organizationType: Schema.optional(Schema.String),
+      organizationRateLimitTier: Schema.optional(Schema.String),
     }),
   ),
 });
@@ -238,6 +240,18 @@ export const readClaudeOauthAccount = (accountConfigPath: string) =>
 export const readClaudeOrganizationId = (accountConfigPath: string) =>
   readClaudeOauthAccount(accountConfigPath).pipe(
     Effect.map((account) => account?.organizationUuid?.trim() || undefined),
+  );
+
+// Claude Code can report a Max organization's plan as "team"; its saved profile names the real tier.
+export const readClaudeMaxPlan = (accountConfigPath: string) =>
+  readClaudeOauthAccount(accountConfigPath).pipe(
+    Effect.map((account) =>
+      account?.organizationType !== "claude_max"
+        ? undefined
+        : account.organizationRateLimitTier?.includes("20x")
+          ? "max20"
+          : "max",
+    ),
   );
 
 export const claudeAccountConfigPath = Effect.fn("claudeAccountConfigPath")(function* (
