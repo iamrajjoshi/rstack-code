@@ -1,5 +1,6 @@
 import {
   CommandId,
+  isListedThreadLineage,
   isOrchestrationV2WorkActive,
   type OrchestrationV2TurnItem,
   type PullRequestSummary,
@@ -38,6 +39,7 @@ import * as GitManager from "../git/GitManager.ts";
 import { PullRequestProviderError } from "@t3tools/source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { forkParked } from "../serverActivation.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -441,6 +443,7 @@ export const make = Effect.gen(function* () {
   const pullRequests = yield* PullRequestService.PullRequestService;
   const git = yield* GitManager.GitManager;
   const random = yield* SecureRandom.SecureRandom;
+  const settings = yield* ServerSettings.ServerSettingsService;
 
   const lastSyncedAt = new Map<string, number>();
   const requested = new Set<string>();
@@ -840,6 +843,52 @@ export const make = Effect.gen(function* () {
     Effect.catchCause(logSkipped("pull request refresh after link update skipped", {})),
   );
 
+  // Subagents, side chats, workflow steps and delegated tasks report to the thread that owns the PR.
+  // A watch the user stopped leaves `endedWatch`, so a repeated settlement does not restart it.
+  const autoFixCreatedChangeRequest = Effect.fn(
+    "PullRequestSyncReactor.autoFixCreatedChangeRequest",
+  )(
+    function* (threadId: ThreadId, itemId: string, created: ThreadPullRequestKey) {
+      if (!(yield* settings.getSettings).autoFixAgentPullRequests) return;
+      const thread = yield* engine.getThreadShell(threadId);
+      if (
+        thread === null ||
+        thread.deletedAt !== null ||
+        thread.archivedAt !== null ||
+        thread.settledAt !== null ||
+        thread.settledOverride === "settled" ||
+        !isListedThreadLineage(thread.lineage) ||
+        thread.delegatedFrom != null
+      ) {
+        return;
+      }
+      const link = visibleThreadPullRequests(thread.pullRequests ?? []).find((candidate) =>
+        threadPullRequestKeysEqual(candidate, created),
+      );
+      if (link === undefined || link.watch !== undefined || link.endedWatch !== undefined) return;
+      yield* engine.dispatch({
+        type: "thread.pull-request.watch",
+        commandId: CommandId.make(
+          `server:pr-auto-fix:${threadId}:${itemId}:${threadPullRequestKeyOf(created)}`,
+        ),
+        threadId,
+        host: link.host,
+        repository: link.repository,
+        number: link.number,
+        watching: true,
+        until: "merged",
+        // The agent just opened it, so no check has failed yet and any failure is news.
+        checksPending: true,
+      });
+    },
+    (effect, threadId) =>
+      effect.pipe(
+        Effect.catchCause(
+          logSkipped("auto-fixing a pull request a command created failed", { threadId }),
+        ),
+      ),
+  );
+
   // An agent that opens a pull request from a shell gets it linked as link_pull_request would.
   const linkCreatedChangeRequests = Effect.fn("PullRequestSyncReactor.linkCreatedChangeRequests")(
     function* (threadId: ThreadId, item: CommandExecution) {
@@ -859,6 +908,7 @@ export const make = Effect.gen(function* () {
               source: "created",
             })
             .pipe(
+              Effect.andThen(autoFixCreatedChangeRequest(threadId, item.id, created)),
               Effect.catchCause(
                 logSkipped("linking a pull request a command created failed", { threadId }),
               ),

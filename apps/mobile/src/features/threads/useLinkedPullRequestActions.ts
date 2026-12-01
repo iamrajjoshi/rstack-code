@@ -149,6 +149,7 @@ export function useLinkedPullRequestActions(input: {
   const menuActions = (link: ThreadPullRequestLink): MenuAction[] => {
     const open = link.snapshot === null || link.snapshot.state === "open";
     const watching = link.watch !== undefined;
+    const autoFixing = link.watch?.until === "merged";
     return [
       { id: "copy", title: gt("Copy link"), image: "link" },
       { id: "browser", title: gt("Open in browser"), image: "safari" },
@@ -156,8 +157,12 @@ export function useLinkedPullRequestActions(input: {
         ? [
             {
               id: "watch",
-              title: watching ? gt("Stop watching") : gt("Watch for changes"),
-              image: watching ? "eye.slash" : "eye",
+              title: autoFixing
+                ? gt("Stop auto-fix")
+                : watching
+                  ? gt("Stop watching")
+                  : gt("Auto-fix", { $context: "start fixing a pull request automatically" }),
+              image: watching ? "eye.slash" : "wrench.and.screwdriver",
             },
           ]
         : []),
@@ -208,6 +213,7 @@ export function useLinkedPullRequestActions(input: {
             repository: link.repository,
             number: link.number,
             watching: link.watch === undefined,
+            ...(link.watch === undefined && { until: "merged" as const }),
           },
         }),
       );

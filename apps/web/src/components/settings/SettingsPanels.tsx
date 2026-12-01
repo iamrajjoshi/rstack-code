@@ -571,6 +571,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.autoResumeLimitedThreads !== DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads
       ? [gt("Resume after usage limits")]
       : []),
+    ...(settings.autoFixAgentPullRequests !== DEFAULT_UNIFIED_SETTINGS.autoFixAgentPullRequests
+      ? [gt("Auto-fix pull requests agents open")]
+      : []),
     ...(settings.snoozeLimitedThreads !== DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads
       ? [gt("Snooze until limits reset")]
       : []),
@@ -759,6 +762,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       sidebarAutoSettleKeepPullRequests: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleKeepPullRequests,
       sidebarAutoSettleOnMerge: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleOnMerge,
       autoResumeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads,
+      autoFixAgentPullRequests: DEFAULT_UNIFIED_SETTINGS.autoFixAgentPullRequests,
       snoozeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads,
       snoozePresets: DEFAULT_UNIFIED_SETTINGS.snoozePresets,
       responseStreamingMode: DEFAULT_UNIFIED_SETTINGS.responseStreamingMode,
@@ -2149,6 +2153,42 @@ export function ThreadsSettingsPanel() {
           }
         />
       </SettingsSection>
+
+      {!isProjectScope ? (
+        <SettingsSection id="pull-requests" title={gt("Pull requests")}>
+          <SettingsRow
+            serverScoped
+            {...setting("auto-fix-agent-pull-requests")}
+            description={gt(
+              "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
+            )}
+            settingKeys={["autoFixAgentPullRequests"]}
+            resetAction={
+              settings.autoFixAgentPullRequests !==
+              DEFAULT_UNIFIED_SETTINGS.autoFixAgentPullRequests ? (
+                <SettingResetButton
+                  ariaLabel={gt("Reset auto-fix pull requests to default")}
+                  onClick={() =>
+                    updateSettings({
+                      autoFixAgentPullRequests: DEFAULT_UNIFIED_SETTINGS.autoFixAgentPullRequests,
+                    })
+                  }
+                />
+              ) : null
+            }
+            control={
+              <ScopedSwitch
+                settingKeys={["autoFixAgentPullRequests"]}
+                checked={settings.autoFixAgentPullRequests}
+                onCheckedChange={(checked) =>
+                  updateSettings({ autoFixAgentPullRequests: Boolean(checked) })
+                }
+                aria-label={gt("Auto-fix pull requests agents open")}
+              />
+            }
+          />
+        </SettingsSection>
+      ) : null}
 
       {!isProjectScope ? <CoordinatorSettings /> : null}
 

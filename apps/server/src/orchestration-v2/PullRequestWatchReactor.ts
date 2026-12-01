@@ -756,6 +756,7 @@ export const make = Effect.gen(function* () {
             baseBranch: detail.baseBranch,
             headSha: report.next.headSha,
             report,
+            until: target.watch.until,
           }),
           includesRemarks: report.changes.some((change) => change.kind === "remarks"),
         };

@@ -1,6 +1,6 @@
 import * as NodeV8 from "node:v8";
 
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import { DEFAULT_SERVER_SETTINGS, SourceControlProviderKind } from "@t3tools/contracts";
 import * as Stream from "effect/Stream";
 import {
   EventId,
@@ -23,6 +23,7 @@ import {
   type ThreadPullRequestKey,
   type ThreadPullRequestLink,
   type ThreadPullRequestSnapshot,
+  type ThreadPullRequestWatch,
 } from "@t3tools/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Cache from "effect/Cache";
@@ -43,6 +44,7 @@ import * as GitManager from "../git/GitManager.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import * as ServerActivation from "../serverActivation.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -57,6 +59,7 @@ type SyncCommand = Extract<
   { readonly type: "thread.pull-request-link.sync" }
 >;
 type LinkCommand = Extract<OrchestrationCommand, { readonly type: "thread.pull-request.link" }>;
+type WatchCommand = Extract<OrchestrationCommand, { readonly type: "thread.pull-request.watch" }>;
 type ChecksReopenCommand = Extract<
   OrchestrationV2InternalCommand,
   { readonly type: "thread.pull-request-watch.checks-reopen" }
@@ -190,6 +193,7 @@ interface HarnessOptions {
     input: PullRequestRef,
   ) => Effect.Effect<PullRequestStack | null, PullRequestOperationError>;
   readonly onSync?: (command: SyncCommand) => Effect.Effect<unknown>;
+  readonly autoFixAgentPullRequests?: boolean;
 }
 
 const makeHarness = Effect.fn("makePullRequestSyncHarness")(function* (options: HarnessOptions) {
@@ -199,6 +203,7 @@ const makeHarness = Effect.fn("makePullRequestSyncHarness")(function* (options: 
   const shellSnapshotReads = yield* Ref.make(0);
   const syncCommands = yield* Ref.make<ReadonlyArray<SyncCommand>>([]);
   const linkCommands = yield* Ref.make<ReadonlyArray<LinkCommand>>([]);
+  const watchCommands = yield* Ref.make<ReadonlyArray<WatchCommand>>([]);
   const reopenCommands = yield* Queue.unbounded<ChecksReopenCommand>();
   const summaryCalls = yield* Ref.make<ReadonlyArray<PullRequestRef>>([]);
   const stackCalls = yield* Ref.make<ReadonlyArray<PullRequestRef>>([]);
@@ -236,6 +241,11 @@ const makeHarness = Effect.fn("makePullRequestSyncHarness")(function* (options: 
     }
     if (command.type === "thread.pull-request-watch.checks-reopen") {
       return Queue.offer(reopenCommands, command).pipe(
+        Effect.as({ sequence: 1, storedEvents: [] }),
+      );
+    }
+    if (command.type === "thread.pull-request.watch") {
+      return Ref.update(watchCommands, (recorded) => [...recorded, command]).pipe(
         Effect.as({ sequence: 1, storedEvents: [] }),
       );
     }
@@ -286,8 +296,21 @@ const makeHarness = Effect.fn("makePullRequestSyncHarness")(function* (options: 
         Ref.update(shellSnapshotReads, (count) => count + 1).pipe(
           Effect.andThen(Effect.die(new Error("pull request sync must not read the shell"))),
         ),
+      getThreadShell: (threadId) =>
+        Ref.get(snapshots).pipe(
+          Effect.map((snapshot) => {
+            const thread = snapshot.threads.find((candidate) => candidate.id === threadId);
+            return thread === undefined ? null : v2PullRequestThread(thread);
+          }),
+        ),
       dispatch,
       streamDomainEvents: Stream.fromQueue(domainEvents),
+    }),
+    Layer.mock(ServerSettings.ServerSettingsService)({
+      getSettings: Effect.succeed({
+        ...DEFAULT_SERVER_SETTINGS,
+        autoFixAgentPullRequests: options.autoFixAgentPullRequests ?? false,
+      }),
     }),
     Layer.succeed(ServerActivation.ServerActivation, Deferred.await(activation)),
     Layer.succeed(SecureRandom.SecureRandom, testCrypto),
@@ -300,6 +323,7 @@ const makeHarness = Effect.fn("makePullRequestSyncHarness")(function* (options: 
     shellSnapshotReads,
     syncCommands,
     linkCommands,
+    watchCommands,
     reopenCommands,
     summaryCalls,
     stackCalls,
@@ -2431,6 +2455,131 @@ describe("PullRequestSyncReactor", () => {
         );
         assert.strictEqual(links[0]!.commandId, links[1]!.commandId);
       }).pipe(Effect.provide(fixture.layer));
+    }),
+  );
+});
+
+describe("PullRequestSyncReactor auto-fix", () => {
+  const AGENT = ThreadId.make("agent");
+  const watch: ThreadPullRequestWatch = {
+    startedAt: "2026-08-28T11:00:00.000Z",
+    headSha: null,
+    failedChecks: [],
+    passed: false,
+    passedChecks: [],
+    remarksThrough: "2026-08-28T11:00:00.000Z",
+    remarkIds: [],
+    conflicting: false,
+    wakes: 0,
+  };
+  // The orchestrator applies the link before the reactor reads the thread, so it is seeded here.
+  const watchesAfterCreate = (input: {
+    readonly autoFixAgentPullRequests: boolean;
+    readonly link?: Partial<ThreadPullRequestLink>;
+    readonly thread?: Partial<PullRequestTestThread>;
+    readonly settlements?: number;
+  }) =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(Date.parse(NOW));
+      const fixture = yield* makeHarness({
+        autoFixAgentPullRequests: input.autoFixAgentPullRequests,
+        snapshot: makeSnapshot([
+          makeThread(MERGING_THREAD, { pullRequests: [makeLink(7, { state: "open" })] }),
+          makeThread(AGENT, {
+            pullRequests: [makeLink(124, null, { source: "created", ...input.link })],
+            ...input.thread,
+          }),
+        ]),
+      });
+      return yield* Effect.gen(function* () {
+        const reactor = yield* startAndSweep(fixture);
+        const settled = commandRan(
+          AGENT,
+          "gh pr create --fill",
+          "https://github.com/owner/repository/pull/124",
+        );
+        yield* linksFrom(
+          fixture,
+          reactor,
+          Array.from({ length: input.settlements ?? 1 }, () => settled),
+        );
+        return yield* Ref.get(fixture.watchCommands);
+      }).pipe(Effect.provide(fixture.layer));
+    });
+
+  it.effect("watches a pull request a top-level thread's agent opened until it merges", () =>
+    Effect.gen(function* () {
+      const watches = yield* watchesAfterCreate({ autoFixAgentPullRequests: true });
+
+      assert.deepStrictEqual(
+        watches.map(({ commandId: _, ...rest }) => rest),
+        [
+          {
+            type: "thread.pull-request.watch",
+            threadId: AGENT,
+            host: "github.com",
+            repository: "owner/repository",
+            number: 124,
+            watching: true,
+            until: "merged",
+            checksPending: true,
+          },
+        ],
+      );
+    }),
+  );
+
+  it.effect("sends one command id when the command settles again", () =>
+    Effect.gen(function* () {
+      const watches = yield* watchesAfterCreate({ autoFixAgentPullRequests: true, settlements: 2 });
+
+      assert.strictEqual(watches.length, 2);
+      assert.strictEqual(watches[0]!.commandId, watches[1]!.commandId);
+    }),
+  );
+
+  it.effect("leaves the pull request unwatched while the setting is off", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(yield* watchesAfterCreate({ autoFixAgentPullRequests: false }), []);
+    }),
+  );
+
+  it.effect("does not watch again after the user stopped the watch", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(
+        yield* watchesAfterCreate({
+          autoFixAgentPullRequests: true,
+          link: { endedWatch: watch },
+        }),
+        [],
+      );
+    }),
+  );
+
+  it.effect("does not start a second watch on a watched pull request", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(
+        yield* watchesAfterCreate({ autoFixAgentPullRequests: true, link: { watch } }),
+        [],
+      );
+    }),
+  );
+
+  it.effect("leaves a subagent's pull request to its parent", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(
+        yield* watchesAfterCreate({
+          autoFixAgentPullRequests: true,
+          thread: {
+            lineage: {
+              rootThreadId: ThreadId.make("parent"),
+              parentThreadId: ThreadId.make("parent"),
+              relationshipToParent: "subagent",
+            },
+          },
+        }),
+        [],
+      );
     }),
   );
 });

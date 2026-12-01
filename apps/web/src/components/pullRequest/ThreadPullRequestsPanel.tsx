@@ -17,6 +17,7 @@ import {
   LinkIcon,
   MoreHorizontalIcon,
   PlusIcon,
+  WrenchIcon,
 } from "lucide-react";
 import { LegendList } from "@legendapp/list/react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
@@ -125,6 +126,7 @@ function LinkRowImpl({
   const snapshot = link.snapshot;
   const open = snapshot === null || snapshot.state === "open";
   const watching = link.watch !== undefined;
+  const autoFixing = link.watch?.until === "merged";
   const linkHost =
     sourceControlClients.findByChangeRequestUrl(link.url) ?? UNKNOWN_SOURCE_CONTROL_CLIENT;
   const linkHostActions = linkHost.changeRequestActions;
@@ -216,7 +218,21 @@ function LinkRowImpl({
           signals={
             open ? (
               <>
-                {watching ? (
+                {autoFixing ? (
+                  <SharedTooltipTrigger
+                    render={<span className="inline-flex shrink-0" />}
+                    label={
+                      <>
+                        <T>
+                          Auto-fix: the agent fixes failing checks, conflicts, and review comments
+                          until this pull request merges
+                        </T>
+                      </>
+                    }
+                  >
+                    <WrenchIcon role="img" aria-label={gt("Auto-fix on")} className="size-3.5" />
+                  </SharedTooltipTrigger>
+                ) : watching ? (
                   <SharedTooltipTrigger
                     render={<span className="inline-flex shrink-0" />}
                     label={
@@ -376,8 +392,16 @@ function LinkRowImpl({
             </MenuItem>
             {onSetWatching !== null && open && (watching || canStartWatch) ? (
               <MenuItem onClick={() => onSetWatching(link, !watching)}>
-                {watching ? <EyeOffIcon className="size-3.5" /> : <EyeIcon className="size-3.5" />}
-                {watching ? gt("Stop watching") : gt("Watch for changes")}
+                {watching ? (
+                  <EyeOffIcon className="size-3.5" />
+                ) : (
+                  <WrenchIcon className="size-3.5" />
+                )}
+                {autoFixing
+                  ? gt("Stop auto-fix")
+                  : watching
+                    ? gt("Stop watching")
+                    : gt("Auto-fix", { $context: "start fixing a pull request automatically" })}
               </MenuItem>
             ) : null}
             <MenuItem onClick={() => onUnlink(link)}>
@@ -498,6 +522,7 @@ function EnabledThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
         repository: link.repository,
         number: link.number,
         watching,
+        ...(watching && { until: "merged" as const }),
       },
     });
   };

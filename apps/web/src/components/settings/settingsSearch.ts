@@ -522,6 +522,14 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("usage quota rate limit reset recover continue")],
   },
   {
+    id: "auto-fix-agent-pull-requests",
+    title: msg("Auto-fix pull requests agents open"),
+    to: "/settings/threads",
+    searchTerms: [msg("watch babysit ci checks failing conflicts review comments merge")],
+    environmentOnly: true,
+    scope: "environment-defaults",
+  },
+  {
     id: "coordinator-worker-model",
     title: msg("Worker model"),
     to: "/settings/threads",
