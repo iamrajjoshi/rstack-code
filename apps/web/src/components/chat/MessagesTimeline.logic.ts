@@ -65,7 +65,7 @@ import {
 import type { ThreadRunSummary } from "@t3tools/client-runtime/state/shell";
 import type { ToolCallVisibility } from "@t3tools/contracts/settings";
 import { resolveT3McpToolDefinition } from "@t3tools/shared/t3McpToolPresentation";
-import { compactDynamicToolOutput } from "@t3tools/shared/toolOutput";
+import { compactDynamicToolOutput, type WrapUp } from "@t3tools/shared/toolOutput";
 import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@t3tools/shared/htmlRender";
 import { mcpAppReferencesEqual, type McpAppReference } from "@t3tools/shared/mcpApp";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
@@ -86,7 +86,12 @@ export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "proposed-plan") {
     return entry.proposedPlan.runId;
   }
-  if (entry.kind === "html-render" || entry.kind === "mcp-app" || entry.kind === "sent-message") {
+  if (
+    entry.kind === "html-render" ||
+    entry.kind === "mcp-app" ||
+    entry.kind === "sent-message" ||
+    entry.kind === "wrap-up"
+  ) {
     return entry.runId;
   }
   return entry.kind === "work" ? (entry.entry.runId ?? null) : null;
@@ -674,6 +679,14 @@ type MessagesTimelineRowContent =
       text: string;
     }
   | {
+      kind: "wrap-up";
+      id: string;
+      createdAt: string;
+      wrapUp: WrapUp;
+      /** Its reply buttons still answer the thread: the latest wrap-up, idle, unanswered. */
+      replyable: boolean;
+    }
+  | {
       kind: "mcp-app";
       id: string;
       createdAt: string;
@@ -857,6 +870,7 @@ function deriveSupersededAttemptFolds(
       entry.kind === "html-render" ||
       entry.kind === "mcp-app" ||
       entry.kind === "sent-message" ||
+      entry.kind === "wrap-up" ||
       timelineEntryIsPersistentResourceCard(entry) ||
       liveSubagentEntryIds.has(entry.id) ||
       (entry.kind === "work" && entry.entry.itemType === "system_notice")
@@ -887,6 +901,16 @@ function deriveSupersededAttemptFolds(
     });
   }
   return foldsByAnchorEntryId;
+}
+
+/** The latest wrap-up with reply buttons, unless a user message already came after it. */
+function latestReplyableWrapUpId(entries: ReadonlyArray<TimelineEntry>): string | null {
+  for (let index = entries.length - 1; index >= 0; index -= 1) {
+    const entry = entries[index]!;
+    if (entry.kind === "wrap-up") return entry.wrapUp.actions === undefined ? null : entry.id;
+    if (entry.kind === "message" && entry.message.role === "user") return null;
+  }
+  return null;
 }
 
 // After send, the previous turn stays active until the server creates its replacement.
@@ -1647,6 +1671,8 @@ export function deriveMessagesTimelineRows(
     );
   };
   const unsettledRunId = deriveUnsettledRunId(input.latestRun ?? null, input.runningRunId ?? null);
+  const replyableWrapUpId =
+    unsettledRunId === null ? latestReplyableWrapUpId(timelineEntries) : null;
   const revertTurnCountByUserMessageId = input.supportsConversationRollback
     ? deriveRevertTurnCountByUserMessageId({
         timelineEntries: input.timelineEntries,
@@ -2231,6 +2257,17 @@ export function deriveMessagesTimelineRows(
         id: timelineEntry.id,
         createdAt: timelineEntry.createdAt,
         text: timelineEntry.text,
+      });
+      continue;
+    }
+
+    if (timelineEntry.kind === "wrap-up") {
+      nextRows.push({
+        kind: "wrap-up",
+        id: timelineEntry.id,
+        createdAt: timelineEntry.createdAt,
+        wrapUp: timelineEntry.wrapUp,
+        replyable: timelineEntry.id === replyableWrapUpId,
       });
       continue;
     }
@@ -2850,6 +2887,18 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
     case "sent-message": {
       const bs = b as typeof a;
       return a.createdAt === bs.createdAt && a.text === bs.text;
+    }
+
+    case "wrap-up": {
+      const bw = b as typeof a;
+      return (
+        a.createdAt === bw.createdAt &&
+        a.replyable === bw.replyable &&
+        a.wrapUp.recap === bw.wrapUp.recap &&
+        a.wrapUp.ask === bw.wrapUp.ask &&
+        a.wrapUp.actions?.map(({ label }) => label).join("\n") ===
+          bw.wrapUp.actions?.map(({ label }) => label).join("\n")
+      );
     }
 
     case "mcp-app": {

@@ -257,10 +257,12 @@ import {
   isFeedbackRequestActivityGroup,
   isHandoffRequestActivityGroup,
   isSecretRequestActivityGroup,
+  latestReplyableWrapUpId,
   type ThreadFeedEntry,
   type ThreadFeedLatestRun,
   messageFoldRunId,
 } from "../../lib/threadActivity";
+import { ThreadWrapUpCard } from "./ThreadWrapUpCard";
 import type { ThreadContentPresentation } from "./threadContentPresentation";
 import { type ThreadWorkGroupScrollPosition } from "./thread-feed-scroll-position";
 import {
@@ -429,6 +431,8 @@ export interface ThreadFeedProps {
   readonly skills?: ReadonlyArray<SelectableMarkdownSkill>;
   readonly onUseArtifactTemplate?: (template: CodexArtifactTemplate) => void;
   readonly onCiteAssistantText?: (citation: AssistantCitation) => void;
+  /** Sends a wrap-up button's label as the user's reply; absent hides the buttons. */
+  readonly onReplyToWrapUp?: ((label: string) => Promise<boolean>) | undefined;
 }
 
 const USER_MESSAGE_COPY_MENU_ACTIONS = [
@@ -2020,6 +2024,7 @@ function renderFeedEntry(
     | "environmentId"
     | "onUseArtifactTemplate"
     | "onCiteAssistantText"
+    | "onReplyToWrapUp"
     | "skills"
     | "dispatchingMessageId"
     | "onEditPendingMessage"
@@ -2027,6 +2032,7 @@ function renderFeedEntry(
     | "workspaceRoot"
     | "worktreeSetup"
   > & {
+    readonly replyableWrapUpId: string | null;
     /** The fold row of the turn the worktree setup handed off to. */
     readonly setupFoldRowId: string | null;
     readonly setupDetailsOpen: boolean;
@@ -2184,6 +2190,15 @@ function renderFeedEntry(
           />
         </MarkdownImageAvailableWidthContext>
       </View>
+    );
+  }
+
+  if (entry.type === "wrap-up") {
+    return (
+      <ThreadWrapUpCard
+        wrapUp={entry.wrapUp}
+        onReply={entry.id === props.replyableWrapUpId ? (props.onReplyToWrapUp ?? null) : null}
+      />
     );
   }
 
@@ -3938,6 +3953,8 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     guestShare,
     m,
   );
+  const replyableWrapUpId =
+    unsettledTurnId === null ? latestReplyableWrapUpId(presentedFeed) : null;
   const pendingFoldMessageId =
     presentedFeed.findLast((entry) => entry.type === "pending-fold")?.messageId ?? null;
   const jumpRunId =
@@ -4333,6 +4350,8 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             onEditPendingMessage: props.onEditPendingMessage,
             onUseArtifactTemplate: props.onUseArtifactTemplate,
             onCiteAssistantText: props.onCiteAssistantText,
+            onReplyToWrapUp: props.onReplyToWrapUp,
+            replyableWrapUpId,
             threadId: props.threadId,
             copiedRowId,
             expandedWorkRows,
@@ -4433,7 +4452,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             maintainScrollAtEndThreshold={THREAD_FEED_MAINTAIN_SCROLL_AT_END_THRESHOLD}
             maintainVisibleContentPosition
             data={groupedFeed}
-            extraData={listAppearanceData}
+            extraData={{ ...listAppearanceData, replyableWrapUpId }}
             renderItem={renderItem}
             viewabilityConfig={THREAD_MEDIA_VIEWABILITY_CONFIG}
             keyExtractor={(entry) => entry.id}

@@ -9,6 +9,7 @@ import {
   sentMessageFromToolItem,
   toolOutputImages,
   toolOutputIndicatesFailure,
+  wrapUpFromToolItem,
 } from "./toolOutput.ts";
 
 describe("compactDynamicToolOutput", () => {
@@ -48,6 +49,32 @@ describe("compactDynamicToolOutput", () => {
       compactT3McpToolOutput("t3-code.preview_recording_stop", { isError: true, id: "ignored" }),
     ).toEqual({ isError: true });
     expect(compactT3McpToolOutput("other.send_to_user", output)).toBeUndefined();
+  });
+
+  it("reads a wrap_up card, dropping replies without a question or past their limits", () => {
+    const wrapUp = {
+      recap: "Fixed it. Not committed.",
+      ask: "Commit?",
+      actions: [{ label: "Yes, commit" }, { label: "Not now" }],
+    };
+    const output = JSON.stringify({ wrapUp, message: "Shown." });
+    expect(wrapUpFromToolItem({ toolName: "mcp__t3-code__wrap_up", output })).toEqual(wrapUp);
+    expect(wrapUpFromToolItem({ toolName: "other.wrap_up", output })).toBeUndefined();
+    expect(
+      wrapUpFromToolItem({ toolName: "t3-code.wrap_up", output: { isError: true, wrapUp } }),
+    ).toBeUndefined();
+    const read = (value: object) =>
+      wrapUpFromToolItem({ toolName: "t3-code.wrap_up", output: { wrapUp: value } });
+    expect(read({ recap: "Done.", actions: [{ label: "Go" }] })).toEqual({ recap: "Done." });
+    expect(read({ ...wrapUp, actions: [...wrapUp.actions, { label: "Third" }] })).toEqual({
+      recap: wrapUp.recap,
+      ask: wrapUp.ask,
+    });
+    expect(read({ ...wrapUp, actions: [{ label: "x".repeat(25) }] })).toEqual({
+      recap: wrapUp.recap,
+      ask: wrapUp.ask,
+    });
+    expect(read({ recap: "x".repeat(301) })).toBeUndefined();
   });
 
   it("keeps nested thread identity and scalar task IDs without result bodies", () => {

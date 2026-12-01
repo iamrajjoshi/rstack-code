@@ -21,6 +21,19 @@ export const SEND_TO_USER_TOOL_NAME = "send_to_user";
 // 4,000 UTF-16 units stay inside MAX_PARSED_BYTES even as 3-byte characters.
 export const SEND_TO_USER_MAX_LENGTH = 4_000;
 
+export const WRAP_UP_TOOL_NAME = "wrap_up";
+export const WRAP_UP_RECAP_MAX_LENGTH = 300;
+export const WRAP_UP_ASK_MAX_LENGTH = 100;
+export const WRAP_UP_ACTION_LABEL_MAX_LENGTH = 24;
+export const WRAP_UP_MAX_ACTIONS = 2;
+
+/** The end-of-turn recap `wrap_up` showed, with an optional question and reply buttons. */
+export interface WrapUp {
+  readonly recap: string;
+  readonly ask?: string;
+  readonly actions?: ReadonlyArray<{ readonly label: string }>;
+}
+
 const MAX_PARSED_BYTES = 16_384;
 const MAX_METADATA_BYTES = 8_192;
 const MAX_ID_LENGTH = 256;
@@ -62,6 +75,7 @@ interface CompactToolOutput {
   guides?: Array<{ outcome: "started" | "running" | "failed" }>;
   checks?: Array<{ rerun: boolean }>;
   sentMessage?: string;
+  wrapUp?: WrapUp;
 }
 
 function readResult(value: unknown, budget: ResultReadBudget, depth = 0): ResultEnvelope {
@@ -123,6 +137,28 @@ function readResult(value: unknown, budget: ResultReadBudget, depth = 0): Result
     return { ...nested, failed: failed || nested.failed };
   }
   return { data: value, failed };
+}
+
+const boundedText = (value: unknown, max: number): string | undefined =>
+  typeof value === "string" && value.trim() !== "" && value.length <= max ? value : undefined;
+
+function readWrapUp(value: unknown): WrapUp | undefined {
+  if (!Predicate.isObject(value)) return undefined;
+  const recap = boundedText(value.recap, WRAP_UP_RECAP_MAX_LENGTH);
+  if (recap === undefined) return undefined;
+  const ask = boundedText(value.ask, WRAP_UP_ASK_MAX_LENGTH);
+  const actions =
+    ask === undefined || !Array.isArray(value.actions) || value.actions.length > WRAP_UP_MAX_ACTIONS
+      ? undefined
+      : readEntries(value.actions, (entry) => {
+          const label = boundedText(entry.label, WRAP_UP_ACTION_LABEL_MAX_LENGTH);
+          return label === undefined ? undefined : { label };
+        });
+  return {
+    recap,
+    ...(ask === undefined ? {} : { ask }),
+    ...(actions === undefined || actions.length === 0 ? {} : { actions }),
+  };
 }
 
 function boundedId(value: unknown): string | undefined {
@@ -192,6 +228,8 @@ export function compactDynamicToolOutput(
     ) {
       output.sentMessage = data.sentMessage;
     }
+    const wrapUp = readWrapUp(data.wrapUp);
+    if (wrapUp !== undefined) output.wrapUp = wrapUp;
     const htmlRender = readHtmlRenderReference(data.htmlRender);
     if (htmlRender !== undefined) output.htmlRender = htmlRender;
     const mcpApp = readMcpAppReference(data[MCP_APP_OUTPUT_KEY]);
@@ -288,6 +326,16 @@ export function sentMessageFromToolItem(item: {
   }
   const output = compactDynamicToolOutput(item.output);
   return output?.isError ? undefined : output?.sentMessage;
+}
+
+/** The recap, question, and reply buttons `wrap_up` showed the user. */
+export function wrapUpFromToolItem(item: {
+  readonly toolName: string | null | undefined;
+  readonly output?: unknown;
+}): WrapUp | undefined {
+  if (resolveT3McpToolId(item.toolName) !== WRAP_UP_TOOL_NAME) return undefined;
+  const output = compactDynamicToolOutput(item.output);
+  return output?.isError ? undefined : output?.wrapUp;
 }
 
 /** The thread-owned file `preview_recording_stop` stored for the agent. */

@@ -4770,6 +4770,7 @@
   "f360accf1ccac178": "Turno parado; o processo do agente continuou em execução",
   "72e41eb83e88cefa": "{count, plural, =0 {Ele é compartilhado com outras threads em andamento. Pare-as para liberá-lo.} one {Ele é compartilhado com {count} thread em andamento. Pare-a para liberá-lo.} other {Ele é compartilhado com {count} threads em andamento. Pare-as para liberá-lo.}}",
   "5536ab75119ee3f9": "Não foi possível atualizar a thread",
+  "464a49aad5d86598": "Não foi possível enviar a resposta",
   "04c7bba52daa6f53": "Não foi possível atualizar a meta",
   "e734a8e4a58a3835": "Parar",
   "0ce0ab7586e91607": "Parar trabalho em segundo plano",

@@ -5252,6 +5252,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
         { toolName: "mcp__t3-code__send_to_user" },
         // OpenCode Code Mode reports a nested send_to_user call as one `execute` item.
         { toolName: "execute", output: JSON.stringify({ sentMessage: "Draft" }) },
+        { toolName: "mcp__t3-code__wrap_up" },
       ]) {
         yield* writeSecondItem({
           ...secondItem,

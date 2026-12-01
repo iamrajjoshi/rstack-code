@@ -27,6 +27,8 @@ import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
+  wrapUpFromToolItem,
+  type WrapUp,
 } from "@t3tools/shared/toolOutput";
 import {
   contextCompactionLabel,
@@ -132,6 +134,13 @@ export type TimelineEntry = (
       readonly createdAt: string;
       readonly runId: RunId | null;
       readonly text: string;
+    }
+  | {
+      readonly id: string;
+      readonly kind: "wrap-up";
+      readonly createdAt: string;
+      readonly runId: RunId | null;
+      readonly wrapUp: WrapUp;
     }
   | {
       readonly id: string;
@@ -743,6 +752,22 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
         createdAt,
         runId: item.runId,
         text: sentMessage,
+        ...attemptMetadata,
+      });
+      continue;
+    }
+
+    const wrapUp =
+      item.type === "dynamic_tool" && item.status === "completed"
+        ? wrapUpFromToolItem(item)
+        : undefined;
+    if (wrapUp !== undefined) {
+      entries.push({
+        id: item.id,
+        kind: "wrap-up",
+        createdAt,
+        runId: item.runId,
+        wrapUp,
         ...attemptMetadata,
       });
       continue;
