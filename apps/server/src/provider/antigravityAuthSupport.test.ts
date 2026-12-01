@@ -31,6 +31,7 @@ import {
   makeAntigravityStderrHandler,
   makeAntigravityStdoutTransform,
   antigravityLoginResponse,
+  antigravityUsesCodeLogin,
   parseAntigravityAuthorizationUrl,
   prepareAntigravityProfile,
   resolveAntigravityInstanceDirectories,
@@ -109,6 +110,17 @@ describe("Antigravity process environment", () => {
         ELECTRON_RUN_AS_NODE: "1",
       },
     });
+  });
+
+  it("pastes a code for Gemini Enterprise only where agy has no display to open a browser", () => {
+    expect(antigravityUsesCodeLogin("oauth-business", {}, "linux")).toBe(true);
+    expect(antigravityUsesCodeLogin("oauth-business", { DISPLAY: ":0" }, "linux")).toBe(false);
+    expect(
+      antigravityUsesCodeLogin("oauth-business", { WAYLAND_DISPLAY: "wayland-0" }, "linux"),
+    ).toBe(false);
+    expect(antigravityUsesCodeLogin("oauth-business", {}, "darwin")).toBe(false);
+    expect(antigravityUsesCodeLogin("oauth-personal", { DISPLAY: ":0" }, "darwin")).toBe(true);
+    expect(antigravityUsesCodeLogin("gemini-api-key", {}, "linux")).toBe(false);
   });
 
   it("passes only the configured method's credential and keeps the GCP pair out of the environment", () => {

@@ -108,6 +108,21 @@ export function antigravityAuthUsesBrowser(authMethod: AntigravityAuthMethod): b
   return authMethod === "oauth-personal" || authMethod === "oauth-business";
 }
 
+/**
+ * Google account sign-in always pastes a code back. Gemini Enterprise opens a browser through ACP
+ * `authenticate`, which agy refuses on a headless Linux host, so there it pastes a code too.
+ */
+export function antigravityUsesCodeLogin(
+  authMethod: AntigravityAuthMethod,
+  env: NodeJS.ProcessEnv,
+  platform: NodeJS.Platform,
+): boolean {
+  if (authMethod === "oauth-personal") return true;
+  return (
+    authMethod === "oauth-business" && platform === "linux" && !env.DISPLAY && !env.WAYLAND_DISPLAY
+  );
+}
+
 export function antigravityAuthLabel(authMethod: AntigravityAuthMethod): string {
   switch (authMethod) {
     case "oauth-personal":
