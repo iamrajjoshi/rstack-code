@@ -30,6 +30,7 @@ interface ComposerResumeInput {
   readonly currentRouteThreadKeyRef: { readonly current: string | null };
   readonly activeThread: EnvironmentThreadShell | undefined;
   readonly resumableRunId: RunId | null;
+  readonly retryableRunId: RunId | null;
   readonly hasHeldQueuedRuns: boolean;
   readonly canResume: boolean;
   readonly isSendBusy: boolean;
@@ -52,8 +53,8 @@ interface ComposerResumeInput {
 }
 
 /**
- * Resumes an interrupted run and/or releases the turns held
- * in its queue. Shares the per-route send lock with the composer's send paths.
+ * Resumes an interrupted run and/or releases the turns held in its queue, or retries a failed
+ * run the same way. Shares the per-route send lock with the composer's send paths.
  */
 export function useComposerResume(input: ComposerResumeInput) {
   const {
@@ -62,6 +63,7 @@ export function useComposerResume(input: ComposerResumeInput) {
     currentRouteThreadKeyRef,
     activeThread,
     resumableRunId,
+    retryableRunId,
     hasHeldQueuedRuns,
     canResume,
     isSendBusy,
@@ -88,10 +90,9 @@ export function useComposerResume(input: ComposerResumeInput) {
   const isResuming = resumingThreadKeys.has(routeThreadKey);
   const { sendInFlight: sendInFlightRef } = draftSendState(routeThreadKey);
 
-  const onResume = async () => {
+  const continueThread = async (runId: RunId | null) => {
     if (
       !activeThread ||
-      !canResume ||
       isSendBusy ||
       isResuming ||
       isRevertingCheckpoint ||
@@ -107,7 +108,7 @@ export function useComposerResume(input: ComposerResumeInput) {
     setThreadError(threadId, null);
     // Commands settle into a result, so this always runs.
     const resume = async () => {
-      if (resumableRunId === null) {
+      if (runId === null) {
         return resumeThreadQueue({ environmentId, input: { threadId } });
       }
       // Read before the first await: the composer follows the route, so after the user switches
@@ -128,7 +129,7 @@ export function useComposerResume(input: ComposerResumeInput) {
         environmentId,
         input: {
           threadId,
-          manualContinuationOfRunId: resumableRunId,
+          manualContinuationOfRunId: runId,
           ...(modelSelection ? { modelSelection } : {}),
           message: {
             messageId: newMessageId(),
@@ -166,5 +167,9 @@ export function useComposerResume(input: ComposerResumeInput) {
     });
   };
 
-  return { onResume, isResuming };
+  const onResume = () => (canResume ? continueThread(resumableRunId) : Promise.resolve());
+  const onRetry = () =>
+    retryableRunId === null ? Promise.resolve() : continueThread(retryableRunId);
+
+  return { onResume, onRetry, isResuming };
 }

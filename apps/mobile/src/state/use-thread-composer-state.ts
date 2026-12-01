@@ -21,6 +21,7 @@ import {
   deriveProviderSubagentStatus,
   deriveProviderExtensionStatuses,
   deriveResumableRunId,
+  deriveRetryableRunId,
   deriveLatestThreadRun,
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
@@ -433,6 +434,9 @@ export function useThreadComposerState(input: {
   const queueHeld = queueWorkflow?.isHeld === true;
   const resumableRunId = selectedThreadProjection
     ? deriveResumableRunId(selectedThreadProjection.projection, selectedThreadRuntime)
+    : null;
+  const retryableRunId = selectedThreadProjection
+    ? deriveRetryableRunId(selectedThreadProjection.projection, selectedThreadRuntime)
     : null;
   const canResume = selectedThreadProjection
     ? canResumeThread(selectedThreadProjection.projection, resumableRunId, queueHeld)
@@ -1070,6 +1074,7 @@ export function useThreadComposerState(input: {
     canSteerActiveTurn,
     queueHeld,
     resumableRunId,
+    retryableRunId,
     canResume,
     queuedRunEdit,
     isSavingQueuedEdit,

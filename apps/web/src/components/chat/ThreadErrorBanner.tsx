@@ -84,11 +84,13 @@ export const ThreadErrorBanner = memo(function ThreadErrorBanner({
   onDismiss,
   errorClass,
   errorCode,
+  onRetry,
 }: {
   error: string | null;
   errorClass?: OrchestrationV2ProviderFailureClass | null;
   errorCode?: string | null;
   onDismiss?: () => void;
+  onRetry?: (() => void) | null;
 }) {
   const gt = useGT();
   if (!error) return null;
@@ -121,7 +123,7 @@ export const ThreadErrorBanner = memo(function ThreadErrorBanner({
             <ExpandableText text={error} collapsedText={getThreadErrorBannerMessage(error)} />
           )}
         </AlertDescription>
-        {(chatGptLimit || onDismiss) && (
+        {(chatGptLimit || onRetry || onDismiss) && (
           <AlertAction>
             {workspaceLimit ? (
               <Button variant="default" size="sm" onClick={copyAdminRequest}>
@@ -129,6 +131,10 @@ export const ThreadErrorBanner = memo(function ThreadErrorBanner({
               </Button>
             ) : chatGptLimit ? (
               <ChatGptUsageButton variant="default" size="sm" />
+            ) : onRetry ? (
+              <Button variant="default" size="sm" onClick={onRetry}>
+                <T>Retry</T>
+              </Button>
             ) : null}
             {onDismiss ? (
               <Button

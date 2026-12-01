@@ -20,6 +20,7 @@ import {
   useThreadReportedModelSelection,
 } from "../../state/entities";
 import { UsageLimitRecoveryCard } from "./UsageLimitRecoveryCard";
+import { FailedRunRetryCard } from "./FailedRunRetryCard";
 import { threadHandoffClosesComposer } from "@t3tools/client-runtime/state/peerLinks";
 import { ThreadHandoffCard } from "./ThreadHandoffCard";
 import { useFocusEffect, useIsFocused, useNavigation } from "@react-navigation/native";
@@ -313,6 +314,8 @@ export interface ThreadDetailScreenProps {
   readonly onStopThread: () => void;
   /** Present while the thread's queue is held. */
   readonly onResumeQueue: (() => Promise<void>) | null;
+  /** Present while the latest run failed in a way Retry can continue. */
+  readonly onRetryFailedRun: (() => Promise<void>) | null;
   readonly offersSideChat: boolean;
   readonly onSendMessage: (
     followUp?: ActiveTurnComposerAction,
@@ -1779,6 +1782,12 @@ function ThreadDetailBody(
                       thread={props.selectedThread}
                       environmentId={props.environmentId}
                     />
+                    {props.onRetryFailedRun !== null && props.canOperateThread ? (
+                      <FailedRunRetryCard
+                        error={props.selectedThread.runtime?.lastError ?? null}
+                        onRetry={props.onRetryFailedRun}
+                      />
+                    ) : null}
                     <ChildThreadApprovals
                       threadRef={props.selectedThreadDetailRef}
                       maxHeight={pendingUserInputMaxHeight}

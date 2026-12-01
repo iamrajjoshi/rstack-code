@@ -5547,7 +5547,7 @@ function providerFailureFromResult(
         ? (message.terminal_reason ?? "sdk_result_error")
         : `api_error_${apiErrorStatus}`,
     class: failureClass,
-    retryable: apiErrorStatus === 429 || apiErrorStatus === 529 ? true : null,
+    retryable: apiErrorStatus === 429 || (apiErrorStatus ?? 0) >= 500 ? true : null,
     resetAt: resetAt ?? null,
   });
 }

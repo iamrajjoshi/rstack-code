@@ -35,6 +35,7 @@ import {
   MessageId,
   ThreadId,
   type ProjectScript,
+  type RunId,
 } from "@t3tools/contracts";
 import {
   projectScriptCwd,
@@ -924,11 +925,11 @@ function ThreadRouteContent(
     });
   };
 
-  const handleResumeQueue = async () => {
+  const continueThread = async (resumableRunId: RunId | null) => {
     if (!selectedThread) return;
     const result = await resumeThread({
       thread: selectedThread,
-      resumableRunId: composer.resumableRunId,
+      resumableRunId,
       queueHeld: composer.queueHeld,
       runtimeMode: composer.runtimeMode ?? selectedThread.runtimeMode,
       interactionMode: composer.interactionMode ?? selectedThread.interactionMode,
@@ -1359,7 +1360,10 @@ function ThreadRouteContent(
         onRemoveDraftImage={composer.onRemoveDraftImage}
         serverConfig={serverConfig}
         onStopThread={awaitingBootstrapTurn ? handleCancelWorktreeSetup : handleStopThread}
-        onResumeQueue={composer.canResume ? handleResumeQueue : null}
+        onResumeQueue={composer.canResume ? () => continueThread(composer.resumableRunId) : null}
+        onRetryFailedRun={
+          composer.retryableRunId === null ? null : () => continueThread(composer.retryableRunId)
+        }
         onSendMessage={composer.onSendMessage}
         offersSideChat={composer.sideChatUnavailableReason === null}
         onSendCommand={composer.onSendCommand}

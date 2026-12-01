@@ -1151,6 +1151,7 @@ export function NewTaskDraftScreen(props: {
         onRemoveDraftImage={flow.removeAttachment}
         onStopThread={() => {}}
         onResumeQueue={null}
+        onRetryFailedRun={null}
         onSendMessage={handleStart}
         offersSideChat={false}
         onSendCommand={async () => null}
