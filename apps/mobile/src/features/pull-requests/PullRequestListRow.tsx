@@ -19,8 +19,11 @@ import {
   PullRequestConflictBadge,
   PullRequestDiffStats,
 } from "./PullRequestPresentation";
+import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
 import {
   pullRequestLabelColor,
+  pullRequestListDiffStatsLabel,
+  pullRequestNextStepPresentation,
   pullRequestListReviewStatus,
   pullRequestListRowsAreEqual,
   type EnvironmentPullRequestListEntry,
@@ -56,6 +59,7 @@ export function ListRowLabel(props: {
 export const PullRequestListRow = memo(
   function PullRequestListRow(props: {
     readonly item: EnvironmentPullRequestListEntry;
+    readonly nextStep: PullRequestNextStep | null;
     readonly onSelect: (item: EnvironmentPullRequestListEntry) => void;
     readonly selected: boolean;
     readonly sidebar: boolean;
@@ -84,6 +88,8 @@ export const PullRequestListRow = memo(
     const status = pullRequestStatus(item, m);
     const conflict = pullRequestConflict(item, m);
     const review = pullRequestListReviewStatus(item, m);
+    const nextStep =
+      props.nextStep === null ? null : pullRequestNextStepPresentation(props.nextStep, m);
     const checksSpoken = item.checksState
       ? {
           passing: gt("checks passing"),
@@ -122,6 +128,8 @@ export const PullRequestListRow = memo(
               ),
               item.title,
               status.label,
+              nextStep ? nextStep.label : null,
+              item.visibility === "private" ? gt("Private") : null,
               conflict ? conflict.label.toLowerCase() : null,
               gt("by {author}", { author: item.author?.login ?? gt("unknown author") }),
               review ? review.accessibleLabel : null,
@@ -133,10 +141,7 @@ export const PullRequestListRow = memo(
                   })
                 : null,
               item.labels.length ? item.labels.map((label) => label.name).join(", ") : null,
-              gt("{additions} additions, {deletions} deletions", {
-                additions: item.additions,
-                deletions: item.deletions,
-              }),
+              pullRequestListDiffStatsLabel(item, m),
             ]
               .filter((part) => part !== null)
               .join(", ")}
@@ -178,6 +183,17 @@ export const PullRequestListRow = memo(
                 <Text className={cn("min-w-0 flex-1 text-xs", mutedForeground)} numberOfLines={1}>
                   {item.repository} <Text className={tertiaryForeground}>#{item.number}</Text>
                 </Text>
+                {item.visibility === "private" ? (
+                  <View>
+                    <SymbolView
+                      name={PullRequestGlyph.private}
+                      size={11}
+                      tintColorClassName={
+                        props.sidebar ? "accent-drawer-foreground-muted" : "accent-foreground-muted"
+                      }
+                    />
+                  </View>
+                ) : null}
                 {item.stack ? (
                   <View className="flex-row items-center gap-1">
                     <SymbolView
@@ -218,6 +234,16 @@ export const PullRequestListRow = memo(
                     </Text>
                   ) : null}
                 </View>
+                {nextStep ? (
+                  <View className="shrink-0 rounded-md bg-subtle px-1.5 py-0.5">
+                    <Text
+                      className={cn("text-2xs font-t3-medium", nextStep.tone)}
+                      numberOfLines={1}
+                    >
+                      {nextStep.label}
+                    </Text>
+                  </View>
+                ) : null}
                 {checks ? (
                   <View className="shrink-0" accessibilityLabel={checksLabel}>
                     <SymbolView name={checks.icon} size={13} tintColorClassName={checks.tint} />
@@ -244,6 +270,7 @@ export const PullRequestListRow = memo(
   },
   (previous, next) =>
     pullRequestListRowsAreEqual(previous.item, next.item) &&
+    previous.nextStep === next.nextStep &&
     previous.selected === next.selected &&
     previous.sidebar === next.sidebar &&
     previous.busy === next.busy &&

@@ -1,7 +1,7 @@
 import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts";
 
-const FALLBACK_TRIAGE_COMMAND = "npx t3 triage";
-const DOWNLOAD_URL = "https://t3.codes/download";
+const FALLBACK_TRIAGE_COMMAND = "t3 triage";
+const DOWNLOAD_URL = "https://github.com/iamrajjoshi/rstack-code/releases";
 const ISSUE_URL = "https://github.com/pingdotgg/t3code/issues/new";
 const LAST_FAILURE_KEY = "t3code:boot-failed-at";
 const REPEAT_FAILURE_MS = 5 * 60_000;
@@ -105,7 +105,10 @@ export function buildErrorReport(error: unknown, environment: BootErrorEnvironme
   }
   let details = redact(parts.join("\n") || "(no error message)");
   if (details.length > MAX_ERROR_CHARS) {
-    details = `${details.slice(0, MAX_ERROR_CHARS)}\n[truncated]`;
+    let end = MAX_ERROR_CHARS;
+    const last = details.charCodeAt(end - 1);
+    if (last >= 0xd800 && last <= 0xdbff) end -= 1;
+    details = `${details.slice(0, end)}\n[truncated]`;
   }
   return [
     details,

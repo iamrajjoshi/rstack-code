@@ -157,6 +157,31 @@ describe("turnDetail", () => {
     expect(turnDetail([prompt, edit], undefined, null).activity).not.toMatch(/[\uD800-\uDFFF]/u);
   });
 
+  it("cuts a long step at a word break without a space before the ellipsis", () => {
+    const edit = work("edit", {
+      itemType: "file_change",
+      changedFiles: [`${"a".repeat(111)} word`],
+    });
+    expect(turnDetail([prompt, edit], undefined, null).activity).toBe(
+      `Editing ${"a".repeat(111)}…`,
+    );
+  });
+
+  it("cuts a long step without splitting a combining mark from its base", () => {
+    const accented = work("edit", {
+      itemType: "file_change",
+      changedFiles: [`${"a".repeat(111)}e\u0301z`],
+    });
+    expect(turnDetail([prompt, accented], undefined, null).activity).toBe(
+      `Editing ${"a".repeat(111)}…`,
+    );
+
+    const thai = work("edit", { itemType: "file_change", changedFiles: [`${"a".repeat(110)}ที่z`] });
+    expect(turnDetail([prompt, thai], undefined, null).activity).toBe(
+      `Editing ${"a".repeat(110)}…`,
+    );
+  });
+
   it.each<{
     name: string;
     entries: ReadonlyArray<TimelineEntry>;
@@ -279,10 +304,10 @@ describe("nextTurnDetailAnnouncement", () => {
 
   it.each<{ level: ScreenReaderAnnouncements; spoken: ReadonlyArray<string> }>([
     { level: "status", spoken: [] },
-    { level: "messages", spoken: ["T3 Code: first", "T3 Code: second"] },
+    { level: "messages", spoken: ["rstack code: first", "rstack code: second"] },
     {
       level: "everything",
-      spoken: ["Running git", "T3 Code: first", "Reading a.ts", "T3 Code: second"],
+      spoken: ["Running git", "rstack code: first", "Reading a.ts", "rstack code: second"],
     },
   ])("says each message and step once at the $level level", ({ level, spoken }) => {
     expect(speak(level, turn)).toEqual(spoken);
@@ -295,7 +320,7 @@ describe("nextTurnDetailAnnouncement", () => {
         frame("Running git", [said("first")]),
         frame("Reading a.ts", [said("first"), said("second", true, true)]),
       ]),
-    ).toEqual(["T3 Code: second", "Reading a.ts"]);
+    ).toEqual(["rstack code: second", "Reading a.ts"]);
   });
 
   it("stays silent about history loaded above the messages it knows", () => {
@@ -318,7 +343,7 @@ describe("nextTurnDetailAnnouncement", () => {
         frame(null),
         frame(null, [first, { ...said("empty", true, true), text: "<!-- note -->" }]),
       ]),
-    ).toEqual(["T3 Code: Tests pass in web. See the docs"]);
+    ).toEqual(["rstack code: Tests pass in web. See the docs"]);
   });
 
   it("cuts a long message without splitting an emoji", () => {

@@ -1,5 +1,11 @@
+import {
+  pullRequestNextStep,
+  pullRequestNextStepRank,
+  type PullRequestNextStep,
+} from "@t3tools/client-runtime/pull-request-next-step";
 import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-project-filter";
 import { parsePullRequestQuery } from "@t3tools/client-runtime/pull-request-query";
+import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
 import {
   ProjectId,
   resolvePullRequestAuthorFilter,
@@ -190,6 +196,7 @@ export function pullRequestListRowsAreEqual(
       previous.title === next.title &&
       previous.url === next.url &&
       previous.state === next.state &&
+      previous.visibility === next.visibility &&
       previous.isDraft === next.isDraft &&
       previous.mergeability === next.mergeability &&
       previous.baseBranch === next.baseBranch &&
@@ -357,31 +364,45 @@ export function pullRequestFilterChoices(input: {
   readonly query: string;
 }): readonly string[] {
   const needle = input.query.trim().toLowerCase();
-  const seen = new Set<string>();
-  const rows: string[] = [];
-  const add = (value: string) => {
-    const key = value.toLowerCase();
-    if (seen.has(key)) return;
-    seen.add(key);
-    rows.push(value);
-  };
   const loaded = input.suggestions.filter((value) => value.toLowerCase().includes(needle));
-  for (const value of input.selected) add(value);
-  // Loaded matches alone could fill the list, so the host's answers get room after the first half.
-  for (const value of loaded.slice(0, FILTER_CHOICE_LIMIT / 2)) add(value);
-  for (const value of input.hosted) add(value);
-  for (const value of loaded.slice(FILTER_CHOICE_LIMIT / 2)) add(value);
-  return rows.slice(0, FILTER_CHOICE_LIMIT);
+  return distinctIgnoringCase([
+    ...input.selected,
+    // Loaded matches alone could fill the list, so the host's answers get room after the first half.
+    ...loaded.slice(0, FILTER_CHOICE_LIMIT / 2),
+    ...input.hosted,
+    ...loaded.slice(FILTER_CHOICE_LIMIT / 2),
+  ]).slice(0, FILTER_CHOICE_LIMIT);
+}
+
+/** Each value once whatever its case; the first spelling wins. Hosts match labels and logins that way. */
+export function distinctIgnoringCase(values: readonly string[]) {
+  const seen = new Set<string>();
+  return values.filter((value) => {
+    const key = value.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export const includesIgnoringCase = (values: readonly string[], value: string) =>
+  values.some((held) => held.toLowerCase() === value.toLowerCase());
+
+/** The labels picked after `label` is tapped: tapping one already picked, in any case, drops it. */
+export function toggledPullRequestLabels(selected: readonly string[], label: string) {
+  return includesIgnoringCase(selected, label)
+    ? selected.filter((held) => held.toLowerCase() !== label.toLowerCase())
+    : [...selected, label].slice(0, 10);
 }
 
 export function pullRequestListFacets(entries: readonly PullRequestListEntry[]) {
   return {
-    authors: [
-      ...new Set(entries.flatMap((entry) => (entry.author ? [entry.author.login] : []))),
-    ].sort((a, b) => a.localeCompare(b)),
-    labels: [...new Set(entries.flatMap((entry) => entry.labels.map((label) => label.name)))].sort(
-      (a, b) => a.localeCompare(b),
-    ),
+    authors: distinctIgnoringCase(
+      entries.flatMap((entry) => (entry.author ? [entry.author.login] : [])),
+    ).sort((a, b) => a.localeCompare(b)),
+    labels: distinctIgnoringCase(
+      entries.flatMap((entry) => entry.labels.map((label) => label.name)),
+    ).sort((a, b) => a.localeCompare(b)),
     labelColors: pullRequestLabelColors(entries.flatMap((entry) => entry.labels)),
   };
 }
@@ -399,6 +420,18 @@ export function pullRequestLabelColors(
   return colors;
 }
 
+export function pullRequestListNextStep(
+  entry: PullRequestListEntry & { environmentId?: string },
+  viewers: PullRequestListResult["viewers"],
+  watched: ReadonlySet<string>,
+) {
+  const viewer = viewers[entry.environmentId ? `${entry.environmentId} ${entry.host}` : entry.host];
+  return pullRequestNextStep(entry, {
+    authored: !!viewer && entry.author?.login.toLowerCase() === viewer.toLowerCase(),
+    agentWatching: watched.size > 0 && watched.has(threadPullRequestKeyOf(entry)),
+  });
+}
+
 export function filterPullRequestList<
   Entry extends PullRequestListEntry & { environmentId?: string },
 >(
@@ -408,10 +441,11 @@ export function filterPullRequestList<
   query: string,
   localSearchHosts: ReadonlySet<string>,
   connectedEnvironmentIds?: ReadonlySet<string>,
+  watched: ReadonlySet<string> = new Set(),
 ) {
   const normalize = (value: string) => value.toLowerCase();
   const parsed = parsePullRequestQuery(query);
-  const words = parsed.text.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = parsed.text.normalize("NFC").toLowerCase().split(/\s+/).filter(Boolean);
   const filters = { ...controls.filters, ...parsed.filters };
   const filtered = entries.filter((entry) => {
     if (controls.state !== "all" && entry.state !== controls.state) return false;
@@ -442,7 +476,9 @@ export function filterPullRequestList<
     if (filters.excludedLabels?.some((label) => labels.has(normalize(label)))) return false;
     if (words.length && localSearchHosts.has(viewerKey)) {
       const text =
-        `${entry.repository} #${entry.number} ${entry.title} ${entry.author?.login ?? ""} ${entry.headBranch} ${entry.baseBranch} ${entry.labels.map((label) => label.name).join(" ")}`.toLowerCase();
+        `${entry.repository} #${entry.number} ${entry.title} ${entry.author?.login ?? ""} ${entry.headBranch} ${entry.baseBranch} ${entry.labels.map((label) => label.name).join(" ")}`
+          .normalize("NFC")
+          .toLowerCase();
       if (!words.every((word) => text.includes(word))) return false;
     }
     return true;
@@ -456,12 +492,15 @@ export function filterPullRequestList<
     const held = unique.get(key);
     if (!held || (!reachable(held) && reachable(entry))) unique.set(key, entry);
   }
+  const rank = (entry: Entry) =>
+    pullRequestNextStepRank(pullRequestListNextStep(entry, viewers, watched));
   return [...unique.values()].sort((a, b) =>
     controls.sort === "created"
       ? compareTimestamps(b.createdAt, a.createdAt)
       : controls.sort === "oldest"
         ? compareTimestamps(a.updatedAt, b.updatedAt)
-        : compareTimestamps(b.updatedAt, a.updatedAt),
+        : (controls.sort === "next" ? rank(a) - rank(b) : 0) ||
+          compareTimestamps(b.updatedAt, a.updatedAt),
   );
 }
 
@@ -498,6 +537,40 @@ export function pullRequestListReviewStatus(
       tint: "accent-icon-muted",
     } as const;
   return null;
+}
+
+const NEXT_STEP_PRESENTATION = {
+  "ready-to-merge": { label: msg("Ready to merge"), tone: "text-adaptive-emerald-600-400" },
+  "review-requested": { label: msg("Review requested"), tone: "text-warning-foreground" },
+  conflicts: {
+    label: msg("Conflicts", { $context: "pull request status" }),
+    tone: "text-danger-foreground",
+  },
+  "changes-requested": { label: msg("Changes requested"), tone: "text-danger-foreground" },
+  "failing-checks": { label: msg("Failing checks"), tone: "text-danger-foreground" },
+  "agent-watching": { label: msg("Agent watching"), tone: "text-adaptive-blue-600-400" },
+  "checks-running": { label: msg("Checks running"), tone: "text-foreground-muted" },
+  "waiting-on-review": { label: msg("Waiting on review"), tone: "text-foreground-muted" },
+} as const satisfies Record<PullRequestNextStep, { label: string; tone: string }>;
+
+export function pullRequestNextStepPresentation(
+  step: PullRequestNextStep,
+  resolve: MessageResolver = m,
+) {
+  const presentation = NEXT_STEP_PRESENTATION[step];
+  return { label: resolve(presentation.label), tone: presentation.tone };
+}
+
+export function pullRequestListDiffStatsLabel(
+  entry: Pick<PullRequestListEntry, "additions" | "deletions">,
+  resolve: MessageResolver = m,
+) {
+  return resolve(
+    msg(
+      "{additions, plural, one {{additions} addition} other {{additions} additions}}, {deletions, plural, one {{deletions} deletion} other {{deletions} deletions}}",
+      { additions: entry.additions, deletions: entry.deletions },
+    ),
+  );
 }
 
 export function pullRequestLabelColor(color: string | null) {

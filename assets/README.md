@@ -6,11 +6,13 @@ The three Icon Composer projects are the source of truth for full application ic
 - `nightly/app-icon.icon`
 - `prod/app-icon.icon`
 
-Each project uses `text.svg` for the T3 mark and `background.svg` when the background is a vector layer. Additional layers use semantic names that describe their role and placement.
+Each project uses `text.svg` for rstack code's mark, three offset bars, on a flat `#131318` fill with shadow, specular and translucency turned off. The variants differ only in bar colours: production has a magenta top bar over blue, development a light top bar over blue, and nightly a blue top bar over magenta. Additional layers use semantic names that describe their role and placement.
 
 Run `vp run icons:export` from the repository root to regenerate the tracked iOS, Linux, Windows, and web assets. The development web exports are also copied to `apps/web/public` for the browser favicon, web app manifest icons, and splash screen. Run `vp run icons:check` to verify that the generated assets and public copies match their sources without changing files.
 
-Exporting requires Icon Composer 2 or newer on macOS. The script selects the newest compatible exporter from Xcode or a standalone Icon Composer installation and pins design generation 26. Set `ICON_COMPOSER_TOOL` to the full path of `Icon Composer.app/Contents/Executables/ictool` to override automatic discovery.
+Exporting requires Icon Composer on macOS. The script selects the newest exporter from Xcode or a standalone Icon Composer installation and pins design generation 26. Icon Composer 1.x (bundled with Xcode 26.3) has no `--design-generation` flag and only renders generation 26, so it is used without the flag when no Icon Composer 2 is installed. Set `ICON_COMPOSER_TOOL` to the full path of `Icon Composer.app/Contents/Executables/ictool` to override automatic discovery.
+
+The tracked assets were exported with Icon Composer 1.2 (76). Icon Composer 2 renders are not byte-identical, so on a machine with Icon Composer 2, `vp run icons:check` reports the assets as stale until `vp run icons:export` is rerun and the result committed.
 
 ## macOS exports
 
@@ -30,6 +32,8 @@ Save the three exports to:
 - `prod/app-icon.icon` -> `prod/black-macos-1024.png`
 
 The result must be a 1024×1024 PNG with the classic macOS safe area: the opaque icon body is 824×824, inset 100 pixels on every side, with only the native Icon Composer shadow extending into the surrounding transparent canvas.
+
+The tracked macOS PNGs are currently a stand-in rather than native exports: each is the Icon Composer 1.2 `iOS` rendition exported at 824×824 from the command line, placed at a 100 pixel inset on a transparent 1024×1024 canvas over a black drop shadow (30% opacity, 6 pixels down, 12 pixel Gaussian blur). Replace them with native `macOS pre-Tahoe` exports using the steps above when that preset is available.
 
 To have Codex perform the native exports, paste this prompt into a task opened at the repository root:
 
@@ -56,12 +60,14 @@ the central two thirds of a 288dp canvas, so the Icon Composer exports cannot be
 their rounded-square silhouette gets framed again and the wordmark is cropped. The Android artwork
 is instead rendered from the same Icon Composer SVG sources by `vp run icons:export:android`:
 
-- `apps/mobile/assets/android-icon-foreground.png`: the shared transparent wordmark, sized to stay
-  inside the safe zone
+- `apps/mobile/assets/android-icon-foreground.png` and `android-icon-mark.png`: the shared
+  transparent wordmark, sized to stay inside the safe zone for both the adaptive foreground and
+  Android's monochrome themed icon
 - `apps/mobile/assets/android-icon-background-dev.png` and `-nightly.png`: full-bleed variant
   artwork (blueprint grid and annotations; night sky and clouds). Production uses a solid color.
 - `apps/mobile/assets/android-splash-icon-*.png`: the two layers composed into one 288dp image, so
   the splash mask reproduces the launcher icon's framing.
 
-Rerun the export after changing a layer SVG. `android-icon-mark.png` remains a flat silhouette for
-Android's monochrome themed icon.
+Rerun the export after changing a layer SVG. The dev and nightly background, annotation and cloud
+layers it reads were T3 Code artwork and have been removed, so update the script before rerunning
+it.

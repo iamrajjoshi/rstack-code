@@ -53,6 +53,17 @@ describe("parseNewThreadLink", () => {
         model: "gpt-5",
       },
     });
+    for (const repo of [
+      "https://github.com/octocat/Hello-World?tab=readme-ov-file",
+      "https://github.com/octocat/Hello-World/?tab=readme-ov-file#readme",
+      "https://github.com/octocat/Hello-World#readme",
+    ]) {
+      const link = parseNewThreadLink(new URLSearchParams({ prompt: "x", repo }).toString());
+      expect(link.ok && link.value.kind === "new" && link.value.repository).toEqual({
+        owner: "octocat",
+        name: "Hello-World",
+      });
+    }
   });
 
   it("reads a pull request link, whose prompt is optional", () => {
@@ -77,6 +88,10 @@ describe("parseNewThreadLink", () => {
     expect(parseNewThreadLink("?prompt=%E2%80%8B").ok).toBe(false);
     expect(parseThreadLinkPrompt("?prompt=%E2%80%8B").ok).toBe(false);
     expect(parseNewThreadLink("?prompt=x&repo=../etc").ok).toBe(false);
+    const treeLink = "https://github.com/octocat/Hello-World/tree/main?tab=readme-ov-file";
+    expect(
+      parseNewThreadLink(new URLSearchParams({ prompt: "x", repo: treeLink }).toString()).ok,
+    ).toBe(false);
     expect(parseNewThreadLink(`?prompt=${"x".repeat(8_001)}`).ok).toBe(false);
   });
 });
@@ -116,13 +131,15 @@ describe("link round trips", () => {
     const path = promptLinkAppPath(link);
     expect(path).toBe("/env-1/mcp%3A1");
     const deepLink = promptLinkDeepLink(path!);
-    expect(deepLink).toBe("t3code://threads/env-1/mcp%3A1");
+    expect(deepLink).toBe("rstackcode://threads/env-1/mcp%3A1");
     expect(promptLinkAppPath(deepLink)).toBe(path);
   });
 
   it("maps app scheme and hosted links to in-app paths, and nothing else", () => {
-    expect(promptLinkAppPath("t3code://new?prompt=hi")).toBe("/new?prompt=hi");
-    expect(promptLinkAppPath("t3code-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
+    expect(promptLinkAppPath("rstackcode://new?prompt=hi")).toBe("/new?prompt=hi");
+    expect(promptLinkAppPath("rstackcode-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
+    // T3 Code's own links open T3 Code, not this fork.
+    expect(promptLinkAppPath("t3code://new?prompt=hi")).toBeNull();
     expect(promptLinkAppPath("https://app.t3.codes/env-1/thread-1?prompt=go")).toBe(
       "/env-1/thread-1?prompt=go",
     );
@@ -137,7 +154,7 @@ describe("link round trips", () => {
     expect(promptLinkAppPath("https://app.t3.codes/threads/env-1")).toBeNull();
     expect(promptLinkAppPath("https://app.t3.codes/settings/general")).toBeNull();
     expect(promptLinkAppPath("https://evil.test/new?prompt=hi")).toBeNull();
-    expect(promptLinkAppPath("t3code://app/index.html")).toBeNull();
+    expect(promptLinkAppPath("rstackcode://app/index.html")).toBeNull();
   });
 
   it("maps links in browsers without URL.canParse, such as Safari before 17", () => {

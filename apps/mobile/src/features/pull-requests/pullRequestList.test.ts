@@ -18,8 +18,11 @@ import {
   patchPullRequestListEntry,
   pullRequestFilterChoices,
   pullRequestLabelColors,
+  pullRequestListDiffStatsLabel,
+  pullRequestListFacets,
   pullRequestListHead,
   pullRequestListInput,
+  pullRequestListNextStep,
   scopedPullRequestListKey,
   shownPullRequestListPages,
   pullRequestListRowsAreEqual,
@@ -28,6 +31,7 @@ import {
   withShownPullRequestStats,
   withoutScratchProjectScope,
   pullRequestProjectChoices,
+  toggledPullRequestLabels,
 } from "./pullRequestList";
 
 function entry(number: number, patch: Partial<PullRequestListEntry> = {}): PullRequestListEntry {
@@ -84,6 +88,22 @@ describe("recycled PR list rows", () => {
         environmentId: EnvironmentId.make("env-two"),
       }),
     ).toBe(false);
+  });
+});
+
+describe("pullRequestListDiffStatsLabel", () => {
+  it.each([
+    { additions: 1, deletions: 1, summary: "1 addition, 1 deletion" },
+    { additions: 1, deletions: 2, summary: "1 addition, 2 deletions" },
+    { additions: 2, deletions: 1, summary: "2 additions, 1 deletion" },
+    { additions: 0, deletions: 0, summary: "0 additions, 0 deletions" },
+  ])("announces diff stats for $additions added and $deletions deleted", (fixture) => {
+    expect(
+      pullRequestListDiffStatsLabel({
+        additions: fixture.additions,
+        deletions: fixture.deletions,
+      }),
+    ).toBe(fixture.summary);
   });
 });
 
@@ -226,6 +246,39 @@ describe("all-environment PR list", () => {
       [1, mbp],
     ]);
   });
+  it("finds a Forgejo title whose accents use combining marks", () => {
+    const host = "codeberg.org";
+    const forgejo = {
+      ...page([
+        entry(1, {
+          provider: SourceControlProviderKind.make("forgejo"),
+          host,
+          title: "cafe\u0301 menu",
+        }),
+      ]),
+      providers: [
+        {
+          host,
+          kind: SourceControlProviderKind.make("forgejo"),
+          searchesOnHost: false,
+          projectCount: 1,
+          configured: true,
+          detail: null,
+        },
+      ],
+    };
+    const merged = mergeEnvironmentPullRequestPages([
+      { environmentId: cups, pages: pullRequestListHead(null, forgejo) },
+    ]);
+    const rows = filterPullRequestList(
+      merged.entries,
+      DEFAULT_PR_LIST_CONTROLS,
+      merged.viewers,
+      "caf\u00e9",
+      merged.localSearchHosts,
+    );
+    expect(rows.map((row) => row.number)).toEqual([1]);
+  });
   it("scopes a project to its owning environment even if another has the same project id", () => {
     const merged = mergeEnvironmentPullRequestPages([
       { environmentId: cups, pages: pullRequestListHead(null, page([entry(1)])) },
@@ -327,6 +380,40 @@ describe("mobile PR scan and filters", () => {
     expect(pick(new Set(["laptop", "server"]))).toEqual(["laptop"]);
     expect(pick(new Set())).toEqual(["laptop"]);
   });
+  it("sorts by who acts next, a watching agent taking the author's blockers", () => {
+    const rows = [
+      entry(1),
+      entry(2, { checksState: "failing" }),
+      entry(3, { checksState: "failing" }),
+      entry(4, { author: { login: "someone", name: null, avatarUrl: null } }),
+      entry(5, { reviewDecision: "approved", checksState: "passing" }),
+      entry(6, {
+        author: { login: "someone", name: null, avatarUrl: null },
+        viewerReviewRequested: true,
+      }),
+    ];
+    const viewers = { "github.com": "octocat" };
+    const watched = new Set(["github.com/org/repo#3"]);
+    expect(rows.map((row) => pullRequestListNextStep(row, viewers, watched))).toEqual([
+      "waiting-on-review",
+      "failing-checks",
+      "agent-watching",
+      null,
+      "ready-to-merge",
+      "review-requested",
+    ]);
+    expect(
+      filterPullRequestList(
+        rows,
+        { ...DEFAULT_PR_LIST_CONTROLS, sort: "next" },
+        viewers,
+        "",
+        new Set(),
+        undefined,
+        watched,
+      ).map((row) => row.number),
+    ).toEqual([5, 6, 2, 3, 1, 4]);
+  });
 });
 
 describe("withoutScratchProjectScope", () => {
@@ -376,6 +463,27 @@ describe("pullRequestLabelColors", () => {
         { name: "size:S", color: "#69C35F" },
       ]),
     ).toEqual({ bug: "#d73a4a", "size:s": "#69C35F" });
+  });
+});
+
+describe("filter menu values ignore case", () => {
+  const label = (name: string) => ({ name, color: null });
+
+  it("lists each loaded author and label once whatever its case", () => {
+    const facets = pullRequestListFacets([
+      entry(1, {
+        author: { login: "Octocat", name: null, avatarUrl: null },
+        labels: [label("Bug")],
+      }),
+      entry(2, { labels: [label("bug"), label("docs")] }),
+    ]);
+    expect(facets.authors).toEqual(["Octocat"]);
+    expect(facets.labels).toEqual(["Bug", "docs"]);
+  });
+
+  it("drops a picked label when a differently-cased one is tapped", () => {
+    expect(toggledPullRequestLabels(["bug", "docs"], "Bug")).toEqual(["docs"]);
+    expect(toggledPullRequestLabels(["bug"], "docs")).toEqual(["bug", "docs"]);
   });
 });
 

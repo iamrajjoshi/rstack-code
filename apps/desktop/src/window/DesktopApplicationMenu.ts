@@ -4,6 +4,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
+import type { DesktopUpdateChannel } from "@t3tools/contracts";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
@@ -16,6 +17,7 @@ import { applyLanguage, m, onLocaleChange } from "../i18n/messages.ts";
 import * as DesktopClientSettings from "../settings/DesktopClientSettings.ts";
 import * as DesktopUpdates from "../updates/DesktopUpdates.ts";
 import * as DesktopWindow from "./DesktopWindow.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 export class DesktopApplicationMenuActionError extends Schema.TaggedError<DesktopApplicationMenuActionError>()(
   "DesktopApplicationMenuActionError",
@@ -68,6 +70,11 @@ const runMainContentsCommand = Effect.fn("desktop.menu.runMainContentsCommand")(
   yield* desktopWindow.runMainContentsCommand(command);
 });
 
+const trackLabel = (channel: DesktopUpdateChannel) =>
+  channel === "nightly"
+    ? m(msg("Nightly", { $context: "release track" }))
+    : m(msg("Stable", { $context: "release track" }));
+
 const checkForUpdatesFromMenu = Effect.gen(function* () {
   const updates = yield* DesktopUpdates.DesktopUpdates;
   const electronDialog = yield* ElectronDialog.ElectronDialog;
@@ -78,8 +85,9 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
     yield* electronDialog.showMessageBox({
       type: "info",
       title: m(msg("You're up to date!")),
-      message: m(msg("T3 Code {version} is currently the newest version available."), {
+      message: m(msg("{app} {version} is currently the newest version available."), {
         version: updateState.currentVersion,
+        app: PRODUCT_NAME,
       }),
       buttons: [m(msg("OK"))],
     });
@@ -89,10 +97,14 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update available")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of T3 Code is available."))
-          : m(msg("T3 Code {version} is available."), { version: updateState.availableVersion }),
-      detail: m(msg("You're running T3 Code {version}."), {
+          ? m(msg("A new version of {app} is available."), { app: PRODUCT_NAME })
+          : m(msg("{app} {version} is available."), {
+              version: updateState.availableVersion,
+              app: PRODUCT_NAME,
+            }),
+      detail: m(msg("You're running {app} {version}."), {
         version: updateState.currentVersion,
+        app: PRODUCT_NAME,
       }),
       buttons: [
         m(msg("Download", { $context: "button, downloads an app update" })),
@@ -108,9 +120,10 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update downloading")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of T3 Code is already downloading."))
-          : m(msg("T3 Code {version} is already downloading."), {
+          ? m(msg("A new version of {app} is already downloading."), { app: PRODUCT_NAME })
+          : m(msg("{app} {version} is already downloading."), {
               version: updateState.availableVersion,
+              app: PRODUCT_NAME,
             }),
       buttons: [m(msg("OK"))],
     });
@@ -121,9 +134,11 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update ready")),
       message:
         version === null
-          ? m(msg("A new version of T3 Code is ready to install."))
-          : m(msg("T3 Code {version} is ready to install."), { version }),
-      detail: m(msg("T3 Code will restart to install it. Any running tasks will be interrupted.")),
+          ? m(msg("A new version of {app} is ready to install."), { app: PRODUCT_NAME })
+          : m(msg("{app} {version} is ready to install."), { version, app: PRODUCT_NAME }),
+      detail: m(msg("{app} will restart to install it. Any running tasks will be interrupted."), {
+        app: PRODUCT_NAME,
+      }),
       buttons: [m(msg("Restart", { $context: "button, restarts the app" })), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -134,7 +149,18 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       type: "warning",
       title: m(msg("Update check failed")),
       message: m(msg("Could not check for updates.")),
-      detail: updateState.message ?? m(msg("An unknown error occurred. Please try again later.")),
+      detail:
+        updateState.trackMismatch !== undefined
+          ? m(
+              msg(
+                "This {build} build can't update from the {saved} track on its own. Switch the update track back to {build}, or use Review beside Update track to retry the switch to {saved}.",
+              ),
+              {
+                build: trackLabel(updateState.trackMismatch.buildChannel),
+                saved: trackLabel(updateState.channel),
+              },
+            )
+          : (updateState.message ?? m(msg("An unknown error occurred. Please try again later."))),
       buttons: [m(msg("OK"))],
     });
   }
@@ -173,6 +199,7 @@ export const make = Effect.gen(function* () {
   const context = yield* Effect.context<DesktopApplicationMenuRuntimeServices>();
   const runPromise = Effect.runPromiseWith(context);
   const runFork = Effect.runForkWith(context);
+  const runSync = Effect.runSyncWith(context);
 
   const runMenuEffect = <E>(
     action: string,
@@ -197,13 +224,19 @@ export const make = Effect.gen(function* () {
     const settingsClick = () => {
       runMenuEffect("open-settings", dispatchMenuAction("open-settings"));
     };
-    // Chromium and the renderer already handle this chord; injecting another paste duplicates text.
     const pasteAsTextClick = (
       _item: Electron.MenuItem,
       _window: Electron.BaseWindow | undefined,
       event: Electron.KeyboardEvent,
     ) => {
-      if (event.triggeredByAccelerator === true) return;
+      if (event.triggeredByAccelerator === true) {
+        // Chromium pastes this chord itself except on macOS. Paste synchronously there:
+        // a renderer round trip can land after the terminal's own clipboard read.
+        if (environment.platform === "darwin") {
+          runSync(electronMenu.pasteAndMatchStyle);
+        }
+        return;
+      }
       runMenuEffect("paste-as-text", dispatchMenuAction("paste-as-text"));
     };
     const zoomClick = (direction: DesktopWindow.MainWindowZoomDirection) => () => {

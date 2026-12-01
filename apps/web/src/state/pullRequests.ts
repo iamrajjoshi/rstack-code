@@ -26,6 +26,10 @@ import {
   type ThreadPullRequestLink,
 } from "@t3tools/contracts";
 import {
+  sameWatchedPullRequestKeys,
+  watchedPullRequestKeys,
+} from "@t3tools/client-runtime/pull-request-next-step";
+import {
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
 } from "@t3tools/client-runtime/thread-pull-requests";
@@ -212,14 +216,23 @@ export function observePullRequestMetadata(
       });
 }
 
+const summariesWithChecks = new WeakMap<PullRequestSummary, PullRequestSummary>();
+
+/**
+ * One object per metadata and checks state: checks are reread often, and every sidebar row on the
+ * pull request re-renders for a new summary.
+ */
 export function observedPullRequestSummary(
   observations: PullRequestObservations,
 ): PullRequestSummary | null {
   const { metadata, checks } = observations;
   if (metadata === null) return null;
-  return checks === null
-    ? metadata.summary
-    : { ...metadata.summary, checksState: checks.checksState };
+  if (checks === null) return metadata.summary;
+  const cached = summariesWithChecks.get(metadata.summary);
+  if (cached?.checksState === checks.checksState) return cached;
+  const summary = { ...metadata.summary, checksState: checks.checksState };
+  summariesWithChecks.set(metadata.summary, summary);
+  return summary;
 }
 
 function recordObservation(
@@ -551,6 +564,10 @@ const savedPullRequestSummariesAtom = Atom.make((get) => {
   return summaries;
 });
 
+export const watchedPullRequestKeysAtom = Atom.make((get) =>
+  watchedPullRequestKeys(get(environmentThreadShells.threadShellsAtom)),
+).pipe(Atom.withEquality(sameWatchedPullRequestKeys), Atom.withLabel("web-watched-pull-requests"));
+
 const savedPullRequestSummaryAtom = Atom.family((key: string) =>
   Atom.make((get) => get(savedPullRequestSummariesAtom).get(key) ?? null).pipe(
     Atom.withEquality((previous, next) => JSON.stringify(previous) === JSON.stringify(next)),
@@ -578,7 +595,8 @@ export function useSharedPullRequestSummary(
     environmentId === null || reference === null
       ? "none"
       : pullRequestSummaryKey(environmentId, reference);
-  const observations = useAtomValue(pullRequestObservationsAtom(key));
+  // Selected, so a reread that changes no field leaves its readers alone.
+  const observed = useAtomValue(pullRequestObservationsAtom(key), observedPullRequestSummary);
   const edits = useAtomValue(pullRequestPendingEditsFor(environmentId, reference));
   const saved = useAtomValue(
     savedPullRequestSummaryAtom(
@@ -587,11 +605,7 @@ export function useSharedPullRequestSummary(
         : savedPullRequestKey(environmentId, reference),
     ),
   );
-  return applyPullRequestSummaryEdits(
-    reference,
-    newestPullRequestSummary(saved, observedPullRequestSummary(observations)),
-    edits,
-  );
+  return applyPullRequestSummaryEdits(reference, newestPullRequestSummary(saved, observed), edits);
 }
 export const pullRequestStackAtom = createPullRequestStackAtomFamily(
   connectionAtomRuntime,
@@ -701,7 +715,16 @@ function createMergedEnvironmentQuery<Input, A>(
         appAtomRegistry.refresh(atom);
       }
     };
-    return { ...view, refresh };
+    // Retry reloads only failed environments, so a read still in flight elsewhere is not restarted.
+    const retry = () => {
+      for (const atom of new Set(
+        (JSON.parse(key) as ReadonlyArray<EnvironmentQueryTarget<Input>>).map(atomFor),
+      )) {
+        const result = appAtomRegistry.get(atom);
+        if (result._tag === "Failure" && !result.waiting) appAtomRegistry.refresh(atom);
+      }
+    };
+    return { ...view, refresh, retry };
   };
 }
 
@@ -753,6 +776,7 @@ export interface MergedPullRequestListView {
   readonly isPending: boolean;
   readonly observations: ReadonlyArray<readonly [EnvironmentId, PullRequestListResult, number]>;
   readonly refresh: (targets?: ReadonlyArray<EnvironmentQueryTarget<PullRequestListInput>>) => void;
+  readonly retry: () => void;
 }
 
 // Merge inside each hook: the React Compiler memoizes it on `query.values` only there, and
@@ -768,6 +792,7 @@ export function usePullRequestList(
     isPending: query.isPending,
     observations: query.observations,
     refresh: query.refresh,
+    retry: query.retry,
   };
 }
 
@@ -782,6 +807,7 @@ export function usePullRequestHostList(
     isPending: query.isPending,
     observations: query.observations,
     refresh: query.refresh,
+    retry: query.retry,
   };
 }
 

@@ -1,7 +1,11 @@
 import type { EnvironmentServerConfig } from "@t3tools/client-runtime/connection";
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { resolveThreadWorkingStartedAt } from "@t3tools/client-runtime/state/models";
-import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
+import { threadKey as threadEntityKey } from "@t3tools/client-runtime/state/entities";
+import {
+  resolveThreadConnectionStatus,
+  resolveThreadWorkingStartedAt,
+} from "@t3tools/client-runtime/state/models";
+import { isShownUnderParent, movedThreadCopyKeys } from "@t3tools/client-runtime/state/threads";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@t3tools/shared/threadPullRequests";
 import * as React from "react";
@@ -40,6 +44,12 @@ import {
   type ThreadSortInput,
 } from "@t3tools/client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
+import {
+  resolveSidebarDropGroup,
+  sectionIdOfSidebarGroup,
+  SIDEBAR_SECTION_HEADER_PREFIX,
+  sidebarSectionGroupId,
+} from "./sidebar/SidebarSections.logic";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
 import { THREAD_STATUS_TEXT } from "@t3tools/client-runtime/state/thread-activity-announcement";
@@ -166,11 +176,18 @@ export function useSnoozeWakeClock(
   return clockMs;
 }
 
-// Live status that says the cwd is not a repository means the checkout was removed.
+// Live status that says the cwd is not a repository means the checkout was removed. A worktree
+// thread of a project with tracked folders may sit in a plain task folder, which never is one.
 export function withoutRemovedCheckout<
   T extends { readonly branch: string | null; readonly worktreePath: string | null },
->(thread: T, gitStatus: { readonly isRepo?: boolean | undefined } | null): T {
-  return gitStatus?.isRepo === false ? { ...thread, branch: null, worktreePath: null } : thread;
+>(
+  thread: T,
+  gitStatus: { readonly isRepo?: boolean | undefined } | null,
+  project: { readonly trackedFolders?: ReadonlyArray<unknown> | undefined } | null,
+): T {
+  if (gitStatus?.isRepo !== false) return thread;
+  if (thread.worktreePath !== null && (project?.trackedFolders?.length ?? 0) > 0) return thread;
+  return { ...thread, branch: null, worktreePath: null };
 }
 
 export function useRetainedValue<T>(key: string | null, value: T | null): T | null {
@@ -213,7 +230,10 @@ export type SidebarListMarker =
   | "pinned-divider"
   | "working-header"
   | "snoozed-header"
-  | "settled-header";
+  | "settled-header"
+  | "coordinators-header"
+  | "threads-header"
+  | `${typeof SIDEBAR_SECTION_HEADER_PREFIX}${string}`;
 
 export function sidebarMarkerId(marker: SidebarListMarker): string {
   return `${SIDEBAR_MARKER_PREFIX}${marker}`;
@@ -240,10 +260,94 @@ function sectionAtSidebarSlot(items: readonly SidebarListItem[], index: number):
   return section;
 }
 
-type SidebarDropTarget = {
+/**
+ * The active list's headed groups while any show: the user's sections, then coordinators and
+ * threads. Each group opens with its header marker.
+ */
+export type SidebarActiveGroups = {
+  /** Group ids in display order. */
+  readonly order: readonly string[];
+  /** The group of each active thread. */
+  readonly groupOf: ReadonlyMap<string, string>;
+  /** Coordinator thread keys while coordinator groups show; they pick a thread's default group. */
+  readonly coordinatorKeys: ReadonlySet<string> | null;
+};
+
+export function sidebarGroupHeaderMarker(group: string): SidebarListMarker {
+  if (group === "coordinators") return "coordinators-header";
+  if (group === "threads") return "threads-header";
+  return `${SIDEBAR_SECTION_HEADER_PREFIX}${sectionIdOfSidebarGroup(group) ?? group}`;
+}
+
+function sidebarGroupOfMarker(marker: SidebarListMarker): string | null {
+  if (marker === "coordinators-header") return "coordinators";
+  if (marker === "threads-header") return "threads";
+  return marker.startsWith(SIDEBAR_SECTION_HEADER_PREFIX)
+    ? sidebarSectionGroupId(marker.slice(SIDEBAR_SECTION_HEADER_PREFIX.length))
+    : null;
+}
+
+/**
+ * With groups shown, an active drop orders the thread only among the group it lands in, so its
+ * order key lands between that group's rows and other groups keep their keys. A drop under a
+ * section header moves the thread into that section; anywhere else it returns to its default
+ * group.
+ */
+export function scopeSidebarActiveDropToGroup(input: {
+  readonly target: SidebarDropTarget;
+  readonly activeOrder: readonly string[];
+  readonly activeKey: string;
+  readonly groups: SidebarActiveGroups | null;
+}): {
+  readonly target: SidebarDropTarget;
+  readonly activeOrder: readonly string[];
+  readonly group: string | null;
+} {
+  const { target, activeOrder, activeKey, groups } = input;
+  if (groups === null || target.section !== "active") return { target, activeOrder, group: null };
+  const group = resolveSidebarDropGroup({
+    slotGroup: target.group ?? null,
+    coordinator: groups.coordinatorKeys?.has(activeKey) ?? false,
+    coordinatorGroups: groups.coordinatorKeys !== null,
+  });
+  const inGroup = (key: string) => groups.groupOf.get(key) === group;
+  return {
+    target: {
+      ...target,
+      activeOrder: target.activeOrder.filter((key) => key === activeKey || inGroup(key)),
+    },
+    activeOrder: activeOrder.filter(inGroup),
+    group,
+  };
+}
+
+/** The whole active list after a group-scoped drop, group by group in display order. */
+export function mergeSidebarGroupDropOrder(input: {
+  readonly groupOrder: readonly string[];
+  readonly activeOrder: readonly string[];
+  readonly activeKey: string;
+  readonly groups: SidebarActiveGroups | null;
+  readonly group: string | null;
+}): readonly string[] {
+  const { groupOrder, activeOrder, activeKey, groups, group } = input;
+  if (groups === null || group === null) return groupOrder;
+  const rest = activeOrder.filter((key) => key !== activeKey);
+  return [
+    ...groups.order.flatMap((candidate) =>
+      candidate === group
+        ? groupOrder
+        : rest.filter((key) => groups.groupOf.get(key) === candidate),
+    ),
+    ...(groups.order.includes(group) ? [] : groupOrder),
+  ];
+}
+
+export type SidebarDropTarget = {
   readonly section: "pinned" | "active" | "settled";
   readonly pinnedOrder: readonly string[];
   readonly activeOrder: readonly string[];
+  /** The headed group the slot sits in, when the active list shows groups. */
+  readonly group?: string | null;
 };
 
 export function resolveSidebarDropTarget(
@@ -261,8 +365,10 @@ export function resolveSidebarDropTarget(
   const pinnedOrder: string[] = [];
   const activeOrder: string[] = [];
   let currentSection: SidebarSection = "pinned";
-  for (const item of moved) {
+  let group: string | null = null;
+  for (const [index, item] of moved.entries()) {
     if (item.kind === "marker") {
+      if (index < overIndex) group = sidebarGroupOfMarker(item.marker) ?? group;
       if (item.marker === "pinned-divider") currentSection = "active";
       else if (
         item.marker === "working-header" ||
@@ -273,7 +379,9 @@ export function resolveSidebarDropTarget(
     } else if (currentSection === "pinned") pinnedOrder.push(item.key);
     else activeOrder.push(item.key);
   }
-  return { section, pinnedOrder, activeOrder };
+  return section === "active" && group !== null
+    ? { section, pinnedOrder, activeOrder, group }
+    : { section, pinnedOrder, activeOrder };
 }
 
 type SidebarThreadDropPlan =
@@ -299,7 +407,15 @@ type SidebarThreadDropPlan =
     }
   | { readonly kind: "settle" };
 
-export type SidebarDropVerb = "pin" | "unpin" | "settle" | "unsettle" | "wake";
+/** `section` moves a thread into a section and `unsection` takes it out, from any section. */
+export type SidebarDropVerb =
+  | "pin"
+  | "unpin"
+  | "settle"
+  | "unsettle"
+  | "wake"
+  | "section"
+  | "unsection";
 
 export function resolveSidebarDropVerb(
   from: SidebarSection,
@@ -376,6 +492,8 @@ export function planSidebarThreadDrop(input: {
   readonly activeKeysById: ReadonlyMap<string, string | null | undefined>;
   readonly activeReorderableKeys?: ReadonlySet<string>;
   readonly activeTimeOrdered?: boolean;
+  /** An active drop moves the thread into or out of a section, so it is a move even in place. */
+  readonly sectionChange?: boolean;
 }): SidebarThreadDropPlan {
   const {
     activeKey,
@@ -431,17 +549,16 @@ export function planSidebarThreadDrop(input: {
   };
   switch (target.section) {
     case "active": {
+      const sectionMove = {
+        kind: "move-active",
+        order: null,
+        assignments: [],
+        unpin: activePinned,
+        unsettle: activeSettled,
+        unsnooze: activeSection === "snoozed",
+      } as const;
       if (input.activeTimeOrdered) {
-        return activeSection === "active"
-          ? { kind: "none" }
-          : {
-              kind: "move-active",
-              order: null,
-              assignments: [],
-              unpin: activePinned,
-              unsettle: activeSettled,
-              unsnooze: activeSection === "snoozed",
-            };
+        return activeSection === "active" && !input.sectionChange ? { kind: "none" } : sectionMove;
       }
       const order = target.activeOrder;
       if (
@@ -449,10 +566,10 @@ export function planSidebarThreadDrop(input: {
         order.length === activeOrder.length &&
         order.every((key, index) => key === activeOrder[index])
       ) {
-        return { kind: "none" };
+        return input.sectionChange ? sectionMove : { kind: "none" };
       }
       const assignments = arrange(order, activeKeysById, activeReorderableKeys);
-      if (assignments === null) return { kind: "none" };
+      if (assignments === null) return input.sectionChange ? sectionMove : { kind: "none" };
       return {
         kind: "move-active",
         order,
@@ -590,13 +707,14 @@ export async function deleteSelectedThreadEntries<
 export function filterSidebarV2VisibleThreads<
   T extends Pick<SidebarThreadSummary, "archivedAt" | "environmentId" | "id" | "lineage"> & {
     projectId: string;
+    handoff?: SidebarThreadSummary["handoff"];
   },
 >(
   threads: readonly T[],
   scopedProjectKeys: ReadonlySet<string> | null,
   delegatedUnderParent: ReadonlySet<string>,
 ): T[] {
-  return threads.filter(
+  const listed = threads.filter(
     (thread) =>
       thread.archivedAt === null &&
       !isShownUnderParent(
@@ -606,6 +724,14 @@ export function filterSidebarV2VisibleThreads<
       ) &&
       (scopedProjectKeys === null ||
         scopedProjectKeys.has(`${thread.environmentId}:${thread.projectId}`)),
+  );
+  // Only a continuation the sidebar lists hides its source; otherwise both would vanish.
+  const movedCopies = movedThreadCopyKeys(listed);
+  return listed.filter(
+    (thread) =>
+      !movedCopies.has(
+        threadEntityKey({ environmentId: thread.environmentId, threadId: thread.id }),
+      ),
   );
 }
 
@@ -652,6 +778,7 @@ type ThreadStatusInput = Pick<
   | "interactionMode"
   | "latestRun"
   | "runtime"
+  | "connectionPhase"
 > & {
   lastVisitedAt?: string | null | undefined;
   pendingBackgroundTasks?: SidebarThreadSummary["pendingBackgroundTasks"] | undefined;
@@ -814,6 +941,35 @@ export function shouldCreateNewThreadInCurrentProject(
   return shiftKey || openProjectGroupCount === 1 || projectGroupCount === 0;
 }
 
+/**
+ * A sidebar filtered to one project already says where the next thread belongs,
+ * so New skips the picker there. A project grouped across environments keeps the
+ * viewed thread's environment when that thread belongs to the group.
+ */
+export function resolveScopedNewThreadProjectRef<
+  TRef extends { readonly environmentId: string; readonly projectId: string },
+>(input: {
+  shiftKey: boolean;
+  scopedProjectGroups: readonly {
+    readonly environmentId: string;
+    readonly id: string;
+    readonly memberProjectRefs: readonly TRef[];
+  }[];
+  viewed: { readonly environmentId: string; readonly projectId: string } | null | undefined;
+}): TRef | null {
+  const [group, ...otherGroups] = input.scopedProjectGroups;
+  if (input.shiftKey || !group || otherGroups.length > 0) return null;
+  const memberAt = (environmentId: string, projectId: string) =>
+    group.memberProjectRefs.find(
+      (ref) => ref.environmentId === environmentId && ref.projectId === projectId,
+    );
+  return (
+    (input.viewed && memberAt(input.viewed.environmentId, input.viewed.projectId)) ??
+    memberAt(group.environmentId, group.id) ??
+    null
+  );
+}
+
 export function orderItemsByPreferredIds<TItem, TId>(input: {
   items: readonly TItem[];
   preferredIds: readonly TId[];
@@ -881,6 +1037,9 @@ export function resolveAdjacentThreadId<T>(input: {
 }
 
 export type SidebarThreadStatus =
+  | "connecting"
+  | "reconnecting"
+  | "offline"
   | "approval"
   | "input"
   | "request"
@@ -923,7 +1082,10 @@ type SidebarThreadStatusInput = Pick<
   | "pendingGuestMessageCount"
   | "runtime"
   | "blockedOnThreadWait"
->;
+  | "connectionPhase"
+> & {
+  readonly pendingBackgroundTasks?: SidebarThreadSummary["pendingBackgroundTasks"];
+};
 
 export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): SidebarThreadStatus {
   if (thread.hasPendingApprovals || thread.pendingSubagentRequest === "approval") {
@@ -936,6 +1098,8 @@ export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): Si
   if ((thread.pendingGuestMessageCount ?? 0) > 0) {
     return "request";
   }
+  const connectionStatus = resolveThreadConnectionStatus(thread);
+  if (connectionStatus !== null) return connectionStatus;
   if (thread.runtime?.status === "running" && thread.blockedOnThreadWait === true) {
     return "waiting";
   }
@@ -1147,6 +1311,8 @@ export function pullRequestMatchesSearchQuery(
   return normalizedQuery.split(" ").every((token) => haystack.includes(token));
 }
 
+export const ADD_PROJECT_SCOPE_ITEM_VALUE = "add-project";
+
 export function filterSidebarProjectScopeItems<TItem extends { readonly value: string }>(input: {
   items: readonly TItem[];
   query: string;
@@ -1154,7 +1320,12 @@ export function filterSidebarProjectScopeItems<TItem extends { readonly value: s
 }): readonly TItem[] {
   const query = input.query.trim();
   if (query.length === 0) return input.items;
-  return input.items.filter((item) => item.value !== "all" && input.matches(item, query));
+  return input.items.filter(
+    (item) =>
+      item.value !== "all" &&
+      item.value !== ADD_PROJECT_SCOPE_ITEM_VALUE &&
+      input.matches(item, query),
+  );
 }
 
 interface SidebarProjectScopeMenuState {
@@ -1215,6 +1386,21 @@ export function resolveThreadStatusPill(input: {
       label: msg("Guest Request"),
       colorClass: "text-guest-foreground",
       dotClass: "bg-guest",
+      pulse: false,
+    };
+  }
+
+  const connectionStatus = resolveThreadConnectionStatus(thread);
+  if (connectionStatus !== null) {
+    return {
+      label:
+        connectionStatus === "connecting"
+          ? msg("Connecting")
+          : connectionStatus === "reconnecting"
+            ? msg("Reconnecting")
+            : msg("Offline"),
+      colorClass: "text-sidebar-muted-foreground",
+      dotClass: "bg-sidebar-muted-foreground",
       pulse: false,
     };
   }

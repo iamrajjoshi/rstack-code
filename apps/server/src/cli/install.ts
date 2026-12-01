@@ -19,7 +19,12 @@ import {
   recordPinnedRuntimeLauncher,
   writePosixLauncher,
 } from "../cloud/pinnedRuntime.ts";
-import { detectCliRunner, resolveCliCommand, resolveEntryPath } from "./invocation.ts";
+import {
+  detectCliRunner,
+  hostShellWord,
+  resolveCliCommand,
+  resolveEntryPath,
+} from "./invocation.ts";
 
 export class CliInstallError extends Schema.TaggedError<CliInstallError>()("CliInstallError", {
   reason: Schema.String,
@@ -54,8 +59,8 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const windows = platform === "win32";
   if (Option.isNone(runtime)) {
     const script = windows
-      ? "irm https://t3.codes/install.ps1 | iex"
-      : "curl -fsSL https://t3.codes/install.sh | sh";
+      ? "irm https://raw.githubusercontent.com/iamrajjoshi/rstack-code/main/scripts/install.ps1 | iex"
+      : "curl -fsSL https://raw.githubusercontent.com/iamrajjoshi/rstack-code/main/scripts/install.sh | sh";
     return yield* new CliInstallError({
       reason: `Only the standalone t3 can install itself. Use \`${script}\`, or Settings in the desktop app.`,
     });
@@ -64,7 +69,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   // cmd.exe expands `%` and reads the shim in the OEM code page, so such a path would not run.
   if (windows && /[%\u0080-\uffff]/.test(executable)) {
     return yield* new CliInstallError({
-      reason: `A t3.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Keep using npx t3.`,
+      reason: `A t3.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Run it from that path instead.`,
     });
   }
   // Absolute, so the PATH hint never adds a folder that changes with the working directory.
@@ -146,28 +151,37 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const normalize = (value: string) =>
     windows ? path.resolve(value).toLowerCase() : path.resolve(value);
   const same = (entry: string) => entry !== "" && normalize(entry) === normalize(binDir);
-  const entries = (environment.PATH ?? environment.Path ?? "").split(windows ? ";" : ":");
-  const onPath = entries.some(same);
+  const rawPath = environment.PATH ?? environment.Path ?? "";
+  const entries = rawPath === "" ? [] : rawPath.split(windows ? ";" : ":");
+  let cwd = yield* Effect.catchDefect(HostProcess.WorkingDirectory, () => Effect.undefined);
   // A t3 earlier on PATH runs instead, and an added folder goes last. Runner caches (npx's own
   // .bin) are not installs.
   const firstOther = Effect.gen(function* () {
     for (const entry of entries) {
-      if (same(entry)) return undefined;
-      if (!path.isAbsolute(entry) || detectCliRunner(`${entry}/`) !== null) continue;
+      const absolute = path.isAbsolute(entry);
+      if ((windows || absolute) && same(entry)) return null;
+      const dir = absolute ? entry : windows || !cwd ? undefined : path.resolve(cwd, entry);
+      if (dir === undefined || detectCliRunner(`${dir}/`) !== null) continue;
       for (const name of windows ? ["t3.cmd", "t3.exe"] : ["t3"]) {
-        const candidate = path.join(entry, name);
-        if (yield* resolveCommandPath(candidate, { env: environment })) return candidate;
+        const candidate = path.join(dir, name);
+        if (!(yield* resolveCommandPath(candidate, { env: environment }))) continue;
+        if (windows) return candidate;
+        const resolved = yield* fs.realPath(candidate).pipe(Effect.orElseSucceed(() => candidate));
+        if (normalize(resolved) !== normalize(recorded)) return candidate;
+        if (absolute) return null;
+        cwd = undefined; // Ours already won in cwd; later relative entries lose.
       }
     }
     return undefined;
   });
-  const shadowedBy = yield* firstOther;
+  // null: this launcher runs first; a path: another t3 does; undefined: no t3 on PATH.
+  const found = yield* firstOther;
   return {
     link,
-    onPath: onPath && shadowedBy === undefined,
-    shadowedBy,
+    onPath: found === null,
+    shadowedBy: found ?? undefined,
     pathCommand:
-      onPath || shadowedBy !== undefined
+      found !== undefined
         ? undefined
         : windows
           ? // PowerShell; it covers this window only, since changing the saved PATH would flatten
@@ -192,8 +206,12 @@ const reportInstalled = Effect.fn("cli.install.report")(function* (
 ) {
   yield* Console.log(`Installed t3 ${packageJson.version} at ${installed.link}.`);
   if (installed.shadowedBy !== undefined) {
+    const platform = yield* HostProcess.Platform;
+    // Command Prompt and PowerShell share no quoted form, so Windows keeps the bare path.
+    const launcher =
+      platform === "win32" ? installed.link : hostShellWord(platform, installed.link);
     return yield* Console.log(
-      `Another t3 at ${installed.shadowedBy} runs first, so run ${installed.link} to use this one.`,
+      `Another t3 at ${installed.shadowedBy} runs first, so run ${launcher} to use this one.`,
     );
   }
   if (installed.onPath) return yield* Console.log("Run `t3` to get started.");
@@ -322,7 +340,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
     .readFileString(path.join(runtimeDir, "launchers"))
     .pipe(Effect.orElseSucceed(() => ""));
   const candidates = [
-    ...launchers.split(/\r?\n/).filter(Boolean),
+    ...launchers.split(/\r?\n/).filter((launcher) => path.isAbsolute(launcher)),
     path.join(path.dirname(runtimeDir), "bin", windows ? "t3.cmd" : "t3"),
     ...(environment.PATH ?? environment.Path ?? "")
       .split(windows ? ";" : ":")
@@ -332,7 +350,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
       .flatMap((directory) => names.map((name) => path.join(directory, name))),
   ];
   for (const candidate of candidates) {
-    if (yield* fs.exists(candidate).pipe(Effect.orElseSucceed(() => false))) return true;
+    if (yield* resolveCommandPath(candidate, { env: environment })) return true;
   }
 
   const declinedFile = path.join(runtimeDir, "install-prompt-declined");

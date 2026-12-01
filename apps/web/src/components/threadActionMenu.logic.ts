@@ -20,10 +20,16 @@ export type ThreadActionMenuId =
   | "snooze"
   | `snooze:${string}`
   | "unsnooze"
+  | "section"
+  | `section-move:${string}`
+  | "section-new"
+  | "section-remove"
   | "rename"
   | "regenerate-title"
   | "mark-unread"
   | "share-guest"
+  | "open-on-board"
+  | "continue-elsewhere"
   | "copy"
   | "copy-path"
   | "copy-branch"
@@ -95,6 +101,8 @@ export function buildDraftActionMenuItems(
 
 export interface ThreadActionMenuState {
   readonly canOperate: boolean;
+  /** Settle, snooze and their undo stay available until the host denies the operate scope. */
+  readonly canTriage?: boolean;
   readonly canFind?: boolean;
   /** False where no inline title editor is rendered, such as sidebar search results. */
   readonly canRename?: boolean;
@@ -111,6 +119,8 @@ export interface ThreadActionMenuState {
   readonly isRegeneratingTitle: boolean;
   /** Archive rejects attached providers, so disable it while running. */
   readonly isRunning: boolean;
+  /** The server marks unread against the latest run's completion, so in-flight runs cannot be. */
+  readonly hasCompletedRun: boolean;
   readonly supports: {
     readonly settlement: boolean;
     readonly autoSettleOptOut: boolean;
@@ -121,8 +131,17 @@ export interface ThreadActionMenuState {
   readonly snoozePresets: ReadonlyArray<SnoozePreset>;
   /** Guest links need their own grant, so the caller checks it instead of `canOperate`. */
   readonly canShareWithGuest?: boolean;
+  /** The thread's machine offers links, this client may move threads, and no move is under way. */
+  readonly canContinueElsewhere?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
+  /** A coordinator, on an environment with rstack-board turned on. */
+  readonly canOpenOnBoard?: boolean;
+  /** The user's sidebar sections, for a top-level thread on a web or desktop sidebar. */
+  readonly sections?: {
+    readonly options: ReadonlyArray<{ readonly id: string; readonly name: string }>;
+    readonly currentId: string | null;
+  };
 }
 
 /** Local navigation, read markers, and copying remain available to read-only clients. */
@@ -133,12 +152,33 @@ export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean
     "project-settings",
     "mark-unread",
     "share-guest",
+    "open-on-board",
     "copy",
     "copy-path",
     "copy-branch",
     "copy-thread",
     "copy-thread-id",
   ].includes(action);
+}
+
+/**
+ * The server marks unread against the latest run's completion, and a stopped run never reads as
+ * unread, so only a run that finished on its own can be marked unread.
+ */
+export function canMarkLatestRunUnread(
+  run: { readonly status: string; readonly completedAt?: string | null } | null | undefined,
+): boolean {
+  return run?.completedAt != null && run.status !== "interrupted" && run.status !== "cancelled";
+}
+
+export function isThreadTriageAction(action: string): boolean {
+  return (
+    action === "settle" ||
+    action === "unsettle" ||
+    action === "snooze" ||
+    action === "unsnooze" ||
+    action.startsWith("snooze:")
+  );
 }
 
 export function buildThreadActionMenuItems(
@@ -200,6 +240,36 @@ export function buildThreadActionMenuItems(
               },
         ]
       : []),
+    ...(state.sections
+      ? [
+          {
+            id: "section" as const,
+            label: resolve(msg("Move to section")),
+            icon: "folder-tree",
+            children: [
+              ...state.sections.options.map((section) => ({
+                id: `section-move:${section.id}` as const,
+                label: section.name,
+                checked: section.id === state.sections?.currentId,
+              })),
+              {
+                id: "section-new" as const,
+                label: resolve(msg("New section…")),
+                icon: "folder-plus",
+                separatorBefore: state.sections.options.length > 0,
+              },
+              ...(state.sections.currentId !== null
+                ? [
+                    {
+                      id: "section-remove" as const,
+                      label: resolve(msg("Remove from section")),
+                    },
+                  ]
+                : []),
+            ],
+          },
+        ]
+      : []),
     {
       id: "rename",
       label: resolve(msg("Rename thread")),
@@ -219,9 +289,31 @@ export function buildThreadActionMenuItems(
           },
         ]
       : []),
-    { id: "mark-unread", label: resolve(msg("Mark unread")), icon: "mail-open" },
+    ...(state.hasCompletedRun && !state.isRunning
+      ? [{ id: "mark-unread" as const, label: resolve(msg("Mark unread")), icon: "mail-open" }]
+      : []),
     ...(state.canShareWithGuest
       ? [{ id: "share-guest" as const, label: resolve(msg("Share with guest")), icon: "user-plus" }]
+      : []),
+    ...(state.canOpenOnBoard
+      ? [
+          {
+            id: "open-on-board" as const,
+            label: resolve(msg("Open on board")),
+            icon: "message-square",
+          },
+        ]
+      : []),
+    ...(state.canContinueElsewhere
+      ? [
+          {
+            id: "continue-elsewhere" as const,
+            label: resolve(msg("Continue on another machine…")),
+            icon: "monitor-up",
+            // A move waits for nothing: the server refuses one while a turn runs.
+            disabled: state.isRunning,
+          },
+        ]
       : []),
     ...(state.projectFilter
       ? [
@@ -311,7 +403,8 @@ export function buildThreadActionMenuItems(
   return state.canOperate
     ? items
     : items.map((item) =>
-        threadActionRequiresOperate(item.id)
+        threadActionRequiresOperate(item.id) &&
+        !(state.canTriage === true && isThreadTriageAction(item.id))
           ? {
               ...item,
               disabled: true,

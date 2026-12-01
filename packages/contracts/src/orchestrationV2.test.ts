@@ -6,13 +6,18 @@ import {
   EnvironmentId,
   NodeId,
   RunAttemptId,
+  RunId,
   ScheduledTaskId,
   ThreadId,
   TrimmedNonEmptyString,
 } from "./index.ts";
 import {
   latestProviderTurnForAttempt,
+  OrchestrationV2AppThreadJson,
   OrchestrationV2CheckpointFileSummary,
+  OrchestrationV2Command,
+  OrchestrationV2FileSearchResult,
+  repositoryRewindCheckpoint,
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderThreadJson,
@@ -45,6 +50,14 @@ const decodeOrchestrationV2ProviderCapabilities = Schema.decodeUnknownSync(
 );
 
 describe("orchestration V2 contracts", () => {
+  it("preserves trailing spaces in file search result paths on the wire", () => {
+    const codec = Schema.toCodecJson(OrchestrationV2FileSearchResult);
+    const result = { fileName: "docs/Release notes.md ", line: 3 };
+    const encoded = Schema.encodeSync(codec)(result);
+    expect(encoded).toEqual(result);
+    expect(Schema.decodeSync(codec)(result)).toEqual(result);
+  });
+
   it("decodes thread event types from a newer server as skippable items", () => {
     const decodeWireItems = Schema.decodeUnknownSync(
       Schema.toCodecJson(Schema.Array(OrchestrationV2RpcSchemas.subscribeThread.output)),
@@ -506,6 +519,127 @@ describe("thread open stats", () => {
   });
 });
 
+describe("coordinator role", () => {
+  it("reads threads stored before the role as plain threads and keeps the role through a round trip", () => {
+    const thread = {
+      id: "thread-test",
+      projectId: "project-test",
+      title: "Thread",
+      providerInstanceId: "codex",
+      modelSelection: { instanceId: "codex", model: "gpt-5.4" },
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      activeProviderThreadId: null,
+      lineage: { rootThreadId: "thread-test", parentThreadId: null, relationshipToParent: null },
+      forkedFrom: null,
+      createdBy: "user",
+      creationSource: "web",
+      createdAt: "2026-10-01T00:00:00.000Z",
+      updatedAt: "2026-10-01T00:00:00.000Z",
+      archivedAt: null,
+      deletedAt: null,
+    };
+    const decode = Schema.decodeUnknownSync(OrchestrationV2AppThreadJson);
+    const encode = Schema.encodeSync(OrchestrationV2AppThreadJson);
+    expect(decode(thread).coordinator).toBeUndefined();
+    const coordinator = decode({ ...thread, coordinator: true });
+    expect(coordinator.coordinator).toBe(true);
+    expect(decode(encode(coordinator))).toEqual(coordinator);
+  });
+
+  it("carries the role on metadata updates and launches", () => {
+    const decodeCommand = Schema.decodeUnknownSync(OrchestrationV2Command);
+    const metadata = decodeCommand({
+      type: "thread.metadata.update",
+      commandId: "command-test",
+      threadId: "thread-test",
+      coordinator: false,
+    });
+    expect(metadata.type === "thread.metadata.update" && metadata.coordinator).toBe(false);
+    const decodeLaunch = Schema.decodeUnknownSync(OrchestrationV2RpcSchemas.launchThread.input);
+    const launch = decodeLaunch({
+      commandId: "command-test",
+      projectId: "project-test",
+      title: "Thread",
+      modelSelection: { instanceId: "codex", model: "gpt-5.4" },
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      coordinator: true,
+      workspaceStrategy: { type: "root" },
+    });
+    expect(launch.coordinator).toBe(true);
+  });
+});
+
+describe("sidebar sections", () => {
+  const shell = {
+    id: "thread-test",
+    projectId: "project-test",
+    title: "Thread",
+    providerInstanceId: "codex",
+    modelSelection: { instanceId: "codex", model: "gpt-5.4" },
+    runtimeMode: "full-access",
+    interactionMode: "default",
+    branch: null,
+    worktreePath: null,
+    activeProviderThreadId: null,
+    lineage: { rootThreadId: "thread-test", parentThreadId: null, relationshipToParent: null },
+    forkedFrom: null,
+    createdBy: "user",
+    creationSource: "web",
+    latestRunId: null,
+    activeRunId: null,
+    status: "idle",
+    pendingRuntimeRequest: null,
+    latestVisibleMessage: null,
+    latestUserMessageAt: null,
+    hasActionableProposedPlan: false,
+    itemCount: 0,
+    visibleItemCount: 0,
+    createdAt: "2026-10-01T00:00:00.000Z",
+    updatedAt: "2026-10-01T00:00:00.000Z",
+    archivedAt: null,
+    settledOverride: null,
+    settledAt: null,
+    deletedAt: null,
+  };
+
+  it("costs a shell snapshot bytes only for the threads placed in a section", () => {
+    const codec = Schema.toCodecJson(OrchestrationV2ThreadShellJson);
+    const decode = Schema.decodeUnknownSync(codec);
+    const encode = Schema.encodeSync(codec);
+    const snapshotBytes = (sectioned: number) =>
+      new TextEncoder().encode(
+        JSON.stringify(
+          Array.from({ length: 130 }, (_, index) =>
+            encode(
+              decode({
+                ...shell,
+                id: `thread-${index}`,
+                ...(index < sectioned ? { sectionId: "section-1" } : {}),
+              }),
+            ),
+          ),
+        ),
+      ).byteLength;
+    const perThread = ',"sectionId":"section-1"'.length;
+    expect(snapshotBytes(13) - snapshotBytes(0)).toBe(13 * perThread);
+  });
+
+  it("clears a thread's section with null", () => {
+    const decodeCommand = Schema.decodeUnknownSync(OrchestrationV2Command);
+    const cleared = decodeCommand({
+      type: "thread.section.set",
+      commandId: "command-test",
+      threadId: "thread-test",
+      sectionId: null,
+    });
+    expect(cleared.type === "thread.section.set" && cleared.sectionId).toBeNull();
+  });
+});
+
 describe("background work kinds from older or newer servers", () => {
   const storedNotification = (source: unknown) => ({
     id: "notification",
@@ -656,6 +790,45 @@ describe("latestProviderTurnForAttempt", () => {
     ];
     expect(latestProviderTurnForAttempt(turns, RunAttemptId.make("goal-attempt"))?.id).toBe("last");
     expect(latestProviderTurnForAttempt(turns, null)).toBeUndefined();
+  });
+});
+
+describe("repositoryRewindCheckpoint", () => {
+  const run = RunId.make("run");
+  // Runs 2 and 6 changed the repository; a rewind to run 3 already discarded what run 5 recorded.
+  // Run 11's snapshot failed, run 12 left the repository alone, run 13 changed it.
+  const checkpoints = [
+    { ordinalWithinScope: 1, runId: null, status: "ready" },
+    { ordinalWithinScope: 2, runId: run, status: "ready" },
+    { ordinalWithinScope: 4, runId: null, status: "stale" },
+    { ordinalWithinScope: 5, runId: run, status: "stale" },
+    { ordinalWithinScope: 5, runId: null, status: "ready" },
+    { ordinalWithinScope: 6, runId: run, status: "ready" },
+    { ordinalWithinScope: 8, runId: null, status: "missing" },
+    { ordinalWithinScope: 9, runId: run, status: "ready" },
+    { ordinalWithinScope: 10, runId: null, status: "missing" },
+    { ordinalWithinScope: 11, runId: run, status: "error" },
+    { ordinalWithinScope: 12, runId: null, status: "ready" },
+    { ordinalWithinScope: 13, runId: run, status: "ready" },
+  ] as const;
+
+  it.each([
+    { target: 0, restores: 1, why: "the baseline before the first change" },
+    { target: 2, restores: 2, why: "the target run's own checkpoint" },
+    { target: 3, restores: 5, why: "the baseline before the next change, past stale records" },
+    { target: 6, restores: 6, why: "the target run's own checkpoint" },
+    { target: 7, restores: null, why: "nothing: the state before run 9 was never snapshotted" },
+    { target: 10, restores: null, why: "nothing: run 11's failed snapshot hides what it changed" },
+    {
+      target: 11,
+      restores: 12,
+      why: "the baseline before the next change, its own snapshot failed",
+    },
+    { target: 14, restores: null, why: "nothing: no later run changed the repository" },
+  ])("a rewind to run $target restores $why", ({ target, restores }) => {
+    expect(repositoryRewindCheckpoint(checkpoints, target)?.ordinalWithinScope ?? null).toBe(
+      restores,
+    );
   });
 });
 

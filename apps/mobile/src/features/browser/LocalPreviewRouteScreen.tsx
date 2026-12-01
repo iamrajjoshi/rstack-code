@@ -10,11 +10,13 @@ import { AppText } from "../../components/ui/AppText";
 import * as Dialog from "../../components/ui/Dialog";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { m } from "../../i18n/messages";
+import { useEnvironmentPreviewTunnelOff } from "../../state/entities";
 import { useEnvironments } from "../../state/environments";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { BrowserChrome } from "./BrowserBar";
-import { loopbackUrlForDevice } from "./browserTabs";
+import { localPreviewUrlForDevice } from "./browserTabs";
 import { TunnelWebView, type TunnelNavigation, type TunnelWebViewRef } from "./TunnelWebView";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 type LocalPreviewRouteScreenProps = StaticScreenProps<{
   readonly environmentId: string;
@@ -49,6 +51,7 @@ export function LocalPreviewScreen(props: {
     useEnvironments().presentationById.get(environmentId)?.entry.target.label ??
     gt("the environment", { $context: "stands in for an environment name in a sentence" });
   const { themeVariables } = useAppearancePreferences();
+  const tunnelOff = useEnvironmentPreviewTunnelOff(environmentId);
   const webView = useRef<TunnelWebViewRef>(null);
   const [requested, setRequested] = useState(initialUrl);
   const [page, setPage] = useState<TunnelNavigation | null>(null);
@@ -77,7 +80,7 @@ export function LocalPreviewScreen(props: {
   };
   const back = () => void webView.current?.goBack();
   const canGoBack = page?.canGoBack ?? false;
-  const pageColor = failed || unsupported !== null ? null : page?.pageColor || null;
+  const pageColor = failed || tunnelOff || unsupported !== null ? null : page?.pageColor || null;
 
   return (
     // Full screen spans the Duo's rail, so it insets its own sides; the pane is inset already.
@@ -127,7 +130,24 @@ export function LocalPreviewScreen(props: {
                 setFailed(true);
               }}
             />
-            {unsupported !== null ? (
+            {tunnelOff ? (
+              <View
+                className="absolute inset-0 items-center justify-center"
+                style={{ backgroundColor: themeVariables["--color-sheet-solid"] }}
+              >
+                <View className="w-full max-w-md">
+                  <EmptyState
+                    variant="plain"
+                    title={gt("{environment} doesn't share its localhost", {
+                      environment: environmentLabel,
+                    })}
+                    detail={gt(
+                      "The preview tunnel is off there, so its local servers only open in the streamed browser.",
+                    )}
+                  />
+                </View>
+              </View>
+            ) : unsupported !== null ? (
               <View
                 className="absolute inset-0 items-center justify-center"
                 style={{ backgroundColor: themeVariables["--color-sheet-solid"] }}
@@ -153,7 +173,10 @@ export function LocalPreviewScreen(props: {
                     variant="plain"
                     title={
                       outdated
-                        ? gt("Update T3 Code on {environment}", { environment: environmentLabel })
+                        ? gt("Update {app} on {environment}", {
+                            environment: environmentLabel,
+                            app: PRODUCT_NAME,
+                          })
                         : disconnected
                           ? gt("Not connected to {environment}", { environment: environmentLabel })
                           : gt("Can't reach {host}", { host: hostOf(current) })
@@ -161,8 +184,8 @@ export function LocalPreviewScreen(props: {
                     detail={
                       outdated
                         ? gt(
-                            "{environment} runs a version of T3 Code that can't open its localhost pages on this device. Update it there, then try again.",
-                            { environment: environmentLabel },
+                            "{environment} runs a version of {app} that can't open its localhost pages on this device. Update it there, then try again.",
+                            { environment: environmentLabel, app: PRODUCT_NAME },
                           )
                         : disconnected
                           ? gt(
@@ -212,9 +235,9 @@ function hostOf(value: string): string {
   }
 }
 
-// The unspecified address would name the phone itself, so it becomes the environment's localhost.
+// A route URL that is not a web address opens the preview empty, ready for one to be typed.
 function forDevice(url: string): string {
-  return loopbackUrlForDevice(url) ?? url;
+  return localPreviewUrlForDevice(url) ?? "";
 }
 
 function normalizedOrNull(value: string): string | null {

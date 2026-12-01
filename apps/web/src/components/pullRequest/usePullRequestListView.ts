@@ -9,17 +9,20 @@ import {
   type PullRequestListResult,
   type PullRequestListState,
 } from "@t3tools/contracts";
+import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useState } from "react";
 
 import { useAllEnvironmentShellsBootstrapped, useProjects } from "~/state/entities";
+import { watchedPullRequestKeysAtom } from "~/state/pullRequests";
 import { useEnvironments } from "~/state/environments";
 import {
   applyPullRequestOverrides,
   findProjectForRepository,
   findScopedProject,
   matchesPullRequestFilters,
-  pullRequestDiffStatKey,
+  readPullRequestDiffStat,
   pullRequestEntryKey,
+  pullRequestEntryNextStep,
   pullRequestEntryViewer,
   pullRequestEnvironmentSetKey,
   pullRequestHostActions,
@@ -44,12 +47,12 @@ import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-
 import { pullRequestListEntryId } from "./pullRequestListGroups.logic";
 
 export interface PullRequestsSearch extends PullRequestListPreferences {
-  readonly selectedUrl?: string;
-  readonly environmentId?: EnvironmentId;
-  readonly projectId?: ProjectId;
+  readonly selectedUrl?: string | undefined;
+  readonly environmentId?: EnvironmentId | undefined;
+  readonly projectId?: ProjectId | undefined;
   readonly host?: string | undefined;
-  readonly repository?: string;
-  readonly number?: number;
+  readonly repository?: string | undefined;
+  readonly number?: number | undefined;
   readonly selectedProjectId?: ProjectId | undefined;
   readonly selectedHost?: string | undefined;
   readonly selectedEnvironmentId?: EnvironmentId | undefined;
@@ -285,6 +288,9 @@ export function usePullRequestDisplayGroups({
     });
   }
   const hosts = hostsState.hosts;
+  const watched = useAtomValue(watchedPullRequestKeysAtom);
+  const nextStepOf = (entry: EnvironmentPullRequestEntry) =>
+    pullRequestEntryNextStep(entry, viewers, watched);
   const displayGroups = (() => {
     const enriched = groups.map((group) => {
       const overridden = applyPullRequestOverrides(
@@ -314,8 +320,10 @@ export function usePullRequestDisplayGroups({
       sort,
       text,
       (entry) =>
-        entry.additions + entry.deletions > 0 || statsByRow.has(pullRequestDiffStatKey(entry)),
+        entry.additions + entry.deletions > 0 ||
+        readPullRequestDiffStat(statsByRow, entry) !== undefined,
       involvement,
+      nextStepOf,
     );
   })();
   const shownCount = displayGroups.reduce((count, group) => count + group.entries.length, 0);
@@ -338,6 +346,7 @@ export function usePullRequestDisplayGroups({
     displayGroups,
     shownCount,
     hostActionsOf,
+    nextStepOf,
     closeSweepRows,
     listedPullRequestsBySurface,
   };

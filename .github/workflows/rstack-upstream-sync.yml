@@ -1,0 +1,355 @@
+# rstack-code: merges upstream T3 Code into main, gates the merge, and releases it.
+# scripts/rstack-sync-upstream.ts does the merge, the checks and the optional Claude Code
+# resolution of real conflicts, so a local run behaves the same.
+# It never force-pushes main and never changes .github/workflows. See docs/operations/rstack-fork.md.
+name: rstack upstream sync
+
+on:
+  # Upstream ships several commits an hour and a stable release every few days. Four runs a day
+  # keep each merge small enough to resolve without paying for a gate run every hour.
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Upstream branch, tag, or commit to sync to.
+        required: false
+        default: main
+        type: string
+      dry_run:
+        description: Merge and run the checks, but push nothing and touch no issue.
+        required: false
+        default: false
+        type: boolean
+      release:
+        description: Release the merged commit when main changed.
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rstack-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge upstream
+    runs-on: ubuntu-24.04
+    # Up to two gate runs and two agent passes on top of the partial merge and its gate.
+    timeout-minutes: 330
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+      merge_commit: ${{ steps.push.outputs.merge_commit }}
+    env:
+      UPSTREAM_REF: ${{ inputs.ref || 'main' }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: Upstream sync needs attention
+      ISSUE_LABEL: rstack-sync
+    steps:
+      # Its post-job cleanup logs "No url found for submodule path '.repos/alchemy-effect/...'":
+      # upstream vendors .repos/ with gitlinks and no .gitmodules. Harmless; nothing here uses
+      # submodules (see .github/actions/drop-checkout-credentials).
+      - name: Checkout main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+          # Optional: a token with the workflows permission, only needed if GitHub rejects
+          # GITHUB_TOKEN pushes whose upstream commits touch workflow files.
+          token: ${{ secrets.RSTACK_SYNC_TOKEN || github.token }}
+
+      - id: check
+        name: Check for upstream changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "REPORT=$RUNNER_TEMP/rstack-sync.json" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/pingdotgg/t3code.git
+          git fetch --quiet --no-tags upstream "$UPSTREAM_REF"
+          target="$(git rev-parse 'FETCH_HEAD^{commit}')"
+          echo "old_main=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$target" HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup dependencies
+        if: steps.check.outputs.changed == 'true'
+        uses: ./.github/actions/setup-ci-deps
+
+      - id: merge
+        name: Merge upstream
+        if: steps.check.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # --partial: when upstream's tip conflicts, merge the newest upstream commit that merges
+          # cleanly instead, so main keeps moving; the report keeps the tip's conflicts.
+          args=(merge --ref "$UPSTREAM_REF" --report "$REPORT" --on-conflict commit --partial)
+          if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+          set +e
+          node scripts/rstack-sync-upstream.ts "${args[@]}"
+          code=$?
+          set -e
+          # 0 merged or dry run, 1 conflicts (reported), anything else is a script failure.
+          if [[ "$code" -gt 1 ]]; then exit "$code"; fi
+          echo "status=$(jq -r .status "$REPORT")" >> "$GITHUB_OUTPUT"
+          echo "short=$(jq -r '.target[0:10]' "$REPORT")" >> "$GITHUB_OUTPUT"
+          echo "blocked=$(jq -r '.blocked != null' "$REPORT")" >> "$GITHUB_OUTPUT"
+          echo "tip=$(jq -r '.blocked.target // .target' "$REPORT")" >> "$GITHUB_OUTPUT"
+
+      - id: gate
+        name: Gate the merge
+        if: steps.merge.outputs.status == 'merged'
+        shell: bash
+        env:
+          CHECK_CHANGED_TIMEOUT: "3600"
+        run: |
+          set -euo pipefail
+          if node scripts/rstack-sync-upstream.ts gate --report "$REPORT"; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Upstream's tip still conflicts: a Claude Code agent resolves it on top of the gated partial
+      # merge (or of main, when nothing merged cleanly). Skipped without the optional secret.
+      - id: claude
+        name: Check for the Claude Code token
+        if: >-
+          env.DRY_RUN != 'true' &&
+          (steps.merge.outputs.status == 'conflicts' ||
+          (steps.gate.outputs.passed == 'true' && steps.merge.outputs.blocked == 'true'))
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [[ -n "$TOKEN" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No CLAUDE_CODE_OAUTH_TOKEN secret; leaving the conflicts to the attention issue."
+          fi
+
+      # The agent reads untrusted upstream code and runs its tests, so no repository credential
+      # may be reachable; "Restore push credentials" puts it back afterwards.
+      - name: Drop checkout credentials
+        if: steps.claude.outputs.enabled == 'true'
+        uses: ./.github/actions/drop-checkout-credentials
+
+      - id: agent
+        name: Resolve conflicts with Claude Code
+        if: steps.claude.outputs.enabled == 'true'
+        # A broken agent run must not hold back the partial merge's push.
+        continue-on-error: true
+        shell: bash
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ""
+          CHECK_CHANGED_TIMEOUT: "3600"
+          STATUS: ${{ steps.merge.outputs.status }}
+          TIP: ${{ steps.merge.outputs.tip }}
+          OLD_MAIN: ${{ steps.check.outputs.old_main }}
+        run: |
+          set -euo pipefail
+          npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.330
+          start="$(git rev-parse HEAD)"
+          # Nothing merged cleanly, so HEAD is the committed conflict markers.
+          if [[ "$STATUS" == "conflicts" ]]; then git reset --quiet --hard "$OLD_MAIN"; fi
+          echo "short=${TIP:0:10}" >> "$GITHUB_OUTPUT"
+          if node scripts/rstack-sync-upstream.ts agent --ref "$TIP"; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+            cp "$(git rev-parse --git-path rstack-sync.json)" "$REPORT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+            echo "attempt=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            git reset --quiet --hard "$start"
+          fi
+
+      - name: Restore push credentials
+        if: always() && steps.claude.outputs.enabled == 'true'
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.RSTACK_SYNC_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+
+      - id: push
+        name: Push main
+        if: >-
+          env.DRY_RUN != 'true' &&
+          (steps.gate.outputs.passed == 'true' || steps.agent.outputs.passed == 'true')
+        shell: bash
+        env:
+          OLD_MAIN: ${{ steps.check.outputs.old_main }}
+        run: |
+          set -euo pipefail
+          # A plain push only fast-forwards; a main that moved meanwhile rejects it.
+          git push origin HEAD:refs/heads/main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "merge_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          setup="$(git ls-remote origin refs/heads/raj--rstack--fork-setup | cut -f1)"
+          if [[ -n "$setup" && "$setup" == "$OLD_MAIN" ]]; then
+            git push origin HEAD:refs/heads/raj--rstack--fork-setup
+          fi
+
+      - id: attempt
+        name: Push the attempt for review
+        if: >-
+          env.DRY_RUN != 'true' && steps.agent.outputs.passed != 'true' &&
+          (steps.merge.outputs.status == 'conflicts' || steps.gate.outputs.passed == 'false' ||
+          steps.agent.outputs.passed == 'false')
+        shell: bash
+        env:
+          SHORT: ${{ steps.agent.outputs.short || steps.merge.outputs.short }}
+          ATTEMPT: ${{ steps.agent.outputs.attempt || 'HEAD' }}
+        run: |
+          set -euo pipefail
+          branch="rstack-sync/$SHORT"
+          if git push --force origin "$ATTEMPT:refs/heads/$branch"; then
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not push $branch; the issue lists the local commands instead."
+          fi
+
+      # Attempt branches are this workflow's own (rstack-sync/<sha>); rstack-sync/manual-* belong
+      # to people and are never touched. Keep only the newest attempt, and none once main is synced.
+      - name: Prune old attempt branches
+        if: >-
+          always() && env.DRY_RUN != 'true' &&
+          (steps.attempt.outputs.branch != '' || steps.push.outputs.pushed == 'true')
+        continue-on-error: true
+        shell: bash
+        env:
+          KEEP: ${{ steps.attempt.outputs.branch }}
+        run: |
+          set -euo pipefail
+          git ls-remote --heads origin 'refs/heads/rstack-sync/*' | cut -f2 | sed 's|^refs/heads/||' |
+            while read -r branch; do
+              case "$branch" in
+                rstack-sync/manual-*|"$KEEP") continue ;;
+              esac
+              git push --quiet origin --delete "$branch" || echo "::warning::Could not delete $branch"
+            done
+
+      - id: issues
+        name: Check that issues are enabled
+        if: always() && env.DRY_RUN != 'true' && steps.check.outcome == 'success'
+        shell: bash
+        run: |
+          set -uo pipefail
+          enabled="$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues 2>/dev/null || echo unknown)"
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [[ "$enabled" != "true" ]]; then
+            echo "::warning::Issues are unavailable on $GITHUB_REPOSITORY ($enabled); the report goes to the job summary only."
+          fi
+
+      # Conflicts, a failed gate, or a partial merge that still leaves upstream's tip unmerged.
+      - name: Open or update the attention issue
+        if: >-
+          always() && env.DRY_RUN != 'true' &&
+          (steps.attempt.outcome == 'success' ||
+          (steps.push.outputs.pushed == 'true' && steps.merge.outputs.blocked == 'true' &&
+          steps.agent.outputs.passed != 'true'))
+        continue-on-error: true
+        shell: bash
+        env:
+          BRANCH: ${{ steps.attempt.outputs.branch }}
+          ISSUES: ${{ steps.issues.outputs.enabled }}
+          AGENT: ${{ steps.agent.outputs.passed }}
+        run: |
+          set -euo pipefail
+          args=(issue-body --from "$REPORT" --run-url "$RUN_URL")
+          if [[ -n "$BRANCH" ]]; then args+=(--branch "$BRANCH"); fi
+          if [[ "$AGENT" == "false" ]]; then args+=(--agent-failed); fi
+          node scripts/rstack-sync-upstream.ts "${args[@]}" > "$RUNNER_TEMP/issue.md"
+          {
+            echo "### $ISSUE_TITLE"
+            echo ""
+            cat "$RUNNER_TEMP/issue.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$ISSUES" != "true" ]]; then exit 0; fi
+          gh label create "$ISSUE_LABEL" --repo "$GITHUB_REPOSITORY" --color D93F0B \
+            --description "Automatic upstream sync" --force > /dev/null ||
+            echo "::warning::Could not create the $ISSUE_LABEL label."
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$ISSUE_LABEL" \
+            --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[].number')"
+          number="$(head -n 1 <<< "$numbers")"
+          if [[ -n "$number" ]]; then
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" \
+              --label "$ISSUE_LABEL" --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Close the attention issue
+        if: >-
+          always() && env.DRY_RUN != 'true' && steps.issues.outputs.enabled == 'true' &&
+          (steps.check.outputs.changed == 'false' ||
+          (steps.push.outputs.pushed == 'true' &&
+          (steps.merge.outputs.blocked != 'true' || steps.agent.outputs.passed == 'true')))
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$ISSUE_LABEL" \
+            --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[].number')"
+          number="$(head -n 1 <<< "$numbers")"
+          if [[ -n "$number" ]]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "Synced: main now contains upstream $(git rev-parse --short=10 FETCH_HEAD). $RUN_URL"
+          fi
+
+      - name: Write run summary
+        if: always()
+        shell: bash
+        env:
+          CHANGED: ${{ steps.check.outputs.changed }}
+          PUSHED: ${{ steps.push.outputs.pushed == 'true' && 'yes, main fast-forwarded' || 'no' }}
+          RELEASE: ${{ github.event_name == 'schedule' || inputs.release == true }}
+        run: |
+          set -euo pipefail
+          if [[ "$CHANGED" == "false" ]]; then
+            echo "### Upstream sync" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "main already contains upstream \`$UPSTREAM_REF\`. Nothing released." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ -f "${REPORT:-}" ]]; then
+            node scripts/rstack-sync-upstream.ts summary --from "$REPORT" --pushed "$PUSHED" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$PUSHED" == "no" || "$RELEASE" != "true" ]]; then
+              echo "- Release: none (main did not change or release was off)" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- Release: see the Release jobs below" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          # Scheduled workflows stop after 60 days without repository activity.
+          last="$(git log -1 --format=%ct origin/main)"
+          if (( $(date +%s) - last > 45 * 86400 )); then
+            echo "::warning::main has not changed in 45 days; GitHub disables this schedule at 60. Resolve the attention issue or push to main."
+          fi
+
+  release:
+    name: Release
+    needs: sync
+    if: >-
+      needs.sync.outputs.pushed == 'true' &&
+      (github.event_name == 'schedule' || inputs.release == true)
+    permissions:
+      contents: write
+    uses: ./.github/workflows/rstack-release.yml
+    with:
+      ref: ${{ needs.sync.outputs.merge_commit }}
+      desktop: true
+    secrets: inherit

@@ -2,8 +2,11 @@ import { closestCenter, type CollisionDetection, type Modifier } from "@dnd-kit/
 import { verticalListSortingStrategy, type SortingStrategy } from "@dnd-kit/sortable";
 import {
   resolveSidebarDropTarget,
+  scopeSidebarActiveDropToGroup,
+  sidebarGroupHeaderMarker,
   sidebarListItemId,
   sidebarMarkerId,
+  type SidebarActiveGroups,
   type SidebarListItem,
   type SidebarListMarker,
   type SidebarSection,
@@ -98,6 +101,8 @@ export function createSidebarSortingStrategy(input: {
   settledVisibleCount?: number;
   routeThreadKey?: string | null;
   snoozedThreadCount?: number;
+  /** Set while the active list shows headed groups (sections, coordinators, threads). */
+  groups?: SidebarActiveGroups | null;
   cardHeight?: number;
   slimHeight?: number;
   boundaryLabelHeight?: number;
@@ -168,7 +173,25 @@ export function createSidebarSortingStrategy(input: {
     groups.settled = visible.map((key) => ({ kind: "thread", key, section: "settled" }));
     const projected: SidebarListItem[] = [];
     const marker = (name: SidebarListMarker) => projected.push({ kind: "marker", marker: name });
+    const activeGroups = input.groups;
     const section = (name: "active" | "settled") => {
+      if (name === "active" && activeGroups) {
+        // The dragged row previews in the group the drop puts it in.
+        const dropGroup = scopeSidebarActiveDropToGroup({
+          target,
+          activeOrder: [],
+          activeKey: active.key,
+          groups: activeGroups,
+        }).group;
+        const groupOf = (key: string) =>
+          key === active.key && dropGroup !== null ? dropGroup : activeGroups.groupOf.get(key);
+        if (groups.active.length === 0) marker("active-placeholder");
+        for (const group of activeGroups.order) {
+          marker(sidebarGroupHeaderMarker(group));
+          projected.push(...groups.active.filter((item) => groupOf(item.key) === group));
+        }
+        return;
+      }
       if (groups[name].length > 0) projected.push(...groups[name]);
       else marker(`${name}-placeholder`);
     };

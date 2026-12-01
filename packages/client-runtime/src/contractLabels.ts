@@ -10,6 +10,9 @@ import {
   type ManagedPolicySummary,
   type ProjectCloneSnapshot,
   type ProjectCloneStage,
+  type ProviderRuntimeModeLimit,
+  RUN_STOPPED_BY_PROVIDER_REASON,
+  RUN_STOPPED_BY_USER_REASON,
   type RuntimeMode,
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
@@ -17,6 +20,7 @@ import {
 import type { IdleCompactionMode } from "@t3tools/contracts/settings";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 // Contracts decides each stage's English label; this table only makes that text translatable.
 const WORKTREE_SETUP_STAGE_LABELS: Readonly<Record<string, string>> = {
@@ -34,6 +38,17 @@ export function worktreeSetupStageLabel(
 ): string {
   const english = contractsWorktreeSetupStageLabel(id);
   return resolve(WORKTREE_SETUP_STAGE_LABELS[english] ?? english);
+}
+
+// Other stop reasons are an agent's own words and show as written.
+const RUN_STOP_REASON_LABELS: Readonly<Record<string, string>> = {
+  [RUN_STOPPED_BY_USER_REASON]: msg("Stopped by user"),
+  [RUN_STOPPED_BY_PROVIDER_REASON]: msg("Stopped by the provider"),
+};
+
+export function runStopReasonLabel(reason: string, resolve: MFunctionType = mFallback): string {
+  const label = RUN_STOP_REASON_LABELS[reason];
+  return label === undefined ? reason : resolve(label);
 }
 
 const PROJECT_CLONE_STAGE_LABELS: Record<ProjectCloneStage, string> = {
@@ -70,7 +85,7 @@ export function managedUpdatesMessage(
   organization: string,
   resolve: MFunctionType = mFallback,
 ): string {
-  return resolve(msg("{organization} manages T3 Code updates.", { organization }));
+  return resolve(msg("{organization} manages {app} updates.", { organization, app: PRODUCT_NAME }));
 }
 
 /** @public */
@@ -79,8 +94,9 @@ export function managedNightlyDeniedMessage(
   resolve: MFunctionType = mFallback,
 ): string {
   return resolve(
-    msg("{organization} manages T3 Code updates. Only stable releases can be installed.", {
+    msg("{organization} manages {app} updates. Only stable releases can be installed.", {
       organization,
+      app: PRODUCT_NAME,
     }),
   );
 }
@@ -125,11 +141,34 @@ export function managedRuntimeModeDenial(
     : undefined;
 }
 
+/** Why a provider cannot run `mode` in the current folder, or undefined when it can. */
+export function providerRuntimeModeLimitMessage(
+  limits: ReadonlyArray<ProviderRuntimeModeLimit> | undefined,
+  mode: RuntimeMode,
+  resolve: MFunctionType = mFallback,
+): string | undefined {
+  const limit = limits?.find((candidate) => candidate.mode === mode);
+  if (limit === undefined) return undefined;
+  // Only Claude's auto mode reports limits today.
+  switch (limit.reason) {
+    case "managed-settings":
+      return resolve(msg("Your organization's Claude settings turn auto mode off."));
+    case "user-settings":
+      return resolve(msg("Your Claude settings turn auto mode off."));
+    case "project-settings":
+      return resolve(msg("This project's Claude settings turn auto mode off."));
+    case "settings":
+      return resolve(msg("Claude's settings turn auto mode off."));
+  }
+}
+
 export type ManagedCapability =
   | "remoteClients"
   | "connect"
   | "webhookTasks"
-  | "browserCookieImport";
+  | "browserCookieImport"
+  | "previewTunnel"
+  | "worktreeLayoutCommands";
 
 function managedCapabilityDeniedMessage(
   organization: string,
@@ -152,6 +191,19 @@ function managedCapabilityDeniedMessage(
     case "browserCookieImport":
       return resolve(
         msg("{organization}'s policy does not allow importing browser cookies.", {
+          organization,
+        }),
+      );
+    case "previewTunnel":
+      return resolve(
+        msg(
+          "{organization}'s policy does not allow opening this machine's local servers on other devices.",
+          { organization },
+        ),
+      );
+    case "worktreeLayoutCommands":
+      return resolve(
+        msg("{organization}'s policy does not allow project worktree layout commands.", {
           organization,
         }),
       );
@@ -192,7 +244,8 @@ const BROWSER_IMPORT_FAILURE_MESSAGES: Record<BrowserImportFailureReason, string
     "No encryption key in your Keychain. Sign in to that browser once, then retry.",
   ),
   needsFullDiskAccess: msg(
-    "Give T3 Code Full Disk Access in System Settings → Privacy & Security, then retry.",
+    "Give {app} Full Disk Access in System Settings → Privacy & Security, then retry.",
+    { app: PRODUCT_NAME },
   ),
   browserRunning: msg("Quit the browser first so its cookie database can be read."),
   unsupportedPlatform: msg("Importing from this browser isn't possible on this platform."),
@@ -257,14 +310,14 @@ const INSTALL_HINTS = [
     login: "`origin auth login`",
   }),
   msg(
-    "Install {fj} 0.6 or later from {fjUrl} and run {fjLogin}, or install {tea} 0.16 or later from {teaUrl} and run {teaLogin} for each Forgejo or Gitea server.",
+    "Install {fj} 0.6 or later from {fjUrl} and run {fjLogin}, or install {gt} 2.0 or later from {gtUrl} and run {gtLogin} for each Forgejo or Gitea server.",
     {
       fj: "`fj`",
       fjUrl: "https://codeberg.org/forgejo-contrib/forgejo-cli",
       fjLogin: "`fj --host <server-url> auth add-token`",
-      tea: "`tea`",
-      teaUrl: "https://gitea.com/gitea/tea",
-      teaLogin: "`tea login add`",
+      gt: "`gt`",
+      gtUrl: "https://gitea.com/gitea/cli",
+      gtLogin: "`gt auth login --host <server-url>`",
     },
   ),
   msg(
@@ -273,6 +326,14 @@ const INSTALL_HINTS = [
       install: "`bun install -g @gitcafe/cli`",
       login: "`cafe auth login --host https://git.cafe/api`",
       variable: "CAFE_TOKEN",
+    },
+  ),
+  msg(
+    "Install the TanStack Source CLI with {install}, then run {login}, save a token in Settings, or set {variable} on the server.",
+    {
+      install: "`curl -fsSL https://source.tanstack.com/install | sh`",
+      login: "`src auth login --web --hostname source.tanstack.com`",
+      variable: "SRC_TOKEN",
     },
   ),
 ];

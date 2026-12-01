@@ -19,14 +19,17 @@ import * as TestClock from "effect/testing/TestClock";
 import {
   activeShellRowsForSubscriber,
   bufferShellLiveStream,
+  coalesceShellApplicationEvents,
   composeShellStreamWithEnrichment,
   dedupeShellEnrichment,
   omitIdleSubagentShells,
   omitOlderSettledShells,
   shellStreamItemFromEnrichmentRefresh,
+  shellStreamItemFromThreadShell,
   shellStreamItemsFromInitialSnapshot,
   shouldPublishShellApplicationEvent,
   skipUnchangedThreadShells,
+  toShellApplicationEvent,
 } from "./ShellStream.ts";
 
 const emptyShellSnapshot = {
@@ -168,9 +171,21 @@ describe("omitIdleSubagentShells", () => {
       ...overrides,
     });
 
+  // Settled 25 times after the root, which makes the root an older settled thread.
+  const newerSettled = Array.from({ length: 25 }, (_, index) =>
+    row(`settled-${index}`, null, {
+      settledOverride: "settled",
+      settledAt: DateTime.makeUnsafe(1_000 + index),
+    }),
+  );
+  const olderSettledRoot = row("root", null, {
+    settledOverride: "settled",
+    settledAt: DateTime.makeUnsafe(0),
+  });
+
   it("drops idle leaf children but keeps live ones and the middle of nested chains", () => {
     const threads = [
-      row("root", null),
+      olderSettledRoot,
       row("idle", "root"),
       row("running", "root", { activityRunStatus: "running" }),
       row("queued", "root", { status: "queued" }),
@@ -187,21 +202,77 @@ describe("omitIdleSubagentShells", () => {
       // Idle, but a woken grandchild walks through it to reach the root's badge.
       row("middle", "root"),
       row("grandchild", "middle"),
+      row("orphan", "missing"),
+      ...newerSettled,
+    ];
+    expect(
+      omitIdleSubagentShells(threads)
+        .map((thread) => thread.id)
+        .filter((id) => !id.startsWith("settled-")),
+    ).toEqual(["root", "running", "queued", "asking", "background", "middle"]);
+  });
+
+  it("keeps idle children nested under a listed thread that is not older settled", () => {
+    const threads = [
+      row("root", null),
+      row("idle", "root"),
+      row("middle", "root"),
+      row("grandchild", "middle"),
+      row("side-chat", "root", {
+        lineage: {
+          parentThreadId: ThreadId.make("root"),
+          relationshipToParent: "fork",
+          rootThreadId: ThreadId.make("root"),
+          sideChat: true,
+        },
+      }),
+      row("under-side-chat", "side-chat"),
+      row("orphan", "missing"),
     ];
     expect(omitIdleSubagentShells(threads).map((thread) => thread.id)).toEqual([
       "root",
-      "running",
-      "queued",
-      "asking",
-      "background",
+      "idle",
       "middle",
+      "grandchild",
+      "side-chat",
+    ]);
+  });
+
+  it("keeps a parent's live children and newest idle few however many it has", () => {
+    const workers = Array.from({ length: 300 }, (_, index) =>
+      row(`worker-${index}`, "root", { updatedAt: DateTime.makeUnsafe(index) }),
+    );
+    const threads = [
+      row("root", null),
+      ...workers,
+      row("live", "root", { activityRunStatus: "running" }),
+      // A sub-coordinator stays above its workers without taking an idle slot.
+      row("sub", "root", { updatedAt: DateTime.makeUnsafe(-1) }),
+      ...Array.from({ length: 8 }, (_, index) =>
+        row(`sub-worker-${index}`, "sub", { updatedAt: DateTime.makeUnsafe(index) }),
+      ),
+    ];
+    expect(omitIdleSubagentShells(threads).map((thread) => thread.id)).toEqual([
+      "root",
+      "worker-295",
+      "worker-296",
+      "worker-297",
+      "worker-298",
+      "worker-299",
+      "live",
+      "sub",
+      "sub-worker-3",
+      "sub-worker-4",
+      "sub-worker-5",
+      "sub-worker-6",
+      "sub-worker-7",
     ]);
   });
 
   it("still filters the transcript events of omitted children for a subscriber that opts in", () => {
-    const threads = [row("root", null), row("idle", "root")];
+    const threads = [olderSettledRoot, row("idle", "root"), ...newerSettled];
     const omitted = activeShellRowsForSubscriber(threads, true);
-    expect(omitted.threads.map((thread) => thread.id)).toEqual(["root"]);
+    expect(omitted.threads.map((thread) => thread.id).slice(0, 2)).toEqual(["root", "settled-0"]);
     expect(
       shouldPublishShellApplicationEvent(
         {
@@ -327,6 +398,21 @@ describe("omitOlderSettledShells", () => {
       "side-chat",
     ]);
     expect(result.olderSettled.counts).toEqual([{ projectId: "project-a", count: 5 }]);
+  });
+
+  // Clients list a task delegated from a linked environment under its parent there, so an older
+  // one counted here and dropped from the shell is a Settled row "Show N more" never shows.
+  it("does not count an older task delegated from a linked environment as a Settled row", () => {
+    const delegated = row("delegated", 30, {
+      delegatedFrom: {
+        environmentId: "environment-a",
+        threadId: ThreadId.make("parent-elsewhere"),
+        title: "Parent",
+      },
+    } as Partial<OrchestrationV2ThreadShell>);
+    const result = omit([...newest, delegated]);
+    expect(result.olderSettled.counts).toEqual([]);
+    expect(result.threads.map((thread) => thread.id)).toContain("delegated");
   });
 });
 
@@ -693,5 +779,35 @@ describe("skipUnchangedThreadShells", () => {
       ]);
       expect(sent).toEqual([1, 2, 3]);
     }),
+  );
+
+  const projected = (events: ReadonlyArray<readonly [number, string]>) =>
+    coalesceShellApplicationEvents(
+      events.map(([sequence, type]) =>
+        toShellApplicationEvent({
+          sequence,
+          event: { threadId: ThreadId.make("a"), type },
+        } as ApplicationStoredEvent),
+      ),
+    ).map((stored) =>
+      "event" in stored
+        ? shellStreamItemFromThreadShell({ stored, shell: shell("a", { pinnedAt: null }) })
+        : updated(stored.sequence, shell("a")),
+    );
+
+  it.effect(
+    "sends a repeated no-op unpin acknowledgement coalesced with later transcript chatter",
+    () =>
+      Effect.gen(function* () {
+        const sent = yield* run([
+          ...projected([[1, "turn-item.updated"]]),
+          ...projected([
+            [2, "thread.unpinned"],
+            [3, "turn-item.updated"],
+          ]),
+          ...projected([[4, "turn-item.updated"]]),
+        ]);
+        expect(sent).toEqual([1, 3]);
+      }),
   );
 });

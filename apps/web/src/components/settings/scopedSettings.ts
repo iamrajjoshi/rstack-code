@@ -31,6 +31,7 @@ import { msg } from "gt-react";
 import { m } from "../../i18n/messages";
 
 import type { ResolvedSettingsScope } from "./settingsScope";
+import { APP_BASE_NAME } from "~/branding";
 
 export type ScopedSettingsPatch = ServerSettingsPatch & ClientSettingsPatch;
 
@@ -191,6 +192,16 @@ export function resolveScopedSettingsTargets(
           },
         ]
       : [],
+  );
+}
+
+export function scopedSettingsTargetMember(
+  scope: ResolvedSettingsScope,
+  target: Pick<ScopedSettingsTarget, "environmentId" | "projectId">,
+) {
+  if (scope.kind !== "project" && scope.kind !== "checkout") return undefined;
+  return scope.members.find(
+    (member) => member.environmentId === target.environmentId && member.id === target.projectId,
   );
 }
 
@@ -674,7 +685,9 @@ async function persistScopedSettingsPlan(
       return [
         {
           ...environment,
-          message: m(msg("This environment does not support this setting. Update T3 Code on it.")),
+          message: m(msg("This environment does not support this setting. Update {app} on it."), {
+            app: APP_BASE_NAME,
+          }),
         },
       ];
     }
