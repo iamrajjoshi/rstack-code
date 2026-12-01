@@ -50,10 +50,12 @@ const boundedText = (max: number) =>
 
 const WrapUpInput = Schema.Struct({
   recap: boundedText(WRAP_UP_RECAP_MAX_LENGTH).annotate({
-    description: "2-3 plain sentences: what is now true, then what is not done or verified.",
+    description:
+      "2-3 plain-text sentences, no markdown: what is now true, then what is not done or verified.",
   }),
   ask: Schema.optional(boundedText(WRAP_UP_ASK_MAX_LENGTH)).annotate({
-    description: "One short question, only when the next move is the user's call.",
+    description:
+      "One short question whenever the next move is the user's call (a choice or a go-ahead); ask it here, not in your reply.",
   }),
   actions: Schema.optional(
     Schema.Array(
@@ -68,7 +70,7 @@ const WrapUpInput = Schema.Struct({
 
 const WrapUpTool = Tool.make(WRAP_UP_TOOL_NAME, {
   description:
-    "Show a short recap card when a turn that changed files or ran multi-step work is done. Call it once, then write your final reply. Add `ask` and 1-2 `actions` only when the user must decide what happens next; each action is a one-tap reply.",
+    "Show a short recap card at the end of every turn in which you changed a file, ran a command or did multi-step work. Call it once, then write your final reply. Add `ask` and 1-2 `actions` only when the user must decide what happens next; each action is a one-tap reply.",
   parameters: WrapUpInput,
   success: Schema.Struct({
     wrapUp: WrapUpInput,
