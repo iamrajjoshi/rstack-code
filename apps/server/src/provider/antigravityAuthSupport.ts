@@ -198,6 +198,8 @@ function quoteBrowserArgument(value: string): string {
   return `'${value.replaceAll("'", `'"'"'`)}'`;
 }
 
+const inheritedSshKeys = new Set(["SSH_CONNECTION", "SSH_CLIENT", "SSH_TTY"]);
+
 function antigravityEnvironment(
   profile: AntigravityProfile,
   baseEnv: NodeJS.ProcessEnv,
@@ -205,8 +207,13 @@ function antigravityEnvironment(
 ) {
   const environment: NodeJS.ProcessEnv = {};
   for (const [key, value] of Object.entries(baseEnv)) {
+    const upper = key.toUpperCase();
     // Windows treats environment keys as case-insensitive. Remove aliases too.
-    if (!removedEnvironmentKeys.has(key.toUpperCase())) environment[key] = value;
+    if (removedEnvironmentKeys.has(upper)) continue;
+    // A server started over ssh passes these on, and agy then refuses Gemini Enterprise browser
+    // sign-in although T3 relays its redirect.
+    if (auth.authMethod === "oauth-business" && inheritedSshKeys.has(upper)) continue;
+    environment[key] = value;
   }
   // Put the GCP pair in settings.json because GOOGLE_API_KEY takes precedence in the environment.
   const credential =

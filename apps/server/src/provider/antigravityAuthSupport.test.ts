@@ -152,6 +152,28 @@ describe("Antigravity process environment", () => {
 
     // Only the Google account method has the `--login` sign-in that works without the keyring.
     for (const env of [geminiKey, vertexKey, business]) expect(env.SSH_CONNECTION).toBeUndefined();
+    const overSsh = {
+      PATH: "/usr/bin",
+      SSH_CONNECTION: "10.0.0.2 1 10.0.0.1 22",
+      SSH_CLIENT: "10.0.0.2 1 22",
+      SSH_TTY: "/dev/pts/0",
+    };
+    const businessOverSsh =
+      buildAntigravityAcpSpawnInput({
+        installation: { executablePath: "/usr/bin/agy" },
+        profile,
+        cwd: "/project",
+        baseEnv: overSsh,
+        auth: {
+          authMethod: "oauth-business",
+          apiKey: "",
+          gcpProject: "proj",
+          gcpLocation: "global",
+        },
+      }).env ?? {};
+    expect(businessOverSsh.SSH_CONNECTION).toBeUndefined();
+    expect(businessOverSsh.SSH_CLIENT).toBeUndefined();
+    expect(businessOverSsh.SSH_TTY).toBeUndefined();
     expect(
       spawnFor({ authMethod: "oauth-personal", apiKey: "", gcpProject: "", gcpLocation: "" })
         .SSH_CONNECTION,
