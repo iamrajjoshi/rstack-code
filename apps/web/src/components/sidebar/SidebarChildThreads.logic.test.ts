@@ -133,10 +133,11 @@ describe("visibleChildThreads", () => {
       updatedAt: `2026-11-19T00:00:${String(index).padStart(2, "0")}.000Z`,
     });
 
-  it("lists active children and the newest settled few, and counts the rest", () => {
+  it("lists active and failed children and counts the finished rest", () => {
     const children = [
       ...Array.from({ length: 30 }, (_, index) => settledChild(index)),
       child("running", "root", { runtime: runtime("running") }),
+      child("failed", "root", { runtime: runtime("failed") }),
       child("sub", "root"),
     ];
     const descendants = [...children, child("worker", "sub")];
@@ -152,16 +153,12 @@ describe("visibleChildThreads", () => {
     expect(visible.map((thread) => thread.id)).toEqual([
       // The open thread shows wherever it sorts.
       "settled-0",
-      "settled-25",
-      "settled-26",
-      "settled-27",
-      "settled-28",
-      "settled-29",
       "running",
+      "failed",
       // It holds other threads.
       "sub",
     ]);
-    expect(hidden).toBe(24);
+    expect(hidden).toBe(29);
     expect(
       visibleChildThreads({
         children,

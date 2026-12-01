@@ -32,7 +32,7 @@ Threads don't require a project. Pick **No project** (or press `mod+alt+n` on we
 
 ### Working section (beta)
 
-Enabled by default (**Settings → General → Working section**, per device). Unpinned threads that are actively running—or waiting on subagents, watched PRs, or monitors—collapse into a **Working** section below Active, and return to the top of Active when they finish, fail, or need input.
+Enabled by default (**Settings → General → Working section**, per device). Unpinned threads that are actively running—or waiting on subagents, watched PRs, or monitors—collapse into a **Working** section below Active (coordinators stay in place), and return to the top of Active when they finish, fail, or need input.
 
 While enabled, Active is sorted by most recent return (manual reordering is paused until you turn it off).
 
@@ -108,7 +108,7 @@ The server automatically links open PRs matching an unsettled thread's branch. O
 
 - **Usage limits**: When a provider hits a rate/usage limit (**Limited**), press **Resume** in an empty composer after reset (or send a message). If the provider reports a reset time, choose **Resume at reset** or **Snooze until reset**—or enable defaults in **Settings → Threads** (**Resume after usage limits** / **Snooze until limits reset**).
 - **Provider errors**: When a turn fails because the provider is overloaded, returns a server error, or drops the connection, T3 Code continues it on its own up to three times, with a timeline note for each attempt. If it still fails, or failed for another reason, press **Retry** on the error to continue the turn where it stopped.
-- **Subagents**: Follow delegated work from the conversation card or **Agents**. The sidebar lists a thread's subagents, and tasks it delegated to linked environments, under its row: active ones and the five most recently finished, with **Show more** for the rest; search finds them under their parent too. Stopping a parent thread also stops its delegated subagents. Subagents started internally by the provider are read-only; message the parent thread instead.
+- **Subagents**: Follow delegated work from the conversation card or **Agents**. The sidebar lists a thread's subagents, and tasks it delegated to linked environments, under its row: active and failed ones, with **Show more** for the finished ones; search finds them under their parent too. Stopping a parent thread also stops its delegated subagents. Subagents started internally by the provider are read-only; message the parent thread instead.
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
 - **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show/hide rows.
 

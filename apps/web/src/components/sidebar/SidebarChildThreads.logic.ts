@@ -16,8 +16,8 @@ type ChildThreadStatusInput = NestedThread &
 
 type ChildThreadRollupKind = "working" | "input" | "failed" | "done";
 
-/** Settled children a parent lists before "show more"; the server sends as many idle ones. */
-const SETTLED_CHILD_THREADS_SHOWN = 5;
+/** Finished children a parent lists before "show more"; idle workers stay out of the way. */
+const SETTLED_CHILD_THREADS_SHOWN = 0;
 
 const threadKeyOf = (thread: Pick<NestedThread, "environmentId" | "id">) =>
   scopedThreadKey({ environmentId: thread.environmentId, threadId: thread.id });
@@ -132,8 +132,8 @@ export function openThreadAncestry(
 }
 
 /**
- * Children a parent lists: every active one, any above more children or the open thread, and the
- * most recently updated settled few, in creation order. `hidden` counts the rest.
+ * Children a parent lists: every active or failed one, and any above more children or the open
+ * thread, in creation order. `hidden` counts the finished rest.
  */
 export function visibleChildThreads<T extends ChildThreadStatusInput>(input: {
   readonly children: ReadonlyArray<T>;
@@ -147,9 +147,7 @@ export function visibleChildThreads<T extends ChildThreadStatusInput>(input: {
   const settled = input.children.filter((child) => {
     const key = threadKeyOf(child);
     const kind = input.kindByKey.get(key);
-    return (
-      kind !== "working" && kind !== "input" && !parentKeys.has(key) && !input.openAncestry.has(key)
-    );
+    return kind === "done" && !parentKeys.has(key) && !input.openAncestry.has(key);
   });
   const shownSettled = new Set(
     settled

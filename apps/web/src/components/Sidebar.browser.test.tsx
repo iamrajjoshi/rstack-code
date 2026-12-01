@@ -603,6 +603,69 @@ describe("sidebar coordinator groups", () => {
   });
 });
 
+describe("sidebar working shelf", () => {
+  it("keeps a running coordinator in its row while other running threads fold into Working", async () => {
+    using stack = new DisposableStack();
+    const previousSettings = getClientSettings();
+    stack.defer(() => __setClientSettingsForTests(previousSettings));
+    __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
+    const activeProject = project("active");
+    const running = {
+      status: "running" as const,
+      activeRunId: null,
+      providerInstanceId: ProviderInstanceId.make("codex"),
+      providerName: "Codex",
+      lastError: null,
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    };
+    const worker = { ...threadShell(activeProject.id, 0), runtime: running };
+    const coordinator = {
+      ...threadShell(activeProject.id, 1),
+      runtime: running,
+      coordinator: true,
+    };
+    vi.mocked(useProjects).mockReturnValue([activeProject]);
+    vi.mocked(useQuietThreadShells).mockReturnValue([worker, coordinator]);
+    vi.mocked(useServerConfigs).mockReturnValue(
+      new Map([
+        [
+          activeProject.environmentId,
+          {
+            environment: { capabilities: {} },
+            settings: { sidebarSections: [] },
+          } as unknown as EnvironmentServerConfig,
+        ],
+      ]),
+    );
+    vi.mocked(useThreadRouteTarget).mockReturnValue(null);
+    vi.mocked(useHandleNewThread).mockReturnValue({
+      activeDraftThread: null,
+      activeThread: null,
+      defaultProjectRef: {
+        environmentId: activeProject.environmentId,
+        projectId: activeProject.id,
+      },
+      defaultProjectFallbackReady: true,
+      handleNewThread: vi.fn().mockResolvedValue(null),
+      routeDraftId: null,
+      routeThreadRef: null,
+    });
+    await using screen = await render(
+      <SidebarProvider>
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarProvider>,
+    );
+    // The other running thread folds away; the coordinator keeps its row.
+    await vi.waitFor(() =>
+      expect(document.querySelector('[data-sidebar-row="shelf:working"]')?.textContent).toBe(
+        "Working1",
+      ),
+    );
+    await expect.element(screen.getByText("Thread 1").first()).toBeVisible();
+    await expect.element(screen.getByTestId("sidebar-coordinators-group-toggle")).toBeVisible();
+  });
+});
+
 describe("sidebar sections", () => {
   it("lists a section above Threads and moves a thread dragged under its header into it", async () => {
     using stack = new DisposableStack();
