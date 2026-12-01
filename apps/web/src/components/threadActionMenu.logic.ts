@@ -29,6 +29,7 @@ export type ThreadActionMenuId =
   | "mark-unread"
   | "share-guest"
   | "open-on-board"
+  | "continue-elsewhere"
   | "copy"
   | "copy-path"
   | "copy-branch"
@@ -130,6 +131,8 @@ export interface ThreadActionMenuState {
   readonly snoozePresets: ReadonlyArray<SnoozePreset>;
   /** Guest links need their own grant, so the caller checks it instead of `canOperate`. */
   readonly canShareWithGuest?: boolean;
+  /** The thread's machine offers links, this client may move threads, and no move is under way. */
+  readonly canContinueElsewhere?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
   /** A coordinator, on an environment with rstack-board turned on. */
@@ -298,6 +301,17 @@ export function buildThreadActionMenuItems(
             id: "open-on-board" as const,
             label: resolve(msg("Open on board")),
             icon: "message-square",
+          },
+        ]
+      : []),
+    ...(state.canContinueElsewhere
+      ? [
+          {
+            id: "continue-elsewhere" as const,
+            label: resolve(msg("Continue on another machine…")),
+            icon: "monitor-up",
+            // A move waits for nothing: the server refuses one while a turn runs.
+            disabled: state.isRunning,
           },
         ]
       : []),

@@ -47,7 +47,7 @@ import { sidebarProviderEntriesAtom } from "../sidebar/sidebarProviderEntries";
 import {
   CoordinatorMarker,
   RelativeTimeLabel,
-  SidebarProviderIcon,
+  SidebarProviderStack,
   type SidebarProviderEntry,
 } from "../sidebar/SidebarThreadRow";
 import {
@@ -335,7 +335,7 @@ const RecentSessionRow = memo(function RecentSessionRow(props: {
         >
           {showsStatus ? statusLabel : <IdleLabel thread={thread} />}
         </span>
-        <SidebarProviderIcon
+        <SidebarProviderStack
           thread={thread}
           providerEntryByInstanceId={props.providerEntryByInstanceId}
         />
