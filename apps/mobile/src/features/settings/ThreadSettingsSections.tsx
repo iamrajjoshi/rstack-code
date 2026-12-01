@@ -111,6 +111,7 @@ export function AutoSettleSettingsRows(props: {
     patch: Partial<AutoSettleSettings> & {
       autoResumeLimitedThreads?: boolean;
       snoozeLimitedThreads?: boolean;
+      autoFixAgentPullRequests?: boolean;
     },
   ) => props.write(patch);
 
@@ -156,6 +157,20 @@ export function AutoSettleSettingsRows(props: {
             value={uniformMobileSetting(displayTargets, "snoozeLimitedThreads")}
             disabled={disabledFor("snoozeLimitedThreads")}
             onValueChange={(value) => writeToAll({ snoozeLimitedThreads: value })}
+          />
+        </SettingsSection>
+      ) : null}
+      {!projectSelected ? (
+        <SettingsSection title={gt("Pull requests")}>
+          <SettingsSwitchRow
+            icon="wrench.and.screwdriver"
+            label={gt("Auto-fix pull requests agents open")}
+            subtitle={gt(
+              "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
+            )}
+            value={uniformMobileSetting(displayTargets, "autoFixAgentPullRequests")}
+            disabled={disabledFor("autoFixAgentPullRequests")}
+            onValueChange={(value) => writeToAll({ autoFixAgentPullRequests: value })}
           />
         </SettingsSection>
       ) : null}

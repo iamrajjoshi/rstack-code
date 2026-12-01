@@ -7,6 +7,7 @@ import { assert, describe, it } from "@effect/vitest";
 
 import {
   PULL_REQUEST_WATCH_WAKE_LIMIT,
+  combinePullRequestWatchWakes,
   evaluatePullRequestWatch as evaluate,
   pullRequestWatchEndMessage,
   pullRequestWatchMessage,
@@ -1076,6 +1077,33 @@ Review triggered.
     });
     assert.isTrue(text.isWellFormed());
     assert.include(text, `"${"x".repeat(196)}..."`);
+  });
+
+  it("tells the agent to fix the pull request on an auto-fix watch, once across pull requests", () => {
+    const report = evaluatePullRequestWatch(
+      watch(),
+      detail({ mergeability: "conflicting" }),
+      noRemarks,
+    );
+    const wake = (number: number, until?: "merged") =>
+      pullRequestWatchMessage({
+        number,
+        url: `https://github.com/o/r/pull/${number}`,
+        baseBranch: "main",
+        headSha: null,
+        report,
+        until,
+      });
+    const autoFix = wake(1, "merged").text;
+    assert.include(autoFix, "T3 Code is auto-fixing this PR until it merges, so fix it");
+    assert.include(autoFix, "reply with your reason and resolve it");
+    assert.notInclude(autoFix, "call unwatch_pull_request first");
+    assert.include(wake(2).text, "act on it as your task requires");
+
+    const combined = combinePullRequestWatchWakes([wake(1, "merged"), wake(2)]).text;
+    assert.include(combined, "T3 Code is auto-fixing these PRs until each merges");
+    assert.notInclude(combined, "this PR");
+    assert.notInclude(combined, "act on it as your task requires");
   });
 
   it.each([

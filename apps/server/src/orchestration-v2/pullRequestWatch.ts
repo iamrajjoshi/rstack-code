@@ -468,6 +468,10 @@ const WATCHING_CLOSING =
   "Look into each item and act on it as your task requires. This PR stays linked and watched, so do not link, watch, or list it again. End your turn when you are done, and T3 Code wakes you on the next change. When you hand the work back to the user, call unwatch_pull_request first so the thread returns to their inbox.";
 const WATCHING_CLOSING_PLURAL =
   "Look into each item and act on it as your task requires. Each PR T3 Code still watches stays linked and watched, so do not link, watch, or list them again. End your turn when you are done, and T3 Code wakes you on the next change. When you hand the work back to the user, call unwatch_pull_request for each first so the thread returns to their inbox.";
+const AUTO_FIX_CLOSING =
+  "T3 Code is auto-fixing this PR until it merges, so fix it: make failing checks pass and resolve conflicts. For each actionable review comment, make the change, reply, and resolve its thread; when a comment is wrong or does not apply, reply with your reason and resolve it. Push your fixes, then end your turn, and T3 Code wakes you on the next change. If nothing needs fixing, or something needs the user's decision, say so and end your turn. Do not merge it unless the user asked you to. This PR stays linked and watched, so do not link, watch, unwatch, or list it again.";
+const AUTO_FIX_CLOSING_PLURAL =
+  "T3 Code is auto-fixing these PRs until each merges, so fix them: make failing checks pass and resolve conflicts. For each actionable review comment, make the change, reply, and resolve its thread; when a comment is wrong or does not apply, reply with your reason and resolve it. Push your fixes, then end your turn, and T3 Code wakes you on the next change. If nothing needs fixing, or something needs the user's decision, say so and end your turn. Do not merge them unless the user asked you to. Each PR stays linked and watched, so do not link, watch, unwatch, or list them again.";
 
 export interface PullRequestWatchWake {
   readonly text: string;
@@ -479,15 +483,23 @@ export function combinePullRequestWatchWakes(
   wakes: readonly [PullRequestWatchWake, ...ReadonlyArray<PullRequestWatchWake>],
 ): PullRequestWatchWake {
   if (wakes.length === 1) return wakes[0];
-  const closing = `\n\n${WATCHING_CLOSING}`;
-  const watching = wakes.some((wake) => wake.text.endsWith(closing));
+  const closings = [WATCHING_CLOSING, AUTO_FIX_CLOSING].map((closing) => `\n\n${closing}`);
+  const closingOf = (wake: PullRequestWatchWake) =>
+    closings.find((closing) => wake.text.endsWith(closing));
+  const found = wakes.map(closingOf);
+  const plural = found.includes(closings[1])
+    ? AUTO_FIX_CLOSING_PLURAL
+    : found.includes(closings[0])
+      ? WATCHING_CLOSING_PLURAL
+      : null;
   const outcomes = wakes.map((wake) => wake.notification.outcome);
   return {
     text: [
-      ...wakes.map((wake) =>
-        wake.text.endsWith(closing) ? wake.text.slice(0, -closing.length) : wake.text,
-      ),
-      ...(watching ? [WATCHING_CLOSING_PLURAL] : []),
+      ...wakes.map((wake, index) => {
+        const closing = found[index];
+        return closing === undefined ? wake.text : wake.text.slice(0, -closing.length);
+      }),
+      ...(plural === null ? [] : [plural]),
     ].join("\n\n"),
     notification: {
       source: { kind: "monitor" },
@@ -534,6 +546,7 @@ export function pullRequestWatchMessage(input: {
   readonly baseBranch: string;
   readonly headSha: string | null;
   readonly report: PullRequestWatchReport;
+  readonly until?: ThreadPullRequestWatch["until"];
 }): { readonly text: string; readonly notification: OrchestrationV2Notification } {
   const { changes, exhausted } = input.report;
   const context = {
@@ -546,7 +559,9 @@ export function pullRequestWatchMessage(input: {
     "",
     exhausted
       ? `T3 Code stopped watching after ${PULL_REQUEST_WATCH_WAKE_LIMIT} comment-only updates in a row. Call watch_pull_request to watch it again.`
-      : WATCHING_CLOSING,
+      : input.until === "merged"
+        ? AUTO_FIX_CLOSING
+        : WATCHING_CLOSING,
   ].join("\n");
   const failed = changes.some(
     (change) =>

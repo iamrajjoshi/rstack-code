@@ -82,6 +82,7 @@ export const LinkedPullRequestRow = memo(function LinkedPullRequestRow(props: {
         )
       : null;
   const watching = open && link.watch !== undefined;
+  const autoFixing = watching && link.watch?.until === "merged";
   const additions = snapshot?.additions ?? 0;
   const deletions = snapshot?.deletions ?? 0;
   const term = changeRequestTermKind(
@@ -113,7 +114,7 @@ export const LinkedPullRequestRow = memo(function LinkedPullRequestRow(props: {
               size: stack.size,
             })
           : undefined,
-        watching ? gt("watching") : undefined,
+        autoFixing ? gt("auto-fix on") : watching ? gt("watching") : undefined,
         checks === null
           ? undefined
           : snapshot?.checksState === "passing"
@@ -177,7 +178,11 @@ export const LinkedPullRequestRow = memo(function LinkedPullRequestRow(props: {
             </View>
           ) : null}
           {watching ? (
-            <SymbolView name="eye" size={13} tintColorClassName="accent-foreground-muted" />
+            <SymbolView
+              name={autoFixing ? "wrench.and.screwdriver" : "eye"}
+              size={13}
+              tintColorClassName="accent-foreground-muted"
+            />
           ) : null}
           {checks ? (
             <SymbolView name={checks.icon} size={13} tintColorClassName={checks.tint} />

@@ -66,6 +66,7 @@ Threads can link multiple PRs (even across repos on the same host). Creating a P
 
 - **Agent PR tools**: Agents can read, open, update, comment on, and merge PRs in the thread's repo using your configured sign-in (refusing merges if the head moved since last read).
 - **Watch / babysit a PR**: Ask an agent to watch or babysit a PR (or toggle it in **Linked items** / click the eye icon in thread details). The server polls every 2 minutes and wakes the agent on failed checks, passed required checks, new comments/reviews from others, conflicts, merge-queue drops, or merge/close.
+- **Auto-fix**: A PR an agent opens from its shell (`gh pr create`, `glab mr create`) is watched until it merges, and each wake tells the agent to fix failing checks and conflicts, address review comments, and push. Turn it on for any linked PR with **Auto-fix** in **Linked items**, stop it there or with the wrench icon in thread details, and turn off the default in **Settings → Threads → Auto-fix pull requests agents open**. Once you stop auto-fix on a PR, it stays off. Subagents, side chats, and delegated tasks never auto-fix.
   - Watched threads stay in the **Working** section while checks run (or until merge/close if the agent is waiting to act) and never auto-settle.
   - Watching stops automatically on merge/close, Stop, settle/archive, 10 comment-only wakes in a row, or 8 consecutive read failures. Subagents cannot watch PRs—the parent thread watches instead.
 

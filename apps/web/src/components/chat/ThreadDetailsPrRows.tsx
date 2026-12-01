@@ -74,6 +74,7 @@ function ThreadDetailsPrLinkRow({
       label={`#${link.number}${link.snapshot === null ? "" : `: ${link.snapshot.title}`}`}
       onOpen={onOpen}
       onStopWatching={onStopWatching}
+      autoFixing={link.watch?.until === "merged"}
       composerTarget={composerTarget}
       {...(onActed ? { onActed } : {})}
     />
@@ -108,7 +109,13 @@ function ThreadDetailsPrRows({
               watching: false,
             },
           });
-  const currentRow = <ThreadDetailsPrRow {...row} onStopWatching={stopWatching(currentLink)} />;
+  const currentRow = (
+    <ThreadDetailsPrRow
+      {...row}
+      onStopWatching={stopWatching(currentLink)}
+      autoFixing={currentLink?.watch?.until === "merged"}
+    />
+  );
   const rest =
     currentLink === null
       ? []

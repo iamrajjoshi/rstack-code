@@ -15,6 +15,7 @@ import {
   FileDiffIcon,
   GitBranchIcon,
   TriangleAlertIcon,
+  WrenchIcon,
 } from "lucide-react";
 import { AsyncResult } from "effect/reactivity";
 import { useState, type MouseEvent as ReactMouseEvent } from "react";
@@ -97,6 +98,7 @@ export function ThreadDetailsPrRow({
   onOpen,
   onActed,
   onStopWatching,
+  autoFixing = false,
   composerTarget,
 }: {
   environmentId: EnvironmentId;
@@ -109,6 +111,7 @@ export function ThreadDetailsPrRow({
   onOpen: (event: ReactMouseEvent<HTMLElement>) => void;
   onActed?: () => void;
   onStopWatching?: (() => void) | undefined;
+  autoFixing?: boolean | undefined;
   /** Fix and Resolve write here instead of checking the pull request out in a new thread. */
   composerTarget?: ComposerThreadTarget | undefined;
 }) {
@@ -474,23 +477,43 @@ export function ThreadDetailsPrRow({
             size="sm"
             part={part}
             className="group/watch"
-            aria-label={gt("Stop watching #{number}", { number })}
+            aria-label={
+              autoFixing
+                ? gt("Stop auto-fix for #{number}", { number })
+                : gt("Stop watching #{number}", { number })
+            }
             onClick={onStopWatching}
           />
         }
         label={
-          <>
-            <T>
-              Watching: the agent wakes when checks finish, someone comments, or the branch
-              conflicts. Click to stop.
-            </T>
-          </>
+          autoFixing ? (
+            <>
+              <T>
+                Auto-fix: the agent fixes failing checks, conflicts, and review comments until this
+                pull request merges. Click to stop.
+              </T>
+            </>
+          ) : (
+            <>
+              <T>
+                Watching: the agent wakes when checks finish, someone comments, or the branch
+                conflicts. Click to stop.
+              </T>
+            </>
+          )
         }
       >
-        <EyeIcon
-          aria-hidden
-          className={cn(part === "icon" ? "size-3.5" : "size-4", "group-hover/watch:hidden")}
-        />
+        {autoFixing ? (
+          <WrenchIcon
+            aria-hidden
+            className={cn(part === "icon" ? "size-3.5" : "size-4", "group-hover/watch:hidden")}
+          />
+        ) : (
+          <EyeIcon
+            aria-hidden
+            className={cn(part === "icon" ? "size-3.5" : "size-4", "group-hover/watch:hidden")}
+          />
+        )}
         <EyeOffIcon
           aria-hidden
           className={cn(part === "icon" ? "size-3.5" : "size-4", "hidden group-hover/watch:block")}
