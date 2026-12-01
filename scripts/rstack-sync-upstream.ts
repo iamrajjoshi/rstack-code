@@ -9,6 +9,11 @@
 //   node scripts/rstack-sync-upstream.ts gate         checks for the merge commit
 //   node scripts/rstack-sync-upstream.ts status [--json] [--no-fetch]
 //                                                     how far behind, and any merge in progress
+//   node scripts/rstack-sync-upstream.ts resolve      one Claude Code pass over the conflicts,
+//                                                     or over the last gate failure
+//   node scripts/rstack-sync-upstream.ts agent --ref <sha>
+//                                                     merge, resolve, continue, and one more
+//                                                     pass if the gate fails
 //
 // Path rules (see docs/operations/rstack-fork.md#upstream-sync):
 //   .github/workflows/**   always the fork's version; upstream additions are never added
@@ -159,6 +164,17 @@ const vp = (...args: string[]) => {
   if (result.error) throw result.error;
   return result.status === 0;
 };
+/** `vp`, with the output also appended to `log` for the agent's second pass. */
+const vpLogged = (log: string, ...args: string[]) => {
+  console.log(`> vp ${args.join(" ")}`);
+  const result = NodeChildProcess.spawnSync(
+    "bash",
+    ["-o", "pipefail", "-c", '"$@" 2>&1 | tee -a "$RSTACK_SYNC_LOG"', "vp", vpBin(), ...args],
+    { stdio: "inherit", env: { ...process.env, RSTACK_SYNC_LOG: log } },
+  );
+  if (result.error) throw result.error;
+  return result.status === 0;
+};
 
 const statePath = () => git("rev-parse", "--git-path", "rstack-sync.json");
 const saveState = (report: SyncReport, reportPath?: string) => {
@@ -167,6 +183,7 @@ const saveState = (report: SyncReport, reportPath?: string) => {
   if (reportPath) NodeFS.writeFileSync(reportPath, text);
 };
 const loadState = (): SyncReport => JSON.parse(NodeFS.readFileSync(statePath(), "utf8"));
+const gateLogPath = () => git("rev-parse", "--git-path", "rstack-sync-gate.log");
 
 const upstreamVersionAt = (rev: string) =>
   JSON.parse(git("show", `${rev}:apps/server/package.json`)).version as string;
@@ -459,11 +476,174 @@ function gate(options: Options) {
     ["i18n:check", ["run", "i18n:check"]],
     ["agent context budget", ["test", "run", CONTEXT_BUDGET_TEST]],
   ];
-  report.checks = checks.map(([name, args]) => ({ name, ok: vp(...args) }));
+  const log = gateLogPath();
+  NodeFS.writeFileSync(log, "");
+  report.checks = checks.map(([name, args]) => ({ name, ok: vpLogged(log, ...args) }));
   saveState(report, options.report);
   const failed = report.checks.filter((check) => !check.ok).map((check) => check.name);
   console.log(failed.length === 0 ? "Gate passed." : `Gate failed: ${failed.join(", ")}.`);
   return failed.length === 0;
+}
+
+// Upstream source is untrusted input to the agent: it may read, edit and run targeted checks, but
+// gets no command that commits, pushes or reaches the network itself.
+const AGENT_PROMPT = "scripts/rstack-sync-agent.md";
+export const AGENT_ALLOWED_TOOLS = [
+  "Read",
+  "Glob",
+  "Grep",
+  "Edit(*)",
+  "Write(*)",
+  "Bash(git status)",
+  "Bash(git status *)",
+  "Bash(git diff)",
+  "Bash(git diff *)",
+  "Bash(git log *)",
+  "Bash(git show *)",
+  "Bash(git add *)",
+  "Bash(node scripts/rstack-sync-upstream.ts status *)",
+  "Bash(vp test run *)",
+  "Bash(vp run --filter * typecheck)",
+  "Bash(vp fmt *)",
+  "Bash(vp lint *)",
+];
+const AGENT_DENIED_TOOLS = [
+  "Edit(.github/**)",
+  "Edit(scripts/rstack-sync-upstream.ts)",
+  `Edit(${AGENT_PROMPT})`,
+];
+
+export const agentArgs = () => [
+  "-p",
+  "--model",
+  "opus",
+  "--max-turns",
+  "150",
+  "--output-format",
+  "json",
+  // Anything the allow list does not cover is denied, not asked about.
+  "--permission-prompts",
+  "none",
+  "--setting-sources",
+  "project",
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--tools",
+  "Read,Glob,Grep,Edit,Write,Bash",
+  "--allowedTools",
+  ...AGENT_ALLOWED_TOOLS,
+  "--disallowedTools",
+  ...AGENT_DENIED_TOOLS,
+];
+
+// Only the claude process gets the token; the checks run upstream code.
+const AGENT_TOKEN = process.env.CLAUDE_CODE_OAUTH_TOKEN;
+delete process.env.CLAUDE_CODE_OAUTH_TOKEN;
+
+function runAgent(prompt: string) {
+  const bin = process.env.RSTACK_SYNC_CLAUDE ?? "claude";
+  const quoted = agentArgs().map((arg) => (/^[\w,./=-]+$/u.test(arg) ? arg : `'${arg}'`));
+  console.log(`> ${bin} ${quoted.join(" ")} < prompt`);
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    PATH: `${NodePath.resolve("node_modules/.bin")}${NodePath.delimiter}${process.env.PATH ?? ""}`,
+    CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1",
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+    ...(AGENT_TOKEN ? { CLAUDE_CODE_OAUTH_TOKEN: AGENT_TOKEN } : {}),
+  };
+  // The scrub above leaves GitHub tokens in place.
+  delete env.GH_TOKEN;
+  delete env.GITHUB_TOKEN;
+  const result = NodeChildProcess.spawnSync(bin, agentArgs(), {
+    input: prompt,
+    encoding: "utf8",
+    env,
+    stdio: ["pipe", "pipe", "inherit"],
+    maxBuffer: 64 * 1024 * 1024,
+    timeout: 60 * 60 * 1000,
+  });
+  if (result.error) console.error(`claude: ${result.error.message}`);
+  try {
+    const out = JSON.parse(result.stdout) as Record<string, unknown>;
+    const minutes = Math.round(Number(out.duration_ms) / 60_000);
+    const denied = Array.isArray(out.permission_denials) ? out.permission_denials.length : 0;
+    console.log(
+      `Agent: ${String(out.subtype)}, ${String(out.num_turns)} turns, ${minutes} min, ${denied} tool calls denied`,
+    );
+    console.log(String(out.result ?? ""));
+  } catch {
+    console.log(result.stdout);
+  }
+}
+
+/** One agent pass: over the conflicts while merging, else over the last gate failure. */
+function resolve(options: Options) {
+  const merging = gitOk("rev-parse", "--verify", "--quiet", "MERGE_HEAD");
+  const report = loadState();
+  const prompt = [
+    NodeFS.readFileSync(AGENT_PROMPT, "utf8"),
+    "## Merge state (`node scripts/rstack-sync-upstream.ts status --json --no-fetch`)",
+    "",
+    "```json",
+    JSON.stringify(status({ ...options, ref: report.target, fetch: false }), null, 2),
+    "```",
+  ];
+  if (!merging) {
+    const failed = (report.checks ?? []).filter((check) => !check.ok).map((check) => check.name);
+    const log = NodeFS.existsSync(gateLogPath()) ? NodeFS.readFileSync(gateLogPath(), "utf8") : "";
+    prompt.push(
+      "",
+      `## Gate output (failed: ${failed.join(", ")}; last 300 lines)`,
+      "",
+      "```",
+      log.split("\n").slice(-300).join("\n"),
+      "```",
+    );
+  }
+  runAgent(prompt.join("\n"));
+  if (merging) {
+    const left = unmergedPaths();
+    if (left.length > 0) console.log(`Still unresolved: ${left.join(", ")}`);
+    return left.length === 0;
+  }
+  git("add", "--all");
+  restoreForkWorkflows();
+  if (!gitOk("diff", "--cached", "--quiet", "HEAD")) {
+    git("commit", "--quiet", "--amend", "--no-edit", "--no-verify");
+    report.mergeCommit = git("rev-parse", "HEAD");
+    saveState(report, options.report);
+  }
+  return true;
+}
+
+/**
+ * Merges `--ref` and lets the agent resolve it; true only when the gate passes. Otherwise HEAD is
+ * a commit of the attempt, unresolved files included, for a person to read.
+ */
+function agent(options: Options) {
+  const report = merge({ ...options, partial: false, onConflict: "leave" });
+  let passed = report.status === "up-to-date";
+  try {
+    if (report.status === "merged") passed = gate(options);
+    else if (report.status === "conflicts" && resolve(options)) {
+      passed = continueMerge(options) || (resolve(options) && gate(options));
+    }
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+  }
+  if (!passed && gitOk("rev-parse", "--verify", "--quiet", "MERGE_HEAD")) {
+    git("add", "--all");
+    restoreForkWorkflows();
+    git(
+      "commit",
+      "--quiet",
+      "--no-verify",
+      "-m",
+      `rstack-sync: agent attempt at ${short(report.target)}, unfinished`,
+    );
+  }
+  console.log(passed ? "Agent merge passed the gate." : "Agent merge did not pass.");
+  return passed;
 }
 
 function printReport(report: SyncReport) {
@@ -560,7 +740,10 @@ function renderStatus(state: SyncStatus) {
 
 const UPSTREAM_REPOSITORY = "https://github.com/pingdotgg/t3code";
 
-export function renderIssueBody(report: SyncReport, context: { runUrl: string; branch?: string }) {
+export function renderIssueBody(
+  report: SyncReport,
+  context: { runUrl: string; branch?: string; agentFailed?: boolean },
+) {
   // What is left to merge: the blocked commit after a partial merge, else this run's target.
   const blocked = report.blocked;
   const remaining = blocked?.target ?? report.target;
@@ -575,7 +758,11 @@ export function renderIssueBody(report: SyncReport, context: { runUrl: string; b
     `- Fork tip before this run: \`${short(report.forkTip)}\``,
   ];
   if (blocked) out.push(`- \`main\` now contains upstream \`${report.target}\``);
-  if (context.branch) {
+  if (context.agentFailed) {
+    out.push(
+      `- A Claude Code agent tried to resolve this merge and did not pass the gate${context.branch ? `; its attempt is on \`${context.branch}\` (to read; never merge it)` : ""}`,
+    );
+  } else if (context.branch) {
     out.push(`- Attempt with conflict markers: \`${context.branch}\` (to read; never merge it)`);
   }
   const conflicts = blocked?.conflicts ?? report.conflicts;
@@ -675,6 +862,10 @@ function main(argv: ReadonlyArray<string>) {
       return continueMerge(options);
     case "gate":
       return gate(options);
+    case "resolve":
+      return resolve(options);
+    case "agent":
+      return agent(options);
     case "status": {
       const state = status({ ...options, fetch: !args.includes("--no-fetch") });
       console.log(args.includes("--json") ? JSON.stringify(state, null, 2) : renderStatus(state));
@@ -691,13 +882,14 @@ function main(argv: ReadonlyArray<string>) {
           : renderIssueBody(report, {
               runUrl: option("--run-url") ?? "",
               ...(option("--branch") ? { branch: option("--branch")! } : {}),
+              agentFailed: args.includes("--agent-failed"),
             }),
       );
       return true;
     }
     default:
       console.error(
-        "Usage: rstack-sync-upstream.ts merge|continue|gate|status|issue-body|summary [options]",
+        "Usage: rstack-sync-upstream.ts merge|continue|gate|status|resolve|agent|issue-body|summary [options]",
       );
       return false;
   }

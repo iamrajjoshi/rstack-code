@@ -266,4 +266,109 @@ it("gives the commands to finish a blocked partial sync", () => {
   ]) {
     expect(body).toContain(command);
   }
+  expect(
+    renderIssueBody(report, {
+      runUrl: "https://example.test/run",
+      branch: "rstack-sync/dddddddddd",
+      agentFailed: true,
+    }),
+  ).toContain(
+    "agent tried to resolve this merge and did not pass the gate; its attempt is on `rstack-sync/dddddddddd`",
+  );
+});
+
+const fakeAgentRepo = () => {
+  const repo = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "rstack-sync-"));
+  sh(repo, "init", "--quiet", "--initial-branch=main");
+  sh(repo, "config", "user.email", "test@example.com");
+  sh(repo, "config", "user.name", "test");
+  write(repo, "apps/server/package.json", '{ "version": "0.1.10" }\n');
+  write(repo, "scripts/rstack-sync-agent.md", "AGENT PROMPT\n");
+  write(repo, "src.ts", "base\n");
+  sh(repo, "add", "--all");
+  sh(repo, "commit", "--quiet", "-m", "base");
+  sh(repo, "switch", "--quiet", "-c", "upstream");
+  write(repo, "src.ts", "upstream\n");
+  sh(repo, "commit", "--quiet", "-am", "upstream");
+  sh(repo, "switch", "--quiet", "main");
+  write(repo, "src.ts", "fork\n");
+  sh(repo, "commit", "--quiet", "-am", "fork");
+  // vp fails check:changed until src.ts says "fixed", and must never see the agent's token.
+  const bin = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "rstack-sync-bin-"));
+  write(
+    bin,
+    "vp",
+    `#!/bin/sh\n[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] || exit 9\ncase "$*" in *check:changed*) grep -q fixed src.ts || { echo "BROKEN src.ts"; exit 1; } ;; esac\n`,
+  );
+  // The fake agent records each prompt; "resolved" on the first pass, "fixed" after a gate failure.
+  write(
+    bin,
+    "claude",
+    [
+      "#!/bin/sh",
+      'cat >> "$PROMPTS"',
+      '[ "$CLAUDE_CODE_OAUTH_TOKEN" = token ] && [ -z "$GH_TOKEN" ] || exit 3',
+      'if [ "$FAKE_AGENT" = resolve ]; then',
+      '  if grep -q "Gate output" "$PROMPTS"; then echo fixed > src.ts; else echo resolved > src.ts; fi',
+      "  git add src.ts",
+      "fi",
+      `echo '{"subtype":"success","num_turns":2,"duration_ms":60000,"result":"done"}'`,
+      "",
+    ].join("\n"),
+  );
+  NodeFS.chmodSync(NodePath.join(bin, "vp"), 0o755);
+  NodeFS.chmodSync(NodePath.join(bin, "claude"), 0o755);
+  const runAgent = (mode: string) =>
+    NodeChildProcess.spawnSync(
+      process.execPath,
+      [SCRIPT, "agent", "--remote", ".", "--ref", "upstream"],
+      {
+        cwd: repo,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          RSTACK_SYNC_VP: NodePath.join(bin, "vp"),
+          RSTACK_SYNC_CLAUDE: NodePath.join(bin, "claude"),
+          CLAUDE_CODE_OAUTH_TOKEN: "token",
+          GH_TOKEN: "github",
+          PROMPTS: NodePath.join(bin, "prompts.txt"),
+          FAKE_AGENT: mode,
+        },
+      },
+    );
+  const prompts = () => NodeFS.readFileSync(NodePath.join(bin, "prompts.txt"), "utf8");
+  const cleanup = () => {
+    NodeFS.rmSync(repo, { recursive: true, force: true });
+    NodeFS.rmSync(bin, { recursive: true, force: true });
+  };
+  return { repo, runAgent, prompts, cleanup };
+};
+
+it("lets the agent resolve the conflicts and fix a failed gate in one merge commit", () => {
+  const { repo, runAgent, prompts, cleanup } = fakeAgentRepo();
+  try {
+    const result = runAgent("resolve");
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    expect(sh(repo, "show", "HEAD:src.ts")).toBe("fixed");
+    expect(sh(repo, "rev-parse", "HEAD^2")).toBe(sh(repo, "rev-parse", "upstream"));
+    expect(sh(repo, "status", "--porcelain")).toBe("");
+    const text = prompts();
+    expect(text).toContain("AGENT PROMPT");
+    expect(text).toContain('"path": "src.ts"');
+    expect(text).toContain("BROKEN src.ts");
+  } finally {
+    cleanup();
+  }
+});
+
+it("commits an agent attempt that leaves conflicts, for a person to read", () => {
+  const { repo, runAgent, cleanup } = fakeAgentRepo();
+  try {
+    expect(runAgent("nothing").status).toBe(1);
+    expect(sh(repo, "log", "-1", "--format=%s")).toMatch(/^rstack-sync: agent attempt at /u);
+    expect(sh(repo, "show", "HEAD:src.ts")).toContain("<<<<<<<");
+    expect(sh(repo, "status", "--porcelain")).toBe("");
+  } finally {
+    cleanup();
+  }
 });
