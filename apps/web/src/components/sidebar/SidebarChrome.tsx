@@ -246,11 +246,12 @@ function SidebarBoardItem({
   return (
     <SidebarUtilityItem
       icon={
-        <span className="relative grid size-4 place-items-center">
+        // The button truncates its last span; the badge has to spill past the icon.
+        <span className="relative grid size-4 place-items-center overflow-visible!">
           <MessagesSquareIcon className="size-4" />
           {badge === null ? null : (
             <span
-              className="absolute -top-1.5 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-foreground px-0.5 text-4xs font-semibold leading-none tabular-nums text-background ring-2 ring-sidebar"
+              className="absolute -top-1.5 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-foreground px-0.5 text-4xs font-semibold leading-none tabular-nums text-background ring-2 ring-sidebar"
               aria-hidden
             >
               {badge}
