@@ -3045,11 +3045,11 @@ const make = Effect.gen(function* () {
           boardConnected: Option.isSome(board) ? yield* board.value.isConnected : false,
         });
       }
+      const maxWorkers = coordinatorSettings?.coordinatorMaxParallelWorkers ?? null;
       const requireWorkerCapacity =
-        coordinatorSettings === undefined
+        maxWorkers === null
           ? Effect.void
           : Effect.gen(function* () {
-              const maxWorkers = coordinatorSettings.coordinatorMaxParallelWorkers;
               const { subagents } = yield* threadManagement
                 .getThreadRecords(parent.thread.id, ["subagents"], { omitSettledSubagents: true })
                 .pipe(Effect.mapError(threadManagementFailure));

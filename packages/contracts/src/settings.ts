@@ -108,15 +108,7 @@ const DEFAULT_SIDEBAR_AUTO_SETTLE_AFTER_DAYS: SidebarAutoSettleAfterDays = 7;
 
 export const CoordinatorWorkerIsolation = Schema.Literals(["worktree", "shared"]);
 export type CoordinatorWorkerIsolation = typeof CoordinatorWorkerIsolation.Type;
-export const MAX_COORDINATOR_PARALLEL_WORKERS = 20;
-export const CoordinatorMaxParallelWorkers = Schema.Int.check(
-  Schema.isBetween({ minimum: 1, maximum: MAX_COORDINATOR_PARALLEL_WORKERS }),
-);
-const DEFAULT_COORDINATOR_WORKER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("claudeAgent"),
-  model: "claude-opus-5-5",
-  options: [{ id: "effort", value: "medium" }],
-};
+export const CoordinatorMaxParallelWorkers = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
 
 export const MAX_SNOOZE_PRESET_MINUTES = 30 * 24 * 60;
 export const MAX_SNOOZE_PRESETS = 8;
@@ -1669,15 +1661,16 @@ export const ServerSettings = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),
   reviewGuideInstructions: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
-  /** Worker defaults `delegate_task` applies in coordinator threads. */
-  coordinatorWorkerModelSelection: ModelSelection.pipe(
-    Schema.withDecodingDefault(Effect.succeed(DEFAULT_COORDINATOR_WORKER_MODEL_SELECTION)),
+  /** Worker defaults `delegate_task` applies in coordinator threads. Null uses the coordinator's own model. */
+  coordinatorWorkerModelSelection: Schema.NullOr(ModelSelection).pipe(
+    Schema.withDecodingDefault(Effect.succeed(null)),
   ),
   coordinatorWorkerIsolation: CoordinatorWorkerIsolation.pipe(
     Schema.withDecodingDefault(Effect.succeed("worktree" as const)),
   ),
-  coordinatorMaxParallelWorkers: CoordinatorMaxParallelWorkers.pipe(
-    Schema.withDecodingDefault(Effect.succeed(6)),
+  /** Null runs every worker the coordinator starts at once. */
+  coordinatorMaxParallelWorkers: Schema.NullOr(CoordinatorMaxParallelWorkers).pipe(
+    Schema.withDecodingDefault(Effect.succeed(null)),
   ),
   /** Appended to every task a coordinator thread delegates. */
   coordinatorStandingInstructions: TrimmedString.pipe(
@@ -2100,9 +2093,9 @@ export const ServerSettingsPatch = Schema.Struct({
   reviewGuidesEnabled: Schema.optionalKey(Schema.Boolean),
   reviewGuideModelSelection: Schema.optionalKey(Schema.NullOr(ModelSelection)),
   reviewGuideInstructions: Schema.optionalKey(TrimmedString),
-  coordinatorWorkerModelSelection: Schema.optionalKey(ModelSelection),
+  coordinatorWorkerModelSelection: Schema.optionalKey(Schema.NullOr(ModelSelection)),
   coordinatorWorkerIsolation: Schema.optionalKey(CoordinatorWorkerIsolation),
-  coordinatorMaxParallelWorkers: Schema.optionalKey(CoordinatorMaxParallelWorkers),
+  coordinatorMaxParallelWorkers: Schema.optionalKey(Schema.NullOr(CoordinatorMaxParallelWorkers)),
   coordinatorStandingInstructions: Schema.optionalKey(TrimmedString),
   boardEnabled: Schema.optionalKey(Schema.Boolean),
   boardCliPath: Schema.optionalKey(TrimmedString),

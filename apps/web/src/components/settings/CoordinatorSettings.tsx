@@ -1,10 +1,6 @@
 import type { CoordinatorWorkerIsolation, ModelSelection } from "@t3tools/contracts";
-import {
-  DEFAULT_UNIFIED_SETTINGS,
-  MAX_COORDINATOR_PARALLEL_WORKERS,
-} from "@t3tools/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@t3tools/contracts/settings";
 import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
-import * as Equal from "effect/Equal";
 import { msg, useGT, useMessages } from "gt-react";
 import { useRef } from "react";
 
@@ -22,6 +18,7 @@ import {
   NumberFieldInput,
 } from "../ui/number-field";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { Switch } from "../ui/switch";
 import { Textarea } from "../ui/textarea";
 import { toastManager } from "../ui/toast";
 import {
@@ -38,6 +35,8 @@ import {
   useScopedSettingsMixed,
   useUpdateScopedSettings,
 } from "./useScopedSettings";
+
+const DEFAULT_WORKER_LIMIT = 6;
 
 const ISOLATION_LABELS: Record<CoordinatorWorkerIsolation, string> = {
   worktree: msg("Own worktree"),
@@ -58,13 +57,20 @@ export function CoordinatorSettings() {
       ? providersByEnvironment.get(environment.environmentId)
       : undefined) ?? EMPTY_SERVER_PROVIDERS;
   const entries = providerInstanceEntriesFor(providers, settings, null);
-  const selection = settings.coordinatorWorkerModelSelection;
-  const activeEntry = entries.find((entry) => entry.instanceId === selection.instanceId);
+  const usableEntry = entries.find((entry) => entry.enabled && entry.isAvailable);
+  const seedSelection =
+    settings.defaultModelSelection ??
+    (usableEntry?.models[0] === undefined
+      ? null
+      : createModelSelection(usableEntry.instanceId, usableEntry.models[0].slug));
+  const usesWorkerModel = settings.coordinatorWorkerModelSelection !== null;
+  const selection = settings.coordinatorWorkerModelSelection ?? seedSelection;
+  const activeEntry = entries.find((entry) => entry.instanceId === selection?.instanceId);
   const modelOptions = getCustomModelOptionsByInstance(
     settings,
     providers,
-    selection.instanceId,
-    selection.model,
+    selection?.instanceId ?? null,
+    selection?.model ?? null,
   );
   const modelDisabledReason = useScopedModelDisabledReason(settings, entries);
   const mixedModel = useScopedSettingsMixed(["coordinatorWorkerModelSelection"]);
@@ -74,6 +80,7 @@ export function CoordinatorSettings() {
   const instructionsEdited = useRef(false);
   const scopeKey = targets.map((target) => `${target.environmentId}:${target.projectId}`).join(",");
   const defaults = DEFAULT_UNIFIED_SETTINGS;
+  const maxWorkers = settings.coordinatorMaxParallelWorkers;
 
   const setModel = (value: ModelSelection) => {
     const reason = modelDisabledReason(value.instanceId, value.model);
@@ -96,20 +103,8 @@ export function CoordinatorSettings() {
         mixed={mixedModel}
         {...setting("coordinator-worker-model")}
         description={gt(
-          "Model and effort for workers a coordinator thread delegates to, unless it names another.",
+          "Model and effort for workers a coordinator thread delegates to, unless it names another. Off gives workers the coordinator's own model.",
         )}
-        resetAction={
-          mixedModel || !Equal.equals(selection, defaults.coordinatorWorkerModelSelection) ? (
-            <SettingResetButton
-              ariaLabel={gt("Reset worker model to default")}
-              onClick={() =>
-                updateSettings({
-                  coordinatorWorkerModelSelection: defaults.coordinatorWorkerModelSelection,
-                })
-              }
-            />
-          ) : null
-        }
         control={
           connectedEnvironments.length === 0 ? (
             <span className="text-sm text-muted-foreground">
@@ -117,24 +112,26 @@ export function CoordinatorSettings() {
             </span>
           ) : (
             <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
-              <ProviderModelPicker
-                environmentId={environment?.environmentId ?? null}
-                activeInstanceId={selection.instanceId}
-                model={selection.model}
-                lockedProvider={null}
-                instanceEntries={entries}
-                modelOptionsByInstance={modelOptions}
-                triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
-                triggerAriaLabel={gt("Worker model")}
-                {...(mixedModel
-                  ? { triggerLabel: gt("Mixed", { $context: "values differ across targets" }) }
-                  : {})}
-                getModelDisabledReason={modelDisabledReason}
-                onInstanceModelChange={(instanceId, model) =>
-                  setModel(pickModelSelection(mixedModel ? null : selection, instanceId, model))
-                }
-              />
-              {!mixedModel && activeEntry ? (
+              {(usesWorkerModel || mixedModel) && selection !== null ? (
+                <ProviderModelPicker
+                  environmentId={environment?.environmentId ?? null}
+                  activeInstanceId={selection.instanceId}
+                  model={selection.model}
+                  lockedProvider={null}
+                  instanceEntries={entries}
+                  modelOptionsByInstance={modelOptions}
+                  triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
+                  triggerAriaLabel={gt("Worker model")}
+                  {...(mixedModel
+                    ? { triggerLabel: gt("Mixed", { $context: "values differ across targets" }) }
+                    : {})}
+                  getModelDisabledReason={modelDisabledReason}
+                  onInstanceModelChange={(instanceId, model) =>
+                    setModel(pickModelSelection(mixedModel ? null : selection, instanceId, model))
+                  }
+                />
+              ) : null}
+              {usesWorkerModel && !mixedModel && selection !== null && activeEntry ? (
                 <TraitsPicker
                   provider={activeEntry.driverKind}
                   models={activeEntry.models}
@@ -147,6 +144,16 @@ export function CoordinatorSettings() {
                   }
                 />
               ) : null}
+              <Switch
+                mixed={mixedModel}
+                checked={mixedModel ? false : usesWorkerModel}
+                disabled={!usesWorkerModel && seedSelection === null}
+                onCheckedChange={(checked) => {
+                  if (!checked) updateSettings({ coordinatorWorkerModelSelection: null });
+                  else if (seedSelection !== null) setModel(seedSelection);
+                }}
+                aria-label={gt("Use a separate worker model")}
+              />
             </div>
           )
         }
@@ -204,43 +211,43 @@ export function CoordinatorSettings() {
         mixed={mixedMaxWorkers}
         {...setting("coordinator-max-workers")}
         description={gt(
-          "Most workers one coordinator runs at once. It waits for one to finish before starting another.",
+          "Most workers one coordinator runs at once. It waits for one to finish before starting another. Off runs every worker it starts.",
         )}
-        resetAction={
-          mixedMaxWorkers ||
-          settings.coordinatorMaxParallelWorkers !== defaults.coordinatorMaxParallelWorkers ? (
-            <SettingResetButton
-              ariaLabel={gt("Reset maximum parallel workers to default")}
-              onClick={() =>
+        control={
+          <div className="flex items-center justify-end gap-2">
+            {mixedMaxWorkers || maxWorkers !== null ? (
+              <NumberField
+                key={`${scopeKey}:${mixedMaxWorkers}:${maxWorkers}`}
+                {...(mixedMaxWorkers || maxWorkers === null ? {} : { defaultValue: maxWorkers })}
+                min={1}
+                step={1}
+                size="sm"
+                className="w-32"
+                onValueCommitted={(next) => {
+                  if (next === null) return;
+                  const workers = Math.max(1, Math.round(next));
+                  if (mixedMaxWorkers || workers !== maxWorkers)
+                    updateSettings({ coordinatorMaxParallelWorkers: workers });
+                }}
+              >
+                <NumberFieldGroup>
+                  <NumberFieldDecrement aria-label={gt("Fewer parallel workers")} />
+                  <NumberFieldInput aria-label={gt("Maximum parallel workers")} />
+                  <NumberFieldIncrement aria-label={gt("More parallel workers")} />
+                </NumberFieldGroup>
+              </NumberField>
+            ) : null}
+            <Switch
+              mixed={mixedMaxWorkers}
+              checked={mixedMaxWorkers ? false : maxWorkers !== null}
+              onCheckedChange={(checked) =>
                 updateSettings({
-                  coordinatorMaxParallelWorkers: defaults.coordinatorMaxParallelWorkers,
+                  coordinatorMaxParallelWorkers: checked ? DEFAULT_WORKER_LIMIT : null,
                 })
               }
+              aria-label={gt("Limit parallel workers")}
             />
-          ) : null
-        }
-        control={
-          <NumberField
-            key={`${scopeKey}:${mixedMaxWorkers}:${settings.coordinatorMaxParallelWorkers}`}
-            {...(mixedMaxWorkers ? {} : { defaultValue: settings.coordinatorMaxParallelWorkers })}
-            min={1}
-            max={MAX_COORDINATOR_PARALLEL_WORKERS}
-            step={1}
-            size="sm"
-            className="w-32"
-            onValueCommitted={(next) => {
-              if (next === null) return;
-              const workers = Math.round(next);
-              if (mixedMaxWorkers || workers !== settings.coordinatorMaxParallelWorkers)
-                updateSettings({ coordinatorMaxParallelWorkers: workers });
-            }}
-          >
-            <NumberFieldGroup>
-              <NumberFieldDecrement aria-label={gt("Fewer parallel workers")} />
-              <NumberFieldInput aria-label={gt("Maximum parallel workers")} />
-              <NumberFieldIncrement aria-label={gt("More parallel workers")} />
-            </NumberFieldGroup>
-          </NumberField>
+          </div>
         }
       />
       <SettingsRow

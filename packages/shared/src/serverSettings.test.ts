@@ -80,13 +80,9 @@ describe("fallbackTextGenerationModelSelection", () => {
 
   it("defaults coordinator workers and replaces the worker model without its old options", () => {
     const defaults = decodeServerSettings({});
-    expect(defaults.coordinatorWorkerModelSelection).toEqual({
-      instanceId: "claudeAgent",
-      model: "claude-opus-5-5",
-      options: [{ id: "effort", value: "medium" }],
-    });
+    expect(defaults.coordinatorWorkerModelSelection).toBeNull();
     expect(defaults.coordinatorWorkerIsolation).toBe("worktree");
-    expect(defaults.coordinatorMaxParallelWorkers).toBe(6);
+    expect(defaults.coordinatorMaxParallelWorkers).toBeNull();
     expect(defaults.coordinatorStandingInstructions).toBe("");
 
     const coordinatorWorkerModelSelection = {
@@ -109,6 +105,15 @@ describe("fallbackTextGenerationModelSelection", () => {
     const encodeServerSettings = Schema.encodeSync(ServerSettings);
     expect(decodeServerSettings(encodeServerSettings(patched))).toEqual(patched);
     expect(() => decodeServerSettingsPatch({ coordinatorMaxParallelWorkers: 0 })).toThrow();
+    const unset = applyServerSettingsPatch(
+      patched,
+      decodeServerSettingsPatch({
+        coordinatorWorkerModelSelection: null,
+        coordinatorMaxParallelWorkers: null,
+      }),
+    );
+    expect(unset.coordinatorWorkerModelSelection).toBeNull();
+    expect(unset.coordinatorMaxParallelWorkers).toBeNull();
   });
 
   it.each(["claude_work", "opencode"])("uses the configured driver's text model for %s", (id) => {

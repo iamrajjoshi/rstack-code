@@ -3101,6 +3101,8 @@ describe("OrchestratorMcpService provider resolution", () => {
       >;
       readonly isolation?: "worktree" | "shared";
       readonly resolveCommit?: GitVcsDriver.GitVcsDriver["Service"]["resolveCommit"];
+      /** Leaves the worker model and parallel limit at their defaults. */
+      readonly unsetDefaults?: boolean;
     }) =>
       Effect.gen(function* () {
         const commands: Array<Record<string, unknown>> = [];
@@ -3138,7 +3140,16 @@ describe("OrchestratorMcpService provider resolution", () => {
           }),
           ServerSettings.layerTest({
             coordinatorWorkerIsolation: input.isolation ?? "shared",
-            coordinatorMaxParallelWorkers: 2,
+            ...(input.unsetDefaults
+              ? {}
+              : {
+                  coordinatorWorkerModelSelection: {
+                    instanceId: claudeInstanceId,
+                    model: "claude-opus-5-5",
+                    options: [{ id: "effort", value: "medium" }],
+                  },
+                  coordinatorMaxParallelWorkers: 2,
+                }),
             coordinatorStandingInstructions: "Name branches raj--<area>--<topic>.",
           }),
           providerRegistryLayer([
@@ -3259,6 +3270,21 @@ describe("OrchestratorMcpService provider resolution", () => {
       }),
     );
 
+    it.effect("gives workers the coordinator's own model and no limit by default", () =>
+      Effect.gen(function* () {
+        const { command } = yield* delegate({
+          coordinator: true,
+          runningChildren: 8,
+          unsetDefaults: true,
+          request: {},
+        });
+        assert.deepEqual(command?.modelSelection, {
+          instanceId: codexInstanceId,
+          model: "gpt-5.4",
+        });
+      }),
+    );
+
     it.effect("refuses a worker past the parallel limit without dispatching it", () =>
       Effect.gen(function* () {
         const { error, command } = yield* delegate({
@@ -3348,6 +3374,16 @@ describe("OrchestratorMcpService provider resolution", () => {
         assert.isUndefined(refused.command);
       }),
     );
+
+    it("leaves the target alone without a worker model", () => {
+      assert.deepEqual(
+        withCoordinatorDefaults(
+          { task: "Fix it." },
+          { modelSelection: null, isolation: "worktree", standingInstructions: "" },
+        ),
+        { task: "Fix it.", isolation: "worktree" },
+      );
+    });
 
     it("defaults isolation and gives options alone the default provider and model", () => {
       const defaults = {

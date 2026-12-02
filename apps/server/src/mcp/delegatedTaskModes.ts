@@ -99,7 +99,8 @@ export function resolveInteractionMode(
 export function withCoordinatorDefaults(
   input: OrchestratorMcpDelegateTaskInput,
   defaults: {
-    readonly modelSelection: ModelSelection;
+    /** Null leaves the target to inherit the coordinator's own model. */
+    readonly modelSelection: ModelSelection | null;
     /** Undefined leaves isolation to the agent and the target. */
     readonly isolation: "worktree" | "shared" | undefined;
     readonly standingInstructions: string;
@@ -113,19 +114,21 @@ export function withCoordinatorDefaults(
     target?.providerInstanceId !== undefined ||
     target?.driverKind !== undefined ||
     target?.model !== undefined;
-  const defaultOptions = defaults.modelSelection.options;
+  const selection = defaults.modelSelection;
   return {
     ...input,
-    target: namesTarget
-      ? target
+    ...(namesTarget || selection === null
+      ? {}
       : {
-          ...target,
-          providerInstanceId: defaults.modelSelection.instanceId,
-          model: defaults.modelSelection.model,
-          ...(target?.options === undefined && defaultOptions !== undefined
-            ? { options: defaultOptions }
-            : {}),
-        },
+          target: {
+            ...target,
+            providerInstanceId: selection.instanceId,
+            model: selection.model,
+            ...(target?.options === undefined && selection.options !== undefined
+              ? { options: selection.options }
+              : {}),
+          },
+        }),
     ...(isolation === undefined ? {} : { isolation }),
     task: [
       input.task,

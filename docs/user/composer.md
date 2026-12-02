@@ -162,10 +162,10 @@ reports each worker's branch and what it did not verify. Workers are plain threa
 coordinators, unless the coordinator asks for one. A change applies from the next
 message; Claude restarts its session to pick it up.
 
-Workers default to Claude Opus 5.5 at medium effort in a new worktree, at most 6
-running at once, unless you name another model. Change these, and add standing
-instructions every worker receives (such as branch naming), in **Settings →
-Threads → Coordinator**. A project without git gives workers the coordinator's
+Workers use the coordinator's own model and effort, each in a new worktree, with
+no limit on how many run at once, unless you name another model. Pick a separate
+worker model, set a limit, and add standing instructions every worker receives
+(such as branch naming) in **Settings → Threads → Coordinator**. A project without git gives workers the coordinator's
 checkout instead of a worktree. A worker on a linked environment gets the same
 model, limit and instructions, and works in that project's checkout.
 
