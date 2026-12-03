@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["organization"], " verwaltet die Updates von ", ["app"], "."],
   "c57bc70f2169e6d4": [
     ["organization"],
-    " manages ",
+    " verwaltet die Updates von ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    ". Nur stabile Versionen können installiert werden."
   ],
   "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
   "3d01047596ba4f86": [
@@ -64,9 +64,9 @@
   "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
   "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
   "ab03b40b8e176792": [
-    "Give ",
+    "Gib ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    " in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut."
   ],
   "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
   "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
@@ -2654,24 +2654,30 @@
     " zu verbinden."
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
+    "Dieser Client benötigt einen neueren Server. Aktualisiere ",
     ["app"],
-    " on ",
+    " auf ",
     ["host"],
-    " to connect."
+    ", um dich zu verbinden."
   ],
   "061db4286660c980": "Dieses Gerät ist offline",
   "7ada273df5553bca": "Dieses Gerät lädt noch seine T3-Connect-Anmeldung",
   "bc1e9f13486ec3a5": [["host"], " wartet darauf, dass jemand dieses Gerät genehmigt"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], " verwendet eine ältere ", ["app"], "-Version"],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
   "7f1fbbeca06af652": [["host"], " ist nicht mit deinem T3-Connect-Konto verknüpft"],
   "a74cb03733de05dd": "T3 Connect hat einen Fehler zurückgegeben",
   "9cb566bb725d2984": ["Der Tunnel von ", ["host"], " wird noch eingerichtet"],
   "57dea97fc7fb406f": ["T3 Connect ist für ", ["host"], " nicht aktiviert"],
   "ec84381209552a7a": ["Der Tunnel von ", ["host"], " ist offline"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": [
+    "Der Tunnel funktioniert, aber ",
+    ["app"],
+    " auf ",
+    ["host"],
+    " hat nicht geantwortet"
+  ],
+  "5971ad36a4d35b4f": [["app"], " auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
   "1eaee247ae41504e": ["Die Tunneladresse von ", ["host"], " konnte nicht aufgelöst werden"],
   "e10f24b8aaffb6cc": ["Sichere Verbindung zum Tunnel von ", ["host"], " fehlgeschlagen"],
   "89afd6fd3f7e1da0": ["Der Tunnel von ", ["host"], " hat die Verbindung abgelehnt"],
@@ -2681,16 +2687,24 @@
   "c987a6d0235cc6c4": "Dieses Gerät kann T3 Connect nicht erreichen",
   "8f820ec6dbabefd2": ["Dieses Gerät kann den Tunnel von ", ["host"], " nicht erreichen"],
   "5ec39810fe974f5c": ["T3 Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["app"], " auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
+  "58262c8394ba918f": [["app"], " auf ", ["host"], " hat nicht geantwortet"],
   "bb54c41bcdcd711b": [
     "Prüfe auf ",
     ["host"],
     " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": [
+    "Verbinde dieses Gerät mit dem Internet. ",
+    ["app"],
+    " verbindet sich von selbst neu."
+  ],
+  "a20066d94988a9be": ["Warte einen Moment. ", ["app"], " versucht es von selbst erneut."],
+  "6eb8383a003ce7a3": [
+    "Wenn es weiter wartet, lade ",
+    ["app"],
+    " auf diesem Gerät neu oder starte es neu."
+  ],
   "d8acbd125d2486c5": [
     "Öffne auf einem Gerät, das bereits mit ",
     ["host"],
@@ -2710,7 +2724,7 @@
     ["host"],
     " aus."
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": ["Aktualisiere ", ["app"], " auf ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     ["host"],
@@ -2722,18 +2736,24 @@
     ["host"],
     " Einstellungen > Freigabe & Zugriff und aktiviere T3 Connect."
   ],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["Warte eine Minute. ", ["app"], " versucht es von selbst erneut."],
+  "785a966354b950a6": ["Warte ein paar Minuten. ", ["app"], " versucht es von selbst erneut."],
   "e3f82d69d5f4af68": "Wenn es weiter fehlschlägt, kopiere die Diagnosedaten und melde den Fehler.",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": [
+    "Stelle sicher, dass ",
+    ["host"],
+    " wach ist und ",
+    ["app"],
+    " darauf läuft."
+  ],
   "39eb7a38b5f05efa": [
     "Ein VPN oder Tailscale-Exit-Node auf ",
     ["host"],
     " kann den Tunnel blockieren (Port 7844). Deaktiviere ihn oder lass den Tunnel zu."
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": ["Öffne ", ["app"], " auf ", ["host"], " oder starte es neu."],
   "9bf7e48e6694d2cf": ["Stelle sicher, dass ", ["host"], " wach und online ist."],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["Starte ", ["app"], " auf diesem Gerät neu."],
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     ["host"],
@@ -2751,11 +2771,11 @@
     ["host"],
     "."
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": ["Stelle sicher, dass ", ["app"], " auf ", ["host"], " läuft."],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
   "d794ec1b0592d85a": "Dieses Gerät",
   "febd60fc49e52e52": ["Tunnel von ", ["host"]],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["app"], " auf ", ["host"]],
   "19525502f7f9d83d": "Ursache",
   "142615b813f083e3": "HTTP-Status",
   "5097e97ca9105f0b": "Versuche",
@@ -2797,7 +2817,7 @@
     ],
     ")."
   ],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["app"], " auf ", ["host"], " war zu beschäftigt, um zu antworten."],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -2808,8 +2828,19 @@
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
   "91944040850cf263": "Die Bezeichnung der Umgebung darf nicht leer sein.",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    "Aktualisiere ",
+    ["app"],
+    " auf ",
+    ["host"],
+    " manuell; es kann sich nicht selbst aktualisieren."
+  ],
+  "fb08f0bdd13a22fd": [
+    ["host"],
+    " ist nicht mit einer kompatiblen ",
+    ["app"],
+    "-Version zurückgekommen."
+  ],
   "967e098b5f1cd486": "Verfügbar",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Verbinde...",
@@ -2968,9 +2999,9 @@
   "451052f59781a678": "Zeitüberschreitung des Relays vor Abschluss der Anfrage (HTTP 504). Versuche es in ein paar Minuten erneut. Wenn es weiter fehlschlägt, kopiere beim Melden die Trace-ID.",
   "cd1b7f7fe4209f60": ["Das Relay hat unerwartet HTTP ", ["status"], " zurückgegeben."],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    " auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen."
   ],
   "2047a3b7ca77f365": "Der DPoP-Nachweisschlüssel des Relays konnte nicht geladen werden.",
   "9516251633488486": "Zeitüberschreitung beim Austausch des DPoP-Zugriffstokens des Relays.",
@@ -3367,22 +3398,22 @@
   "ff56417bdb195448": ["Umgebung: ", ["environment"]],
   "d4c2ae84e841347e": ["Dadurch werden ", ["count"], " gruppierte Projekteinträge entfernt."],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "Diese Threads und alle archivierten Threads werden aus ",
     ["app"],
-    ". Provider sessions are kept."
+    " gelöscht. Anbietersitzungen bleiben erhalten."
   ],
   "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
+    "Alle archivierten Threads werden aus ",
     ["app"],
-    ". Provider sessions are kept."
+    " gelöscht. Anbietersitzungen bleiben erhalten."
   ],
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende ",
     ["app"],
-    "."
+    " und öffne es erneut."
   ],
   "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
   "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
@@ -3391,19 +3422,19 @@
   "a73d2c3ed489108b": ["Umgebung ", ["environmentId"], " ist blockiert."],
   "c1600e511e771dce": ["Umgebung ", ["environmentId"], " ist nicht verbunden."],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "Es konnte nicht bestätigt werden, dass der Server mit ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    " weiterläuft. Verbinde dich erneut, um das Ergebnis des Updates zu prüfen."
   ],
   "f1b3c324c87226ac": [
-    "The update to ",
+    "Das Update auf ",
     ["version"],
-    " ended before the server accepted the restart."
+    " wurde beendet, bevor der Server den Neustart angenommen hat."
   ],
   "a21dc78925a16ea3": "Die Desktop-App wurde fortgesetzt, ohne das vorbereitete Update zu installieren.",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": ["Das Update auf ", ["version"], " wurde übernommen."],
+  "ca64a255bf9f0918": ["Das Update auf ", ["version"], " wurde zurückgerollt."],
+  "14d0f630775deb8e": ["Das Update auf ", ["version"], " ist fehlgeschlagen."],
   "271334d88b8554f9": "Server-Update fehlgeschlagen.",
   "65a0c52354e19a48": [
     "Dieser ",
@@ -3624,9 +3655,9 @@
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. ",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    " kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht."
   ],
   "1c7d050a23500052": [
     [
@@ -5685,20 +5716,28 @@
   "28876a1af0f91aaf": [["name"], " (Setup)"],
   "88cabe9d3d76aa3c": [["name"], " (beim Erledigen)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "Dieser Prompt ist länger als ",
     ["maxLength"],
-    " characters, so ",
+    " Zeichen, daher hat ",
     ["app"],
-    " did not open it."
+    " ihn nicht geöffnet."
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. ",
     ["app"],
-    " did not open it."
+    " hat ihn nicht geöffnet."
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": [
+    "Dieser Link verweist auf einen Pull Request, den ",
+    ["app"],
+    " nicht lesen kann."
+  ],
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": [
+    "Dieser Link verweist auf ein Repository, das ",
+    ["app"],
+    " nicht lesen kann."
+  ],
   "f6dd82054d2c8b75": [
     "Wenn du stoppst, sendet ",
     ["environment"],
@@ -7007,14 +7046,15 @@
     ["reason"],
     " Für diesen Tab kannst du weiterhin den gestreamten Browser verwenden."
   ],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": [["app"], " auf ", ["environment"], " aktualisieren"],
   "75468727bc97f171": ["Keine Verbindung zu ", ["environment"]],
   "ef0966762e0bc8a2": [["host"], " nicht erreichbar"],
   "a84b9dd8710eee42": [
+    "Auf ",
     ["environment"],
-    " runs a version of ",
+    " läuft eine ",
     ["app"],
-    " that can't open its localhost pages on this device. Update it there, then try again."
+    "-Version, die ihre localhost-Seiten nicht auf diesem Gerät öffnen kann. Aktualisiere sie dort und versuche es dann erneut."
   ],
   "e0024a2eaf9b5531": [
     "Seiten auf dem localhost von ",
@@ -7192,11 +7232,11 @@
   "25ac3bfd75b701a9": ["Neues Gerät bei ", ["environment"], " angemeldet"],
   "8c1f09d77117979e": [
     ["device"],
-    " connected through ",
+    " hat sich über ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in ",
+    " verbunden. Warst du das nicht, entferne es in ",
     ["app"],
-    " on that computer."
+    " auf diesem Computer unter Einstellungen → Zugriff."
   ],
   "dcf7ca2edd10255e": [
     [
@@ -7683,10 +7723,11 @@
   "cc68f10e6c5a1150": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt, und reagieren eventuell nicht mehr. Den größten Agent zu stoppen hilft den übrigen.",
   "86bfd4007360f1b2": "Agents schlagen fehl, sobald die Festplatte voll ist. Entferne Worktrees, die du nicht mehr brauchst.",
   "2eb10f56e125fd1a": [
+    "Noch ",
     ["free"],
-    " left where ",
+    " frei, wo ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
   ],
   "79c1175191d93fb9": "Die Arbeit wartet die meiste Zeit auf eine freie CPU, daher laufen Agents und Builds langsam.",
   "a6932d527b6e3772": "Die Arbeit wartet die meiste Zeit auf Lese- und Schreibzugriffe der Festplatte, daher laufen Agents langsam.",
@@ -7950,7 +7991,11 @@
   "a20baba0c6f9c47f": "Umgebung verbinden",
   "ae0851d12d2bdf5d": "Issues aus den Projekten deiner Umgebungen erscheinen hier.",
   "d499607681259951": "Verbinde dich erneut, um Issues zu laden.",
-  "ab88575b166a7270": ["Update the environment's ", ["app"], " server to browse issues."],
+  "ab88575b166a7270": [
+    "Aktualisiere den ",
+    ["app"],
+    "-Server der Umgebung, um Issues zu durchsuchen."
+  ],
   "6302509a41c43566": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Issues zu durchsuchen.",
   "fc6d5dcb13f10325": "Dieses Gerät darf die Versionskontrolle in dieser Umgebung nicht ändern.",
   "e3637d4c1e914b96": "Verbinde dich erneut, um Änderungen vorzunehmen.",
@@ -8368,7 +8413,7 @@
   "cc499174112e9433": "Fehlgeschlagen",
   "966ec889649149e8": "Erfolgreiche Checks",
   "00fc5b2c45e1e66c": "Fehlgeschlagene Checks",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "Braucht dich",
   "17b859921fce5ab1": "Zuletzt erstellt",
   "093d5b4900e8179d": "Am längsten nicht aktualisiert",
   "a64c7bd52cb72534": "Entwürfe",
@@ -9129,11 +9174,11 @@
   "218e27e503f25235": "Reviews genehmigt",
   "205d0815dc742152": "Dein Review angefordert",
   "1fa0046331b64509": "Review",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "aa33f1bf18961089": "Review requested",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "Bereit zum Mergen",
+  "aa33f1bf18961089": "Review angefordert",
+  "1f6bf0aa23fdd986": "Konflikte",
+  "bdcc25ed7f3837cc": "Agent beobachtet",
+  "56428d94e4c563d2": "Wartet auf Review",
   "e21086c6eecee99f": [
     [
       "additions",
@@ -10258,8 +10303,8 @@
   "537b13fd9a0e132a": "Threads automatisch fortsetzen, wenn ihre Nutzungslimits zurückgesetzt werden. Du kannst das automatische Fortsetzen in jedem Thread abbrechen.",
   "f969738f6417c716": "Bis zum Zurücksetzen der Limits zurückstellen",
   "a2311e0445c5d648": "Threads zurückstellen, bis ihre Nutzungslimits zurückgesetzt werden. Aktiviere automatisches Fortsetzen, damit der Agent nach dem Zurücksetzen weiterarbeitet.",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
+  "fc9297d890219aa6": "Pull Requests von Agenten automatisch fixen",
+  "38359c1d37edde10": "Jeden Pull Request, den ein Agent öffnet, bis zum Merge beobachten und den Agenten wecken, um fehlschlagende Checks, Konflikte und Review-Kommentare zu beheben. Auto-Fix lässt sich am Pull Request jederzeit beenden.",
   "c3f360650bc87130": "Automatisch erledigen",
   "b30df6c651944a20": "Gemergte Threads automatisch erledigen",
   "2cbe9321e5d8acd4": "Inaktive Threads automatisch erledigen",
@@ -10462,7 +10507,7 @@
   "2dbf1c7e4745f022": "verbindungen",
   "9689e15f797be904": "koppeln",
   "e1bd85c4f298dc02": "umgebung hinzufügen",
-  "b7fb5519c4fee282": "remote",
+  "b7fb5519c4fee282": "Remote",
   "5de16c52eebfced6": "push",
   "5cd5f0f321150acb": "benachrichtigungen",
   "c72e241accfe5c70": "live-aktivität",
@@ -10558,7 +10603,7 @@
   "2afe441fe47f1267": "standard-branch",
   "3a572375d74f0cb9": "automatisch pullen",
   "b97458947ebf9019": "in host-ordner klonen",
-  "b2be01ab9cd39f49": "worktree",
+  "b2be01ab9cd39f49": "Worktree",
   "5db0520e5047df6e": "branch-benennung",
   "99bb2928628f0d6e": "branch-präfix",
   "e1bf0806ee9ffbe2": "submodule",
@@ -10841,7 +10886,7 @@
       }
     ]
   ],
-  "3fc0fccceacf035a": "auto-fix on",
+  "3fc0fccceacf035a": "Auto-Fix an",
   "9f88f92f3dc304d1": "wird beobachtet",
   "97210a58e2dd7845": "Gedrückt halten für Aktionen.",
   "d9154846aa52a7cf": [
@@ -11269,7 +11314,7 @@
     ]
   ],
   "52dc93a40982a2a0": "Thread konnte nicht aktualisiert werden",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "Antwort konnte nicht gesendet werden",
   "4ae5ac137a95b084": "Ziel konnte nicht aktualisiert werden",
   "2ac326714c36ea39": "Stoppen",
   "8464aaadfb90bbfd": "Hintergrundarbeit stoppen",
@@ -11307,7 +11352,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " Tokens"],
   "a2195e7a986c1341": "Ausstehend",
   "c2cd1abeed1da46d": "Kontextkomprimierung",
-  "c1dbaccb44d5a19c": "Sent by {app}",
+  "f9fe38beed6ed285": ["Von ", ["app"], " gesendet"],
   "c37f986818531665": "Ausstehende Nachricht bearbeiten",
   "de5331276861cb54": "Nachricht kopieren",
   "afe99176d9110617": "Ab dieser Antwort forken",
@@ -11543,7 +11588,6 @@
   ],
   "660cc8dae49b790d": "Eingereihte Nachricht konnte nicht gesendet werden",
   "5d10a3131a8d5949": "Automatisierung",
-  "f9fe38beed6ed285": ["Sent by ", ["app"]],
   "9df6e76c54408bf3": "Warteschlange fortsetzen",
   "4fb2612d7b539d95": "Warteschlange konnte nicht fortgesetzt werden",
   "509a461bc24d0107": "Anhänge",
@@ -12029,9 +12073,9 @@
       }
     ]
   ],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "Auto-Fix beenden",
   "37cf0f199f9afac1": "Beobachtung beenden",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "Auto-Fix",
   "4b45e056cfaefaf6": "Aus dem Thread entfernen",
   "3891abbe6d922b98": "Verknüpfung mit Thread lösen",
   "4f605ca23f5b9a99": "Beobachten konnte nicht geändert werden",
@@ -12103,7 +12147,7 @@
   "411d9136c9e0dae3": "Agenten-Nutzung anzeigen?",
   "b10ab8c08223904a": [
     ["app"],
-    " reads these from each agent, system-wide. Pick which agents to allow."
+    " liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst."
   ],
   "16d1331d666983ae": "Du kannst das für jeden Agenten in den Web- oder Desktop-Einstellungen unter Anbieter ändern.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
@@ -12379,7 +12423,7 @@
   "3c3a60f7ed588826": "Diese Aufnahme konnte nicht gelesen werden. Versuch erneut aufzunehmen.",
   "136e886dfbe5951a": "Die Sprachaufnahme ist nicht bereit. Versuch es erneut.",
   "a10ccb794f8ad2a5": "Installiere in Einstellungen → Spracheingabe ein Transkriptionsmodell für diese Umgebung und versuch es dann erneut.",
-  "eb6ec7e689c436aa": "Update {app} to transcribe on an environment.",
+  "95cb8becb66f4503": ["Aktualisiere ", ["app"], ", um in einer Umgebung zu transkribieren."],
   "392ddd7038b5cc2b": "Wird vorbereitet",
   "357e12a1c75e47a0": ["Aufnahme ", ["time"]],
   "ab3942bf93ba68fc": "Wird transkribiert",

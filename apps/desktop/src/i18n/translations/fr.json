@@ -1,5 +1,5 @@
 {
-  "d2e1d7f226e8df01": "{app} failed to start",
+  "9b7f54e5cd7a2a77": ["Échec du démarrage de ", ["app"]],
   "eb7a98801da6a8d7": "Ce home T3 n’est pas disponible",
   "0d4569fb5cff90e0": "Recherche d’une version plus récente…",
   "be924a534cb8ecc5": [
@@ -9,20 +9,20 @@
   ],
   "72dea87608e4858d": ["Mettre à jour vers ", ["version"]],
   "7fd9f3be63d120e9": [
-    "Downloading ",
+    "Téléchargement de ",
     ["version"],
     ". ",
     ["app"],
-    " restarts when the download is done."
+    " redémarrera une fois le téléchargement terminé."
   ],
   "4ef32195f8feb61c": [
-    "Downloading ",
+    "Téléchargement de ",
     ["version"],
     " (",
     ["percent"],
-    "%). ",
+    " %). ",
     ["app"],
-    " restarts when the download is done."
+    " redémarrera une fois le téléchargement terminé."
   ],
   "bf2b26aeee1552f1": [
     "La version ",
@@ -32,8 +32,12 @@
   "518893f91e445430": ["Télécharger ", ["version"]],
   "60372d4553a730fd": "Obtenez une autre version depuis la page des versions.",
   "c53bda742e62e95f": "Ouvrir les versions",
-  "f7c5a179fe36dd33": "Your organization's managed policy stopped {app} from starting. Send the details below to your IT administrator.",
-  "7966862e5739f24a": "{app} could not start",
+  "b3482fb91d936ac9": [
+    "La politique gérée de votre organisation a empêché ",
+    ["app"],
+    " de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique."
+  ],
+  "ed48b2c65dbadf71": [["app"], " n’a pas pu démarrer"],
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
@@ -42,81 +46,100 @@
     ["version"],
     ". ",
     ["app"],
-    " tries again in the background. Logs: ",
+    " réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
-  "81447946fd8b5da1": "{app} will use the Windows backend for this launch and retry WSL the next time the app starts.",
-  "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
-  "3c3f8979db304efc": "Falling back to the Windows backend so {app} can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "f3d2f69070a36a77": "Another {app} server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Install a current `t3` with `{installCommand}` if it is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen {app}. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "690c929b1fa9f338": [
-    "The ",
+  "9849139077027e9d": [
     ["app"],
-    " background service is using this T3 home (PID ",
+    " utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app."
+  ],
+  "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
+  "d1b4b439c7bb4723": [
+    "Retour au backend Windows pour que ",
+    ["app"],
+    " puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée."
+  ],
+  "48b317b09a6e4946": [
+    "Un autre serveur ",
+    ["app"],
+    ", comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Installez un `t3` à jour avec `",
+    ["installCommand"],
+    "` si `t3` est absent ou obsolète, et passez `--base-dir` avec le home T3 du service à chaque commande. Rouvrez ensuite ",
+    ["app"],
+    ". Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+  ],
+  "690c929b1fa9f338": [
+    "Le service en arrière-plan de ",
+    ["app"],
+    " utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen ",
+    "). Arrêtez-le avec `t3 service uninstall` en passant `--base-dir` avec ce home T3, puis rouvrez ",
     ["app"],
-    ". You can also set a separate T3CODE_HOME and pair with the running server."
+    ". Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "8280d4f380604c90": [
-    "The ",
+    "Le service en arrière-plan de ",
     ["app"],
-    " background service is using this T3 home (PID ",
+    " utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen ",
+    "). Arrêtez-le avec `t3 service uninstall` en passant `--base-dir` avec ce home T3, puis rouvrez ",
     ["app"],
-    ". You can also set a separate T3CODE_HOME and pair with the running server."
+    ". Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "e212d13324879e31": [
-    "Another ",
+    "Un autre serveur ",
     ["app"],
-    " server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+    " (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). If a ",
+    "). Si une app ",
     ["app"],
-    " app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen ",
+    " sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez ",
     ["app"],
-    ". You can also set a separate T3CODE_HOME and pair with the running server."
+    ". Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "82b544b36e6c5694": [
-    "Another ",
+    "Un autre serveur ",
     ["app"],
-    " server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+    " (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). If a ",
+    "). Si une app ",
     ["app"],
-    " app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen ",
+    " sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez ",
     ["app"],
-    ". You can also set a separate T3CODE_HOME and pair with the running server."
+    ". Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "90ccaf218f2b1927": "Configurer l’enregistrement de l’écran",
   "bec9cd92b8557fb9": "Configurer l’accessibilité",
   "b4083a48aa3b4572": "Configurer l’accès complet au disque",
   "399c67c8d01fcfa7": "Fermer l’assistant d’autorisations",
-  "8ee0338d9caf85a4": "↑ Drag {app} into the list above",
-  "69b2816f6b919648": "Drag {app} to System Settings, or click to reveal in Finder",
+  "d0884c1de80b2fd9": ["↑ Faites glisser ", ["app"], " dans la liste ci-dessus"],
+  "ec8e197e2ab58e91": [
+    "Faites glisser ",
+    ["app"],
+    " vers Réglages Système, ou cliquez pour l’afficher dans le Finder"
+  ],
   "8930286b4c6e67d8": "Aucune autorité de confiance n’a émis ce certificat.",
   "fafa28a9a0c86ad8": "Ce certificat ne correspond pas à cette adresse.",
   "534feb3050ddeb82": "Ce certificat a expiré ou n’est pas encore valide.",
   "b5c3a0e2519a5be0": [["origin"], " veut utiliser votre caméra et votre micro"],
   "b1ae3d5ae4066f18": [["origin"], " veut utiliser votre micro"],
   "fae6dfa023d0a4a4": [["origin"], " veut utiliser votre caméra"],
-  "2449c81fcd5d4ebd": "macOS blocked {app} from using your camera and microphone",
-  "93d3a5711b32bc08": "macOS blocked {app} from using your microphone",
-  "ff6fe35c21ba575c": "macOS blocked {app} from using your camera",
+  "d909b6f72f9d4730": ["macOS a empêché ", ["app"], " d’utiliser votre caméra et votre micro"],
+  "82f0d0e8cc568f4e": ["macOS a empêché ", ["app"], " d’utiliser votre micro"],
+  "c9887b2dc017a23a": ["macOS a empêché ", ["app"], " d’utiliser votre caméra"],
   "c345d00924a92be1": "Ouvrir",
   "744985ab3a0d1e4e": "Annuler",
   "7fbe6d61df6b59b8": ["Ouvrir ce lien ", ["protocol"], " ?"],
@@ -129,7 +152,10 @@
   "b6885e2f5a4dda1a": ["Empreinte : ", ["fingerprint"]],
   "adb80c5e0028772a": "Faites-lui confiance uniquement si vous savez que ce certificat appartient au site. Effacer les cookies de ce profil de navigateur l’oublie.",
   "08b5d738539b7463": ["Impossible de faire confiance au certificat de ", ["host"]],
-  "9543a56cc556419d": "{app} could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
+  "ccfe65265b5c4543": [
+    ["app"],
+    " n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez."
+  ],
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
@@ -138,7 +164,13 @@
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
   "e65bbe9fcd576a10": "OK",
-  "146083070f8b51b2": "Allow {app} in System Settings › Privacy & Security, then restart {app}.",
+  "816b0f683d76032c": [
+    "Autorisez ",
+    ["app"],
+    " dans Réglages Système › Confidentialité et sécurité, puis redémarrez ",
+    ["app"],
+    "."
+  ],
   "2605288cfd106cc8": ["Aperçu · ", ["title"]],
   "5fc83e63e028cfed": "Aperçu du navigateur",
   "9a977b37cce7d9ea": "Clé d’accès sans nom",
@@ -146,22 +178,26 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Vous êtes à jour !",
-  "30c2ce44efa5bc80": [["app"], " ", ["version"], " is currently the newest version available."],
+  "30c2ce44efa5bc80": [["app"], " ", ["version"], " est actuellement la version la plus récente."],
   "bc180ba81f137d59": "Mise à jour disponible",
-  "81e5e43a101a1f84": ["A new version of ", ["app"], " is available."],
-  "93eb3191b34274af": [["app"], " ", ["version"], " is available."],
-  "9c678967950b8633": ["You're running ", ["app"], " ", ["version"], "."],
+  "81e5e43a101a1f84": ["Une nouvelle version de ", ["app"], " est disponible."],
+  "93eb3191b34274af": [["app"], " ", ["version"], " est disponible."],
+  "9c678967950b8633": ["Vous utilisez ", ["app"], " ", ["version"], "."],
   "716c7a6c7bba40ad": "Télécharger",
   "e821adbeb7085e2f": "Plus tard",
   "6b1b0f96f8c91702": "Téléchargement de la mise à jour",
-  "32372b136f18ff57": ["A new version of ", ["app"], " is already downloading."],
-  "0a9ee4190dd90fcf": [["app"], " ", ["version"], " is already downloading."],
+  "32372b136f18ff57": [
+    "Une nouvelle version de ",
+    ["app"],
+    " est déjà en cours de téléchargement."
+  ],
+  "0a9ee4190dd90fcf": [["app"], " ", ["version"], " est déjà en cours de téléchargement."],
   "e53efea34895f488": "Mise à jour prête",
-  "b3eae75a41acd729": ["A new version of ", ["app"], " is ready to install."],
-  "a8f2aeda5e676080": [["app"], " ", ["version"], " is ready to install."],
+  "b3eae75a41acd729": ["Une nouvelle version de ", ["app"], " est prête à être installée."],
+  "a8f2aeda5e676080": [["app"], " ", ["version"], " est prêt à être installé."],
   "51de04e34ceff189": [
     ["app"],
-    " will restart to install it. Any running tasks will be interrupted."
+    " va redémarrer pour l’installer. Les tâches en cours seront interrompues."
   ],
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",

@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "差分を解決しています",
   "72ff7998c0bc5796": "ファイルをチェックアウトしています",
   "f999afca00c8768e": "停滞中",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["app"], " の更新は ", ["organization"], " が管理しています。"],
   "c57bc70f2169e6d4": [
-    ["organization"],
-    " manages ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    " の更新は ",
+    ["organization"],
+    " が管理しています。インストールできるのは安定版のみです。"
   ],
   "78f24f0bffc911e5": [["organization"], " により、スレッドは「要承認」に制限されています。"],
   "3d01047596ba4f86": [
@@ -60,9 +60,9 @@
   "844111bf06abda7b": "Cookie を読み取るにはキーチェーンへのアクセスが必要です。",
   "5200d1e06ba2b6af": "キーチェーンに暗号化キーがありません。そのブラウザーに一度サインインしてから、再試行してください。",
   "ab03b40b8e176792": [
-    "Give ",
+    "システム設定 → プライバシーとセキュリティで ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    " にフルディスクアクセスを許可してから、再試行してください。"
   ],
   "0014fd338f658c7e": "Cookie データベースを読み取れるように、先にブラウザーを終了してください。",
   "a9c9b92f663fa340": "このプラットフォームでは、このブラウザーからインポートできません。",
@@ -2366,24 +2366,30 @@
     " に接続するには、アプリを更新するか、互換性のあるリリースを使用してください。"
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
-    ["app"],
-    " on ",
+    "このクライアントには新しいサーバーが必要です。接続するには ",
     ["host"],
-    " to connect."
+    " の ",
+    ["app"],
+    " を更新してください。"
   ],
   "061db4286660c980": "このデバイスはオフラインです",
   "7ada273df5553bca": "このデバイスは T3 Connect のサインイン情報を読み込み中です",
   "bc1e9f13486ec3a5": [["host"], " はこのデバイスの承認を待っています"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], " の ", ["app"], " は古いバージョンです"],
   "1264a8595d7f54c0": "このデバイスの時計がずれています",
   "7f1fbbeca06af652": [["host"], " はあなたの T3 Connect アカウントにリンクされていません"],
   "a74cb03733de05dd": "T3 Connect がエラーを返しました",
   "9cb566bb725d2984": [["host"], " のトンネルはまだ設定中です"],
   "57dea97fc7fb406f": [["host"], " で T3 Connect が有効になっていません"],
   "ec84381209552a7a": [["host"], " のトンネルはオフラインです"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": [
+    "トンネルは動作していますが、",
+    ["host"],
+    " の ",
+    ["app"],
+    " が応答しませんでした"
+  ],
+  "5971ad36a4d35b4f": [["host"], " の ", ["app"], " から予期しない応答がありました"],
   "1eaee247ae41504e": [["host"], " のトンネルアドレスを解決できませんでした"],
   "e10f24b8aaffb6cc": [["host"], " のトンネルへの安全な接続に失敗しました"],
   "89afd6fd3f7e1da0": [["host"], " のトンネルが接続を拒否しました"],
@@ -2393,15 +2399,23 @@
   "c987a6d0235cc6c4": "このデバイスから T3 Connect に接続できません",
   "8f820ec6dbabefd2": ["このデバイスから ", ["host"], " のトンネルに接続できません"],
   "5ec39810fe974f5c": ["T3 Connect が ", ["host"], " のトンネルに接続できませんでした"],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["host"], " の ", ["app"], " がこのデバイスを受け付けませんでした"],
+  "58262c8394ba918f": [["host"], " の ", ["app"], " が応答しませんでした"],
   "bb54c41bcdcd711b": [
     ["host"],
     " で [設定] > [共有とアクセス] を確認するか、`t3 connect status` を実行してください。"
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": [
+    "このデバイスをインターネットに接続してください。",
+    ["app"],
+    " は自動的に再接続します。"
+  ],
+  "a20066d94988a9be": ["しばらくお待ちください。", ["app"], " は自動的に再試行します。"],
+  "6eb8383a003ce7a3": [
+    "待機が続く場合は、このデバイスで ",
+    ["app"],
+    " を再読み込みまたは再起動してください。"
+  ],
   "d8acbd125d2486c5": [
     ["host"],
     " に接続済みのデバイスで [設定] > [共有とアクセス] を開き、",
@@ -2419,7 +2433,7 @@
     ["code"],
     "` を実行してください。"
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": [["host"], " の ", ["app"], " を更新してください。"],
   "1bac9f2b328d0f1a": [
     "このデバイスと ",
     ["host"],
@@ -2430,17 +2444,22 @@
     ["host"],
     " で [設定] > [共有とアクセス] を開き、T3 Connect をオンにしてください。"
   ],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["1 分ほどお待ちください。", ["app"], " は自動的に再試行します。"],
+  "785a966354b950a6": ["数分お待ちください。", ["app"], " は自動的に再試行します。"],
   "e3f82d69d5f4af68": "失敗が続く場合は、診断情報をコピーして報告してください。",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": [
+    ["host"],
+    " がスリープしておらず、",
+    ["app"],
+    " が実行中であることを確認してください。"
+  ],
   "39eb7a38b5f05efa": [
     ["host"],
     " の VPN や Tailscale の出口ノードがトンネル (ポート 7844) をブロックしている可能性があります。オフにするか、トンネルを許可してください。"
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": [["host"], " で ", ["app"], " を開くか再起動してください。"],
   "9bf7e48e6694d2cf": [["host"], " がスリープしておらず、オンラインであることを確認してください。"],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["このデバイスで ", ["app"], " を再起動してください。"],
   "a06bdd94d9a766d7": [
     "失敗が続く場合は、このデバイスから ",
     ["host"],
@@ -2458,11 +2477,11 @@
     ["host"],
     " の新しいペアリングリンクでもう一度ペアリングしてください。"
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": [["host"], " で ", ["app"], " が実行中であることを確認してください。"],
   "908211dc25baaa25": "再試行してください。失敗が続く場合は、診断情報をコピーしてください。",
   "d794ec1b0592d85a": "このデバイス",
   "febd60fc49e52e52": [["host"], " のトンネル"],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["host"], " の ", ["app"]],
   "19525502f7f9d83d": "原因",
   "142615b813f083e3": "HTTP ステータス",
   "5097e97ca9105f0b": "試行回数",
@@ -2491,7 +2510,7 @@
   "c168c9fffdde7ad8": "環境が接続を認可できませんでした。",
   "306dc7a7b3d1ea18": [["host"], " が ", ["seconds"], " 秒間フリーズしました"],
   "3fefb8cc98706b0e": ["CPU が過負荷です (", ["cpuCount"], " コアで負荷 ", ["load"], ")。"],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["host"], " の ", ["app"], " はビジー状態で応答できませんでした。"],
   "8abbb805af80b2a5": "ペアリングの詳細が無効です。",
   "f0d1a3ad1f6a872f": [
     "そのアドレスは別のマシンである ",
@@ -2502,8 +2521,18 @@
   "78b74c9039fcde9a": "編集できるのは保存済みのベアラー環境のみです。",
   "3aebd53b885b54da": "保存済みのベアラー資格情報は利用できません。",
   "91944040850cf263": "環境のラベルは空にできません。",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    ["host"],
+    " の ",
+    ["app"],
+    " は自動で更新できないため、手動で更新してください。"
+  ],
+  "fb08f0bdd13a22fd": [
+    ["host"],
+    " は互換性のある ",
+    ["app"],
+    " のバージョンで復帰しませんでした。"
+  ],
   "967e098b5f1cd486": "利用可能",
   "7ca97056e5a14fad": "オフライン",
   "e5178e2feb17b236": "接続しています...",
@@ -2654,9 +2683,9 @@
   "451052f59781a678": "リレーがリクエストを完了する前にタイムアウトしました (HTTP 504)。数分後にもう一度お試しください。失敗が続く場合は、報告時にトレース ID をコピーしてください。",
   "cd1b7f7fe4209f60": ["リレーが予期しない HTTP ", ["status"], " を返しました。"],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "しばらくオフラインだったため、T3 Connect トンネルが削除されました。再接続するには、そのコンピューターで ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    " を起動し、最新バージョンに更新してください。"
   ],
   "2047a3b7ca77f365": "リレーの DPoP 証明キーを読み込めませんでした。",
   "9516251633488486": "リレーの DPoP アクセストークンの交換がタイムアウトしました。",
@@ -3059,22 +3088,22 @@
   "ff56417bdb195448": ["環境: ", ["environment"]],
   "d4c2ae84e841347e": ["グループ化された ", ["count"], " 件のプロジェクトエントリを削除します。"],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "それらのスレッドとアーカイブ済みのスレッドは ",
     ["app"],
-    ". Provider sessions are kept."
+    " から削除されます。プロバイダーのセッションは保持されます。"
   ],
   "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
+    "アーカイブ済みのスレッドは ",
     ["app"],
-    ". Provider sessions are kept."
+    " から削除されます。プロバイダーのセッションは保持されます。"
   ],
   "bebcd316dae945d9": "削除されるのはプロジェクトのエントリだけで、ディスク上のファイルは削除されません。",
   "35dbd4fa0d95b57e": "このグループ化されたプロジェクト内の他のエントリには影響しません。",
   "0e54bead1984a4c7": "この操作は元に戻せません。",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "この環境のセッションは無効になりました (invalid_credential)。ページを再読み込みするか、",
     ["app"],
-    "."
+    " を終了して開き直してください。"
   ],
   "f35ed412353e4761": "環境が PR のリクエストに応答しませんでした。",
   "fbd8f6c6e68baa18": "環境が削除されました。",
@@ -3083,19 +3112,15 @@
   "a73d2c3ed489108b": ["環境 ", ["environmentId"], " はブロックされています。"],
   "c1600e511e771dce": ["環境 ", ["environmentId"], " は接続されていません。"],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "サーバーが ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    " で再開したことを確認できませんでした。更新の結果を確認するには再接続してください。"
   ],
-  "f1b3c324c87226ac": [
-    "The update to ",
-    ["version"],
-    " ended before the server accepted the restart."
-  ],
+  "f1b3c324c87226ac": ["サーバーが再起動を受け付ける前に ", ["version"], " の更新が終了しました。"],
   "a21dc78925a16ea3": "デスクトップアプリは準備済みの更新をインストールせずに再開しました。",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": [["version"], " の更新が確定しました。"],
+  "ca64a255bf9f0918": [["version"], " の更新はロールバックされました。"],
+  "14d0f630775deb8e": [["version"], " の更新に失敗しました。"],
   "271334d88b8554f9": "サーバーの更新に失敗しました。",
   "65a0c52354e19a48": [
     "この ",
@@ -3311,9 +3336,9 @@
   "983f531acc51c3c2": "なぜこれを尋ねられているのですか？",
   "2f74dfe54d8347e3": "フルアクセスでは承認がスキップされますが、エージェント自身の設定にある確認ルールがこの操作に一致するため、確認が求められます。このプロンプトを止めるには、そのルールを削除するか対象を絞ってください。",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "フルアクセスでは承認がスキップされますが、エージェントには設定でスキップできない独自の安全確認がいくつかあります (パスを検証できない削除など)。",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    " ではオフにできないため、リクエスト内容を確認し、想定どおりであれば承認してください。"
   ],
   "1c7d050a23500052": [
     [
@@ -5323,20 +5348,20 @@
   "28876a1af0f91aaf": [["name"], " (セットアップ)"],
   "88cabe9d3d76aa3c": [["name"], " (対応済み時)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "このプロンプトは ",
     ["maxLength"],
-    " characters, so ",
+    " 文字を超えているため、",
     ["app"],
-    " did not open it."
+    " は開きませんでした。"
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "このプロンプトには非表示の文字しか含まれていないため、悪意のあるものである可能性があります。",
     ["app"],
-    " did not open it."
+    " は開きませんでした。"
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": ["このリンクは ", ["app"], " が読み取れないプルリクエストを指しています。"],
   "7e2a2a42f64ae9aa": "このリンクにはプロンプトがありません。",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": ["このリンクは ", ["app"], " が読み取れないリポジトリを指しています。"],
   "f6dd82054d2c8b75": [
     "停止すると、",
     ["environment"],
@@ -5625,7 +5650,7 @@
   "5d4dcc8a1fbee6bf": "プレビュー",
   "11d80d67a8861a8c": "ベータ",
   "72204cfcf2944f48": "稼働中のコーディング環境を操作するモバイルコントロール",
-  "f3847163903d9342": [["app"], ", Threads"],
+  "f3847163903d9342": [["app"], "、スレッド"],
   "fef8fba3d31d6e90": [["name"], " のアップロードを再試行"],
   "c487d01b5d9e8bf4": [["name"], " をアップロード中、", ["percent"], "%"],
   "6958c12e7c5bf16f": "再試行",
@@ -6520,14 +6545,14 @@
   "82bcca755b3375da": "そちらではプレビュートンネルがオフのため、ローカルサーバーはストリーミングブラウザでのみ開けます。",
   "02149a5e94cf92b9": "このデバイスでは localhost のページを開けません",
   "01e9eeba94f16e47": [["reason"], " このタブではストリーミングブラウザを引き続き使えます。"],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": [["environment"], " の ", ["app"], " を更新してください"],
   "75468727bc97f171": [["environment"], " に接続されていません"],
   "ef0966762e0bc8a2": [["host"], " に到達できません"],
   "a84b9dd8710eee42": [
     ["environment"],
-    " runs a version of ",
+    " で実行中の ",
     ["app"],
-    " that can't open its localhost pages on this device. Update it there, then try again."
+    " は、この端末で localhost ページを開けないバージョンです。そちらで更新してから、もう一度お試しください。"
   ],
   "e0024a2eaf9b5531": [
     ["environment"],
@@ -6691,11 +6716,11 @@
   "25ac3bfd75b701a9": [["environment"], " に新しいデバイスがサインインしました"],
   "8c1f09d77117979e": [
     ["device"],
-    " connected through ",
+    " が ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in ",
+    " 経由で接続しました。心当たりがない場合は、そのコンピューターの ",
     ["app"],
-    " on that computer."
+    " で 設定 → アクセス から削除してください。"
   ],
   "dcf7ca2edd10255e": [
     [
@@ -7172,10 +7197,10 @@
   "cc68f10e6c5a1150": "システムがメモリを解放する間、エージェントが待たされ続けるため、応答しなくなる可能性があります。最も大きいエージェントを停止すると、他のエージェントが楽になります。",
   "86bfd4007360f1b2": "ディスクがいっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。",
   "2eb10f56e125fd1a": [
-    ["free"],
-    " left where ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " がデータとワークツリーを保存している場所の残りは ",
+    ["free"],
+    " です。いっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。"
   ],
   "79c1175191d93fb9": "ほとんどの時間、処理が空き CPU を待っているため、エージェントとビルドの動作が遅くなっています。",
   "a6932d527b6e3772": "ほとんどの時間、処理がディスクの読み書きを待っているため、エージェントの動作が遅くなっています。",
@@ -7417,7 +7442,7 @@
   "a20baba0c6f9c47f": "環境を接続",
   "ae0851d12d2bdf5d": "環境内のプロジェクトの Issue がここに表示されます。",
   "d499607681259951": "Issue を読み込むには再接続してください。",
-  "ab88575b166a7270": ["Update the environment's ", ["app"], " server to browse issues."],
+  "ab88575b166a7270": ["Issue を参照するには、環境の ", ["app"], " サーバーを更新してください。"],
   "6302509a41c43566": "Issue を参照するには、設定で環境を追加してください。",
   "fc6d5dcb13f10325": "このデバイスには、この環境のソース管理を変更する権限がありません。",
   "e3637d4c1e914b96": "変更するには再接続してください。",
@@ -7800,7 +7825,7 @@
   "cc499174112e9433": "失敗",
   "966ec889649149e8": "チェック成功",
   "00fc5b2c45e1e66c": "チェック失敗",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "要対応",
   "17b859921fce5ab1": "作成日が新しい順",
   "093d5b4900e8179d": "更新日が古い順",
   "a64c7bd52cb72534": "下書き",
@@ -8553,11 +8578,11 @@
   "218e27e503f25235": "レビュー承認済み",
   "205d0815dc742152": "自分にレビューのリクエスト",
   "1fa0046331b64509": "要レビュー",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "aa33f1bf18961089": "Review requested",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "マージ可能",
+  "aa33f1bf18961089": "レビューを依頼されたもの",
+  "1f6bf0aa23fdd986": "コンフリクト",
+  "bdcc25ed7f3837cc": "エージェントが監視中",
+  "56428d94e4c563d2": "レビュー待ち",
   "e21086c6eecee99f": [["additions"], " 行追加、", ["deletions"], " 行削除"],
   "936d9a0e60f04dcf": [
     [
@@ -9629,8 +9654,8 @@
   "537b13fd9a0e132a": "使用量の上限がリセットされたら、スレッドを自動的に再開します。自動再開は各スレッドでキャンセルできます。",
   "f969738f6417c716": "上限がリセットされるまでスヌーズ",
   "a2311e0445c5d648": "使用量の上限がリセットされるまでスレッドをスヌーズします。リセット後にエージェントを続行するには、自動再開を有効にしてください。",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
+  "fc9297d890219aa6": "エージェントが作成したプルリクエストを自動修正",
+  "38359c1d37edde10": "エージェントが作成した各プルリクエストをマージされるまで監視し、失敗したチェック、コンフリクト、レビューコメントを修正するためにエージェントを起こします。自動修正はプルリクエストからいつでも停止できます。",
   "c3f360650bc87130": "自動で対応済みにする",
   "b30df6c651944a20": "マージされたスレッドを自動的に対応済みにする",
   "2cbe9321e5d8acd4": "非アクティブなスレッドを自動的に対応済みにする",
@@ -10200,7 +10225,7 @@
       }
     ]
   ],
-  "3fc0fccceacf035a": "auto-fix on",
+  "3fc0fccceacf035a": "自動修正オン",
   "9f88f92f3dc304d1": "監視中",
   "97210a58e2dd7845": "長押しで操作を表示します。",
   "d9154846aa52a7cf": [
@@ -10590,7 +10615,7 @@
     ]
   ],
   "52dc93a40982a2a0": "スレッドを更新できませんでした",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "返信を送信できませんでした",
   "4ae5ac137a95b084": "目標を更新できませんでした",
   "2ac326714c36ea39": "停止",
   "8464aaadfb90bbfd": "バックグラウンドの作業を停止",
@@ -10628,7 +10653,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " トークン"],
   "a2195e7a986c1341": "送信待ち",
   "c2cd1abeed1da46d": "コンテキストの圧縮",
-  "c1dbaccb44d5a19c": "Sent by {app}",
+  "f9fe38beed6ed285": [["app"], " から送信"],
   "c37f986818531665": "送信待ちのメッセージを編集",
   "de5331276861cb54": "メッセージをコピー",
   "afe99176d9110617": "この応答からフォーク",
@@ -10864,7 +10889,6 @@
   ],
   "660cc8dae49b790d": "キュー内のメッセージを送信できませんでした",
   "5d10a3131a8d5949": "自動化",
-  "f9fe38beed6ed285": ["Sent by ", ["app"]],
   "9df6e76c54408bf3": "キューを再開",
   "4fb2612d7b539d95": "キューを再開できませんでした",
   "509a461bc24d0107": "添付ファイル",
@@ -11331,9 +11355,9 @@
       }
     ]
   ],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "自動修正を停止",
   "37cf0f199f9afac1": "ウォッチを解除",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "自動修正",
   "4b45e056cfaefaf6": "スレッドから除外",
   "3891abbe6d922b98": "スレッドからリンクを解除",
   "4f605ca23f5b9a99": "監視を変更できませんでした",
@@ -11405,7 +11429,7 @@
   "411d9136c9e0dae3": "エージェントの使用状況を表示しますか？",
   "b10ab8c08223904a": [
     ["app"],
-    " reads these from each agent, system-wide. Pick which agents to allow."
+    " はシステム全体から各エージェントのこれらの情報を読み取ります。許可するエージェントを選んでください。"
   ],
   "16d1331d666983ae": "エージェントごとに、Web 版またはデスクトップ版の「設定」→「プロバイダー」で変更できます。",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
@@ -11645,7 +11669,7 @@
   "3c3a60f7ed588826": "この録音を読み取れませんでした。もう一度録音してください。",
   "136e886dfbe5951a": "ボイスレコーダーの準備ができていません。もう一度お試しください。",
   "a10ccb794f8ad2a5": "設定 → 音声 でこの環境に文字起こしモデルをインストールしてから、もう一度お試しください。",
-  "eb6ec7e689c436aa": "Update {app} to transcribe on an environment.",
+  "95cb8becb66f4503": ["環境で文字起こしするには ", ["app"], " を更新してください。"],
   "392ddd7038b5cc2b": "準備中",
   "357e12a1c75e47a0": ["録音中 ", ["time"]],
   "ab3942bf93ba68fc": "文字起こし中",

@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "差分を解決しています",
   "72ff7998c0bc5796": "ファイルをチェックアウトしています",
   "f999afca00c8768e": "停滞中",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["app"], " の更新は ", ["organization"], " が管理しています。"],
   "c57bc70f2169e6d4": [
-    ["organization"],
-    " manages ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    " の更新は ",
+    ["organization"],
+    " が管理しています。インストールできるのは安定版のみです。"
   ],
   "78f24f0bffc911e5": [["organization"], " により、スレッドは「要承認」に制限されています。"],
   "3d01047596ba4f86": [
@@ -60,9 +60,9 @@
   "844111bf06abda7b": "Cookie を読み取るにはキーチェーンへのアクセスが必要です。",
   "5200d1e06ba2b6af": "キーチェーンに暗号化キーがありません。そのブラウザーに一度サインインしてから、再試行してください。",
   "ab03b40b8e176792": [
-    "Give ",
+    "システム設定 → プライバシーとセキュリティで ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    " にフルディスクアクセスを許可してから、再試行してください。"
   ],
   "0014fd338f658c7e": "Cookie データベースを読み取れるように、先にブラウザーを終了してください。",
   "a9c9b92f663fa340": "このプラットフォームでは、このブラウザーからインポートできません。",
@@ -2366,24 +2366,30 @@
     " に接続するには、アプリを更新するか、互換性のあるリリースを使用してください。"
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
-    ["app"],
-    " on ",
+    "このクライアントには新しいサーバーが必要です。接続するには ",
     ["host"],
-    " to connect."
+    " の ",
+    ["app"],
+    " を更新してください。"
   ],
   "061db4286660c980": "このデバイスはオフラインです",
   "7ada273df5553bca": "このデバイスは T3 Connect のサインイン情報を読み込み中です",
   "bc1e9f13486ec3a5": [["host"], " はこのデバイスの承認を待っています"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], " の ", ["app"], " は古いバージョンです"],
   "1264a8595d7f54c0": "このデバイスの時計がずれています",
   "7f1fbbeca06af652": [["host"], " はあなたの T3 Connect アカウントにリンクされていません"],
   "a74cb03733de05dd": "T3 Connect がエラーを返しました",
   "9cb566bb725d2984": [["host"], " のトンネルはまだ設定中です"],
   "57dea97fc7fb406f": [["host"], " で T3 Connect が有効になっていません"],
   "ec84381209552a7a": [["host"], " のトンネルはオフラインです"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": [
+    "トンネルは動作していますが、",
+    ["host"],
+    " の ",
+    ["app"],
+    " が応答しませんでした"
+  ],
+  "5971ad36a4d35b4f": [["host"], " の ", ["app"], " から予期しない応答がありました"],
   "1eaee247ae41504e": [["host"], " のトンネルアドレスを解決できませんでした"],
   "e10f24b8aaffb6cc": [["host"], " のトンネルへの安全な接続に失敗しました"],
   "89afd6fd3f7e1da0": [["host"], " のトンネルが接続を拒否しました"],
@@ -2393,15 +2399,23 @@
   "c987a6d0235cc6c4": "このデバイスから T3 Connect に接続できません",
   "8f820ec6dbabefd2": ["このデバイスから ", ["host"], " のトンネルに接続できません"],
   "5ec39810fe974f5c": ["T3 Connect が ", ["host"], " のトンネルに接続できませんでした"],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["host"], " の ", ["app"], " がこのデバイスを受け付けませんでした"],
+  "58262c8394ba918f": [["host"], " の ", ["app"], " が応答しませんでした"],
   "bb54c41bcdcd711b": [
     ["host"],
     " で [設定] > [共有とアクセス] を確認するか、`t3 connect status` を実行してください。"
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": [
+    "このデバイスをインターネットに接続してください。",
+    ["app"],
+    " は自動的に再接続します。"
+  ],
+  "a20066d94988a9be": ["しばらくお待ちください。", ["app"], " は自動的に再試行します。"],
+  "6eb8383a003ce7a3": [
+    "待機が続く場合は、このデバイスで ",
+    ["app"],
+    " を再読み込みまたは再起動してください。"
+  ],
   "d8acbd125d2486c5": [
     ["host"],
     " に接続済みのデバイスで [設定] > [共有とアクセス] を開き、",
@@ -2419,7 +2433,7 @@
     ["code"],
     "` を実行してください。"
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": [["host"], " の ", ["app"], " を更新してください。"],
   "1bac9f2b328d0f1a": [
     "このデバイスと ",
     ["host"],
@@ -2430,17 +2444,22 @@
     ["host"],
     " で [設定] > [共有とアクセス] を開き、T3 Connect をオンにしてください。"
   ],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["1 分ほどお待ちください。", ["app"], " は自動的に再試行します。"],
+  "785a966354b950a6": ["数分お待ちください。", ["app"], " は自動的に再試行します。"],
   "e3f82d69d5f4af68": "失敗が続く場合は、診断情報をコピーして報告してください。",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": [
+    ["host"],
+    " がスリープしておらず、",
+    ["app"],
+    " が実行中であることを確認してください。"
+  ],
   "39eb7a38b5f05efa": [
     ["host"],
     " の VPN や Tailscale の出口ノードがトンネル (ポート 7844) をブロックしている可能性があります。オフにするか、トンネルを許可してください。"
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": [["host"], " で ", ["app"], " を開くか再起動してください。"],
   "9bf7e48e6694d2cf": [["host"], " がスリープしておらず、オンラインであることを確認してください。"],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["このデバイスで ", ["app"], " を再起動してください。"],
   "a06bdd94d9a766d7": [
     "失敗が続く場合は、このデバイスから ",
     ["host"],
@@ -2458,11 +2477,11 @@
     ["host"],
     " の新しいペアリングリンクでもう一度ペアリングしてください。"
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": [["host"], " で ", ["app"], " が実行中であることを確認してください。"],
   "908211dc25baaa25": "再試行してください。失敗が続く場合は、診断情報をコピーしてください。",
   "d794ec1b0592d85a": "このデバイス",
   "febd60fc49e52e52": [["host"], " のトンネル"],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["host"], " の ", ["app"]],
   "19525502f7f9d83d": "原因",
   "142615b813f083e3": "HTTP ステータス",
   "5097e97ca9105f0b": "試行回数",
@@ -2491,7 +2510,7 @@
   "c168c9fffdde7ad8": "環境が接続を認可できませんでした。",
   "306dc7a7b3d1ea18": [["host"], " が ", ["seconds"], " 秒間フリーズしました"],
   "3fefb8cc98706b0e": ["CPU が過負荷です (", ["cpuCount"], " コアで負荷 ", ["load"], ")。"],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["host"], " の ", ["app"], " はビジー状態で応答できませんでした。"],
   "8abbb805af80b2a5": "ペアリングの詳細が無効です。",
   "f0d1a3ad1f6a872f": [
     "そのアドレスは別のマシンである ",
@@ -2502,8 +2521,18 @@
   "78b74c9039fcde9a": "編集できるのは保存済みのベアラー環境のみです。",
   "3aebd53b885b54da": "保存済みのベアラー資格情報は利用できません。",
   "91944040850cf263": "環境のラベルは空にできません。",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    ["host"],
+    " の ",
+    ["app"],
+    " は自動で更新できないため、手動で更新してください。"
+  ],
+  "fb08f0bdd13a22fd": [
+    ["host"],
+    " は互換性のある ",
+    ["app"],
+    " のバージョンで復帰しませんでした。"
+  ],
   "967e098b5f1cd486": "利用可能",
   "7ca97056e5a14fad": "オフライン",
   "e5178e2feb17b236": "接続しています...",
@@ -2654,9 +2683,9 @@
   "451052f59781a678": "リレーがリクエストを完了する前にタイムアウトしました (HTTP 504)。数分後にもう一度お試しください。失敗が続く場合は、報告時にトレース ID をコピーしてください。",
   "cd1b7f7fe4209f60": ["リレーが予期しない HTTP ", ["status"], " を返しました。"],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "しばらくオフラインだったため、T3 Connect トンネルが削除されました。再接続するには、そのコンピューターで ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    " を起動し、最新バージョンに更新してください。"
   ],
   "2047a3b7ca77f365": "リレーの DPoP 証明キーを読み込めませんでした。",
   "9516251633488486": "リレーの DPoP アクセストークンの交換がタイムアウトしました。",
@@ -3059,22 +3088,22 @@
   "ff56417bdb195448": ["環境: ", ["environment"]],
   "d4c2ae84e841347e": ["グループ化された ", ["count"], " 件のプロジェクトエントリを削除します。"],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "それらのスレッドとアーカイブ済みのスレッドは ",
     ["app"],
-    ". Provider sessions are kept."
+    " から削除されます。プロバイダーのセッションは保持されます。"
   ],
   "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
+    "アーカイブ済みのスレッドは ",
     ["app"],
-    ". Provider sessions are kept."
+    " から削除されます。プロバイダーのセッションは保持されます。"
   ],
   "bebcd316dae945d9": "削除されるのはプロジェクトのエントリだけで、ディスク上のファイルは削除されません。",
   "35dbd4fa0d95b57e": "このグループ化されたプロジェクト内の他のエントリには影響しません。",
   "0e54bead1984a4c7": "この操作は元に戻せません。",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "この環境のセッションは無効になりました (invalid_credential)。ページを再読み込みするか、",
     ["app"],
-    "."
+    " を終了して開き直してください。"
   ],
   "f35ed412353e4761": "環境が PR のリクエストに応答しませんでした。",
   "fbd8f6c6e68baa18": "環境が削除されました。",
@@ -3083,19 +3112,15 @@
   "a73d2c3ed489108b": ["環境 ", ["environmentId"], " はブロックされています。"],
   "c1600e511e771dce": ["環境 ", ["environmentId"], " は接続されていません。"],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "サーバーが ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    " で再開したことを確認できませんでした。更新の結果を確認するには再接続してください。"
   ],
-  "f1b3c324c87226ac": [
-    "The update to ",
-    ["version"],
-    " ended before the server accepted the restart."
-  ],
+  "f1b3c324c87226ac": ["サーバーが再起動を受け付ける前に ", ["version"], " の更新が終了しました。"],
   "a21dc78925a16ea3": "デスクトップアプリは準備済みの更新をインストールせずに再開しました。",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": [["version"], " の更新が確定しました。"],
+  "ca64a255bf9f0918": [["version"], " の更新はロールバックされました。"],
+  "14d0f630775deb8e": [["version"], " の更新に失敗しました。"],
   "271334d88b8554f9": "サーバーの更新に失敗しました。",
   "65a0c52354e19a48": [
     "この ",
@@ -3311,9 +3336,9 @@
   "983f531acc51c3c2": "なぜこれを尋ねられているのですか？",
   "2f74dfe54d8347e3": "フルアクセスでは承認がスキップされますが、エージェント自身の設定にある確認ルールがこの操作に一致するため、確認が求められます。このプロンプトを止めるには、そのルールを削除するか対象を絞ってください。",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "フルアクセスでは承認がスキップされますが、エージェントには設定でスキップできない独自の安全確認がいくつかあります (パスを検証できない削除など)。",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    " ではオフにできないため、リクエスト内容を確認し、想定どおりであれば承認してください。"
   ],
   "1c7d050a23500052": [
     [
@@ -5323,20 +5348,20 @@
   "28876a1af0f91aaf": [["name"], " (セットアップ)"],
   "88cabe9d3d76aa3c": [["name"], " (対応済み時)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "このプロンプトは ",
     ["maxLength"],
-    " characters, so ",
+    " 文字を超えているため、",
     ["app"],
-    " did not open it."
+    " は開きませんでした。"
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "このプロンプトには非表示の文字しか含まれていないため、悪意のあるものである可能性があります。",
     ["app"],
-    " did not open it."
+    " は開きませんでした。"
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": ["このリンクは ", ["app"], " が読み取れないプルリクエストを指しています。"],
   "7e2a2a42f64ae9aa": "このリンクにはプロンプトがありません。",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": ["このリンクは ", ["app"], " が読み取れないリポジトリを指しています。"],
   "f6dd82054d2c8b75": [
     "停止すると、",
     ["environment"],
@@ -5805,9 +5830,9 @@
   "33097b99f6ffff3b": "このファイルはこのコンピューターでは利用できません。",
   "5e082ee6394012c0": "ファイルをドラッグできません",
   "ddfe8ccb2f30d461": [
-    "Version mismatch. Try syncing the client and server to the same ",
+    "バージョンが一致しません。クライアントとサーバーを同じ ",
     ["app"],
-    " version."
+    " バージョンに揃えてください。"
   ],
   "5a9071da109c45cb": "そのテーマファイルは有効な JSON ではありません。",
   "891e0ec4c7b45484": "VS Code テーマ",
@@ -5885,11 +5910,11 @@
   "ff1dd4ea3170126c": "リレークライアントが利用可能か確認できませんでした。",
   "f8607fc012950548": [
     ["app"],
-    " cannot install the relay client automatically on ",
+    " は ",
     ["platform"],
     "-",
     ["arch"],
-    "."
+    " にリレークライアントを自動インストールできません。"
   ],
   "d65253205c9f4a93": "リレークライアントのインストールを確認できませんでした。",
   "4a5bb477d80642f2": "リレークライアントのインストールがキャンセルされました。",
@@ -6178,7 +6203,11 @@
   "a3bf0c85c10be78d": "サイドチャットからサイドチャットは開始できません。",
   "809d0e3585ae77f9": "サブエージェントのスレッドではサイドチャットを開始できません。",
   "2bf8fbd744403f7e": "サイドチャットの準備がまだできていません。しばらくしてからもう一度お試しください。",
-  "f3f4a8b5cc8d3a7d": ["Update this environment's ", ["app"], " server to use side chats."],
+  "f3f4a8b5cc8d3a7d": [
+    "サイドチャットを使うには、この環境の ",
+    ["app"],
+    " サーバーを更新してください。"
+  ],
   "04c97ae61f290b83": "サイドチャットは最初のメッセージの後に開始できます。",
   "48b6684ebd5e0190": "スレッドのワークツリーの準備ができると利用できます。",
   "f8abce94738017ae": "コンテキストを圧縮できませんでした。",
@@ -6243,7 +6272,7 @@
   "7ad1ff3a368cfe88": "新しいスレッドの作成先...",
   "571ffaa4bc0b1432": "プロジェクトなしで新しいスレッド",
   "9a9813c9ac981d18": "問題をトリアージ",
-  "b61939f5803f70df": ["An agent investigates a ", ["app"], " problem and helps file an issue"],
+  "b61939f5803f70df": ["エージェントが ", ["app"], " の問題を調査し、Issue の作成を手伝います"],
   "f6386ab1adfc0f0a": "現在のスレッド内を検索",
   "0a11016604287688": "ブラウザーでページ内を検索",
   "1e4799a24780496c": "プロンプトのリンクをコピー",
@@ -6253,7 +6282,7 @@
   "a9d175e987c826db": "プルリクエストをスレッドにリンク",
   "521642b9445bb6f1": "リンクされた項目を表示",
   "ee6c5844f9bfa854": "ゲストと共有",
-  "85409ca587990be9": "Open board",
+  "85409ca587990be9": "ボードを開く",
   "dd59fb4cf8f0401f": [
     [
       "count",
@@ -6272,7 +6301,7 @@
   "5e80a98bcdfca4b7": "WSL のフォルダーを開く",
   "62b66356b58cb841": "プルリクエストを開く",
   "6e63446be265174c": "Issue を開く",
-  "ae07be8ec9a8c57b": ["Use ", ["app"], " in another app (MCP)"],
+  "ae07be8ec9a8c57b": ["他のアプリで ", ["app"], " を使用 (MCP)"],
   "c4a57796810f295b": "ワークフローを開く",
   "cb786d50180baabf": "使用量を開く",
   "43bf8f748f083289": "次のワークスペース領域にフォーカス",
@@ -6576,7 +6605,7 @@
   "2c7dd1701c1e4878": "プロバイダーは差分なしでファイルの内容を記録しました。",
   "7af7238975f15a8f": "コードを読み込んでいます...",
   "0b9f7b7a24d4faf3": ["マシン、", ["label"]],
-  "97b2dc44850c975b": [["app"], " environment"],
+  "97b2dc44850c975b": [["app"], " 環境"],
   "6f06b922ea9c03e7": "このアプリにないマシン",
   "ad68fc61081a248e": "クラウド VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -6903,9 +6932,9 @@
   "809d74fd98dd8b0f": "機能ブランチをチェックアウトして続行",
   "cfb1a85746fe42a4": "スターを付けています…",
   "567b7f461cf778d0": "スターをありがとうございます!",
-  "af4f9fc22c42dbad": "It really helps {app} grow.",
+  "05b54619dff0c9ed": [["app"], " の成長の大きな助けになります。"],
   "3c5be802ccc64b05": "GitHub を開く",
-  "697be5c092576350": "Enjoying {app}?",
+  "a00a42cbd6c2d797": [["app"], " を気に入っていただけましたか？"],
   "99020a2649fd8ba8": "GitHub でスターを付けてお知らせください!",
   "0bd1b8f50cb4b363": "GitHub でスターを付ける",
   "a9c009ddc444e832": "閉じる",
@@ -7250,7 +7279,11 @@
   "d71dae2d1974f886": ["終了するにはもう一度 ", ["shortcut"], " を押します"],
   "95edd468c7119d8f": "ビューを再度開けませんでした",
   "158a785cabe10dda": "ワークスペースパネル",
-  "3e14513227a303ea": ["Browser previews are only available in the ", ["app"], " desktop app."],
+  "3e14513227a303ea": [
+    "ブラウザーのプレビューは ",
+    ["app"],
+    " デスクトップアプリでのみ利用できます。"
+  ],
   "0391227db64b87f9": "ターミナルはプロジェクトのスレッドからのみ利用できます。",
   "102c7f0fb471514a": "ファイルはプロジェクトが開いているときのみ利用できます。",
   "f50dec606ae09c8d": "差分は Git リポジトリ内のサーバースレッドでのみ利用できます。",
@@ -7360,15 +7393,14 @@
   "ec8df24926ead85a": [["serverLabel"], " の更新に失敗しました"],
   "29a18fcd5f9d57b0": [["serverLabel"], " を更新しました"],
   "4b827101f8a6eebf": ["デスクトップアプリを ", ["version"], " で再起動しました。"],
-  "4e62fec8eef3f9d6": ["Reconnected on ", ["version"], "."],
+  "4e62fec8eef3f9d6": [["version"], " で再接続しました。"],
   "90d7f42565532a9d": "更新コマンドをコピーする際にクリップボード API を利用できませんでした。",
   "a44c52a5872e5f6a": "更新コマンドをクリップボードにコピーできませんでした。",
   "e947e112994aeb00": [
-    "Update the ",
-    ["app"],
-    " desktop apps on ",
     ["servers"],
-    "? They will close and relaunch on those machines."
+    " の ",
+    ["app"],
+    " デスクトップアプリを更新しますか？それらのマシンでアプリが終了し、再起動します。"
   ],
   "4b615738deb70c94": "すべて更新",
   "fcd997c4fbc229c5": "更新コマンドをコピーしました",
@@ -7380,18 +7412,16 @@
   ],
   "bb3c0629dd10fa7b": "更新コマンドをコピーできませんでした",
   "33aa65a887f29989": [
-    "Restart ",
     ["serverLabel"],
-    " on ",
+    " を ",
     ["version"],
-    "? Agents running on it will stop."
+    " で再起動しますか？実行中のエージェントは停止します。"
   ],
   "bb582db84b96f503": [
-    "Update the ",
-    ["app"],
-    " desktop app that runs the ",
     ["serverLabel"],
-    "? It will close and relaunch on that machine."
+    " を実行している ",
+    ["app"],
+    " デスクトップアプリを更新しますか？そのマシンでアプリが終了し、再起動します。"
   ],
   "791034d8f578b489": "更新コマンドをコピー",
   "bbcecf4812943489": "更新",
@@ -7415,16 +7445,16 @@
   "b80b9f86f2172c46": "すべてのプロジェクト",
   "7f1ecb85ce32596b": "ブランチをコピーできませんでした",
   "373e4ba119612e4e": "スレッド ID をコピーできませんでした",
-  "726c1ca1320813bf": "Failed to move thread",
-  "8cf42ef95d7d5615": "New section",
-  "8b5c8ec81363b2b3": "Failed to create section",
-  "f012a451cbd591b5": "Failed to rename section",
-  "b16d56d13461ec30": "Failed to reorder sections",
-  "51446d019c07b66a": "Rename section",
-  "d01cbbcbbb3545c6": "Move up",
-  "020d18c320e5dd3f": "Move down",
-  "3ae883447b83eebe": "Delete section",
-  "aebe52afb32d9be0": ["Delete section \"", ["section"], "\"?"],
+  "726c1ca1320813bf": "スレッドを移動できませんでした",
+  "8cf42ef95d7d5615": "新しいセクション",
+  "8b5c8ec81363b2b3": "セクションを作成できませんでした",
+  "f012a451cbd591b5": "セクション名を変更できませんでした",
+  "b16d56d13461ec30": "セクションを並べ替えられませんでした",
+  "51446d019c07b66a": "セクション名を変更",
+  "d01cbbcbbb3545c6": "上へ移動",
+  "020d18c320e5dd3f": "下へ移動",
+  "3ae883447b83eebe": "セクションを削除",
+  "aebe52afb32d9be0": ["セクション「", ["section"], "」を削除しますか？"],
   "fab27fa0764ca8c7": [
     [
       "count",
@@ -7435,7 +7465,7 @@
       }
     ]
   ],
-  "c2830b15ae434cd8": "Failed to delete section",
+  "c2830b15ae434cd8": "セクションを削除できませんでした",
   "98fc8937fe327596": "スレッドのタイトルは空にできません",
   "44d341907571bd4f": "スレッドの名前を変更できませんでした",
   "19180f7cff28da58": "スレッドを対応済みにできませんでした",
@@ -7507,9 +7537,9 @@
   "a23adc330fb9a3a3": "表示を減らす",
   "1c8202dc72ed807c": "ピン留め済み",
   "3b9253caa570fffe": "アクティブ",
-  "b29d7c8ed7f2de72": "Coordinators",
-  "cd1c16a21018ce90": "New coordinator",
-  "a91cc6e129cab524": "Threads",
+  "b29d7c8ed7f2de72": "コーディネーター",
+  "cd1c16a21018ce90": "新しいコーディネーター",
+  "a91cc6e129cab524": "スレッド",
   "abfca5724188e907": "作業中",
   "738ac7479292dfc6": "スヌーズ中",
   "663f4b255cfd45d7": "対応済み",
@@ -7978,19 +8008,19 @@
   "c8cd74c7315ff2e9": ["利用できないコンテキスト、", ["label"]],
   "37f1cbba3275d771": "このインストールは正しいアーキテクチャを使用しています。",
   "cd28a0fc99692f39": [
-    "This Mac has Apple Silicon, but ",
+    "この Mac は Apple Silicon ですが、",
     ["app"],
-    " is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build."
+    " はまだ Rosetta で Intel ビルドを実行しています。ネイティブの Apple Silicon ビルドに切り替えるには、利用可能な更新をダウンロードしてください。"
   ],
   "20062f41dd2e4e57": [
-    "This Mac has Apple Silicon, but ",
+    "この Mac は Apple Silicon ですが、",
     ["app"],
-    " is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build."
+    " はまだ Rosetta で Intel ビルドを実行しています。ダウンロードした Apple Silicon ビルドをインストールするには再起動してください。"
   ],
   "29c704b7e348f63d": [
-    "This Mac has Apple Silicon, but ",
+    "この Mac は Apple Silicon ですが、",
     ["app"],
-    " is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build."
+    " はまだ Rosetta で Intel ビルドを実行しています。次回のアプリ更新でネイティブの Apple Silicon ビルドに置き換えられます。"
   ],
   "58403ab5a809153d": [
     "更新 ",
@@ -8027,16 +8057,16 @@
   "1d45e88138b4a837": "更新をダウンロードできます",
   "f44a122983fb1952": "更新をインストールできます",
   "71468dd6073e5fc0": [
-    "Install update ",
+    "更新 ",
     ["version"],
-    " and restart ",
+    " をインストールして ",
     ["app"],
-    "?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    " を再起動しますか？\n\n実行中のタスクはすべて中断されます。準備ができていることを確認してから続行してください。"
   ],
   "550296d4db13c468": [
-    "Install update and restart ",
+    "更新をインストールして ",
     ["app"],
-    "?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    " を再起動しますか？\n\n実行中のタスクはすべて中断されます。準備ができていることを確認してから続行してください。"
   ],
   "592fa6b64e637926": "このビルドでは自動更新を利用できません。",
   "21f3082feec7a4a3": "更新を利用できません",
@@ -8114,14 +8144,14 @@
   "62430a10261a50af": "スレッドを対応済みにする",
   "b4ed06cfd051c3f4": "スヌーズを解除",
   "05c1a270adf3cba8": "スヌーズ",
-  "2146229c844c526d": "Move to section",
-  "d7c528feb327d83e": "New section…",
-  "73a96153219f5db4": "Remove from section",
+  "2146229c844c526d": "セクションへ移動",
+  "d7c528feb327d83e": "新しいセクション…",
+  "73a96153219f5db4": "セクションから外す",
   "8b6b79702f5776bd": "スレッドの名前を変更",
   "3c857a9759c68dc6": "再生成しています…",
   "a63790d180d14271": "タイトルを再生成",
   "9d28d58651b90271": "未読にする",
-  "356a431abecdb994": "Open on board",
+  "356a431abecdb994": "ボードで開く",
   "37217296b2d03faf": "プロジェクトに移動…",
   "73b1134b02efda15": "別のマシンで続ける…",
   "c3f232dde5df8094": "すべてのプロジェクトを表示",
@@ -8168,17 +8198,17 @@
   ],
   "93645641c2bac591": [
     ["label"],
-    " runs ",
+    " では ",
     ["app"],
     " ",
     ["serverVersion"],
-    ", but this desktop is ",
+    " が実行されていますが、このデスクトップは ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    " のため、サーバーがペアリングを受け付けられませんでした。",
     ["label"],
-    " so it runs ",
+    " の T3 サーバーを再起動して ",
     ["appVersion"],
-    ", then retry."
+    " を実行してから、再試行してください。"
   ],
   "c491de1edb2de01a": "この環境を接続するには T3 Connect にサインインしてください。",
   "1ffd2114f5398807": "T3 Connect のセッションを利用できません。",
@@ -8344,7 +8374,7 @@
   "d13cfe60eca8e859": ["最初のコミットなしで ", ["name"], " を作成しました"],
   "9415847bb6dca558": [["error"], " プロジェクトは ", ["path"], " にあります。"],
   "6d9a543832f6486a": [["error"], " このクライアントが同期されると、サイドバーに表示されます。"],
-  "701fe8451f058d43": "{app} could not add the project.",
+  "f768b66f57279c91": [["app"], " はプロジェクトを追加できませんでした。"],
   "fb68ae7ea4686b5e": "選択した環境に接続して、もう一度お試しください。",
   "12c17fc60b42a941": [["environment"], " を接続して、もう一度お試しください。"],
   "03a98c96b3759e56": ["現在の環境の ", ["title"]],
@@ -8379,7 +8409,7 @@
     ["command"],
     " を実行してください。"
   ],
-  "afcdf976ee942600": "{app} could not open a new thread.",
+  "d84bac58a8decc7d": [["app"], " は新しいスレッドを開けませんでした。"],
   "6e01e12de3f3f856": "このマシンはプロジェクトなしでスレッドを開始できません。",
   "2154e532c4f5d9e7": "トリアージを開始しています…",
   "73a5d7d37a9886ae": "スレッドの操作を利用できません",
@@ -8602,7 +8632,11 @@
     " に再接続してください。"
   ],
   "886648d451e3a22e": "プレビューはデスクトップ専用です",
-  "b44015f535b8976b": "Open {app} in the desktop app to use the in-app preview.",
+  "c7aa79a33379646e": [
+    "アプリ内プレビューを使うには、デスクトップアプリで ",
+    ["app"],
+    " を開いてください。"
+  ],
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -8832,26 +8866,30 @@
   "984c25ffcae69300": "バックエンドを追加",
   "08570ee0982df89d": "ペアリングしています...",
   "3bbae7c96b6cbfc3": "アプリを開く",
-  "a14cd05459c6a7aa": "Board breadcrumb",
-  "058012a7a06970e1": "The request was interrupted before the board answered.",
-  "9bd7165a60112ab9": ["The board's page did not answer at ", ["url"], "."],
-  "d87d4b86b53b4374": "Checking the board…",
-  "693d630d1673d305": "Could not read the board's status",
-  "5a47d75b6b26d399": ["Connected to rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Connected to rstack-board",
-  "6c4dd40c4ab1e2fe": "Board environment",
-  "a60c558b5f514b25": "Refresh the board",
-  "d282ed128c77b2b8": "Open the board in your browser",
+  "a14cd05459c6a7aa": "ボードのパンくずリスト",
+  "058012a7a06970e1": "ボードが応答する前にリクエストが中断されました。",
+  "9bd7165a60112ab9": ["ボードのページが ", ["url"], " で応答しませんでした。"],
+  "d87d4b86b53b4374": "ボードを確認しています…",
+  "693d630d1673d305": "ボードの状態を読み取れませんでした",
+  "5a47d75b6b26d399": ["rstack-board ", ["version"], " に接続済み"],
+  "ea0f7556f9c54ee4": "rstack-board に接続済み",
+  "6c4dd40c4ab1e2fe": "ボードの環境",
+  "a60c558b5f514b25": "ボードを再読み込み",
+  "d282ed128c77b2b8": "ボードをブラウザで開く",
   "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "The board is running on the server",
+  "6ffd626c0bd49459": "ボードはサーバー上で動作しています",
   "42323e86ecbd3803": [
-    "Its page is at ",
+    "ページはサーバーのマシン上の ",
     ["url"],
-    " on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine."
+    " にあり、このブラウザーからはアクセスできません。デスクトップアプリで開くか、ポートをこのマシンに転送してください。"
   ],
-  "866525c94a98f124": "Could not open the board",
-  "f4e29fab5706a965": [["reason"], " To start its page on the server, run: ", ["command"]],
-  "2c4086e7d25bd723": "Opening the board…",
+  "866525c94a98f124": "ボードを開けませんでした",
+  "f4e29fab5706a965": [
+    ["reason"],
+    " サーバーでページを起動するには、次を実行してください: ",
+    ["command"]
+  ],
+  "2c4086e7d25bd723": "ボードを開いています…",
   "e9e147dba54adeaa": "ボードがある環境はありません",
   "3ac551dc1139f2d0": "いずれかの環境で 設定 → スレッド → ボード → rstack-board に接続 をオンにしてから、ここに戻ってください。",
   "3a7af88ec9320547": "ボード",
@@ -9098,8 +9136,8 @@
   "c073826b4a985c97": "一致するコマンドはありません。",
   "4d6e99a8f2d89906": "プロバイダー設定を開く",
   "4a2910e1cc245da8": "利用できるプロバイダーがありません",
-  "b5ebfb2b64ee0506": "Coordinator: delegates implementation to workers",
-  "805e1688900ae457": "Make this thread a coordinator",
+  "b5ebfb2b64ee0506": "コーディネーター: 実装をワーカーに委任します",
+  "805e1688900ae457": "このスレッドをコーディネーターにする",
   "bfe31dadc9126bc6": "Codex のフィードバックスレッド ID をコピーする際にクリップボード API を利用できませんでした。",
   "d76cb55304e8b30c": "Codex のフィードバックスレッド ID をクリップボードにコピーできませんでした。",
   "868c5460ca1ae356": "スレッド ID をコピーできませんでした",
@@ -9845,15 +9883,23 @@
   ],
   "ded43a280aed9f20": "スレッドを開く",
   "7635dd64bbbe10ec": "自動化を開く",
-  "4f46e7ff1e98cfd0": "Recent threads",
-  "fd899b773646ae8e": "Recent",
-  "89e97f6ce9412b22": "Other projects",
-  "39780848d05304b6": "Show more",
+  "4f46e7ff1e98cfd0": "最近のスレッド",
+  "fd899b773646ae8e": "最近",
+  "89e97f6ce9412b22": "その他のプロジェクト",
+  "39780848d05304b6": "さらに表示",
   "5d941e754e3b1b2f": "スヌーズ中",
   "6f0e108a57a89d78": "プルリクエストを利用できません",
-  "3e94846abe6b86bc": ["Update this environment's ", ["app"], " server to browse pull requests."],
+  "3e94846abe6b86bc": [
+    "プルリクエストを参照するには、この環境の ",
+    ["app"],
+    " サーバーを更新してください。"
+  ],
   "9d4dd7d1d3c2c1bf": "Issue を利用できません",
-  "2c125ff131d25b0d": ["Update this environment's ", ["app"], " server to browse issues."],
+  "2c125ff131d25b0d": [
+    "Issue を参照するには、この環境の ",
+    ["app"],
+    " サーバーを更新してください。"
+  ],
   "d11234c744676a1e": [["label"], "を表示"],
   "993dcd04611f9571": "安全に保存",
   "c4e024a0269050de": ["サイドチャット「", ["title"], "」を削除しますか？"],
@@ -10020,7 +10066,7 @@
   "2a38ecc77815d9a8": "システムがメモリを解放する間、エージェントが待たされ続けています。",
   "b4d3e3d43fd03323": "ディスク",
   "76e2fbdd0af19a6b": ["空き ", ["free"]],
-  "b632576738268369": ["Where ", ["app"], " keeps its data and worktrees"],
+  "b632576738268369": [["app"], " がデータとワークツリーを保存している場所"],
   "8ab1235557b08956": "表示する項目を選択",
   "f3e7ef7251a8e6f4": "入力欄に追加しました",
   "14f9582ca9470f21": "タスクは入力欄にあります。内容を確認してから送信してください。",
@@ -10156,7 +10202,7 @@
       }
     ]
   ],
-  "bd19c64b0c1c2d42": ["Stop auto-fix for #", ["number"]],
+  "bd19c64b0c1c2d42": ["#", ["number"], " の自動修正を停止"],
   "29271645ae45d161": ["#", ["number"], " の監視を停止"],
   "4d9d14fdf6313400": [
     [
@@ -10400,7 +10446,7 @@
   "7ac4455553fe632a": "続行",
   "dbdefddd97dbdbac": "スレッドを移動",
   "2eb5dc55455e0d27": "(空のレスポンス)",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "返信を送信できませんでした",
   "afe99176d9110617": "この応答からフォーク",
   "11fc20f20336b19a": "この応答に返信",
   "f6958f38dc87c712": "この応答からフォーク",
@@ -11370,7 +11416,7 @@
   "3b60fb128c3c1e17": "リレークライアントをインストールしますか？",
   "0e9b1449bf775bff": [
     ["app"],
-    " is preparing this environment for secure access through T3 Connect."
+    " は、T3 Connect 経由で安全にアクセスできるよう、この環境を準備しています。"
   ],
   "3b4a4f08bf0b92f8": [
     ["app"],
@@ -12380,7 +12426,7 @@
     " にそのアドレスを提供します。各アプリには引き続きあなたの承認が必要です。"
   ],
   "0433d09e488ada99": ["まず ", ["environment"], " に接続してください。"],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": [["environment"], " の ", ["app"], " を更新"],
   "77270e69fabec88c": ["このデバイスには ", ["environment"], " のリレー表示の権限が必要です。"],
   "a9698336bd4db2c3": ["対処法: ", ["fix"]],
   "36416b5a3acb3ea3": [["environment"], " で T3 Connect をオンにする"],
@@ -12517,7 +12563,7 @@
   "4c55f95d7bf70897": "設定を読み取れませんでした",
   "a88b5d1676f9a308": "接続中です",
   "a57764994115b134": "保存された設定を読み込めませんでした。",
-  "fc9772325a311915": [["app"], " could not confirm this workspace."],
+  "fc9772325a311915": [["app"], " はこのワークスペースを確認できませんでした。"],
   "cc423ba542c74378": "再読み込み",
   "d3552539c76d387a": "スキャンの上限に達しました。一部のプロジェクトや会話が表示されていない可能性があります。",
   "27e2c59b9e59f246": "この接続ではプロジェクトやスレッドの履歴をインポートできません。",
@@ -12595,7 +12641,7 @@
   ],
   "7f07dbeb56cf7789": ["プロジェクトを再確認できませんでした。", ["error"]],
   "37594e7aadec2c39": "スマートフォン",
-  "af3c1ca49cae55a3": [["app"], " app for iPhone and Android"],
+  "af3c1ca49cae55a3": ["iPhone と Android 向けの ", ["app"], " アプリ"],
   "d555ef79e7e50037": "T3 Connect を確認",
   "13cf23e550bff7c3": "T3 Connect はオンですが、アプリからこのコンピューターに接続できません。",
   "2a87380f9cfca8b4": "サインインしました。アプリから接続できるよう、このコンピューターを共有してください。",
@@ -12823,7 +12869,7 @@
   ],
   "ea8745cfdf25286d": "Cookie を消去",
   "2f7b5572591cd41e": "キャッシュを消去",
-  "69851af6d5b5eb3f": ["Preview is only available in the ", ["app"], " desktop app."],
+  "69851af6d5b5eb3f": ["プレビューは ", ["app"], " デスクトップアプリでのみ利用できます。"],
   "4c3c081c81a78125": "ブラウザーのプレビューを操作するには、プレビューへのアクセス権を付けてこのクライアントをもう一度ペアリングしてください。",
   "62b5ae473fdf126c": [["url"], " を履歴から削除"],
   "88520f583bd9918c": "詳細を非表示",
@@ -12929,7 +12975,7 @@
   "38227f5b6b4c543f": "このプロンプトを開く",
   "167cf684e9d85641": "下書きとして開きます。[送信] を押すまで何も実行されません。",
   "7c0f0bd5e505a698": "このスレッドを開く",
-  "e2d20c882edfb692": ["It opens in ", ["app"], " if you're connected to the machine it runs on."],
+  "e2d20c882edfb692": ["実行中のマシンに接続していれば、", ["app"], " で開きます。"],
   "cbc73ea0c2e9b6cb": "あなたのスレッドの 1 つを開きます。",
   "368639f5fb5b6e49": ["プルリクエスト ", ["pullRequest"]],
   "b70691c3397cbb6f": ["リポジトリ ", ["repository"]],
@@ -12966,7 +13012,6 @@
     }
   ],
   "d2e48075c05360e5": "選択を記憶する",
-  "d84bac58a8decc7d": [["app"], " could not open a new thread."],
   "f3498c9e655a4498": [
     "リンクで指定された ",
     ["provider"],
@@ -12981,9 +13026,9 @@
   ],
   "4b20f4873b1cf837": "現在、プロジェクトなしでスレッドを開始できるマシンがありません。",
   "be27bf7d62bdcd9f": [
-    "This machine cannot clone from a link. Update ",
+    "このマシンはリンクからクローンできません。",
     ["app"],
-    " on it, or clone the repository from the command palette."
+    " を更新するか、コマンドパレットからリポジトリをクローンしてください。"
   ],
   "d15324f768b3e25e": "クローンは開始されましたが、プロジェクトが表示されませんでした。",
   "59be9c259fa76f57": [["repository"], " をクローンしています"],
@@ -14466,7 +14511,7 @@
   "a29603c0eaad2794": "プルリクエストを検索、または label:bug",
   "15ee8bc75c1646fe": "先にプルリクエストを選択してください",
   "73b5306b70c02abc": "プルリクエストを読み込んでいます…",
-  "1574c7f6d7d61b00": ["Update your ", ["app"], " servers to browse pull requests."],
+  "1574c7f6d7d61b00": ["プルリクエストを参照するには ", ["app"], " サーバーを更新してください。"],
   "afacf4f25b6a2a2a": [["error"], " 最後に読み込んだプルリクエストを表示しています。"],
   "0dbb6316a2cd3f42": "プルリクエストを更新しています",
   "46980a32845968e2": "さらに読み込んでいます",
@@ -14484,7 +14529,7 @@
   "3b86a20ad2f01d95": "スタックで検出",
   "edd5611a96a67013": "除外済み",
   "3d6039f3e56f6448": "ホストの状態を待っています",
-  "1b1cbcf165d09ff4": "Auto-fix on",
+  "1b1cbcf165d09ff4": "自動修正オン",
   "e1a0ce2e00552177": "ウォッチ中",
   "ec8cd2e1f02440f1": [
     ["size"],
@@ -14508,9 +14553,9 @@
     "。"
   ],
   "3050b8972fc460c8": ["#", ["number"], " の操作"],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "自動修正を停止",
   "37cf0f199f9afac1": "ウォッチを解除",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "自動修正",
   "4b45e056cfaefaf6": "スレッドから除外",
   "5f029a6440de2840": "リンクされた項目を利用できません",
   "f4c3f09d10b451b3": "スレッドの環境を利用できません。",
@@ -14628,7 +14673,7 @@
   "37305383d6d62f7a": "その他",
   "7b11edc242a29002": "レビュー中",
   "5fdab46eb9ca236f": "作成したもの",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "要対応",
   "bfe64d19a9ab2aa8": "マージの準備状況",
   "b6edb2d330721604": "自分の対応待ち",
   "331f9006b4859f9c": "新しい順",
@@ -14636,12 +14681,12 @@
   "570cc7f3230efa0a": "大きい順",
   "6e494a3d9c29d14a": "小さい順",
   "331f996f662b518c": "レビュー待ち",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "00fc5b2c45e1e66c": "Failing checks",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "e4069c27c3532b77": "Checks running",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "マージ可能",
+  "1f6bf0aa23fdd986": "コンフリクト",
+  "00fc5b2c45e1e66c": "チェック失敗",
+  "bdcc25ed7f3837cc": "エージェントが監視中",
+  "e4069c27c3532b77": "チェック実行中",
+  "56428d94e4c563d2": "レビュー待ち",
   "4fc09b0b8e318d50": [["baseBranch"], " と競合"],
   "d967b0104ee266d8": "競合あり",
   "00fa39796ba143d1": "実行中",
@@ -15035,9 +15080,9 @@
   "b39959839820cb3f": "メッセージと Markdown のプレビューで、$x^2$ や \\[x^2\\] などの LaTeX 数式を組版します。入力欄では TeX のソースを編集できるままです。",
   "fbf55f7b88a7ed01": "数式のレンダリングをデフォルトにリセット",
   "742e09370bcf1022": "数式をレンダリング",
-  "22392eb5589a090e": "List recently active threads below the composer when starting a thread.",
-  "a0cb5dc04c02df8a": "Reset recent sessions to default",
-  "aa4b86c2bc39dc9f": "Show recent sessions on the new thread screen",
+  "22392eb5589a090e": "スレッドを開始するときに、最近アクティブなスレッドを入力欄の下に表示します。",
+  "a0cb5dc04c02df8a": "最近のスレッドをデフォルトにリセット",
+  "aa4b86c2bc39dc9f": "新規スレッド画面に最近のスレッドを表示",
   "d63c0bde4186681f": "パネルの開閉の速さを設定します。",
   "a7bf434e6b31c8fd": "パネルのアニメーション時間",
   "2d88cd7fbd517a40": "パネルのアニメーションをデフォルトにリセット",
@@ -15179,35 +15224,35 @@
   "3943d8479dc44551": "フォアグラウンドのクライアントがないとき、ホストの電源状態をポーリングします。",
   "d13f97c11d2f322b": "すべてリセット",
   "cc310b2ec0179edf": "バックグラウンドアクティビティを構成",
-  "ba8ad68ef0fa46a0": "replies: on",
-  "55ba4e390a8e7467": "replies: off",
-  "7c3163126f019c7d": "replies: board update needed",
-  "c9e227816fc2a680": "auto status: on",
-  "19b946c532c9e0d0": "auto status: off",
-  "23b08ee1ad561e8b": "Your board replies are not sent to threads until rstack-board on the server is updated.",
-  "ee4051c08ebe723c": ["Board page: ", ["url"], " on the server."],
-  "b48e2c6dff5352a9": "Run rstack-board on the server to open its page.",
-  "7c1ed02d6310b075": "This server cannot report the board's status.",
-  "8bd7c4a230951341": "Board",
-  "9193da1bd10e6a31": "Give agents in every thread tools to post status and questions to rstack-board, a local message board, on the server's machine.",
-  "f0232d4c99dd5d01": "Reset board connection to default",
-  "044b2cc9f591b198": "Test connection",
-  "ac084fa947efe9cf": "Connect rstack-board",
-  "9d7286a6ab57dbb9": "The rstack-board executable on the server. Leave empty to find it on PATH, then in ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Reset board CLI path to default",
-  "8a023ad0d4eae28c": "Board CLI path",
-  "319d54f50b0ab28f": "Where agents start board threads when they name no channel. Leave empty to use the project's name.",
-  "2cafc273866ea388": "Reset default board channel to default",
-  "c40af4f432251411": "Default board channel",
-  "9cc7dd35c543f99f": "Post as a handle made from each thread's title, with workers filed under their coordinator. Off leaves the handle to the board.",
-  "b399315dc9e92b17": "Reset automatic board identity to default",
-  "9794612cae3a2904": "Automatic board identity",
-  "1a782639c06a5472": "Send your replies on a thread's board threads, and your approve, hold and release, to that thread as messages. Agents' board posts are never sent.",
-  "36a0688d42428162": "Reset board replies to threads to default",
-  "6af64365d04ac7b6": "Board replies to threads",
-  "a46c83799c1e579a": "Check a coordinator's workers in on the board when they start, wait on you, and finish or fail, even when their agents forget to.",
-  "be86fe63c474e9bf": "Reset automatic board status to default",
-  "863f9b7d9c682dc5": "Automatic board status",
+  "ba8ad68ef0fa46a0": "返信: オン",
+  "55ba4e390a8e7467": "返信: オフ",
+  "7c3163126f019c7d": "返信: ボードの更新が必要",
+  "c9e227816fc2a680": "自動ステータス: オン",
+  "19b946c532c9e0d0": "自動ステータス: オフ",
+  "23b08ee1ad561e8b": "サーバーの rstack-board を更新するまで、ボードでの返信はスレッドに送られません。",
+  "ee4051c08ebe723c": ["ボードのページ: サーバー上の ", ["url"], "。"],
+  "b48e2c6dff5352a9": "ページを開くには、サーバーで rstack-board を実行してください。",
+  "7c1ed02d6310b075": "このサーバーはボードの状態を報告できません。",
+  "8bd7c4a230951341": "ボード",
+  "9193da1bd10e6a31": "すべてのスレッドのエージェントに、サーバーのマシン上のローカル掲示板 rstack-board へ状況や質問を投稿するツールを与えます。",
+  "f0232d4c99dd5d01": "ボード接続をデフォルトに戻す",
+  "044b2cc9f591b198": "接続をテスト",
+  "ac084fa947efe9cf": "rstack-board に接続",
+  "9d7286a6ab57dbb9": "サーバー上の rstack-board 実行ファイル。空欄にすると PATH、次に ~/.local/bin から探します。",
+  "ae0eddcc3d4e6eb4": "ボード CLI のパスをデフォルトに戻す",
+  "8a023ad0d4eae28c": "ボード CLI のパス",
+  "319d54f50b0ab28f": "エージェントがチャンネルを指定しないときにボードのスレッドを作成する場所。空欄にするとプロジェクト名を使います。",
+  "2cafc273866ea388": "既定のボードチャンネルをデフォルトに戻す",
+  "c40af4f432251411": "既定のボードチャンネル",
+  "9cc7dd35c543f99f": "各スレッドのタイトルから作った名前で投稿し、ワーカーはそのコーディネーターの下にまとめます。オフにすると名前はボードに任せます。",
+  "b399315dc9e92b17": "ボードの自動 ID をデフォルトに戻す",
+  "9794612cae3a2904": "ボードの自動 ID",
+  "1a782639c06a5472": "スレッドのボード上のスレッドへのあなたの返信と、承認・保留・解除を、メッセージとしてそのスレッドに送ります。エージェントのボード投稿は送られません。",
+  "36a0688d42428162": "スレッドへのボード返信をデフォルトに戻す",
+  "6af64365d04ac7b6": "スレッドへのボード返信",
+  "a46c83799c1e579a": "コーディネーターのワーカーが開始したとき、あなたを待っているとき、完了または失敗したときに、エージェントが忘れてもボードにチェックインします。",
+  "be86fe63c474e9bf": "ボードの自動ステータスをデフォルトに戻す",
+  "863f9b7d9c682dc5": "ボードの自動ステータス",
   "f9808ed6776e5b04": "固定のプレフィックス",
   "902116e86a4329e5": "意味に基づくプレフィックス",
   "696d4f99ef8a6902": "カスタム指示",
@@ -15239,14 +15284,14 @@
   "47fc369e9a4a7dd4": "フルディスクアクセス",
   "a7d90441942c4c42": ["このインポートのために ", ["browser"], " の Cookie を読み取ります。"],
   "64c87e474820caed": [
-    "Access is still required. Quit and reopen ",
+    "まだアクセス権が必要です。許可したばかりの場合は、",
     ["app"],
-    " if you just allowed it, then retry the import."
+    " を終了して開き直してから、インポートを再試行してください。"
   ],
   "4b2ec80581f38078": [
-    "If access doesn't update after you allow it, quit and reopen ",
+    "許可した後もアクセスが反映されない場合は、",
     ["app"],
-    ", then retry the import."
+    " を終了して開き直してから、インポートを再試行してください。"
   ],
   "e4955b221bd7c8ed": "プロファイルの上限に達しました。インポート先の既存のプロファイルを選択してください。",
   "85ad4f28189b521f": "インポート元",
@@ -15390,7 +15435,7 @@
   "23c1cb8450787fa4": "変更を準備しています…",
   "e5303c69b96c06dc": "変更を確認",
   "c2ab637b0bf64772": "デスクトップに接続しています…",
-  "9b59243b3350a3f5": ["Restart ", ["app"], " to finish connecting your shortcut."],
+  "9b59243b3350a3f5": ["ショートカットの接続を完了するには ", ["app"], " を再起動してください。"],
   "85474a0da7454f91": "デスクトップのショートカット設定ファイルを使用します。カスタムの --config や NIRI_CONFIG で場所が変わる場合があります。",
   "b62fb1454a000d47": "デスクトップのショートカット設定ファイルを使用します。Omarchy では、デフォルトのファイルではなく独自のバインディングファイルを使用してください。",
   "1fea9b88e86bfcea": ["バックアップ: ", ["path"]],
@@ -15478,13 +15523,16 @@
   "53d25c6a8148e181": "t3 を削除できませんでした",
   "c5e4d388ae5d901d": "t3 を PATH に追加できませんでした",
   "e2a8a13f2488618d": [
-    "Another t3 at ",
+    "新しいターミナルでは ",
     ["path"],
-    " runs first in a new terminal. Remove it to use ",
+    " にある別の t3 が先に実行されます。",
     ["app"],
-    "'s."
+    " の t3 を使うには、それを削除してください。"
   ],
-  "875115a5fded9040": ["Run ", ["app"], "'s CLI as `t3` from any terminal."],
+  "875115a5fded9040": [
+    ["app"],
+    " の CLI を、どのターミナルからでも `t3` として実行できるようにします。"
+  ],
   "497204e7b2dfae2d": [
     ["path"],
     " にインストールしました。使うには新しいターミナルを開いてください。"
@@ -15602,10 +15650,10 @@
   "73e395d4cb08ad28": "Codex をインストールしています。",
   "2d911c334e9f2a0d": "Codex を確認しています。",
   "cbbe7293960a5d6f": ["インストール済みの Codex を使用中 · v", ["version"], "。"],
-  "0be9acc982a54793": ["Managed by ", ["app"], " · v", ["version"], "."],
+  "0be9acc982a54793": [["app"], " が管理 · v", ["version"], "。"],
   "ce84e0c74d921247": "インストール済みの Codex を使用中。",
-  "e86e8d3dcfcbe2c3": ["Managed by ", ["app"], "."],
-  "063297032637bc41": [["app"], " downloads and manages Codex for you."],
+  "e86e8d3dcfcbe2c3": [["app"], " が管理しています。"],
+  "063297032637bc41": [["app"], " が Codex をダウンロードして管理します。"],
   "66f98835467ce801": "サインインを完了しています...",
   "222f13f4adfb81ed": ["OpenAI で ", ["email"], " として続行してください。"],
   "ba40572040ee5f0f": "ブラウザーでサインインを完了してください。",
@@ -15625,7 +15673,7 @@
   "9556324c52e143d4": "Codex のセットアップ",
   "564d9e9e3de4ea8d": "Codex のセットアップの状態を読み取れませんでした。再接続して、もう一度お試しください。",
   "9a12ec418f919ea5": "バイナリのパス",
-  "fd68eb0d040b8850": ["Selected by ", ["app"], "."],
+  "fd68eb0d040b8850": [["app"], " が選択しました。"],
   "5154ad8f04662671": "Codex のバイナリのパス",
   "3dade534f028d632": "ランタイムのパスを読み取れませんでした",
   "9fe8ab688d5a67b8": "CODEX_HOME のパス",
@@ -15796,7 +15844,11 @@
   "4b3ae2362abf9fda": "WSL バックエンド",
   "40054beb65cb31c5": "(デフォルト)",
   "d239ed7c6e542da6": "WSL のみ",
-  "a96ef874bb4500d0": ["Run only the WSL backend. ", ["app"], " restarts when this changes."],
+  "a96ef874bb4500d0": [
+    "WSL バックエンドのみを実行します。変更すると ",
+    ["app"],
+    " が再起動します。"
+  ],
   "ba3bf51fa2a6ae22": "WSL のみを実行",
   "6a8d63ab52d247dd": "Tailscale Serve を使用して、このバックエンドを MagicDNS の HTTPS URL で公開します。",
   "98d6a6eacdf5ff2b": "Tailscale HTTPS を有効にする",
@@ -15824,16 +15876,16 @@
   "320abbac2c297ca3": "ネットワークアクセスを有効にしますか？",
   "e3f8e8aa11137a18": "ネットワークアクセスを無効にしますか？",
   "09bdd66b8160d27d": [
-    "Let your other devices connect to ",
+    "他のデバイスからネットワーク経由で ",
     ["app"],
-    " over the network. Pair devices to give them access. ",
+    " に接続できるようにします。アクセスを許可するにはデバイスをペアリングしてください。",
     ["app"],
-    " will restart."
+    " が再起動します。"
   ],
   "73fd7ba92158fb4b": [
-    "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. ",
+    "ローカルネットワーク経由で接続しているデバイスは切断されます。T3 Connect や Tailscale HTTPS などの既存のトンネルは引き続き動作します。",
     ["app"],
-    " will restart."
+    " が再起動します。"
   ],
   "cbe80eca0e698d0a": "再起動して有効にする",
   "2628614d596fcd69": "再起動して無効にする",
@@ -15845,25 +15897,25 @@
   "c3e67c8230a47a12": "Windows バックエンドを再度有効にしますか？",
   "a75e046587db96bc": [
     ["app"],
-    " will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL."
+    " は Windows バックエンドで再起動します。WSL で開いたスレッドとプロジェクトはディストリビューション内に安全に残り、WSL を再度有効にすると再び利用できるようになります。"
   ],
   "ebd6015fce482c78": [
-    "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in ",
+    "WSL バックエンドが停止します。WSL で開いたスレッドとプロジェクトはディストリビューション内に安全に残りますが、WSL を再度有効にするまで ",
     ["app"],
-    " until you re-enable WSL."
+    " では利用できません。"
   ],
   "57067f9820c35afe": [
     ["app"],
-    " will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted."
+    " は新しいディストリビューションで WSL バックエンドを再起動します。現在のディストリビューションで実行中のセッションは中断されます。"
   ],
   "bf5ef5a44a36a059": "WSL バックエンドを Windows バックエンドと並行して実行しますか？それとも Windows バックエンドを停止して WSL のみを使用しますか？後で設定から変更できます。",
   "d2b5a670ea12d802": [
     ["app"],
-    " will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again."
+    " が再起動し、WSL バックエンドのみを起動します。この設定をオフに戻すまで、Windows 側のプロジェクトにはアクセスできません。"
   ],
   "3e8900414db3346c": [
     ["app"],
-    " will restart and bring the Windows backend back up alongside WSL."
+    " が再起動し、WSL と並行して Windows バックエンドを再び起動します。"
   ],
   "033c5775e5fb5b00": "WSL のみを使用",
   "c920939b5c6dd8af": "両方のバックエンドを実行",
@@ -15912,26 +15964,26 @@
   "2a0148ea9068a814": "HTTPS ポート",
   "7f4f2ba57d3d1c76": "1〜65535 のポートを入力してください。",
   "82af9c66caf2f40c": "HTTPS エンドポイント",
-  "6b0b7bd863d42fd6": "Own worktree",
-  "c36554e77d2284e9": "Coordinator's checkout",
-  "5b798834216ff3a8": "Worker model not saved",
-  "22e18a62399d020f": "Coordinator",
-  "5d088d1d8e470d27": "Model and effort for workers a coordinator thread delegates to, unless it names another. Off gives workers the coordinator's own model.",
-  "c1ea0da661abc196": "Connect an environment to choose its worker model.",
-  "dd6ddefb747109fd": "Worker model",
-  "d845b7cc23fb07a3": "Use a separate worker model",
-  "4c4fdbd7a3838cdc": "Where each worker makes its changes. Projects without a git repository use the coordinator's checkout.",
-  "2510c498e1978b2f": "Reset worker workspace to default",
-  "130879b5aa8435a0": "Worker workspace",
-  "dada07d30a912b28": "Most workers one coordinator runs at once. It waits for one to finish before starting another. Off runs every worker it starts.",
-  "8f8362627c175629": "Fewer parallel workers",
-  "549db5e04b8ee57c": "Maximum parallel workers",
-  "dfb9982e367cef5c": "More parallel workers",
-  "5f14ad151b345ff7": "Limit parallel workers",
-  "66fb28160a681cbc": "Appended to every task a coordinator thread delegates.",
-  "9fa9d2f78c8b7331": "Reset standing instructions to default",
-  "142f65c00ff84d1d": "Standing instructions for workers",
-  "54470cdce7b4828b": "Open a pull request when done. Run the checks beside your change first.",
+  "6b0b7bd863d42fd6": "専用のワークツリー",
+  "c36554e77d2284e9": "コーディネーターのチェックアウト",
+  "5b798834216ff3a8": "ワーカーモデルを保存できませんでした",
+  "22e18a62399d020f": "コーディネーター",
+  "5d088d1d8e470d27": "コーディネータースレッドが委任するワーカーのモデルと労力（別のモデルを指定しない場合）。オフにすると、ワーカーはコーディネーター自身のモデルを使います。",
+  "c1ea0da661abc196": "環境を接続してワーカーモデルを選択してください。",
+  "dd6ddefb747109fd": "ワーカーモデル",
+  "d845b7cc23fb07a3": "ワーカー用に別のモデルを使う",
+  "4c4fdbd7a3838cdc": "各ワーカーが変更を行う場所。Git リポジトリのないプロジェクトではコーディネーターのチェックアウトを使います。",
+  "2510c498e1978b2f": "ワーカーの作業場所をデフォルトに戻す",
+  "130879b5aa8435a0": "ワーカーの作業場所",
+  "dada07d30a912b28": "1つのコーディネーターが同時に実行するワーカーの最大数。上限に達すると、1つ終わるまで次を開始しません。オフにすると、開始したワーカーをすべて実行します。",
+  "8f8362627c175629": "並列ワーカーを減らす",
+  "549db5e04b8ee57c": "最大並列ワーカー数",
+  "dfb9982e367cef5c": "並列ワーカーを増やす",
+  "5f14ad151b345ff7": "並列ワーカー数を制限",
+  "66fb28160a681cbc": "コーディネータースレッドが委任するすべてのタスクに追加されます。",
+  "9fa9d2f78c8b7331": "常設の指示をデフォルトに戻す",
+  "142f65c00ff84d1d": "ワーカーへの常設の指示",
+  "54470cdce7b4828b": "完了したらプルリクエストを作成してください。先に変更箇所のチェックを実行してください。",
   "7925ae502ce5cf55": "値",
   "ed9c8f4da4edf8e3": "選択肢の値",
   "05464c1206795a4e": "選択肢のラベル",
@@ -15960,14 +16012,14 @@
   "60edca873aeab5aa": "これらのデータベースには、履歴のクリーンアップで解放された領域がまだ残っています。各マシンでコマンドを実行して回収してください。バックグラウンドサービスが再起動します。デスクトップアプリが環境をホストしている場合は、先にアプリを終了してください。",
   "63e94f9165c2d8be": [["environment"], " の ", ["amount"]],
   "5e566004b35a229c": [["environment"], " の ", ["amount"], " を回収中"],
-  "ad6ff94bec7a8aa4": [["app"], " there restarts and is back in about ", ["minutes"], " min."],
+  "ad6ff94bec7a8aa4": ["そちらの ", ["app"], " は再起動し、約 ", ["minutes"], " 分で復帰します。"],
   "891e6a0042a5823d": [["environment"], " の領域を回収できませんでした"],
   "e7b059587703bfde": [
-    "Restarts ",
+    "そちらの ",
     ["app"],
-    " there. It will be offline for about ",
+    " を再起動します。約 ",
     ["minutes"],
-    " min."
+    " 分間オフラインになります。"
   ],
   "127d03b4d22e1c7e": ["前回の試行は失敗しました: ", ["reason"]],
   "2b083cdcf213ce2f": "回収",
@@ -16575,12 +16627,12 @@
   "31d7676b713825e4": "検索語句が入る位置に %s を使用します。",
   "a34a786b38317a5a": "%s を含む http または https の URL を入力してください。それまでは DuckDuckGo で検索します。",
   "71b4aff0e6c10d6f": [
-    "Clicking a pull request link opens it in ",
+    "プルリクエストのリンクをクリックすると ",
     ["app"],
-    ". Turn off to open pull request links like any other link, on your git host."
+    " で開きます。オフにすると、他のリンクと同様に Git ホストで開きます。"
   ],
-  "79b285a9f594b2b7": ["Reset open pull requests in ", ["app"], " to default"],
-  "b1fd95a1de9cb753": ["Open pull requests in ", ["app"]],
+  "79b285a9f594b2b7": ["「プルリクエストを ", ["app"], " で開く」をデフォルトにリセット"],
+  "b1fd95a1de9cb753": ["プルリクエストを ", ["app"], " で開く"],
   "62017ef7b25bf4cd": "一部の環境でデバイス設定を保存できませんでした",
   "1fa14cc049b3d8bc": [["environments"], " を更新できませんでした。"],
   "b54d5742ca89d371": "更新",
@@ -16970,9 +17022,9 @@
   "6ae265d3fb660da8": "リンクされた環境を読み込めませんでした",
   "0b6c86f601844b68": "リンクされた環境はありません",
   "a5dde0508c4c4d4b": [
-    "Link another machine running ",
+    "VPS など ",
     ["app"],
-    ", such as a VPS, so agents here can launch and drive threads there."
+    " を実行している別のマシンをリンクすると、ここのエージェントがそこでスレッドを起動して操作できます。"
   ],
   "193ef0f7d070bed2": [["via"], " は ", ["target"], " からペアリングコードを取得できませんでした"],
   "bd3cdefd7c725f7f": "代わりに、そのアドレスとそこで発行したペアリングコードを入力してください。",
@@ -17024,9 +17076,9 @@
   "a49a651079f9664d": "共有プロジェクトの新しいスレッドは、各マシンの優先度で重み付けしたうえで、CPU とメモリの空きが最も多いマシンで開始されます。",
   "eee9cceb562f819c": "この設定を変更できませんでした。",
   "e3ce125e2b163783": [
-    "Run agents on this computer. Turn off to use ",
+    "このコンピューターでエージェントを実行します。オフにすると、",
     ["app"],
-    " only with remote environments."
+    " はリモート環境でのみ使用します。"
   ],
   "6dae9abc78e31699": "オフになっています。エージェントはリモート環境でのみ実行されます。",
   "c876a52d35e9bda6": "ローカル環境",
@@ -17034,9 +17086,9 @@
   "b0923967c1b81c03": "ローカル環境をオンにしますか？",
   "2ae8642a5540cda6": [
     ["app"],
-    " will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected."
+    " はこのコンピューターでサーバーを実行せずに再起動します。ここで実行中のエージェントとターミナルは停止し、他のデバイスはこのコンピューターに接続できなくなります。プロジェクト、履歴、リモート環境には影響しません。"
   ],
-  "d831725571f2ab8d": [["app"], " will restart and start running a server on this computer again."],
+  "d831725571f2ab8d": [["app"], " が再起動し、このコンピューターで再びサーバーを実行します。"],
   "ad4c0dc7cb149010": "再起動してオフにする",
   "6cf55bab5d92fa90": "再起動してオンにする",
   "cf6dd5eb5d624b4b": "マイク (優先順)",
@@ -17087,9 +17139,9 @@
     }
   ],
   "a68df2eecaa3c599": [
-    "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while ",
+    "スレッドが完了、失敗したとき、または入力や承認が必要なときにシステム通知を表示します。",
     ["app"],
-    " is open."
+    " を開いている間、このデバイスに適用されます。"
   ],
   "8f3543ce0f2efc8f": "通知には、HTTPS で接続した対応ブラウザーかデスクトップアプリが必要です。「サウンドのみ」は引き続き使用できます。",
   "ef17f1556922239b": "このブラウザーでは通知を利用できません。「サウンドのみ」は引き続き使用できます。",
@@ -17543,7 +17595,7 @@
   "49c842ce00271970": "Kiro CLI バイナリのパスです。",
   "8c50f508a32ef536": "この環境上の Muse Code バイナリのパスです。そのホストで muse login を実行してサインインしてください。",
   "55c5e772a15a272b": "OpenCode バイナリのパスです。",
-  "5e5d4e8feb9cbb80": ["Leave blank to let ", ["app"], " spawn the server when needed."],
+  "5e5d4e8feb9cbb80": ["空欄にすると、必要に応じて ", ["app"], " がサーバーを起動します。"],
   "85ed7d87f9d82e97": "ホストに別途保存されます。",
   "05100e67460b0231": "Pi コーディングエージェントのバイナリのパスです。",
   "0cd1d572e8d4d0de": "セッション開始時に pi --mode rpc に渡す追加の CLI 引数です。",
@@ -17896,7 +17948,11 @@
   "62af7bbbac72b205": "T3 Connect はオンです。到達可能性はまだ確認されていません。",
   "fecead165d17a845": "T3 Connect が同期していません。この環境はエージェントのアクティビティを公開するためだけにリンクされているため、他のデバイスは接続できません。修復するには T3 Connect をオンにしてください。",
   "96c9afd98d0a44c0": "この環境は T3 Connect から削除されました。再度リンクするには、ホストで `t3 connect link` を実行してください。",
-  "f5284d54472aea06": ["Run `t3 connect link` on the host, then restart ", ["app"], " there."],
+  "f5284d54472aea06": [
+    "ホストで `t3 connect link` を実行してから、そこで ",
+    ["app"],
+    " を再起動してください。"
+  ],
   "6e2e0ba1e1976ebf": "モバイルの通知とライブアクティビティにアクティビティを送信するには、サインインしてください。",
   "ca17332d83eb1bd3": "T3 Connect を使わずに、モバイルの通知とライブアクティビティにアクティビティを送信します。",
   "d7034d415686736e": "エージェントのアクティビティをモバイルクライアントに公開",
@@ -18006,9 +18062,9 @@
   "20ff7cde5d7004c3": "1 分以上の間隔を入力してください。",
   "5e234c337a1af33b": "ここでは「1 回」を利用できません",
   "0a8e4bdfdffb6426": [
-    "This environment runs an older ",
+    "この環境では古い ",
     ["app"],
-    ". Update it to schedule a one-time task, or pick another schedule."
+    " が動作しています。1 回限りのタスクをスケジュールするには更新するか、別のスケジュールを選んでください。"
   ],
   "99799e968e7056d2": "チェックアウトのパスが必要です",
   "cab08d42617e77cc": "実行するチェックアウトのパスを入力してください。",
@@ -18316,17 +18372,17 @@
   "34e6a30e96e3a25c": "プロジェクトのグループ化",
   "c1ad7ceaf68ebad5": "プロジェクトの並び順",
   "557a6e22489fb58d": "「作業中」セクション",
-  "47dfbd250c66f179": "Group coordinators",
+  "47dfbd250c66f179": "コーディネーターをグループ化",
   "2cbe9321e5d8acd4": "非アクティブなスレッドを自動的に対応済みにする",
   "388f38e8ab00ab3f": "PR のあるスレッドは残す",
   "b30df6c651944a20": "マージされたスレッドを自動的に対応済みにする",
   "0b9bf3c26e587da8": "使用量の上限後に再開",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
+  "fc9297d890219aa6": "エージェントが作成したプルリクエストを自動修正",
   "f969738f6417c716": "上限がリセットされるまでスヌーズ",
   "d5110e041bd41b25": "スヌーズのオプション",
   "ce4c1599719b5fd0": "折り返し",
   "50ae4184e50fc9f0": "入力欄のコンテキスト",
-  "e6055e691a6bfe3b": "Recent sessions on the new thread screen",
+  "e6055e691a6bfe3b": "新規スレッド画面の最近のスレッド",
   "5b0e2687bc15a535": "サイドバーのスレッド行",
   "7ab7e47220db2448": "差分ファイルのデフォルト表示",
   "705185649eb930eb": "差分の空白の変更",
@@ -18363,7 +18419,7 @@
   "dc07aa37cbf0c321": "プロジェクトのグループ化",
   "2d56fec612cd7754": "プロジェクトの並び順をデフォルトにリセット",
   "a5169b903d6a9126": "「作業中」セクションをデフォルトにリセット",
-  "6db0983b4d925fdd": "Reset coordinator grouping to default",
+  "6db0983b4d925fdd": "コーディネーターのグループ化をデフォルトに戻す",
   "3ab816eed991790d": "確認ダイアログ",
   "4eb6ec087020ac5a": "ピン留め解除の確認をデフォルトにリセット",
   "9bbc5272ef9e9c14": "スレッドのピン留め解除を確認",
@@ -18455,8 +18511,8 @@
   "487cb8e319034ca3": "スヌーズ",
   "537b13fd9a0e132a": "使用量の上限がリセットされたら、スレッドを自動的に再開します。自動再開は各スレッドでキャンセルできます。",
   "a2311e0445c5d648": "使用量の上限がリセットされるまでスレッドをスヌーズします。リセット後にエージェントを続行するには、自動再開を有効にしてください。",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
-  "bb71861a9e963151": "Reset auto-fix pull requests to default",
+  "38359c1d37edde10": "エージェントが作成した各プルリクエストをマージされるまで監視し、失敗したチェック、コンフリクト、レビューコメントを修正するためにエージェントを起こします。自動修正はプルリクエストからいつでも停止できます。",
+  "bb71861a9e963151": "プルリクエストの自動修正をデフォルトに戻す",
   "c3f360650bc87130": "自動で対応済みにする",
   "228fbe1ed8abbc08": "プルリクエストがマージされたらスレッドを対応済みにします。クローズされたプルリクエストは引き続き自動的に対応済みになります。",
   "044afcb0ca6a65e0": "「マージ時に自動で対応済みにする」をデフォルトにリセット",
@@ -18491,16 +18547,11 @@
   "f21837892a7c1322": "エージェントの確認、プロジェクトのインポート、スマートフォンのセットアップができます。",
   "4caaafb5bd6e5556": "法的情報",
   "45d944fd72c4d123": [
-    "How we handle your data, including the pseudonymous product usage data ",
     ["app"],
-    " collects."
+    " が収集する仮名化された製品の使用状況データを含め、データの取り扱いについて。"
   ],
   "839480a750be0623": ["データの取り扱いについて。", ["telemetryOff"]],
-  "909059948b8512e8": [
-    "Notices for dependencies, assets, and optional tools used by ",
-    ["app"],
-    "."
-  ],
+  "909059948b8512e8": [["app"], " が使用する依存関係、アセット、オプションのツールに関する通知。"],
   "e39a57514be028e9": "レビュー",
   "7c0512387c3a42ea": "安定版",
   "3476687eaa175b32": "Nightly",
@@ -18853,7 +18904,7 @@
   "7c4ba57761477cff": "アプリのテキストのキャプチャを許可できませんでした",
   "f39eb68f8fe1edc6": "このショートカットを確認できませんでした。",
   "33de3826e1268c6a": "ショートカットを押してください。Esc でキャンセルします。",
-  "8a46f4484277f65e": [["app"], " already uses this for \"", ["command"], "\"."],
+  "8a46f4484277f65e": [["app"], " はすでにこれを「", ["command"], "」に使用しています。"],
   "eb34ce091b425e55": "ショートカットを確認しています…",
   "8babdbdd84de9c84": "保存できます。",
   "3f6cbae9912730a2": "Ctrl+Shift+2 などのショートカットを試してください。",
@@ -18917,9 +18968,9 @@
   "b360e6afc4560223": "スナップショットを許可",
   "9930025f00922f29": [
     ["app"],
-    "'s capture helper lets you capture other apps and return to your draft. It's included with ",
+    " のキャプチャヘルパーを使うと、他のアプリをキャプチャして下書きに戻れます。",
     ["app"],
-    "."
+    " に含まれています。"
   ],
   "1c17416799e52ded": "毎回ウィンドウを選択",
   "83c414f0c86928ae": "お使いのデスクトップは自動キャプチャに対応していません。代わりにキャプチャするウィンドウを選択します。",
@@ -19743,7 +19794,7 @@
   "2d5c2ae988aab0e2": "そのテーマファイルは無効です。",
   "e0dba26c06830eb7": "ファイルを選択",
   "7a0519cb192a9918": "読み込んでいます…",
-  "566614c796da15a2": ["Drop ", ["app"], " or VS Code .json files"],
+  "566614c796da15a2": [["app"], " または VS Code の .json ファイルをドロップ"],
   "d9b33fc9ec6e71e5": "テーマを追加",
   "bd980445dcea2bc1": "またはファイルをインポート",
   "00980f2deaad3a4c": "テーマの JSON",
@@ -19944,7 +19995,7 @@
   ],
   "203b0c7de6b8a59b": [["label"], " に切り替えますか？"],
   "b12bea69716ccd10": "ここではこのアプリの更新がオフになっているため、切り替えるには自分で再インストールしてください。",
-  "70cc550fd2b08712": ["If ", ["app"], " does not reopen after it restarts, open it again."],
+  "70cc550fd2b08712": ["再起動後に ", ["app"], " が再び開かない場合は、もう一度開いてください。"],
   "af1ffbe630449b72": [["label"], " に切り替え"],
   "3f2a49a89d19f97d": [
     {
@@ -20156,8 +20207,8 @@
   "6c454ad3dfb0f8f3": "思考",
   "3b240ec4e6df5717": "オフ",
   "a520461deea14bce": "最小",
-  "9c53bd6985434b6b": "Build",
-  "6ed51e90d2c55baf": "Plan",
+  "9c53bd6985434b6b": "ビルド",
+  "6ed51e90d2c55baf": "プラン",
   "9e38d44d094d1f21": ["オプション ", ["position"], " には ID が必要です。"],
   "83a7ec0c25191300": [
     "オプション ",
@@ -20197,9 +20248,9 @@
   "8666717172688da8": "プロバイダーのステータスを確認しています",
   "e855a298a345f695": "サーバーからインストールと認証の詳細が報告されるのを待っています。",
   "9b7c6379dea7e12d": [
-    "This provider is installed but disabled for new sessions in ",
+    "このプロバイダーはインストールされていますが、",
     ["app"],
-    "."
+    " の新しいセッションでは無効になっています。"
   ],
   "0e32cc7d63961210": "見つかりません",
   "f07b905ec4f8c3cb": "PATH に CLI が見つかりません。",
@@ -20253,7 +20304,11 @@
   "12036a935185b94f": "この設定を保存するには環境に接続してください。",
   "a13bf104e9658b64": "この上書きをリセットするには、選択したチェックアウトに接続するか、その環境を更新してください。",
   "ccbf9b85953438d9": "これらの上書きをリセットするには環境に接続してください。",
-  "392eefc05f72f181": "This environment does not support this setting. Update {app} on it.",
+  "07bcda82bea2c448": [
+    "この環境はこの設定に対応していません。環境の ",
+    ["app"],
+    " を更新してください。"
+  ],
   "bb07d11abf370eed": "バックグラウンドポリシーの詳細",
   "0a8e9faa011e7f80": [["title"], " をデフォルトにリセット"],
   "c0b6755ebd063022": "上書きをデフォルトにリセット",
@@ -20321,7 +20376,7 @@
   "b5c67211f1634ede": "カスタマイズ レイアウト サイドバー スレッド 行 カード ブランチ ワークツリー 環境 マシン プロジェクト プルリクエスト イシュー ターミナル エージェント 非表示 移動",
   "a9c3ac6e1ee4a822": "推論レベル 思考 バー グラフ 単語 ラベル レベル 入力欄 reasoning effort",
   "d588ba32a73e7116": "LaTeX TeX KaTeX 数式 方程式 Markdown latex math",
-  "c6552e5d489b121a": "recent threads history home new thread draft list",
+  "c6552e5d489b121a": "最近 スレッド 履歴 ホーム 新規スレッド 下書き 一覧 recent",
   "083607c9731cf2e5": "dev nightly latest チャンネル アートワーク ピル ラベル 非表示 なし channel",
   "d63f5cf5fed19b5b": "タイポグラフィ フォント ファミリー サイズ システム サンセリフ font",
   "12133f2f0cd67b83": "タイポグラフィ フォント ファミリー サイズ 入力欄 入力 font",
@@ -20335,19 +20390,19 @@
   "f1057208d1899124": "スヌーズ プリセット 時刻 後で 今夜 明日 来週 リマインド snooze",
   "79cc709a153be9b7": "使用量 クォータ レート制限 リセット 再開 復旧 続行 usage limit",
   "97159b8f9c3349a4": "使用量 クォータ レート制限 リセット 復旧 続行 usage limit",
-  "8b0062befdbd68af": "watch babysit ci checks failing conflicts review comments merge",
-  "7d97409bb1e195ff": "coordinator delegate subagent worker default provider effort",
-  "2565b49d312e2c88": "coordinator delegate worker isolation worktree shared checkout branch",
-  "7296aa4fb5e25bdd": "coordinator delegate worker limit cap concurrent parallel",
-  "3d69194d9e24c67c": "coordinator delegate worker prompt custom rules task",
-  "3366e9b1bf1f0c60": "rstack-board board message status check in agents coordinator workers",
-  "a19185b28bcd749e": "rstack-board executable binary path install",
-  "928301314f15311f": "rstack-board channel post project",
-  "103b05d85d248d45": "rstack-board handle identity name profile coordinator",
-  "6eebf8324ed00e9d": "rstack-board reply answer approve hold message deliver thread",
-  "389c8b9ff02be49f": "rstack-board check in status workers coordinator automatic",
+  "8b0062befdbd68af": "監視 見守り ci チェック 失敗 コンフリクト レビュー コメント マージ",
+  "7d97409bb1e195ff": "コーディネーター 委任 サブエージェント ワーカー デフォルト プロバイダー 推論量 coordinator worker",
+  "2565b49d312e2c88": "コーディネーター 委任 ワーカー 分離 ワークツリー 共有 チェックアウト ブランチ worktree",
+  "7296aa4fb5e25bdd": "コーディネーター 委任 ワーカー 上限 制限 同時 並列 parallel",
+  "3d69194d9e24c67c": "コーディネーター 委任 ワーカー プロンプト カスタム ルール タスク instructions",
+  "3366e9b1bf1f0c60": "rstack-board ボード メッセージ 状況 チェックイン エージェント コーディネーター ワーカー",
+  "a19185b28bcd749e": "rstack-board 実行ファイル バイナリ パス インストール",
+  "928301314f15311f": "rstack-board チャンネル 投稿 プロジェクト",
+  "103b05d85d248d45": "rstack-board 名前 ID プロフィール コーディネーター",
+  "6eebf8324ed00e9d": "rstack-board 返信 回答 承認 保留 メッセージ 配信 スレッド",
+  "389c8b9ff02be49f": "rstack-board チェックイン ステータス ワーカー コーディネーター 自動",
   "cac7d70a0cd22347": "非表示 折りたたみ 実行中 監視中 スレッド 受信トレイ サイドバー 棚 作業中 working",
-  "572ad87f85aff0a2": "coordinator workers sidebar group threads section",
+  "572ad87f85aff0a2": "コーディネーター ワーカー サイドバー グループ スレッド セクション",
   "743dda5e37bdd614": "ベータ フォルダー プロジェクト ツリー クラシック サイドバー beta folders",
   "43eeee8c6cc810b8": "ベータ シンプルなサイドバー フォルダー 行 複数行 ブランチ プルリクエスト 詳細 beta boring sidebar",
   "87826b0c9c56666e": "非表示 ツール呼び出し コマンド 編集 検索 作業ログ アクティビティ 静か チャット zen 最終回答のみ tool calls",
@@ -20577,8 +20632,8 @@
   "a294d1740aa48375": "ショートカットを押してください…",
   "9648647691fbd9e4": "ショートカットを変更",
   "5d79960ab601b701": "ショートカットを選択",
-  "1d332513876a4091": ["Hide subagents: ", ["summary"]],
-  "d296acbe8f04d0e9": ["Show subagents: ", ["summary"]],
+  "1d332513876a4091": ["サブエージェントを隠す: ", ["summary"]],
+  "d296acbe8f04d0e9": ["サブエージェントを表示: ", ["summary"]],
   "90ff5483238fdcdd": [
     [
       "count",
@@ -20591,8 +20646,8 @@
   ],
   "2fbd421139ce3c29": "戻る",
   "c4828c33d09ed09c": "進む",
-  "9e9cf54808a7ff24": [["app"], " home"],
-  "e1f4c30050417cea": "Board",
+  "9e9cf54808a7ff24": [["app"], " ホーム"],
+  "e1f4c30050417cea": "ボード",
   "2c116731c8bff4f1": [
     "Board, ",
     [
@@ -20606,7 +20661,7 @@
   ],
   "b1b6544a2908aef6": "Issue",
   "883cb1fd1467ce6f": "使用量",
-  "064031158ffb297d": "Section name",
+  "064031158ffb297d": "セクション名",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -20623,7 +20678,7 @@
   "559c03ba240f117f": "このコンピューターのサーバーはまだ接続されていません",
   "4f9941ad8ed5c541": "接続されたらもう一度お試しください。",
   "9a31dcf7a4717ebd": ["「", ["name"], "」を追加できませんでした"],
-  "af929ce215553ab2": [["app"], " could not read the folder's path."],
+  "af929ce215553ab2": [["app"], " はフォルダーのパスを読み取れませんでした。"],
   "975137f883225ea8": "プロジェクトとして追加できるのはフォルダーのみです",
   "b1334089f58d4000": "スレッドにファイルをドロップすると添付できます。",
   "ba96aa0a018ba351": "フォルダーをドロップしてプロジェクトを追加",
@@ -20642,10 +20697,10 @@
   "cc68f10e6c5a1150": "システムがメモリを解放する間、エージェントが待たされ続けるため、応答しなくなる可能性があります。最も大きいエージェントを停止すると、他のエージェントが楽になります。",
   "86bfd4007360f1b2": "ディスクがいっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。",
   "2eb10f56e125fd1a": [
-    ["free"],
-    " left where ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " がデータとワークツリーを保存している場所の残りは ",
+    ["free"],
+    " です。いっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。"
   ],
   "79c1175191d93fb9": "ほとんどの時間、処理が空き CPU を待っているため、エージェントとビルドの動作が遅くなっています。",
   "a6932d527b6e3772": "ほとんどの時間、処理がディスクの読み書きを待っているため、エージェントの動作が遅くなっています。",
@@ -20696,7 +20751,7 @@
   "f2c2d92538d121a6": "失敗",
   "615d2fdc0a93bb24": "再開",
   "3289313a9cc92802": "完了",
-  "1ce888f9fd54ffb2": ["Move to ", ["section"]],
+  "1ce888f9fd54ffb2": [["section"], " へ移動"],
   "915c92ecde05b381": "保留中",
   "231c9f85d96ddef0": ["課題 ", ["key"], ": ", ["title"], "、", ["state"]],
   "aa39617918698ec0": [
@@ -20954,7 +21009,7 @@
       }
     ]
   ],
-  "0a0a01619ce14c68": ["update ", ["app"], " on that machine"],
+  "0a0a01619ce14c68": ["そのマシンで ", ["app"], " を更新してください"],
   "4a537961b4c9ed6d": "未接続",
   "b65827a0bb2842d9": "手動での更新が必要",
   "034c3b83bc55849a": [["channel"], " チャネル"],
@@ -21196,11 +21251,11 @@
   "2d7f09fb99b5c4a9": "更新は適用されませんでした",
   "bd7a16e0e0d865fe": [
     ["app"],
-    " is still on ",
+    " はまだ ",
     ["current"],
-    ". Install ",
+    " です。更新ボタンからもう一度 ",
     ["version"],
-    " again from the update button."
+    " をインストールしてください。"
   ],
   "9e415f0ae5ad30e1": "プロバイダーの更新が中断されました",
   "aed147971ae54e39": "コピーできませんでした",

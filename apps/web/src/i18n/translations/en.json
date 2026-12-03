@@ -7123,9 +7123,9 @@
   "809d74fd98dd8b0f": "Check out feature branch & continue",
   "cfb1a85746fe42a4": "Starring…",
   "567b7f461cf778d0": "Thanks for the star!",
-  "af4f9fc22c42dbad": "It really helps {app} grow.",
+  "05b54619dff0c9ed": ["It really helps ", ["app"], " grow."],
   "3c5be802ccc64b05": "Open GitHub",
-  "697be5c092576350": "Enjoying {app}?",
+  "a00a42cbd6c2d797": ["Enjoying ", ["app"], "?"],
   "99020a2649fd8ba8": "Give us a star on GitHub to let us know!",
   "0bd1b8f50cb4b363": "Star on GitHub",
   "a9c009ddc444e832": "Dismiss",
@@ -8667,7 +8667,7 @@
   "d13cfe60eca8e859": ["Created ", ["name"], " without a first commit"],
   "9415847bb6dca558": [["error"], " The project is in ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " It will appear in the sidebar once this client catches up."],
-  "701fe8451f058d43": "{app} could not add the project.",
+  "f768b66f57279c91": [["app"], " could not add the project."],
   "fb68ae7ea4686b5e": "Connect the selected environment and try again.",
   "12c17fc60b42a941": ["Connect ", ["environment"], " and try again."],
   "03a98c96b3759e56": [["title"], " on the current environment"],
@@ -8706,7 +8706,7 @@
     ["command"],
     " in a terminal on that machine instead."
   ],
-  "afcdf976ee942600": "{app} could not open a new thread.",
+  "d84bac58a8decc7d": [["app"], " could not open a new thread."],
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
   "73a5d7d37a9886ae": "Thread actions unavailable",
@@ -8935,7 +8935,7 @@
     " to change its settings."
   ],
   "886648d451e3a22e": "Preview is desktop-only",
-  "b44015f535b8976b": "Open {app} in the desktop app to use the in-app preview.",
+  "c7aa79a33379646e": ["Open ", ["app"], " in the desktop app to use the in-app preview."],
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -13316,7 +13316,6 @@
     }
   ],
   "d2e48075c05360e5": "Remember my choice",
-  "d84bac58a8decc7d": [["app"], " could not open a new thread."],
   "f3498c9e655a4498": [
     "The link asked for ",
     ["provider"],
@@ -20847,7 +20846,11 @@
   "12036a935185b94f": "Connect an environment to save this setting.",
   "a13bf104e9658b64": "Connect the selected checkouts, or update their environments, to reset this override.",
   "ccbf9b85953438d9": "Connect the environments to reset these overrides.",
-  "392eefc05f72f181": "This environment does not support this setting. Update {app} on it.",
+  "07bcda82bea2c448": [
+    "This environment does not support this setting. Update ",
+    ["app"],
+    " on it."
+  ],
   "bb07d11abf370eed": "Background policy details",
   "0a8e9faa011e7f80": ["Reset ", ["title"], " to default"],
   "c0b6755ebd063022": "Reset override to default",

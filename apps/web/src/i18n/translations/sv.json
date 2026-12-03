@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["organization"], " hanterar uppdateringar av ", ["app"], "."],
   "c57bc70f2169e6d4": [
     ["organization"],
-    " manages ",
+    " hanterar uppdateringar av ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    ". Bara stabila versioner kan installeras."
   ],
   "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
   "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
@@ -60,9 +60,9 @@
   "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
   "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
   "ab03b40b8e176792": [
-    "Give ",
+    "Ge ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    " Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen."
   ],
   "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
   "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
@@ -2640,24 +2640,24 @@
     "."
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
+    "Den här klienten kräver en nyare server. Uppdatera ",
     ["app"],
-    " on ",
+    " på ",
     ["host"],
-    " to connect."
+    " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
   "7ada273df5553bca": "Den här enheten läser fortfarande in sin T3 Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], " kör en äldre ", ["app"]],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
   "7f1fbbeca06af652": [["host"], " är inte länkad till ditt T3 Connect-konto"],
   "a74cb03733de05dd": "T3 Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
   "57dea97fc7fb406f": ["T3 Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": ["Tunneln fungerar, men ", ["app"], " på ", ["host"], " svarade inte"],
+  "5971ad36a4d35b4f": [["app"], " på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
@@ -2667,16 +2667,24 @@
   "c987a6d0235cc6c4": "Den här enheten når inte T3 Connect",
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["app"], " på ", ["host"], " godtog inte den här enheten"],
+  "58262c8394ba918f": [["app"], " på ", ["host"], " svarade inte"],
   "bb54c41bcdcd711b": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
     " eller kör `t3 connect status`."
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": [
+    "Anslut den här enheten till internet. ",
+    ["app"],
+    " återansluter av sig själv."
+  ],
+  "a20066d94988a9be": ["Vänta en stund. ", ["app"], " försöker igen av sig själv."],
+  "6eb8383a003ce7a3": [
+    "Om den fortsätter att vänta, läs in igen eller starta om ",
+    ["app"],
+    " på den här enheten."
+  ],
   "d8acbd125d2486c5": [
     "Öppna Inställningar > Delning och åtkomst på en enhet som redan är ansluten till ",
     ["host"],
@@ -2696,7 +2704,7 @@
     ["host"],
     "."
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": ["Uppdatera ", ["app"], " på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
@@ -2708,18 +2716,18 @@
     ["host"],
     " och aktivera T3 Connect."
   ],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["Vänta en minut. ", ["app"], " försöker igen av sig själv."],
+  "785a966354b950a6": ["Vänta några minuter. ", ["app"], " försöker igen av sig själv."],
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": ["Se till att ", ["host"], " är vaken och att ", ["app"], " körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": ["Öppna eller starta om ", ["app"], " på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["Starta om ", ["app"], " på den här enheten."],
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
@@ -2737,11 +2745,11 @@
     ["host"],
     "."
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": ["Se till att ", ["app"], " körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "d794ec1b0592d85a": "Den här enheten",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["app"], " på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -2787,7 +2795,7 @@
     ],
     ")."
   ],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["app"], " på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -2798,8 +2806,14 @@
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
   "91944040850cf263": "Miljöns etikett får inte vara tom.",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    "Uppdatera ",
+    ["app"],
+    " på ",
+    ["host"],
+    " manuellt; det kan inte uppdatera sig självt."
+  ],
+  "fb08f0bdd13a22fd": [["host"], " kom inte tillbaka med en kompatibel version av ", ["app"], "."],
   "967e098b5f1cd486": "Tillgänglig",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Ansluter...",
@@ -2934,9 +2948,9 @@
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    " på den datorn och uppdatera till den senaste versionen för att återansluta."
   ],
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
@@ -3308,22 +3322,22 @@
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "De trådarna och eventuella arkiverade trådar tas bort från ",
     ["app"],
-    ". Provider sessions are kept."
+    ". Leverantörssessioner behålls."
   ],
   "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
+    "Eventuella arkiverade trådar tas bort från ",
     ["app"],
-    ". Provider sessions are kept."
+    ". Leverantörssessioner behålls."
   ],
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna ",
     ["app"],
-    "."
+    " igen."
   ],
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
@@ -3332,19 +3346,19 @@
   "a73d2c3ed489108b": ["Miljön ", ["environmentId"], " är blockerad."],
   "c1600e511e771dce": ["Miljön ", ["environmentId"], " är inte ansluten."],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "Kunde inte bekräfta att servern startade igen på ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    ". Anslut igen för att kontrollera resultatet av uppdateringen."
   ],
   "f1b3c324c87226ac": [
-    "The update to ",
+    "Uppdateringen till ",
     ["version"],
-    " ended before the server accepted the restart."
+    " avslutades innan servern godkände omstarten."
   ],
   "a21dc78925a16ea3": "Skrivbordsappen startade igen utan att installera den förberedda uppdateringen.",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": ["Uppdateringen till ", ["version"], " genomfördes."],
+  "ca64a255bf9f0918": ["Uppdateringen till ", ["version"], " återställdes."],
+  "14d0f630775deb8e": ["Uppdateringen till ", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
   "65a0c52354e19a48": [
     "Den här ",
@@ -3565,9 +3579,9 @@
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. ",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    " kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig."
   ],
   "1c7d050a23500052": [
     [
@@ -5602,20 +5616,20 @@
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "Den här prompten är längre än ",
     ["maxLength"],
-    " characters, so ",
+    " tecken, så ",
     ["app"],
-    " did not open it."
+    " öppnade den inte."
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. ",
     ["app"],
-    " did not open it."
+    " öppnade den inte."
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": ["Den här länken pekar på en pull request som ", ["app"], " inte kan läsa."],
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": ["Den här länken pekar på ett repo som ", ["app"], " inte kan läsa."],
   "f6dd82054d2c8b75": [
     "När du stoppar skickar ",
     ["environment"],
@@ -6084,9 +6098,9 @@
   "33097b99f6ffff3b": "Filen är inte tillgänglig på den här datorn.",
   "5e082ee6394012c0": "Det gick inte att dra filen",
   "ddfe8ccb2f30d461": [
-    "Version mismatch. Try syncing the client and server to the same ",
+    "Versionerna matchar inte. Försök synka klienten och servern till samma ",
     ["app"],
-    " version."
+    "-version."
   ],
   "5a9071da109c45cb": "Temafilen är inte giltig JSON.",
   "891e0ec4c7b45484": "VS Code-tema",
@@ -6164,7 +6178,7 @@
   "ff1dd4ea3170126c": "Kunde inte kontrollera om reläklienten är tillgänglig.",
   "f8607fc012950548": [
     ["app"],
-    " cannot install the relay client automatically on ",
+    " kan inte installera reläklienten automatiskt på ",
     ["platform"],
     "-",
     ["arch"],
@@ -6464,7 +6478,11 @@
   "a3bf0c85c10be78d": "Sidochattar kan inte starta sidochattar.",
   "809d0e3585ae77f9": "Subagenttrådar kan inte starta sidochattar.",
   "2bf8fbd744403f7e": "Sidochattar är inte redo än. Försök igen om en stund.",
-  "f3f4a8b5cc8d3a7d": ["Update this environment's ", ["app"], " server to use side chats."],
+  "f3f4a8b5cc8d3a7d": [
+    "Uppdatera den här miljöns ",
+    ["app"],
+    "-server för att använda sidochattar."
+  ],
   "04c97ae61f290b83": "Sidochattar startar efter det första meddelandet.",
   "48b6684ebd5e0190": "Tillgängligt när trådens worktree har konfigurerats.",
   "f8abce94738017ae": "Det gick inte att komprimera kontexten.",
@@ -6530,7 +6548,11 @@
   "7ad1ff3a368cfe88": "Ny tråd i...",
   "571ffaa4bc0b1432": "Ny tråd utan projekt",
   "9a9813c9ac981d18": "Triagera ett ärende",
-  "b61939f5803f70df": ["An agent investigates a ", ["app"], " problem and helps file an issue"],
+  "b61939f5803f70df": [
+    "En agent undersöker ett problem i ",
+    ["app"],
+    " och hjälper till att skapa ett ärende"
+  ],
   "f6386ab1adfc0f0a": "Sök i aktuell tråd",
   "0a11016604287688": "Sök på sidan i webbläsaren",
   "1e4799a24780496c": "Kopiera promptlänk",
@@ -6540,7 +6562,7 @@
   "a9d175e987c826db": "Länka pull request till tråd",
   "521642b9445bb6f1": "Visa länkade objekt",
   "ee6c5844f9bfa854": "Dela med gäst",
-  "85409ca587990be9": "Open board",
+  "85409ca587990be9": "Öppna tavlan",
   "dd59fb4cf8f0401f": [
     [
       "count",
@@ -6559,7 +6581,7 @@
   "5e80a98bcdfca4b7": "Öppna WSL-mapp",
   "62b66356b58cb841": "Öppna pull requests",
   "6e63446be265174c": "Öppna ärenden",
-  "ae07be8ec9a8c57b": ["Use ", ["app"], " in another app (MCP)"],
+  "ae07be8ec9a8c57b": ["Använd ", ["app"], " i en annan app (MCP)"],
   "c4a57796810f295b": "Öppna arbetsflöden",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
@@ -6749,7 +6771,7 @@
   "bdad1a43dd00bd8f": "Ändringar",
   "47e42af053fd291e": ["Omgång ", ["count"]],
   "3731506899160dae": "Verktygsanrop",
-  "08ee131f304c3cfa": "Commit",
+  "08ee131f304c3cfa": "Committa",
   "7a5d1c9379d91c1d": "Senaste omgången",
   "44ef16f15cee8fc2": "Projektmapp",
   "e1672565cc9545a3": "Läser in diff för verktygsanropet...",
@@ -6848,7 +6870,7 @@
   "fb8a1e48976d91c6": "Alla repon",
   "b05ec52a0eda3bc3": "mot",
   "9c21691ac8882b97": "Gren",
-  "b829a31946e29c7d": "Remote",
+  "b829a31946e29c7d": "Fjärr",
   "9cc4c84be333328c": "Inga matchande refs.",
   "98ff214e63fcf542": "Automatisk",
   "e5463739226a8465": "Bara fjärrgren",
@@ -6858,7 +6880,7 @@
   "2c7dd1701c1e4878": "Leverantören sparade filinnehåll utan diff.",
   "7af7238975f15a8f": "Läser in kod...",
   "0b9f7b7a24d4faf3": ["Dator, ", ["label"]],
-  "97b2dc44850c975b": [["app"], " environment"],
+  "97b2dc44850c975b": [["app"], "-miljö"],
   "6f06b922ea9c03e7": "Datorn finns inte i den här appen",
   "ad68fc61081a248e": "Moln-VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7150,7 +7172,7 @@
   "2c9f15303f6643dd": "Leverantör",
   "662ee5f0f9e31760": "Synlighet",
   "18c4c0ec6803e392": "Avancerat",
-  "3c6d1caef66f3135": "Remote",
+  "3c6d1caef66f3135": "Fjärr",
   "3309a41a16389eaa": "Protokoll",
   "52f7c129588fb5af": [
     "Publicerar repot till ",
@@ -7192,9 +7214,9 @@
   "809d74fd98dd8b0f": "Checka ut funktionsgren och fortsätt",
   "cfb1a85746fe42a4": "Stjärnmärker…",
   "567b7f461cf778d0": "Tack för stjärnan!",
-  "af4f9fc22c42dbad": "It really helps {app} grow.",
+  "05b54619dff0c9ed": ["Det hjälper verkligen ", ["app"], " att växa."],
   "3c5be802ccc64b05": "Öppna GitHub",
-  "697be5c092576350": "Enjoying {app}?",
+  "a00a42cbd6c2d797": ["Gillar du ", ["app"], "?"],
   "99020a2649fd8ba8": "Ge oss en stjärna på GitHub och berätta det!",
   "0bd1b8f50cb4b363": "Stjärnmärk på GitHub",
   "a9c009ddc444e832": "Stäng",
@@ -7556,7 +7578,7 @@
   "d71dae2d1974f886": ["Tryck på ", ["shortcut"], " igen för att avsluta"],
   "95edd468c7119d8f": "Kunde inte öppna vyn igen",
   "158a785cabe10dda": "Arbetsytepanel",
-  "3e14513227a303ea": ["Browser previews are only available in the ", ["app"], " desktop app."],
+  "3e14513227a303ea": ["Webbläsarförhandsvisningar finns bara i skrivbordsappen ", ["app"], "."],
   "0391227db64b87f9": "Terminalytor finns bara i en projekttråd.",
   "102c7f0fb471514a": "Filer är bara tillgängliga när ett projekt är öppet.",
   "f50dec606ae09c8d": "Diff är bara tillgänglig för servertrådar i Git-repon.",
@@ -7666,15 +7688,15 @@
   "ec8df24926ead85a": ["Uppdateringen av ", ["serverLabel"], " misslyckades"],
   "29a18fcd5f9d57b0": [["serverLabel"], " uppdaterad"],
   "4b827101f8a6eebf": ["Skrivbordsappen startades om med ", ["version"], "."],
-  "4e62fec8eef3f9d6": ["Reconnected on ", ["version"], "."],
+  "4e62fec8eef3f9d6": ["Återansluten med ", ["version"], "."],
   "90d7f42565532a9d": "Urklipps-API:t är inte tillgängligt vid kopiering av uppdateringskommandot.",
   "a44c52a5872e5f6a": "Kunde inte kopiera uppdateringskommandot till urklipp.",
   "e947e112994aeb00": [
-    "Update the ",
+    "Uppdatera ",
     ["app"],
-    " desktop apps on ",
+    "-skrivbordsapparna på ",
     ["servers"],
-    "? They will close and relaunch on those machines."
+    "? De stängs och startas om på de datorerna."
   ],
   "4b615738deb70c94": "Uppdatera alla",
   "fcd997c4fbc229c5": "Uppdateringskommandot kopierades",
@@ -7687,18 +7709,18 @@
   ],
   "bb3c0629dd10fa7b": "Kunde inte kopiera uppdateringskommandot",
   "33aa65a887f29989": [
-    "Restart ",
+    "Starta om ",
     ["serverLabel"],
-    " on ",
+    " på ",
     ["version"],
-    "? Agents running on it will stop."
+    "? Agenter som körs där stoppas."
   ],
   "bb582db84b96f503": [
-    "Update the ",
+    "Uppdatera ",
     ["app"],
-    " desktop app that runs the ",
+    "-skrivbordsappen som kör ",
     ["serverLabel"],
-    "? It will close and relaunch on that machine."
+    "? Den stängs och startas om på den datorn."
   ],
   "791034d8f578b489": "Kopiera uppdateringskommando",
   "bbcecf4812943489": "Uppdatera",
@@ -7722,16 +7744,16 @@
   "b80b9f86f2172c46": "Alla projekt",
   "7f1ecb85ce32596b": "Det gick inte att kopiera grenen",
   "373e4ba119612e4e": "Det gick inte att kopiera tråd-ID",
-  "726c1ca1320813bf": "Failed to move thread",
-  "8cf42ef95d7d5615": "New section",
-  "8b5c8ec81363b2b3": "Failed to create section",
-  "f012a451cbd591b5": "Failed to rename section",
-  "b16d56d13461ec30": "Failed to reorder sections",
-  "51446d019c07b66a": "Rename section",
-  "d01cbbcbbb3545c6": "Move up",
-  "020d18c320e5dd3f": "Move down",
-  "3ae883447b83eebe": "Delete section",
-  "aebe52afb32d9be0": ["Delete section \"", ["section"], "\"?"],
+  "726c1ca1320813bf": "Det gick inte att flytta tråden",
+  "8cf42ef95d7d5615": "Nytt avsnitt",
+  "8b5c8ec81363b2b3": "Det gick inte att skapa avsnittet",
+  "f012a451cbd591b5": "Det gick inte att byta namn på avsnittet",
+  "b16d56d13461ec30": "Det gick inte att ändra ordning på avsnitten",
+  "51446d019c07b66a": "Byt namn på avsnitt",
+  "d01cbbcbbb3545c6": "Flytta upp",
+  "020d18c320e5dd3f": "Flytta ned",
+  "3ae883447b83eebe": "Ta bort avsnitt",
+  "aebe52afb32d9be0": ["Ta bort avsnittet ”", ["section"], "”?"],
   "fab27fa0764ca8c7": [
     [
       "count",
@@ -7742,7 +7764,7 @@
       }
     ]
   ],
-  "c2830b15ae434cd8": "Failed to delete section",
+  "c2830b15ae434cd8": "Det gick inte att ta bort avsnittet",
   "98fc8937fe327596": "Trådens titel får inte vara tom",
   "44d341907571bd4f": "Det gick inte att byta namn på tråden",
   "19180f7cff28da58": "Det gick inte att markera tråden som klar",
@@ -7817,9 +7839,9 @@
   "a23adc330fb9a3a3": "Visa mindre",
   "1c8202dc72ed807c": "Fästa",
   "3b9253caa570fffe": "Aktiva",
-  "b29d7c8ed7f2de72": "Coordinators",
-  "cd1c16a21018ce90": "New coordinator",
-  "a91cc6e129cab524": "Threads",
+  "b29d7c8ed7f2de72": "Koordinatorer",
+  "cd1c16a21018ce90": "Ny koordinator",
+  "a91cc6e129cab524": "Trådar",
   "abfca5724188e907": "Arbetar",
   "738ac7479292dfc6": "Snoozade",
   "663f4b255cfd45d7": "Klara",
@@ -8383,19 +8405,19 @@
   "c8cd74c7315ff2e9": ["Otillgänglig kontext, ", ["label"]],
   "37f1cbba3275d771": "Den här installationen använder rätt arkitektur.",
   "cd28a0fc99692f39": [
-    "This Mac has Apple Silicon, but ",
+    "Den här Macen har Apple Silicon, men ",
     ["app"],
-    " is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build."
+    " kör fortfarande Intel-versionen under Rosetta. Ladda ned den tillgängliga uppdateringen för att byta till den inbyggda Apple Silicon-versionen."
   ],
   "20062f41dd2e4e57": [
-    "This Mac has Apple Silicon, but ",
+    "Den här Macen har Apple Silicon, men ",
     ["app"],
-    " is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build."
+    " kör fortfarande Intel-versionen under Rosetta. Starta om för att installera den nedladdade Apple Silicon-versionen."
   ],
   "29c704b7e348f63d": [
-    "This Mac has Apple Silicon, but ",
+    "Den här Macen har Apple Silicon, men ",
     ["app"],
-    " is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build."
+    " kör fortfarande Intel-versionen under Rosetta. Nästa appuppdatering ersätter den med den inbyggda Apple Silicon-versionen."
   ],
   "58403ab5a809153d": [
     "Uppdateringen ",
@@ -8434,16 +8456,16 @@
   "1d45e88138b4a837": "Uppdatering redo att laddas ned",
   "f44a122983fb1952": "Uppdatering redo att installeras",
   "71468dd6073e5fc0": [
-    "Install update ",
+    "Installera uppdateringen ",
     ["version"],
-    " and restart ",
+    " och starta om ",
     ["app"],
-    "?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    "?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
   ],
   "550296d4db13c468": [
-    "Install update and restart ",
+    "Installera uppdateringen och starta om ",
     ["app"],
-    "?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    "?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
   ],
   "592fa6b64e637926": "Automatiska uppdateringar är inte tillgängliga i den här versionen.",
   "21f3082feec7a4a3": "Uppdateringar är inte tillgängliga",
@@ -8464,7 +8486,7 @@
   "ac6056a72d92d747": "Kommando krävs.",
   "5a1e279044183e5f": "Det gick inte att spara åtgärden.",
   "62f028f671eb6131": "Välj ikon",
-  "beb87ea1e0d728a0": "Test",
+  "beb87ea1e0d728a0": "Testa",
   "c1ba0779be6482c2": "Tryck på kortkommando",
   "c0018424e1f46ddb": [
     "Ta bort åtgärden ”",
@@ -8521,14 +8543,14 @@
   "62430a10261a50af": "Markera tråden som klar",
   "b4ed06cfd051c3f4": "Väck tråd",
   "05c1a270adf3cba8": "Snooza",
-  "2146229c844c526d": "Move to section",
-  "d7c528feb327d83e": "New section…",
-  "73a96153219f5db4": "Remove from section",
+  "2146229c844c526d": "Flytta till avsnitt",
+  "d7c528feb327d83e": "Nytt avsnitt…",
+  "73a96153219f5db4": "Ta bort från avsnitt",
   "8b6b79702f5776bd": "Byt namn på tråd",
   "3c857a9759c68dc6": "Genererar om…",
   "a63790d180d14271": "Generera om titel",
   "9d28d58651b90271": "Markera som oläst",
-  "356a431abecdb994": "Open on board",
+  "356a431abecdb994": "Öppna på tavlan",
   "37217296b2d03faf": "Flytta till projekt…",
   "73b1134b02efda15": "Fortsätt på en annan dator…",
   "c3f232dde5df8094": "Visa alla projekt",
@@ -8577,17 +8599,17 @@
   ],
   "93645641c2bac591": [
     ["label"],
-    " runs ",
+    " kör ",
     ["app"],
     " ",
     ["serverVersion"],
-    ", but this desktop is ",
+    ", men den här skrivbordsappen är ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", och servern kunde inte ta emot parkopplingen. Starta om T3-servern på ",
     ["label"],
-    " so it runs ",
+    " så att den kör ",
     ["appVersion"],
-    ", then retry."
+    " och försök sedan igen."
   ],
   "c491de1edb2de01a": "Logga in på T3 Connect för att ansluta den här miljön.",
   "1ffd2114f5398807": "T3 Connect-sessionen är inte tillgänglig.",
@@ -8762,7 +8784,7 @@
   "d13cfe60eca8e859": ["Skapade ", ["name"], " utan en första commit"],
   "9415847bb6dca558": [["error"], " Projektet finns i ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " Det visas i sidofältet när den här klienten har kommit ikapp."],
-  "701fe8451f058d43": "{app} could not add the project.",
+  "f768b66f57279c91": [["app"], " kunde inte lägga till projektet."],
   "fb68ae7ea4686b5e": "Anslut den valda miljön och försök igen.",
   "12c17fc60b42a941": ["Anslut ", ["environment"], " och försök igen."],
   "03a98c96b3759e56": [["title"], " i den aktuella miljön"],
@@ -8801,7 +8823,7 @@
     ["command"],
     " i en terminal på den datorn i stället."
   ],
-  "afcdf976ee942600": "{app} could not open a new thread.",
+  "d84bac58a8decc7d": [["app"], " kunde inte öppna en ny tråd."],
   "6e01e12de3f3f856": "Den här datorn kan inte starta trådar utan ett projekt.",
   "2154e532c4f5d9e7": "Startar felsökning…",
   "73a5d7d37a9886ae": "Trådåtgärder är inte tillgängliga",
@@ -9030,7 +9052,11 @@
     " för att ändra dess inställningar."
   ],
   "886648d451e3a22e": "Förhandsvisning finns bara i skrivbordsappen",
-  "b44015f535b8976b": "Open {app} in the desktop app to use the in-app preview.",
+  "c7aa79a33379646e": [
+    "Öppna ",
+    ["app"],
+    " i skrivbordsappen för att använda förhandsvisningen i appen."
+  ],
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9261,26 +9287,26 @@
   "984c25ffcae69300": "Lägg till backend",
   "08570ee0982df89d": "Parkopplar...",
   "3bbae7c96b6cbfc3": "Öppna app",
-  "a14cd05459c6a7aa": "Board breadcrumb",
-  "058012a7a06970e1": "The request was interrupted before the board answered.",
-  "9bd7165a60112ab9": ["The board's page did not answer at ", ["url"], "."],
-  "d87d4b86b53b4374": "Checking the board…",
-  "693d630d1673d305": "Could not read the board's status",
-  "5a47d75b6b26d399": ["Connected to rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Connected to rstack-board",
-  "6c4dd40c4ab1e2fe": "Board environment",
-  "a60c558b5f514b25": "Refresh the board",
-  "d282ed128c77b2b8": "Open the board in your browser",
+  "a14cd05459c6a7aa": "Tavlans sökväg",
+  "058012a7a06970e1": "Begäran avbröts innan tavlan svarade.",
+  "9bd7165a60112ab9": ["Tavlans sida svarade inte på ", ["url"], "."],
+  "d87d4b86b53b4374": "Kontrollerar tavlan…",
+  "693d630d1673d305": "Kunde inte läsa tavlans status",
+  "5a47d75b6b26d399": ["Ansluten till rstack-board ", ["version"]],
+  "ea0f7556f9c54ee4": "Ansluten till rstack-board",
+  "6c4dd40c4ab1e2fe": "Tavlans miljö",
+  "a60c558b5f514b25": "Uppdatera tavlan",
+  "d282ed128c77b2b8": "Öppna tavlan i webbläsaren",
   "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "The board is running on the server",
+  "6ffd626c0bd49459": "Tavlan körs på servern",
   "42323e86ecbd3803": [
-    "Its page is at ",
+    "Sidan finns på ",
     ["url"],
-    " on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine."
+    " på serverns dator, som den här webbläsaren inte når. Öppna den i skrivbordsappen eller vidarebefordra porten till den här datorn."
   ],
-  "866525c94a98f124": "Could not open the board",
-  "f4e29fab5706a965": [["reason"], " To start its page on the server, run: ", ["command"]],
-  "2c4086e7d25bd723": "Opening the board…",
+  "866525c94a98f124": "Kunde inte öppna tavlan",
+  "f4e29fab5706a965": [["reason"], " Kör detta för att starta sidan på servern: ", ["command"]],
+  "2c4086e7d25bd723": "Öppnar tavlan …",
   "e9e147dba54adeaa": "Ingen miljö har tavlan",
   "3ac551dc1139f2d0": "Slå på Inställningar → Trådar → Tavla → Anslut rstack-board i en miljö och kom sedan tillbaka hit.",
   "3a7af88ec9320547": "Tavla",
@@ -9532,8 +9558,8 @@
   "c073826b4a985c97": "Inget matchande kommando.",
   "4d6e99a8f2d89906": "Öppna leverantörsinställningar",
   "4a2910e1cc245da8": "Ingen leverantör tillgänglig",
-  "b5ebfb2b64ee0506": "Coordinator: delegates implementation to workers",
-  "805e1688900ae457": "Make this thread a coordinator",
+  "b5ebfb2b64ee0506": "Koordinator: delegerar implementeringen till arbetare",
+  "805e1688900ae457": "Gör den här tråden till koordinator",
   "bfe31dadc9126bc6": "Urklipps-API:t är inte tillgängligt vid kopiering av tråd-ID:t för Codex-feedback.",
   "d76cb55304e8b30c": "Kunde inte kopiera tråd-ID:t för Codex-feedback till urklipp.",
   "868c5460ca1ae356": "Kunde inte kopiera tråd-ID",
@@ -10173,7 +10199,7 @@
   "0cd7bc65f49511c7": "Planen sparades i arbetsytan",
   "63dd1b5421a581ed": "Kunde inte spara planen",
   "a5f71ece2dcb7510": "Ett fel uppstod när den skulle sparas.",
-  "aa777039f667dfd0": "Plan",
+  "aa777039f667dfd0": "Abonnemang",
   "edc383735f7efaa6": "Planåtgärder",
   "b873028b281c2720": "Kopierat!",
   "493f112918702671": "Kopiera till urklipp",
@@ -10302,15 +10328,23 @@
   ],
   "ded43a280aed9f20": "Öppna tråd",
   "7635dd64bbbe10ec": "Öppna automatisering",
-  "4f46e7ff1e98cfd0": "Recent threads",
-  "fd899b773646ae8e": "Recent",
-  "89e97f6ce9412b22": "Other projects",
-  "39780848d05304b6": "Show more",
+  "4f46e7ff1e98cfd0": "Senaste trådar",
+  "fd899b773646ae8e": "Senaste",
+  "89e97f6ce9412b22": "Andra projekt",
+  "39780848d05304b6": "Visa mer",
   "5d941e754e3b1b2f": "Snoozad",
   "6f0e108a57a89d78": "Pull requests är inte tillgängliga",
-  "3e94846abe6b86bc": ["Update this environment's ", ["app"], " server to browse pull requests."],
+  "3e94846abe6b86bc": [
+    "Uppdatera den här miljöns ",
+    ["app"],
+    "-server för att bläddra bland pull requests."
+  ],
   "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
-  "2c125ff131d25b0d": ["Update this environment's ", ["app"], " server to browse issues."],
+  "2c125ff131d25b0d": [
+    "Uppdatera ",
+    ["app"],
+    "-servern i den här miljön för att bläddra bland ärenden."
+  ],
   "d11234c744676a1e": ["Visa ", ["label"]],
   "993dcd04611f9571": "Spara säkert",
   "c4e024a0269050de": ["Ta bort sidochatten ”", ["title"], "”?"],
@@ -10487,7 +10521,7 @@
   "2a38ecc77815d9a8": "Agenterna väntar hela tiden medan systemet frigör minne.",
   "b4d3e3d43fd03323": "Disk",
   "76e2fbdd0af19a6b": [["free"], " ledigt"],
-  "b632576738268369": ["Where ", ["app"], " keeps its data and worktrees"],
+  "b632576738268369": ["Där ", ["app"], " sparar sina data och worktrees"],
   "8ab1235557b08956": "Välj vad som ska visas",
   "f3e7ef7251a8e6f4": "Tillagd i inmatningsfältet",
   "14f9582ca9470f21": "Uppgiften finns i inmatningsfältet. Läs igenom den och skicka sedan.",
@@ -10598,7 +10632,7 @@
     ],
     ")"
   ],
-  "bd19c64b0c1c2d42": ["Stop auto-fix for #", ["number"]],
+  "bd19c64b0c1c2d42": ["Stoppa autofix för #", ["number"]],
   "29271645ae45d161": ["Sluta bevaka #", ["number"]],
   "4d9d14fdf6313400": [
     "Merga ",
@@ -10849,7 +10883,7 @@
   "7ac4455553fe632a": "Fortsätt",
   "dbdefddd97dbdbac": "Flytta tråd",
   "2eb5dc55455e0d27": "(tomt svar)",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "Det gick inte att skicka svaret",
   "afe99176d9110617": "Forka från det här svaret",
   "11fc20f20336b19a": "Svara på det här svaret",
   "f6958f38dc87c712": "Forka från det här svaret",
@@ -11836,13 +11870,10 @@
   "cc1b93a186ef9ecd": "Validerar den körbara filen",
   "3d8d39f959fa89d0": "Aktiverar installationen",
   "3b60fb128c3c1e17": "Installera reläklienten?",
-  "0e9b1449bf775bff": [
-    ["app"],
-    " is preparing this environment for secure access through T3 Connect."
-  ],
+  "0e9b1449bf775bff": [["app"], " förbereder den här miljön för säker åtkomst via T3 Connect."],
   "3b4a4f08bf0b92f8": [
     ["app"],
-    " needs the relay client to make this environment available through T3 Connect."
+    " behöver reläklienten för att göra den här miljön tillgänglig via T3 Connect."
   ],
   "6ea64dac7a097177": [["step"], " av ", ["total"]],
   "8ad71d41ce8a808e": "Förlopp för installationen av reläklienten",
@@ -11973,7 +12004,7 @@
   "6e22cbe17bed242f": "Tältställ",
   "c509b6002233722d": "Stängd",
   "e76f188dfd2b698f": "Bok",
-  "cc19ede7fb92f4ed": "Laptop",
+  "cc19ede7fb92f4ed": "Bärbar dator",
   "02580e4a29a07979": "Öppen",
   "baee9cb9a8a0b76c": "Ställ för iPhone Duo",
   "42da23aaecb3b0db": "Vikform",
@@ -12863,7 +12894,7 @@
     " den adressen. Varje app behöver fortfarande ditt godkännande."
   ],
   "0433d09e488ada99": ["Anslut till ", ["environment"], " först."],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": ["Uppdatera ", ["app"], " på ", ["environment"]],
   "77270e69fabec88c": ["Den här enheten behöver behörigheten Visa relä på ", ["environment"], "."],
   "a9698336bd4db2c3": ["Åtgärd: ", ["fix"]],
   "36416b5a3acb3ea3": ["Aktivera T3 Connect för ", ["environment"]],
@@ -12998,7 +13029,7 @@
   "4c55f95d7bf70897": "Kunde inte läsa inställningarna",
   "a88b5d1676f9a308": "Ansluter fortfarande",
   "a57764994115b134": "Dina sparade inställningar kunde inte läsas in.",
-  "fc9772325a311915": [["app"], " could not confirm this workspace."],
+  "fc9772325a311915": [["app"], " kunde inte bekräfta den här arbetsytan."],
   "cc423ba542c74378": "Läs in igen",
   "d3552539c76d387a": "Sökgränsen nåddes. Vissa projekt eller konversationer kan saknas.",
   "27e2c59b9e59f246": "Den här anslutningen kan inte importera projekt eller trådhistorik.",
@@ -13081,7 +13112,7 @@
   ],
   "7f07dbeb56cf7789": ["Kunde inte kontrollera projekten igen. ", ["error"]],
   "37594e7aadec2c39": "Telefon",
-  "af3c1ca49cae55a3": [["app"], " app for iPhone and Android"],
+  "af3c1ca49cae55a3": [["app"], "-appen för iPhone och Android"],
   "d555ef79e7e50037": "Kontrollera T3 Connect",
   "13cf23e550bff7c3": "T3 Connect är på, men appen kan inte nå den här datorn.",
   "2a87380f9cfca8b4": "Inloggad. Dela den här datorn så att appen kan nå den.",
@@ -13319,7 +13350,7 @@
   ],
   "ea8745cfdf25286d": "Rensa cookies",
   "2f7b5572591cd41e": "Rensa cache",
-  "69851af6d5b5eb3f": ["Preview is only available in the ", ["app"], " desktop app."],
+  "69851af6d5b5eb3f": ["Förhandsvisning finns bara i skrivbordsappen ", ["app"], "."],
   "4c3c081c81a78125": "Parkoppla den här klienten igen med förhandsvisningsåtkomst för att styra webbläsarförhandsvisningar.",
   "62b5ae473fdf126c": ["Ta bort ", ["url"], " från historiken"],
   "88520f583bd9918c": "Dölj detaljer",
@@ -13426,7 +13457,7 @@
   "38227f5b6b4c543f": "Öppna den här prompten",
   "167cf684e9d85641": "Den öppnas som ett utkast. Ingenting körs förrän du trycker på Skicka.",
   "7c0f0bd5e505a698": "Öppna den här tråden",
-  "e2d20c882edfb692": ["It opens in ", ["app"], " if you're connected to the machine it runs on."],
+  "e2d20c882edfb692": ["Den öppnas i ", ["app"], " om du är ansluten till datorn den körs på."],
   "cbc73ea0c2e9b6cb": "Öppnar en av dina trådar.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repo ", ["repository"]],
@@ -13463,7 +13494,6 @@
     }
   ],
   "d2e48075c05360e5": "Kom ihåg mitt val",
-  "d84bac58a8decc7d": [["app"], " could not open a new thread."],
   "f3498c9e655a4498": [
     "Länken bad om ",
     ["provider"],
@@ -13478,9 +13508,9 @@
   ],
   "4b20f4873b1cf837": "Ingen av dina datorer kan starta en tråd utan projekt just nu.",
   "be27bf7d62bdcd9f": [
-    "This machine cannot clone from a link. Update ",
+    "Den här datorn kan inte klona från en länk. Uppdatera ",
     ["app"],
-    " on it, or clone the repository from the command palette."
+    " på den eller klona repot från kommandopaletten."
   ],
   "d15324f768b3e25e": "Kloningen startade, men projektet dök inte upp.",
   "59be9c259fa76f57": ["Klonar ", ["repository"]],
@@ -15163,7 +15193,7 @@
   "a29603c0eaad2794": "Sök pull requests eller label:bug",
   "15ee8bc75c1646fe": "Välj en pull request först",
   "73b5306b70c02abc": "Läser in pull requests…",
-  "1574c7f6d7d61b00": ["Update your ", ["app"], " servers to browse pull requests."],
+  "1574c7f6d7d61b00": ["Uppdatera dina ", ["app"], "-servrar för att bläddra bland pull requests."],
   "afacf4f25b6a2a2a": [["error"], " Visar de senast inlästa pull requests."],
   "0dbb6316a2cd3f42": "Uppdaterar pull requests",
   "46980a32845968e2": "Läser in fler",
@@ -15181,7 +15211,7 @@
   "3b86a20ad2f01d95": "Hittad i stacken",
   "edd5611a96a67013": "Avfärdad",
   "3d6039f3e56f6448": "Väntar på värdens status",
-  "1b1cbcf165d09ff4": "Auto-fix on",
+  "1b1cbcf165d09ff4": "Autofix på",
   "e1a0ce2e00552177": "Bevakar",
   "ec8cd2e1f02440f1": [
     ["host"],
@@ -15204,9 +15234,9 @@
     " kedjade efter basgren."
   ],
   "3050b8972fc460c8": ["Åtgärder för #", ["number"]],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "Stoppa autofix",
   "37cf0f199f9afac1": "Sluta bevaka",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "Autofix",
   "4b45e056cfaefaf6": "Avfärda från tråden",
   "5f029a6440de2840": "Länkade objekt är inte tillgängliga",
   "f4c3f09d10b451b3": "Trådens miljö är inte tillgänglig.",
@@ -15321,7 +15351,7 @@
   "37305383d6d62f7a": "Andra",
   "7b11edc242a29002": "Granskar",
   "5fdab46eb9ca236f": "Skapade av mig",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "Behöver dig",
   "bfe64d19a9ab2aa8": "Redo för merge",
   "b6edb2d330721604": "Väntar på mig",
   "331f9006b4859f9c": "Nyaste visas",
@@ -15329,12 +15359,12 @@
   "570cc7f3230efa0a": "Största visas",
   "6e494a3d9c29d14a": "Minsta visas",
   "331f996f662b518c": "Väntar på granskning",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "00fc5b2c45e1e66c": "Failing checks",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "e4069c27c3532b77": "Checks running",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "Redo att mergas",
+  "1f6bf0aa23fdd986": "Konflikter",
+  "00fc5b2c45e1e66c": "Misslyckade kontroller",
+  "bdcc25ed7f3837cc": "Agent bevakar",
+  "e4069c27c3532b77": "Kontrollerna körs",
+  "56428d94e4c563d2": "Väntar på granskning",
   "4fc09b0b8e318d50": ["Konflikter med ", ["baseBranch"]],
   "d967b0104ee266d8": "Har konflikter",
   "00fa39796ba143d1": "Körs",
@@ -15733,9 +15763,9 @@
   "b39959839820cb3f": "Typsätt LaTeX-matematik, till exempel $x^2$ eller \\[x^2\\], i meddelanden och Markdown-förhandsvisningar. Inmatningsfältet behåller TeX-källan redigerbar.",
   "fbf55f7b88a7ed01": "Återställ matematikrendering till standard",
   "742e09370bcf1022": "Rendera matematik",
-  "22392eb5589a090e": "List recently active threads below the composer when starting a thread.",
-  "a0cb5dc04c02df8a": "Reset recent sessions to default",
-  "aa4b86c2bc39dc9f": "Show recent sessions on the new thread screen",
+  "22392eb5589a090e": "Visa nyligen aktiva trådar under inmatningsfältet när du startar en tråd.",
+  "a0cb5dc04c02df8a": "Återställ senaste trådar till standard",
+  "aa4b86c2bc39dc9f": "Visa senaste trådar på skärmen för ny tråd",
   "d63c0bde4186681f": "Ange hur snabbt paneler öppnas och stängs.",
   "a7bf434e6b31c8fd": "Animationstid för paneler",
   "2d88cd7fbd517a40": "Återställ panelanimationer till standard",
@@ -15878,35 +15908,35 @@
   "3943d8479dc44551": "Kontrollera värdens strömstatus när ingen klient i förgrunden är aktiv.",
   "d13f97c11d2f322b": "Återställ alla",
   "cc310b2ec0179edf": "Konfigurera bakgrundsaktivitet",
-  "ba8ad68ef0fa46a0": "replies: on",
-  "55ba4e390a8e7467": "replies: off",
-  "7c3163126f019c7d": "replies: board update needed",
-  "c9e227816fc2a680": "auto status: on",
-  "19b946c532c9e0d0": "auto status: off",
-  "23b08ee1ad561e8b": "Your board replies are not sent to threads until rstack-board on the server is updated.",
-  "ee4051c08ebe723c": ["Board page: ", ["url"], " on the server."],
-  "b48e2c6dff5352a9": "Run rstack-board on the server to open its page.",
-  "7c1ed02d6310b075": "This server cannot report the board's status.",
-  "8bd7c4a230951341": "Board",
-  "9193da1bd10e6a31": "Give agents in every thread tools to post status and questions to rstack-board, a local message board, on the server's machine.",
-  "f0232d4c99dd5d01": "Reset board connection to default",
-  "044b2cc9f591b198": "Test connection",
-  "ac084fa947efe9cf": "Connect rstack-board",
-  "9d7286a6ab57dbb9": "The rstack-board executable on the server. Leave empty to find it on PATH, then in ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Reset board CLI path to default",
-  "8a023ad0d4eae28c": "Board CLI path",
-  "319d54f50b0ab28f": "Where agents start board threads when they name no channel. Leave empty to use the project's name.",
-  "2cafc273866ea388": "Reset default board channel to default",
-  "c40af4f432251411": "Default board channel",
-  "9cc7dd35c543f99f": "Post as a handle made from each thread's title, with workers filed under their coordinator. Off leaves the handle to the board.",
-  "b399315dc9e92b17": "Reset automatic board identity to default",
-  "9794612cae3a2904": "Automatic board identity",
-  "1a782639c06a5472": "Send your replies on a thread's board threads, and your approve, hold and release, to that thread as messages. Agents' board posts are never sent.",
-  "36a0688d42428162": "Reset board replies to threads to default",
-  "6af64365d04ac7b6": "Board replies to threads",
-  "a46c83799c1e579a": "Check a coordinator's workers in on the board when they start, wait on you, and finish or fail, even when their agents forget to.",
-  "be86fe63c474e9bf": "Reset automatic board status to default",
-  "863f9b7d9c682dc5": "Automatic board status",
+  "ba8ad68ef0fa46a0": "svar: på",
+  "55ba4e390a8e7467": "svar: av",
+  "7c3163126f019c7d": "svar: tavlan behöver uppdateras",
+  "c9e227816fc2a680": "automatisk status: på",
+  "19b946c532c9e0d0": "automatisk status: av",
+  "23b08ee1ad561e8b": "Dina svar på tavlan skickas inte till trådar förrän rstack-board på servern har uppdaterats.",
+  "ee4051c08ebe723c": ["Tavlans sida: ", ["url"], " på servern."],
+  "b48e2c6dff5352a9": "Kör rstack-board på servern för att öppna dess sida.",
+  "7c1ed02d6310b075": "Den här servern kan inte rapportera tavlans status.",
+  "8bd7c4a230951341": "Tavla",
+  "9193da1bd10e6a31": "Ger agenter i alla trådar verktyg för att posta status och frågor till rstack-board, en lokal anslagstavla på serverns dator.",
+  "f0232d4c99dd5d01": "Återställ tavlans anslutning till standard",
+  "044b2cc9f591b198": "Testa anslutning",
+  "ac084fa947efe9cf": "Anslut rstack-board",
+  "9d7286a6ab57dbb9": "rstack-boards körbara fil på servern. Lämna tomt för att söka i PATH och sedan i ~/.local/bin.",
+  "ae0eddcc3d4e6eb4": "Återställ tavlans CLI-sökväg till standard",
+  "8a023ad0d4eae28c": "Tavlans CLI-sökväg",
+  "319d54f50b0ab28f": "Var agenter startar trådar på tavlan när de inte anger en kanal. Lämna tomt för att använda projektets namn.",
+  "2cafc273866ea388": "Återställ tavlans standardkanal till standard",
+  "c40af4f432251411": "Tavlans standardkanal",
+  "9cc7dd35c543f99f": "Posta under ett namn från varje tråds titel, med arbetare under sin koordinator. Av låter tavlan välja namnet.",
+  "b399315dc9e92b17": "Återställ automatisk identitet på tavlan till standard",
+  "9794612cae3a2904": "Automatisk identitet på tavlan",
+  "1a782639c06a5472": "Skicka dina svar i en tråds trådar på tavlan, och dina godkännanden, pauser och återupptaganden, till den tråden som meddelanden. Agenters inlägg på tavlan skickas aldrig.",
+  "36a0688d42428162": "Återställ svar från tavlan till trådar till standard",
+  "6af64365d04ac7b6": "Svar från tavlan till trådar",
+  "a46c83799c1e579a": "Checka in en koordinators arbetare på tavlan när de startar, väntar på dig och blir klara eller misslyckas, även när deras agenter glömmer det.",
+  "be86fe63c474e9bf": "Återställ automatisk status på tavlan till standard",
+  "863f9b7d9c682dc5": "Automatisk status på tavlan",
   "f9808ed6776e5b04": "Statiskt prefix",
   "902116e86a4329e5": "Semantiskt prefix",
   "696d4f99ef8a6902": "Anpassade instruktioner",
@@ -15939,14 +15969,14 @@
   "47fc369e9a4a7dd4": "Full skivåtkomst",
   "a7d90441942c4c42": ["Läs cookies från ", ["browser"], " för den här importen."],
   "64c87e474820caed": [
-    "Access is still required. Quit and reopen ",
+    "Åtkomst krävs fortfarande. Avsluta och öppna ",
     ["app"],
-    " if you just allowed it, then retry the import."
+    " igen om du precis tillät det, och försök sedan importera igen."
   ],
   "4b2ec80581f38078": [
-    "If access doesn't update after you allow it, quit and reopen ",
+    "Om åtkomsten inte uppdateras efter att du har tillåtit den, avsluta och öppna ",
     ["app"],
-    ", then retry the import."
+    " igen och försök sedan importera igen."
   ],
   "e4955b221bd7c8ed": "Du har nått gränsen för profiler. Välj en befintlig profil att importera till.",
   "85ad4f28189b521f": "Från",
@@ -16099,7 +16129,11 @@
   "23c1cb8450787fa4": "Förbereder ändringar…",
   "e5303c69b96c06dc": "Granska ändringar",
   "c2ab637b0bf64772": "Ansluter till ditt skrivbord…",
-  "9b59243b3350a3f5": ["Restart ", ["app"], " to finish connecting your shortcut."],
+  "9b59243b3350a3f5": [
+    "Starta om ",
+    ["app"],
+    " för att slutföra anslutningen av ditt kortkommando."
+  ],
   "85474a0da7454f91": "Använd skrivbordsmiljöns inställningsfil för kortkommandon. En anpassad --config eller NIRI_CONFIG kan ändra dess plats.",
   "b62fb1454a000d47": "Använd skrivbordsmiljöns inställningsfil för kortkommandon. På Omarchy använder du din egen bindningsfil, inte dess standardfil.",
   "1fea9b88e86bfcea": ["Säkerhetskopia: ", ["path"]],
@@ -16187,13 +16221,13 @@
   "53d25c6a8148e181": "Kunde inte ta bort t3",
   "c5e4d388ae5d901d": "Kunde inte lägga till t3 i PATH",
   "e2a8a13f2488618d": [
-    "Another t3 at ",
+    "En annan t3 i ",
     ["path"],
-    " runs first in a new terminal. Remove it to use ",
+    " körs först i en ny terminal. Ta bort den för att använda ",
     ["app"],
-    "'s."
+    "s."
   ],
-  "875115a5fded9040": ["Run ", ["app"], "'s CLI as `t3` from any terminal."],
+  "875115a5fded9040": ["Kör ", ["app"], "s CLI som `t3` från valfri terminal."],
   "497204e7b2dfae2d": ["Installerad i ", ["path"], ". Öppna en ny terminal för att använda den."],
   "08a21c563e58a6e1": [
     "Installerad i ",
@@ -16315,10 +16349,10 @@
   "73e395d4cb08ad28": "Installerar Codex.",
   "2d911c334e9f2a0d": "Kontrollerar Codex.",
   "cbbe7293960a5d6f": ["Använder ditt installerade Codex · v", ["version"], "."],
-  "0be9acc982a54793": ["Managed by ", ["app"], " · v", ["version"], "."],
+  "0be9acc982a54793": ["Hanteras av ", ["app"], " · v", ["version"], "."],
   "ce84e0c74d921247": "Använder ditt installerade Codex.",
-  "e86e8d3dcfcbe2c3": ["Managed by ", ["app"], "."],
-  "063297032637bc41": [["app"], " downloads and manages Codex for you."],
+  "e86e8d3dcfcbe2c3": ["Hanteras av ", ["app"], "."],
+  "063297032637bc41": [["app"], " laddar ned och hanterar Codex åt dig."],
   "66f98835467ce801": "Slutför inloggningen...",
   "222f13f4adfb81ed": ["Fortsätt som ", ["email"], " hos OpenAI."],
   "ba40572040ee5f0f": "Slutför inloggningen i webbläsaren.",
@@ -16338,7 +16372,7 @@
   "9556324c52e143d4": "Codex-konfiguration",
   "564d9e9e3de4ea8d": "Kunde inte läsa konfigurationsstatusen för Codex. Återanslut och försök igen.",
   "9a12ec418f919ea5": "Sökväg till binärfil",
-  "fd68eb0d040b8850": ["Selected by ", ["app"], "."],
+  "fd68eb0d040b8850": ["Vald av ", ["app"], "."],
   "5154ad8f04662671": "Sökväg till Codex-binärfilen",
   "3dade534f028d632": "Kunde inte läsa sökvägen till körmiljön",
   "9fe8ab688d5a67b8": "CODEX_HOME-sökväg",
@@ -16515,7 +16549,7 @@
   "4b3ae2362abf9fda": "WSL-backend",
   "40054beb65cb31c5": "(standard)",
   "d239ed7c6e542da6": "Endast WSL",
-  "a96ef874bb4500d0": ["Run only the WSL backend. ", ["app"], " restarts when this changes."],
+  "a96ef874bb4500d0": ["Kör bara WSL-backenden. ", ["app"], " startar om när detta ändras."],
   "ba3bf51fa2a6ae22": "Kör endast WSL",
   "6a8d63ab52d247dd": "Använd Tailscale Serve för att exponera den här backenden via en HTTPS-URL i MagicDNS.",
   "98d6a6eacdf5ff2b": "Aktivera Tailscale HTTPS",
@@ -16539,16 +16573,16 @@
   "320abbac2c297ca3": "Aktivera nätverksåtkomst?",
   "e3f8e8aa11137a18": "Inaktivera nätverksåtkomst?",
   "09bdd66b8160d27d": [
-    "Let your other devices connect to ",
+    "Låt dina andra enheter ansluta till ",
     ["app"],
-    " over the network. Pair devices to give them access. ",
+    " via nätverket. Parkoppla enheter för att ge dem åtkomst. ",
     ["app"],
-    " will restart."
+    " startas om."
   ],
   "73fd7ba92158fb4b": [
-    "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. ",
+    "Enheter som är anslutna via ditt lokala nätverk kopplas från. Befintliga tunnlar, som T3 Connect eller Tailscale HTTPS, fortsätter att fungera. ",
     ["app"],
-    " will restart."
+    " startas om."
   ],
   "cbe80eca0e698d0a": "Starta om och aktivera",
   "2628614d596fcd69": "Starta om och inaktivera",
@@ -16560,25 +16594,25 @@
   "c3e67c8230a47a12": "Aktivera Windows-backenden igen?",
   "a75e046587db96bc": [
     ["app"],
-    " will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL."
+    " startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen."
   ],
   "ebd6015fce482c78": [
-    "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in ",
+    "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i ",
     ["app"],
-    " until you re-enable WSL."
+    " förrän du aktiverar WSL igen."
   ],
   "57067f9820c35afe": [
     ["app"],
-    " will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted."
+    " startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts."
   ],
   "bf5ef5a44a36a059": "Köra WSL-backenden parallellt med Windows-backenden, eller stoppa Windows-backenden och bara använda WSL? Du kan ändra det senare i Inställningar.",
   "d2b5a670ea12d802": [
     ["app"],
-    " will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again."
+    " startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen."
   ],
   "3e8900414db3346c": [
     ["app"],
-    " will restart and bring the Windows backend back up alongside WSL."
+    " startar om och startar Windows-backenden igen parallellt med WSL."
   ],
   "033c5775e5fb5b00": "Använd endast WSL",
   "c920939b5c6dd8af": "Kör båda backendarna",
@@ -16627,26 +16661,26 @@
   "2a0148ea9068a814": "HTTPS-port",
   "7f4f2ba57d3d1c76": "Ange en port mellan 1 och 65535.",
   "82af9c66caf2f40c": "HTTPS-slutpunkt",
-  "6b0b7bd863d42fd6": "Own worktree",
-  "c36554e77d2284e9": "Coordinator's checkout",
-  "5b798834216ff3a8": "Worker model not saved",
-  "22e18a62399d020f": "Coordinator",
-  "5d088d1d8e470d27": "Model and effort for workers a coordinator thread delegates to, unless it names another. Off gives workers the coordinator's own model.",
-  "c1ea0da661abc196": "Connect an environment to choose its worker model.",
-  "dd6ddefb747109fd": "Worker model",
-  "d845b7cc23fb07a3": "Use a separate worker model",
-  "4c4fdbd7a3838cdc": "Where each worker makes its changes. Projects without a git repository use the coordinator's checkout.",
-  "2510c498e1978b2f": "Reset worker workspace to default",
-  "130879b5aa8435a0": "Worker workspace",
-  "dada07d30a912b28": "Most workers one coordinator runs at once. It waits for one to finish before starting another. Off runs every worker it starts.",
-  "8f8362627c175629": "Fewer parallel workers",
-  "549db5e04b8ee57c": "Maximum parallel workers",
-  "dfb9982e367cef5c": "More parallel workers",
-  "5f14ad151b345ff7": "Limit parallel workers",
-  "66fb28160a681cbc": "Appended to every task a coordinator thread delegates.",
-  "9fa9d2f78c8b7331": "Reset standing instructions to default",
-  "142f65c00ff84d1d": "Standing instructions for workers",
-  "54470cdce7b4828b": "Open a pull request when done. Run the checks beside your change first.",
+  "6b0b7bd863d42fd6": "Egen worktree",
+  "c36554e77d2284e9": "Koordinatorns checkout",
+  "5b798834216ff3a8": "Worker-modellen sparades inte",
+  "22e18a62399d020f": "Koordinator",
+  "5d088d1d8e470d27": "Modell och ansträngning för workers som en koordinatortråd delegerar till, om den inte anger en annan. Av ger workers koordinatorns egen modell.",
+  "c1ea0da661abc196": "Anslut en miljö för att välja dess worker-modell.",
+  "dd6ddefb747109fd": "Worker-modell",
+  "d845b7cc23fb07a3": "Använd en separat modell för workers",
+  "4c4fdbd7a3838cdc": "Var varje worker gör sina ändringar. Projekt utan git-repository använder koordinatorns checkout.",
+  "2510c498e1978b2f": "Återställ workers arbetsyta till standard",
+  "130879b5aa8435a0": "Workers arbetsyta",
+  "dada07d30a912b28": "Högsta antal workers som en koordinator kör samtidigt. Den väntar tills en är klar innan den startar nästa. Av kör alla workers den startar.",
+  "8f8362627c175629": "Färre parallella workers",
+  "549db5e04b8ee57c": "Max antal parallella workers",
+  "dfb9982e367cef5c": "Fler parallella workers",
+  "5f14ad151b345ff7": "Begränsa parallella workers",
+  "66fb28160a681cbc": "Läggs till i varje uppgift som en koordinatortråd delegerar.",
+  "9fa9d2f78c8b7331": "Återställ stående instruktioner till standard",
+  "142f65c00ff84d1d": "Stående instruktioner för workers",
+  "54470cdce7b4828b": "Öppna en pull request när du är klar. Kör först kontrollerna intill din ändring.",
   "7925ae502ce5cf55": "värde",
   "ed9c8f4da4edf8e3": "Valets värde",
   "05464c1206795a4e": "Valets etikett",
@@ -16675,12 +16709,12 @@
   "60edca873aeab5aa": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning. Kör kommandot på varje dator för att återta det. Det startar om bakgrundstjänsten. Avsluta skrivbordsappen först om den är värd för miljön.",
   "63e94f9165c2d8be": [["amount"], " på ", ["environment"]],
   "5e566004b35a229c": ["Återtar ", ["amount"], " på ", ["environment"]],
-  "ad6ff94bec7a8aa4": [["app"], " there restarts and is back in about ", ["minutes"], " min."],
+  "ad6ff94bec7a8aa4": [["app"], " där startar om och är tillbaka om cirka ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Kunde inte återta utrymme på ", ["environment"]],
   "e7b059587703bfde": [
-    "Restarts ",
+    "Startar om ",
     ["app"],
-    " there. It will be offline for about ",
+    " där. Det är offline i cirka ",
     ["minutes"],
     " min."
   ],
@@ -16830,7 +16864,7 @@
   "3eb589386105b027": "Aktiva processer",
   "0f76b72a688bd2b0": "Uppdatera processdiagnostik",
   "f12e33ac6932d443": "Underordnade processer",
-  "ba2773577c0b84a6": "CPU",
+  "ba2773577c0b84a6": "Processor",
   "943e8f73326031c1": "Total CPU för aktiva underordnade processer till den aktuella serverprocessen. Skrivbordsskalet och andra överordnade processer ingår inte.",
   "9a7160012020a576": "Minne",
   "63bef48529d7bdb4": "Totalt residentminne för aktiva underordnade processer till den aktuella serverprocessen. Skrivbordsskalet och andra överordnade processer ingår inte.",
@@ -16884,7 +16918,7 @@
   "80a98fbe1ba4772d": "Genomsnitt",
   "a1a3b45ced645479": "Max",
   "1ee723c0197d6afc": "Läser in spannamn...",
-  "ee028b4f46a2c336": "CPU",
+  "ee028b4f46a2c336": "Processor",
   "09cc0b4b5cb9b64b": "Minne",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
@@ -17302,12 +17336,12 @@
   "31d7676b713825e4": "Använd %s där söktermerna ska stå.",
   "a34a786b38317a5a": "Ange en http- eller https-URL som innehåller %s. Sökningar använder DuckDuckGo tills dess.",
   "71b4aff0e6c10d6f": [
-    "Clicking a pull request link opens it in ",
+    "När du klickar på en länk till en pull request öppnas den i ",
     ["app"],
-    ". Turn off to open pull request links like any other link, on your git host."
+    ". Stäng av för att öppna länkar till pull requests som vanliga länkar, hos din Git-värd."
   ],
-  "79b285a9f594b2b7": ["Reset open pull requests in ", ["app"], " to default"],
-  "b1fd95a1de9cb753": ["Open pull requests in ", ["app"]],
+  "79b285a9f594b2b7": ["Återställ Öppna pull requests i ", ["app"], " till standard"],
+  "b1fd95a1de9cb753": ["Öppna pull requests i ", ["app"]],
   "62017ef7b25bf4cd": "Enhetsinställningarna sparades inte i alla miljöer",
   "1fa14cc049b3d8bc": ["Kunde inte uppdatera ", ["environments"], "."],
   "b54d5742ca89d371": "Uppdatera",
@@ -17699,9 +17733,9 @@
   "6ae265d3fb660da8": "Kunde inte läsa in länkade miljöer",
   "0b6c86f601844b68": "Inga länkade miljöer",
   "a5dde0508c4c4d4b": [
-    "Link another machine running ",
+    "Länka en annan dator som kör ",
     ["app"],
-    ", such as a VPS, so agents here can launch and drive threads there."
+    ", till exempel en VPS, så att agenter här kan starta och styra trådar där."
   ],
   "193ef0f7d070bed2": [["via"], " kunde inte hämta en parkopplingskod från ", ["target"]],
   "bd3cdefd7c725f7f": "Ange dess adress och en parkopplingskod därifrån i stället.",
@@ -17749,9 +17783,9 @@
   "a49a651079f9664d": "Nya trådar i delade projekt startar på den dator som har mest ledig CPU och minne, viktat efter varje dators inställning.",
   "eee9cceb562f819c": "Det gick inte att ändra inställningen.",
   "e3ce125e2b163783": [
-    "Run agents on this computer. Turn off to use ",
+    "Kör agenter på den här datorn. Stäng av för att bara använda ",
     ["app"],
-    " only with remote environments."
+    " med fjärrmiljöer."
   ],
   "6dae9abc78e31699": "Avstängd. Agenter körs bara i fjärrmiljöer.",
   "c876a52d35e9bda6": "Lokal miljö",
@@ -17759,9 +17793,9 @@
   "b0923967c1b81c03": "Aktivera den lokala miljön?",
   "2ae8642a5540cda6": [
     ["app"],
-    " will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected."
+    " startar om utan att köra en server på den här datorn. Agenter och terminaler som körs här stoppas, och andra enheter kan inte längre ansluta till den här datorn. Dina projekt, din historik och dina fjärrmiljöer påverkas inte."
   ],
-  "d831725571f2ab8d": [["app"], " will restart and start running a server on this computer again."],
+  "d831725571f2ab8d": [["app"], " startar om och börjar köra en server på den här datorn igen."],
   "ad4c0dc7cb149010": "Starta om och stäng av",
   "6cf55bab5d92fa90": "Starta om och aktivera",
   "cf6dd5eb5d624b4b": "Mikrofoner, föredragen först",
@@ -17812,9 +17846,9 @@
     }
   ],
   "a68df2eecaa3c599": [
-    "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while ",
+    "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan ",
     ["app"],
-    " is open."
+    " är öppen."
   ],
   "8f3543ce0f2efc8f": "Aviseringar kräver en webbläsare som stöds via HTTPS, eller skrivbordsappen. Endast ljud är fortfarande tillgängligt.",
   "ef17f1556922239b": "Aviseringar är inte tillgängliga i den här webbläsaren. Endast ljud är fortfarande tillgängligt.",
@@ -18272,7 +18306,7 @@
   "49c842ce00271970": "Sökväg till Kiro CLI-binären.",
   "8c50f508a32ef536": "Sökväg till Muse Code-binären i den här miljön. Logga in med muse login på den värden.",
   "55c5e772a15a272b": "Sökväg till OpenCode-binären.",
-  "5e5d4e8feb9cbb80": ["Leave blank to let ", ["app"], " spawn the server when needed."],
+  "5e5d4e8feb9cbb80": ["Lämna tomt för att låta ", ["app"], " starta servern vid behov."],
   "85ed7d87f9d82e97": "Lagras separat på värden.",
   "05100e67460b0231": "Sökväg till binären för kodagenten Pi.",
   "0cd1d572e8d4d0de": "Extra CLI-argument som skickas till pi --mode rpc när sessionen startar.",
@@ -18637,7 +18671,7 @@
   "62af7bbbac72b205": "T3 Connect är på. Nåbarheten har inte kontrollerats än.",
   "fecead165d17a845": "T3 Connect är inte synkroniserat. Miljön är bara länkad för att publicera agentaktivitet, så andra enheter kan inte ansluta. Slå på T3 Connect för att reparera det.",
   "96c9afd98d0a44c0": "Miljön togs bort från T3 Connect. Kör `t3 connect link` på värden för att länka den igen.",
-  "f5284d54472aea06": ["Run `t3 connect link` on the host, then restart ", ["app"], " there."],
+  "f5284d54472aea06": ["Kör `t3 connect link` på värden och starta sedan om ", ["app"], " där."],
   "6e2e0ba1e1976ebf": "Logga in för att skicka aktivitet till mobilaviseringar och liveaktiviteter.",
   "ca17332d83eb1bd3": "Skicka aktivitet till mobilaviseringar och liveaktiviteter utan T3 Connect.",
   "d7034d415686736e": "Publicera agentaktivitet till mobilklienter",
@@ -18748,9 +18782,9 @@
   "20ff7cde5d7004c3": "Ange ett intervall på minst en minut.",
   "5e234c337a1af33b": "En gång är inte tillgängligt här",
   "0a8e4bdfdffb6426": [
-    "This environment runs an older ",
+    "Den här miljön kör en äldre version av ",
     ["app"],
-    ". Update it to schedule a one-time task, or pick another schedule."
+    ". Uppdatera den för att schemalägga en engångsuppgift, eller välj ett annat schema."
   ],
   "99799e968e7056d2": "Sökväg till utcheckningen krävs",
   "cab08d42617e77cc": "Ange sökvägen till utcheckningen som ska köras i.",
@@ -19066,17 +19100,17 @@
   "34e6a30e96e3a25c": "Projektgruppering",
   "c1ad7ceaf68ebad5": "Projektordning",
   "557a6e22489fb58d": "Avsnittet Arbetar",
-  "47dfbd250c66f179": "Group coordinators",
+  "47dfbd250c66f179": "Gruppera koordinatorer",
   "2cbe9321e5d8acd4": "Markera inaktiva trådar som klara automatiskt",
   "388f38e8ab00ab3f": "Behåll trådar med en PR",
   "b30df6c651944a20": "Markera mergade trådar som klara automatiskt",
   "0b9bf3c26e587da8": "Återuppta efter användningsgränser",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
+  "fc9297d890219aa6": "Autofixa pull requests som agenter öppnar",
   "f969738f6417c716": "Snooza tills gränserna återställs",
   "d5110e041bd41b25": "Snooze-alternativ",
   "ce4c1599719b5fd0": "Radbrytning",
   "50ae4184e50fc9f0": "Kontext i inmatningsfältet",
-  "e6055e691a6bfe3b": "Recent sessions on the new thread screen",
+  "e6055e691a6bfe3b": "Senaste trådar på skärmen för ny tråd",
   "5b0e2687bc15a535": "Sidofältets trådrader",
   "7ab7e47220db2448": "Standardläge för filer i diffar",
   "705185649eb930eb": "Blankstegsändringar i diffar",
@@ -19113,7 +19147,7 @@
   "dc07aa37cbf0c321": "Projektgruppering",
   "2d56fec612cd7754": "Återställ projektordning till standard",
   "a5169b903d6a9126": "Återställ avsnittet Arbetar till standard",
-  "6db0983b4d925fdd": "Reset coordinator grouping to default",
+  "6db0983b4d925fdd": "Återställ koordinatorgruppering till standard",
   "3ab816eed991790d": "Bekräftelser",
   "4eb6ec087020ac5a": "Återställ bekräftelse vid lossning till standard",
   "9bbc5272ef9e9c14": "Bekräfta lossning av trådar",
@@ -19205,8 +19239,8 @@
   "487cb8e319034ca3": "Snooza",
   "537b13fd9a0e132a": "Återuppta trådar automatiskt när deras användningsgränser återställs. Du kan avbryta automatisk återupptagning i varje tråd.",
   "a2311e0445c5d648": "Snooza trådar tills deras användningsgränser återställs. Aktivera automatisk återupptagning för att fortsätta agenten efter återställningen.",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
-  "bb71861a9e963151": "Reset auto-fix pull requests to default",
+  "38359c1d37edde10": "Bevaka varje pull request som en agent öppnar tills den är mergad, och väck agenten för att åtgärda misslyckade kontroller, konflikter och granskningskommentarer. Stoppa autofix på pull requesten när som helst.",
+  "bb71861a9e963151": "Återställ autofix för pull requests till standard",
   "c3f360650bc87130": "Markera som klar automatiskt",
   "228fbe1ed8abbc08": "Markera en tråd som klar när dess pull request mergas. Stängda pull requests markeras fortfarande som klara automatiskt.",
   "044afcb0ca6a65e0": "Återställ markera som klar automatiskt vid merge till standard",
@@ -19241,15 +19275,15 @@
   "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
   "4caaafb5bd6e5556": "Juridiskt",
   "45d944fd72c4d123": [
-    "How we handle your data, including the pseudonymous product usage data ",
+    "Hur vi hanterar dina data, inklusive de pseudonyma produktanvändningsdata som ",
     ["app"],
-    " collects."
+    " samlar in."
   ],
   "839480a750be0623": ["Hur vi hanterar dina data. ", ["telemetryOff"]],
   "909059948b8512e8": [
-    "Notices for dependencies, assets, and optional tools used by ",
+    "Meddelanden för beroenden, resurser och valfria verktyg som ",
     ["app"],
-    "."
+    " använder."
   ],
   "e39a57514be028e9": "Granska",
   "7c0512387c3a42ea": "Stable",
@@ -19599,7 +19633,7 @@
   "7c4ba57761477cff": "Kunde inte tillåta fångst av apptext",
   "f39eb68f8fe1edc6": "Kunde inte kontrollera kortkommandot.",
   "33de3826e1268c6a": "Tryck på ditt kortkommando. Esc avbryter.",
-  "8a46f4484277f65e": [["app"], " already uses this for \"", ["command"], "\"."],
+  "8a46f4484277f65e": [["app"], " använder redan detta för ”", ["command"], "”."],
   "eb34ce091b425e55": "Kontrollerar kortkommandot…",
   "8babdbdd84de9c84": "Redo att spara.",
   "3f6cbae9912730a2": "Prova ett kortkommando som Ctrl+Shift+2.",
@@ -19662,8 +19696,9 @@
   "09b4a36d585552d2": "Uppdatera fångsthjälpen",
   "b360e6afc4560223": "Tillåt ögonblicksbilder",
   "9930025f00922f29": [
+    "Med ",
     ["app"],
-    "'s capture helper lets you capture other apps and return to your draft. It's included with ",
+    "s fångsthjälp kan du fånga andra appar och återgå till ditt utkast. Den ingår i ",
     ["app"],
     "."
   ],
@@ -20514,7 +20549,7 @@
   "2d5c2ae988aab0e2": "Temafilen är ogiltig.",
   "e0dba26c06830eb7": "Välj filer",
   "7a0519cb192a9918": "Läser…",
-  "566614c796da15a2": ["Drop ", ["app"], " or VS Code .json files"],
+  "566614c796da15a2": ["Släpp .json-filer från ", ["app"], " eller VS Code"],
   "d9b33fc9ec6e71e5": "Lägg till ett tema",
   "bd980445dcea2bc1": "eller importera en fil",
   "00980f2deaad3a4c": "Tema-JSON",
@@ -20713,7 +20748,7 @@
   ],
   "203b0c7de6b8a59b": ["Byta till ", ["label"], "?"],
   "b12bea69716ccd10": "Appens uppdateringar är avstängda här, så installera om den själv för att byta.",
-  "70cc550fd2b08712": ["If ", ["app"], " does not reopen after it restarts, open it again."],
+  "70cc550fd2b08712": ["Om ", ["app"], " inte öppnas igen efter omstarten öppnar du det igen."],
   "af1ffbe630449b72": ["Byt till ", ["label"]],
   "3f2a49a89d19f97d": [
     "Byt till ",
@@ -20924,8 +20959,8 @@
   "6c454ad3dfb0f8f3": "Tänkande",
   "3b240ec4e6df5717": "Av",
   "a520461deea14bce": "Minimal",
-  "9c53bd6985434b6b": "Build",
-  "6ed51e90d2c55baf": "Plan",
+  "9c53bd6985434b6b": "Bygg",
+  "6ed51e90d2c55baf": "Abonnemang",
   "9e38d44d094d1f21": ["Alternativ ", ["position"], " behöver ett id."],
   "83a7ec0c25191300": ["Alternativ ", ["position"], ": id:t ”", ["id"], "” används två gånger."],
   "be47f6895a3c32ec": ["Alternativ ", ["position"], " behöver en etikett."],
@@ -20960,7 +20995,7 @@
   "8666717172688da8": "Kontrollerar leverantörsstatus",
   "e855a298a345f695": "Väntar på att servern rapporterar detaljer om installation och autentisering.",
   "9b7c6379dea7e12d": [
-    "This provider is installed but disabled for new sessions in ",
+    "Leverantören är installerad men inaktiverad för nya sessioner i ",
     ["app"],
     "."
   ],
@@ -21016,7 +21051,7 @@
   "12036a935185b94f": "Anslut en miljö för att spara inställningen.",
   "a13bf104e9658b64": "Anslut de valda utcheckningarna, eller uppdatera deras miljöer, för att återställa åsidosättningen.",
   "ccbf9b85953438d9": "Anslut miljöerna för att återställa åsidosättningarna.",
-  "392eefc05f72f181": "This environment does not support this setting. Update {app} on it.",
+  "07bcda82bea2c448": ["Miljön stöder inte den här inställningen. Uppdatera ", ["app"], " där."],
   "bb07d11abf370eed": "Detaljer om bakgrundspolicy",
   "0a8e9faa011e7f80": ["Återställ ", ["title"], " till standard"],
   "c0b6755ebd063022": "Återställ åsidosättning till standard",
@@ -21084,7 +21119,7 @@
   "b5c67211f1634ede": "anpassa layout sidofält tråd rad kort gren worktree miljö dator projekt pull request ärenden terminaler agenter dölj flytta",
   "a9c3ac6e1ee4a822": "resonemang ansträngning tänkande staplar diagram ord etikett nivå inmatningsfält",
   "d588ba32a73e7116": "latex tex katex ekvationer formler markdown",
-  "c6552e5d489b121a": "recent threads history home new thread draft list",
+  "c6552e5d489b121a": "senaste trådar historik hem ny tråd utkast lista recent",
   "083607c9731cf2e5": "dev nightly latest kanal grafik pill etikett dölj ingen",
   "d63f5cf5fed19b5b": "typografi typsnitt familj storlek system sans",
   "12133f2f0cd67b83": "typografi typsnitt familj storlek inmatningsfält inmatning",
@@ -21098,19 +21133,19 @@
   "f1057208d1899124": "snooza förval tider senare i kväll i morgon nästa vecka påminn snooze",
   "79cc709a153be9b7": "användning kvot hastighetsbegränsning återställning vakna återhämta fortsätt",
   "97159b8f9c3349a4": "användning kvot hastighetsbegränsning återställning återhämta fortsätt",
-  "8b0062befdbd68af": "watch babysit ci checks failing conflicts review comments merge",
-  "7d97409bb1e195ff": "coordinator delegate subagent worker default provider effort",
-  "2565b49d312e2c88": "coordinator delegate worker isolation worktree shared checkout branch",
-  "7296aa4fb5e25bdd": "coordinator delegate worker limit cap concurrent parallel",
-  "3d69194d9e24c67c": "coordinator delegate worker prompt custom rules task",
-  "3366e9b1bf1f0c60": "rstack-board board message status check in agents coordinator workers",
-  "a19185b28bcd749e": "rstack-board executable binary path install",
-  "928301314f15311f": "rstack-board channel post project",
-  "103b05d85d248d45": "rstack-board handle identity name profile coordinator",
-  "6eebf8324ed00e9d": "rstack-board reply answer approve hold message deliver thread",
-  "389c8b9ff02be49f": "rstack-board check in status workers coordinator automatic",
+  "8b0062befdbd68af": "bevaka vakta ci kontroller misslyckade konflikter granskning kommentarer merge",
+  "7d97409bb1e195ff": "koordinator delegera subagent worker standard leverantör ansträngning",
+  "2565b49d312e2c88": "koordinator delegera worker isolering worktree delad checkout gren",
+  "7296aa4fb5e25bdd": "koordinator delegera worker gräns tak samtidiga parallella",
+  "3d69194d9e24c67c": "koordinator delegera worker prompt egna regler uppgift",
+  "3366e9b1bf1f0c60": "rstack-board tavla meddelande status incheckning agenter koordinator arbetare",
+  "a19185b28bcd749e": "rstack-board körbar fil binär sökväg installera",
+  "928301314f15311f": "rstack-board kanal posta projekt",
+  "103b05d85d248d45": "rstack-board namn identitet profil koordinator",
+  "6eebf8324ed00e9d": "rstack-board svar godkänn paus meddelande leverera tråd",
+  "389c8b9ff02be49f": "rstack-board incheckning status arbetare koordinator automatisk",
   "cac7d70a0cd22347": "dölj fäll ihop pågående bevakning trådar inkorg sidofält hylla",
-  "572ad87f85aff0a2": "coordinator workers sidebar group threads section",
+  "572ad87f85aff0a2": "koordinator arbetare sidofält grupp trådar avsnitt",
   "743dda5e37bdd614": "beta mappar projektträd klassiskt sidofält",
   "43eeee8c6cc810b8": "beta enkelt sidofält mapprader flera rader gren pull request detaljer",
   "87826b0c9c56666e": "dölj verktygsanrop kommandon redigeringar sökningar arbetslogg aktivitet tyst chatt zen bara slutliga svar",
@@ -21339,8 +21374,8 @@
   "a294d1740aa48375": "Tryck på kortkommando…",
   "9648647691fbd9e4": "Ändra kortkommando",
   "5d79960ab601b701": "Välj kortkommando",
-  "1d332513876a4091": ["Hide subagents: ", ["summary"]],
-  "d296acbe8f04d0e9": ["Show subagents: ", ["summary"]],
+  "1d332513876a4091": ["Dölj subagenter: ", ["summary"]],
+  "d296acbe8f04d0e9": ["Visa subagenter: ", ["summary"]],
   "90ff5483238fdcdd": [
     [
       "count",
@@ -21353,8 +21388,8 @@
   ],
   "2fbd421139ce3c29": "Gå tillbaka",
   "c4828c33d09ed09c": "Gå framåt",
-  "9e9cf54808a7ff24": [["app"], " home"],
-  "e1f4c30050417cea": "Board",
+  "9e9cf54808a7ff24": [["app"], " start"],
+  "e1f4c30050417cea": "Tavla",
   "2c116731c8bff4f1": [
     "Board, ",
     [
@@ -21368,7 +21403,7 @@
   ],
   "b1b6544a2908aef6": "Ärenden",
   "883cb1fd1467ce6f": "Användning",
-  "064031158ffb297d": "Section name",
+  "064031158ffb297d": "Avsnittets namn",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21386,7 +21421,7 @@
   "559c03ba240f117f": "Datorns server är inte ansluten än",
   "4f9941ad8ed5c541": "Försök igen när den har anslutit.",
   "9a31dcf7a4717ebd": ["Kunde inte lägga till ”", ["name"], "”"],
-  "af929ce215553ab2": [["app"], " could not read the folder's path."],
+  "af929ce215553ab2": [["app"], " kunde inte läsa mappens sökväg."],
   "975137f883225ea8": "Endast mappar kan läggas till som projekt",
   "b1334089f58d4000": "Släpp filer på en tråd för att bifoga dem.",
   "ba96aa0a018ba351": "Släpp mappar för att lägga till projekt",
@@ -21406,9 +21441,9 @@
   "86bfd4007360f1b2": "Agenterna misslyckas när disken är full. Ta bort worktrees du inte längre behöver.",
   "2eb10f56e125fd1a": [
     ["free"],
-    " left where ",
+    " kvar där ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
   ],
   "79c1175191d93fb9": "Arbetet väntar på en ledig processor större delen av tiden, så agenter och byggen går långsamt.",
   "a6932d527b6e3772": "Arbetet väntar på läsningar och skrivningar till disken större delen av tiden, så agenterna går långsamt.",
@@ -21469,7 +21504,7 @@
   "f2c2d92538d121a6": "Misslyckades",
   "615d2fdc0a93bb24": "Väckt",
   "3289313a9cc92802": "Klar",
-  "1ce888f9fd54ffb2": ["Move to ", ["section"]],
+  "1ce888f9fd54ffb2": ["Flytta till ", ["section"]],
   "915c92ecde05b381": "Väntar",
   "231c9f85d96ddef0": ["Ärende ", ["key"], ": ", ["title"], ", ", ["state"]],
   "aa39617918698ec0": [
@@ -21735,7 +21770,7 @@
       }
     ]
   ],
-  "0a0a01619ce14c68": ["update ", ["app"], " on that machine"],
+  "0a0a01619ce14c68": ["uppdatera ", ["app"], " på den datorn"],
   "4a537961b4c9ed6d": "inte ansluten",
   "b65827a0bb2842d9": "behöver uppdateras manuellt",
   "034c3b83bc55849a": ["på kanalen ", ["channel"]],
@@ -21988,11 +22023,11 @@
   "2d7f09fb99b5c4a9": "Uppdateringen tillämpades inte",
   "bd7a16e0e0d865fe": [
     ["app"],
-    " is still on ",
+    " har fortfarande ",
     ["current"],
-    ". Install ",
+    ". Installera ",
     ["version"],
-    " again from the update button."
+    " igen med uppdateringsknappen."
   ],
   "9e415f0ae5ad30e1": "Leverantörsuppdateringen avbröts",
   "aed147971ae54e39": "Kunde inte kopiera",

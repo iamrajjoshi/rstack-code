@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "Résolution des deltas",
   "72ff7998c0bc5796": "Extraction des fichiers",
   "f999afca00c8768e": "Bloqué",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["organization"], " gère les mises à jour de ", ["app"], "."],
   "c57bc70f2169e6d4": [
     ["organization"],
-    " manages ",
+    " gère les mises à jour de ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    ". Seules les versions stables peuvent être installées."
   ],
   "78f24f0bffc911e5": [["organization"], " limite les fils au mode Supervisé."],
   "3d01047596ba4f86": [
@@ -64,9 +64,9 @@
   "844111bf06abda7b": "Nécessite l’accès au Trousseau pour lire ses cookies.",
   "5200d1e06ba2b6af": "Aucune clé de chiffrement dans votre Trousseau. Connectez-vous une fois à ce navigateur, puis réessayez.",
   "ab03b40b8e176792": [
-    "Give ",
+    "Accordez à ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    " l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez."
   ],
   "0014fd338f658c7e": "Quittez d’abord le navigateur pour que sa base de cookies puisse être lue.",
   "a9c9b92f663fa340": "L’import depuis ce navigateur n’est pas possible sur cette plateforme.",
@@ -311,7 +311,7 @@
   "961568ec31c542e9": [["first"], " et ", ["second"]],
   "ece098da718ddc46": [["first"], " et ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
-  "ecc6d3027eee509d": "Normal",
+  "ecc6d3027eee509d": "Normale",
   "4d4fa2e9cff279f9": [["label"], " activé"],
   "c3ebf54d06929c29": [["label"], " désactivé"],
   "a4656c0da1840e7b": [
@@ -2648,24 +2648,30 @@
     "."
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
+    "Ce client nécessite un serveur plus récent. Mettez à jour ",
     ["app"],
-    " on ",
+    " sur ",
     ["host"],
-    " to connect."
+    " pour vous connecter."
   ],
   "061db4286660c980": "Cet appareil est hors ligne",
   "7ada273df5553bca": "Cet appareil charge encore sa connexion T3 Connect",
   "bc1e9f13486ec3a5": [["host"], " attend que quelqu’un approuve cet appareil"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], " utilise une ancienne version de ", ["app"]],
   "1264a8595d7f54c0": "L’horloge de cet appareil est décalée",
   "7f1fbbeca06af652": [["host"], " n’est pas associé à votre compte T3 Connect"],
   "a74cb03733de05dd": "T3 Connect a renvoyé une erreur",
   "9cb566bb725d2984": ["Le tunnel de ", ["host"], " est encore en cours de configuration"],
   "57dea97fc7fb406f": ["T3 Connect n’est pas activé sur ", ["host"]],
   "ec84381209552a7a": ["Le tunnel de ", ["host"], " est hors ligne"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": [
+    "Le tunnel fonctionne, mais ",
+    ["app"],
+    " sur ",
+    ["host"],
+    " n’a pas répondu"
+  ],
+  "5971ad36a4d35b4f": [["app"], " sur ", ["host"], " a envoyé une réponse inattendue"],
   "1eaee247ae41504e": ["L’adresse du tunnel de ", ["host"], " n’a pas pu être résolue"],
   "e10f24b8aaffb6cc": ["La connexion sécurisée au tunnel de ", ["host"], " a échoué"],
   "89afd6fd3f7e1da0": ["Le tunnel de ", ["host"], " a refusé la connexion"],
@@ -2675,16 +2681,20 @@
   "c987a6d0235cc6c4": "Cet appareil ne parvient pas à joindre T3 Connect",
   "8f820ec6dbabefd2": ["Cet appareil ne parvient pas à joindre le tunnel de ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect n’a pas pu joindre le tunnel de ", ["host"]],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["app"], " sur ", ["host"], " n’a pas accepté cet appareil"],
+  "58262c8394ba918f": [["app"], " sur ", ["host"], " n’a pas répondu"],
   "bb54c41bcdcd711b": [
     "Sur ",
     ["host"],
     ", vérifiez Paramètres > Partage et accès ou exécutez `t3 connect status`."
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": ["Connectez cet appareil à Internet. ", ["app"], " se reconnecte tout seul."],
+  "a20066d94988a9be": ["Patientez un instant. ", ["app"], " réessaie tout seul."],
+  "6eb8383a003ce7a3": [
+    "Si l’attente se prolonge, rechargez ou redémarrez ",
+    ["app"],
+    " sur cet appareil."
+  ],
   "d8acbd125d2486c5": [
     "Sur un appareil déjà connecté à ",
     ["host"],
@@ -2704,7 +2714,7 @@
     ["host"],
     "."
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": ["Mettez à jour ", ["app"], " sur ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Activez la date et l’heure automatiques sur cet appareil et sur ",
     ["host"],
@@ -2716,18 +2726,18 @@
     ["host"],
     ", ouvrez Paramètres > Partage et accès et activez T3 Connect."
   ],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["Patientez une minute. ", ["app"], " réessaie tout seul."],
+  "785a966354b950a6": ["Patientez quelques minutes. ", ["app"], " réessaie tout seul."],
   "e3f82d69d5f4af68": "Si l’échec persiste, copiez les diagnostics et signalez-le.",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": ["Vérifiez que ", ["host"], " est allumé et que ", ["app"], " y est lancé."],
   "39eb7a38b5f05efa": [
     "Un VPN ou un nœud de sortie Tailscale sur ",
     ["host"],
     " peut bloquer le tunnel (port 7844). Désactivez-le ou autorisez le tunnel."
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": ["Ouvrez ou redémarrez ", ["app"], " sur ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Vérifiez que ", ["host"], " est allumé et en ligne."],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["Redémarrez ", ["app"], " sur cet appareil."],
   "a06bdd94d9a766d7": [
     "Si l’échec persiste, retirez ",
     ["host"],
@@ -2745,11 +2755,11 @@
     ["host"],
     "."
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": ["Vérifiez que ", ["app"], " est lancé sur ", ["host"], "."],
   "908211dc25baaa25": "Réessayez. Si l’échec persiste, copiez les diagnostics.",
   "d794ec1b0592d85a": "Cet appareil",
   "febd60fc49e52e52": ["Tunnel de ", ["host"]],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["app"], " sur ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "Statut HTTP",
   "5097e97ca9105f0b": "Tentatives",
@@ -2795,7 +2805,7 @@
     ],
     ")."
   ],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["app"], " sur ", ["host"], " était trop occupé pour répondre."],
   "8abbb805af80b2a5": "Les informations d’appairage ne sont pas valides.",
   "f0d1a3ad1f6a872f": [
     "Cette adresse mène à ",
@@ -2806,8 +2816,14 @@
   "78b74c9039fcde9a": "Seuls les environnements bearer enregistrés peuvent être modifiés.",
   "3aebd53b885b54da": "Les identifiants bearer enregistrés ne sont pas disponibles.",
   "91944040850cf263": "Le libellé de l’environnement ne peut pas être vide.",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    "Mettez à jour ",
+    ["app"],
+    " sur ",
+    ["host"],
+    " manuellement ; il ne peut pas se mettre à jour seul."
+  ],
+  "fb08f0bdd13a22fd": [["host"], " n’est pas revenu sur une version compatible de ", ["app"], "."],
   "967e098b5f1cd486": "Disponible",
   "7ca97056e5a14fad": "Hors ligne",
   "e5178e2feb17b236": "Connexion...",
@@ -2970,9 +2986,9 @@
   "451052f59781a678": "Le relais a expiré avant de terminer la requête (HTTP 504). Réessayez dans quelques minutes. Si l’échec persiste, copiez l’ID de trace lorsque vous le signalez.",
   "cd1b7f7fe4209f60": ["Le relais a renvoyé un HTTP ", ["status"], " inattendu."],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    " sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter."
   ],
   "2047a3b7ca77f365": "Impossible de charger la clé de preuve DPoP du relais.",
   "9516251633488486": "Délai dépassé pour l’échange du jeton d’accès DPoP du relais.",
@@ -3362,20 +3378,20 @@
   "ff56417bdb195448": ["Environnement : ", ["environment"]],
   "d4c2ae84e841347e": ["Cela retire ", ["count"], " entrées de projet regroupées."],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "Ces fils et tous les fils archivés sont supprimés de ",
     ["app"],
-    ". Provider sessions are kept."
+    ". Les sessions du fournisseur sont conservées."
   ],
   "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
+    "Tous les fils archivés sont supprimés de ",
     ["app"],
-    ". Provider sessions are kept."
+    ". Les sessions du fournisseur sont conservées."
   ],
   "bebcd316dae945d9": "Cela retire uniquement les entrées de projet, pas les fichiers sur le disque.",
   "35dbd4fa0d95b57e": "Les autres entrées de ce projet regroupé ne sont pas affectées.",
   "0e54bead1984a4c7": "Cette action est irréversible.",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez ",
     ["app"],
     "."
   ],
@@ -3386,19 +3402,19 @@
   "a73d2c3ed489108b": ["L’environnement ", ["environmentId"], " est bloqué."],
   "c1600e511e771dce": ["L’environnement ", ["environmentId"], " n’est pas connecté."],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "Impossible de confirmer que le serveur a redémarré sur ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    ". Reconnectez-vous pour vérifier le résultat de la mise à jour."
   ],
   "f1b3c324c87226ac": [
-    "The update to ",
+    "La mise à jour ",
     ["version"],
-    " ended before the server accepted the restart."
+    " s’est arrêtée avant que le serveur n’accepte le redémarrage."
   ],
   "a21dc78925a16ea3": "L’app de bureau a repris sans installer la mise à jour préparée.",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": ["La mise à jour ", ["version"], " a été validée."],
+  "ca64a255bf9f0918": ["La mise à jour ", ["version"], " a été annulée."],
+  "14d0f630775deb8e": ["La mise à jour ", ["version"], " a échoué."],
   "271334d88b8554f9": "Échec de la mise à jour du serveur.",
   "65a0c52354e19a48": [
     "Cette version ",
@@ -3619,9 +3635,9 @@
   "983f531acc51c3c2": "Pourquoi cette question ?",
   "2f74dfe54d8347e3": "L’accès complet ignore les approbations, mais une règle « ask » dans les paramètres de l’agent correspond à cette action ; il demande donc quand même. Supprimez ou restreignez cette règle pour ne plus voir ces demandes.",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. ",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    " ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez."
   ],
   "1c7d050a23500052": [
     [
@@ -5660,20 +5676,20 @@
   "28876a1af0f91aaf": [["name"], " (configuration)"],
   "88cabe9d3d76aa3c": [["name"], " (à la clôture)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "Ce prompt dépasse ",
     ["maxLength"],
-    " characters, so ",
+    " caractères, ",
     ["app"],
-    " did not open it."
+    " ne l’a donc pas ouvert."
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. ",
     ["app"],
-    " did not open it."
+    " ne l’a pas ouvert."
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": ["Ce lien désigne une pull request que ", ["app"], " ne peut pas lire."],
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": ["Ce lien désigne un dépôt que ", ["app"], " ne peut pas lire."],
   "f6dd82054d2c8b75": [
     "Une fois l’enregistrement arrêté, ",
     ["environment"],
@@ -6166,9 +6182,9 @@
   "33097b99f6ffff3b": "Le fichier n’est pas disponible sur cet ordinateur.",
   "5e082ee6394012c0": "Impossible de faire glisser le fichier",
   "ddfe8ccb2f30d461": [
-    "Version mismatch. Try syncing the client and server to the same ",
+    "Versions incompatibles. Essayez d’aligner le client et le serveur sur la même version de ",
     ["app"],
-    " version."
+    "."
   ],
   "5a9071da109c45cb": "Ce fichier de thème n’est pas un JSON valide.",
   "891e0ec4c7b45484": "Thème VS Code",
@@ -6246,7 +6262,7 @@
   "ff1dd4ea3170126c": "Impossible de vérifier la disponibilité du client relais.",
   "f8607fc012950548": [
     ["app"],
-    " cannot install the relay client automatically on ",
+    " ne peut pas installer automatiquement le client relais sur ",
     ["platform"],
     "-",
     ["arch"],
@@ -6568,7 +6584,11 @@
   "a3bf0c85c10be78d": "Les discussions annexes ne peuvent pas lancer de discussions annexes.",
   "809d0e3585ae77f9": "Les fils de sous-agents ne peuvent pas lancer de discussions annexes.",
   "2bf8fbd744403f7e": "Les discussions annexes ne sont pas encore prêtes. Réessayez dans un instant.",
-  "f3f4a8b5cc8d3a7d": ["Update this environment's ", ["app"], " server to use side chats."],
+  "f3f4a8b5cc8d3a7d": [
+    "Mettez à jour le serveur ",
+    ["app"],
+    " de cet environnement pour utiliser les discussions annexes."
+  ],
   "04c97ae61f290b83": "Les discussions annexes sont disponibles après le premier message.",
   "48b6684ebd5e0190": "Disponible une fois le worktree du fil configuré.",
   "f8abce94738017ae": "Échec du compactage du contexte.",
@@ -6634,7 +6654,11 @@
   "7ad1ff3a368cfe88": "Nouveau fil dans...",
   "571ffaa4bc0b1432": "Nouveau fil sans projet",
   "9a9813c9ac981d18": "Trier un ticket",
-  "b61939f5803f70df": ["An agent investigates a ", ["app"], " problem and helps file an issue"],
+  "b61939f5803f70df": [
+    "Un agent examine un problème de ",
+    ["app"],
+    " et vous aide à ouvrir un ticket"
+  ],
   "f6386ab1adfc0f0a": "Rechercher dans le fil actuel",
   "0a11016604287688": "Rechercher dans la page du navigateur",
   "1e4799a24780496c": "Copier le lien du prompt",
@@ -6644,7 +6668,7 @@
   "a9d175e987c826db": "Associer une pull request au fil",
   "521642b9445bb6f1": "Afficher les éléments associés",
   "ee6c5844f9bfa854": "Partager avec un invité",
-  "85409ca587990be9": "Open board",
+  "85409ca587990be9": "Ouvrir le tableau",
   "dd59fb4cf8f0401f": [
     [
       "count",
@@ -6663,7 +6687,7 @@
   "5e80a98bcdfca4b7": "Ouvrir un dossier WSL",
   "62b66356b58cb841": "Ouvrir les pull requests",
   "6e63446be265174c": "Ouvrir les tickets",
-  "ae07be8ec9a8c57b": ["Use ", ["app"], " in another app (MCP)"],
+  "ae07be8ec9a8c57b": ["Utiliser ", ["app"], " dans une autre app (MCP)"],
   "c4a57796810f295b": "Ouvrir les workflows",
   "cb786d50180baabf": "Ouvrir l’utilisation",
   "43bf8f748f083289": "Activer la zone de travail suivante",
@@ -6858,7 +6882,7 @@
   "bdad1a43dd00bd8f": "Modifications",
   "47e42af053fd291e": ["Tour ", ["count"]],
   "3731506899160dae": "Appel d’outil",
-  "08ee131f304c3cfa": "Commit",
+  "08ee131f304c3cfa": "Commiter",
   "7a5d1c9379d91c1d": "Dernier tour",
   "44ef16f15cee8fc2": "Dossier du projet",
   "e1672565cc9545a3": "Chargement du diff de l’appel d’outil...",
@@ -6957,7 +6981,7 @@
   "fb8a1e48976d91c6": "Tous les dépôts",
   "b05ec52a0eda3bc3": "vs",
   "9c21691ac8882b97": "Branche",
-  "b829a31946e29c7d": "Remote",
+  "b829a31946e29c7d": "Distant",
   "9cc4c84be333328c": "Aucune ref correspondante.",
   "98ff214e63fcf542": "Automatique",
   "e5463739226a8465": "Distant uniquement",
@@ -6967,7 +6991,7 @@
   "2c7dd1701c1e4878": "Le fournisseur a enregistré le contenu du fichier sans diff.",
   "7af7238975f15a8f": "Chargement du code...",
   "0b9f7b7a24d4faf3": ["Machine, ", ["label"]],
-  "97b2dc44850c975b": [["app"], " environment"],
+  "97b2dc44850c975b": ["Environnement ", ["app"]],
   "6f06b922ea9c03e7": "Machine absente de cette app",
   "ad68fc61081a248e": "VM cloud",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7198,7 +7222,7 @@
   "7ac14f06dcc632f3": "Choisissez où l’héberger, puis indiquez-nous un dépôt vers lequel pousser.",
   "f1a92226021b1db2": "Privé",
   "e0b62c22a23eb272": "Seulement les personnes invitées",
-  "02c77a172072fe25": "Public",
+  "02c77a172072fe25": "Publique",
   "a0dc27c18dc306af": "Tout le monde sur le web",
   "3c61027aa279aa3a": "Dépôt publié",
   "ff0d4c73e81f7e0e": "Dépôt créé",
@@ -7258,7 +7282,7 @@
   "2c9f15303f6643dd": "Fournisseur",
   "662ee5f0f9e31760": "Visibilité",
   "18c4c0ec6803e392": "Avancé",
-  "3c6d1caef66f3135": "Remote",
+  "3c6d1caef66f3135": "Distant",
   "3309a41a16389eaa": "Protocole",
   "52f7c129588fb5af": [
     "Publication du dépôt sur ",
@@ -7300,9 +7324,9 @@
   "809d74fd98dd8b0f": "Basculer sur une branche de fonctionnalité et continuer",
   "cfb1a85746fe42a4": "Ajout de l’étoile…",
   "567b7f461cf778d0": "Merci pour l’étoile !",
-  "af4f9fc22c42dbad": "It really helps {app} grow.",
+  "05b54619dff0c9ed": ["Ça aide vraiment ", ["app"], " à grandir."],
   "3c5be802ccc64b05": "Ouvrir GitHub",
-  "697be5c092576350": "Enjoying {app}?",
+  "a00a42cbd6c2d797": ["Vous aimez ", ["app"], " ?"],
   "99020a2649fd8ba8": "Donnez-nous une étoile sur GitHub pour nous le faire savoir !",
   "0bd1b8f50cb4b363": "Mettre une étoile sur GitHub",
   "a9c009ddc444e832": "Ignorer",
@@ -7665,7 +7689,11 @@
   "d71dae2d1974f886": ["Appuyez à nouveau sur ", ["shortcut"], " pour quitter"],
   "95edd468c7119d8f": "Impossible de rouvrir la vue",
   "158a785cabe10dda": "Panneau de l’espace de travail",
-  "3e14513227a303ea": ["Browser previews are only available in the ", ["app"], " desktop app."],
+  "3e14513227a303ea": [
+    "Les aperçus du navigateur ne sont disponibles que dans l’app desktop ",
+    ["app"],
+    "."
+  ],
   "0391227db64b87f9": "Les terminaux ne sont disponibles que depuis un fil de projet.",
   "102c7f0fb471514a": "Les fichiers ne sont disponibles que lorsqu’un projet est ouvert.",
   "f50dec606ae09c8d": "Le diff n’est disponible que pour les fils de serveur dans des dépôts Git.",
@@ -7775,15 +7803,15 @@
   "ec8df24926ead85a": ["Échec de la mise à jour de ", ["serverLabel"]],
   "29a18fcd5f9d57b0": [["serverLabel"], " mis à jour"],
   "4b827101f8a6eebf": ["App desktop relancée en version ", ["version"], "."],
-  "4e62fec8eef3f9d6": ["Reconnected on ", ["version"], "."],
+  "4e62fec8eef3f9d6": ["Reconnecté sur ", ["version"], "."],
   "90d7f42565532a9d": "L’API Presse-papiers n’est pas disponible pour copier la commande de mise à jour.",
   "a44c52a5872e5f6a": "Impossible de copier la commande de mise à jour dans le presse-papiers.",
   "e947e112994aeb00": [
-    "Update the ",
+    "Mettre à jour les apps desktop ",
     ["app"],
-    " desktop apps on ",
+    " sur ",
     ["servers"],
-    "? They will close and relaunch on those machines."
+    " ? Elles vont se fermer et se relancer sur ces machines."
   ],
   "4b615738deb70c94": "Tout mettre à jour",
   "fcd997c4fbc229c5": "Commande de mise à jour copiée",
@@ -7796,18 +7824,18 @@
   ],
   "bb3c0629dd10fa7b": "Impossible de copier la commande de mise à jour",
   "33aa65a887f29989": [
-    "Restart ",
+    "Redémarrer ",
     ["serverLabel"],
-    " on ",
+    " en ",
     ["version"],
-    "? Agents running on it will stop."
+    " ? Les agents qui s’y exécutent seront arrêtés."
   ],
   "bb582db84b96f503": [
-    "Update the ",
+    "Mettre à jour l’app desktop ",
     ["app"],
-    " desktop app that runs the ",
+    " qui fait tourner ",
     ["serverLabel"],
-    "? It will close and relaunch on that machine."
+    " ? Elle va se fermer et se relancer sur cette machine."
   ],
   "791034d8f578b489": "Copier la commande de mise à jour",
   "bbcecf4812943489": "Mettre à jour",
@@ -7831,16 +7859,16 @@
   "b80b9f86f2172c46": "Tous les projets",
   "7f1ecb85ce32596b": "Échec de la copie de la branche",
   "373e4ba119612e4e": "Échec de la copie de l’ID du fil",
-  "726c1ca1320813bf": "Failed to move thread",
-  "8cf42ef95d7d5615": "New section",
-  "8b5c8ec81363b2b3": "Failed to create section",
-  "f012a451cbd591b5": "Failed to rename section",
-  "b16d56d13461ec30": "Failed to reorder sections",
-  "51446d019c07b66a": "Rename section",
-  "d01cbbcbbb3545c6": "Move up",
-  "020d18c320e5dd3f": "Move down",
-  "3ae883447b83eebe": "Delete section",
-  "aebe52afb32d9be0": ["Delete section \"", ["section"], "\"?"],
+  "726c1ca1320813bf": "Impossible de déplacer le fil",
+  "8cf42ef95d7d5615": "Nouvelle section",
+  "8b5c8ec81363b2b3": "Impossible de créer la section",
+  "f012a451cbd591b5": "Impossible de renommer la section",
+  "b16d56d13461ec30": "Impossible de réorganiser les sections",
+  "51446d019c07b66a": "Renommer la section",
+  "d01cbbcbbb3545c6": "Monter",
+  "020d18c320e5dd3f": "Descendre",
+  "3ae883447b83eebe": "Supprimer la section",
+  "aebe52afb32d9be0": ["Supprimer la section « ", ["section"], " » ?"],
   "fab27fa0764ca8c7": [
     [
       "count",
@@ -7851,7 +7879,7 @@
       }
     ]
   ],
-  "c2830b15ae434cd8": "Failed to delete section",
+  "c2830b15ae434cd8": "Impossible de supprimer la section",
   "98fc8937fe327596": "Le titre du fil ne peut pas être vide",
   "44d341907571bd4f": "Échec du renommage du fil",
   "19180f7cff28da58": "Échec de la clôture du fil",
@@ -7926,9 +7954,9 @@
   "a23adc330fb9a3a3": "Afficher moins",
   "1c8202dc72ed807c": "Épinglés",
   "3b9253caa570fffe": "Actifs",
-  "b29d7c8ed7f2de72": "Coordinators",
-  "cd1c16a21018ce90": "New coordinator",
-  "a91cc6e129cab524": "Threads",
+  "b29d7c8ed7f2de72": "Coordinateurs",
+  "cd1c16a21018ce90": "Nouveau coordinateur",
+  "a91cc6e129cab524": "Fils",
   "abfca5724188e907": "En cours",
   "738ac7479292dfc6": "Reportés",
   "663f4b255cfd45d7": "Clos",
@@ -8492,19 +8520,19 @@
   "c8cd74c7315ff2e9": ["Contexte indisponible, ", ["label"]],
   "37f1cbba3275d771": "Cette installation utilise la bonne architecture.",
   "cd28a0fc99692f39": [
-    "This Mac has Apple Silicon, but ",
+    "Ce Mac est équipé d’Apple Silicon, mais ",
     ["app"],
-    " is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build."
+    " exécute encore la version Intel sous Rosetta. Téléchargez la mise à jour disponible pour passer à la version native Apple Silicon."
   ],
   "20062f41dd2e4e57": [
-    "This Mac has Apple Silicon, but ",
+    "Ce Mac est équipé d’Apple Silicon, mais ",
     ["app"],
-    " is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build."
+    " exécute encore la version Intel sous Rosetta. Redémarrez pour installer la version Apple Silicon téléchargée."
   ],
   "29c704b7e348f63d": [
-    "This Mac has Apple Silicon, but ",
+    "Ce Mac est équipé d’Apple Silicon, mais ",
     ["app"],
-    " is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build."
+    " exécute encore la version Intel sous Rosetta. La prochaine mise à jour de l’app la remplacera par la version native Apple Silicon."
   ],
   "58403ab5a809153d": [
     "La mise à jour ",
@@ -8535,16 +8563,16 @@
   "1d45e88138b4a837": "Mise à jour prête à être téléchargée",
   "f44a122983fb1952": "Mise à jour prête à être installée",
   "71468dd6073e5fc0": [
-    "Install update ",
+    "Installer la mise à jour ",
     ["version"],
-    " and restart ",
+    " et redémarrer ",
     ["app"],
-    "?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    " ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
   ],
   "550296d4db13c468": [
-    "Install update and restart ",
+    "Installer la mise à jour et redémarrer ",
     ["app"],
-    "?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    " ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
   ],
   "592fa6b64e637926": "Les mises à jour automatiques ne sont pas disponibles dans cette version.",
   "21f3082feec7a4a3": "Mises à jour indisponibles",
@@ -8565,7 +8593,7 @@
   "ac6056a72d92d747": "La commande est obligatoire.",
   "5a1e279044183e5f": "Échec de l’enregistrement de l’action.",
   "62f028f671eb6131": "Choisir une icône",
-  "beb87ea1e0d728a0": "Test",
+  "beb87ea1e0d728a0": "Tester",
   "c1ba0779be6482c2": "Appuyez sur un raccourci",
   "c0018424e1f46ddb": [
     "Supprimer l’action « ",
@@ -8622,14 +8650,14 @@
   "62430a10261a50af": "Clore le fil",
   "b4ed06cfd051c3f4": "Réveiller le fil",
   "05c1a270adf3cba8": "Reporter",
-  "2146229c844c526d": "Move to section",
-  "d7c528feb327d83e": "New section…",
-  "73a96153219f5db4": "Remove from section",
+  "2146229c844c526d": "Déplacer vers une section",
+  "d7c528feb327d83e": "Nouvelle section…",
+  "73a96153219f5db4": "Retirer de la section",
   "8b6b79702f5776bd": "Renommer le fil",
   "3c857a9759c68dc6": "Régénération…",
   "a63790d180d14271": "Régénérer le titre",
   "9d28d58651b90271": "Marquer comme non lu",
-  "356a431abecdb994": "Open on board",
+  "356a431abecdb994": "Ouvrir sur le tableau",
   "37217296b2d03faf": "Déplacer vers un projet…",
   "73b1134b02efda15": "Continuer sur une autre machine…",
   "c3f232dde5df8094": "Afficher tous les projets",
@@ -8678,17 +8706,17 @@
   ],
   "93645641c2bac591": [
     ["label"],
-    " runs ",
+    " exécute ",
     ["app"],
     " ",
     ["serverVersion"],
-    ", but this desktop is ",
+    ", mais cette app desktop est en ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", et ce serveur n’a pas pu accepter l’appairage. Redémarrez le serveur T3 sur ",
     ["label"],
-    " so it runs ",
+    " pour qu’il exécute ",
     ["appVersion"],
-    ", then retry."
+    ", puis réessayez."
   ],
   "c491de1edb2de01a": "Connectez-vous à T3 Connect pour connecter cet environnement.",
   "1ffd2114f5398807": "La session T3 Connect est indisponible.",
@@ -8861,7 +8889,7 @@
     ["error"],
     " Il apparaîtra dans la barre latérale une fois ce client synchronisé."
   ],
-  "701fe8451f058d43": "{app} could not add the project.",
+  "f768b66f57279c91": [["app"], " n’a pas pu ajouter le projet."],
   "fb68ae7ea4686b5e": "Connectez l’environnement sélectionné et réessayez.",
   "12c17fc60b42a941": ["Connectez ", ["environment"], " et réessayez."],
   "03a98c96b3759e56": [["title"], " sur l’environnement actuel"],
@@ -8904,7 +8932,7 @@
     ["command"],
     " dans un terminal sur cette machine."
   ],
-  "afcdf976ee942600": "{app} could not open a new thread.",
+  "d84bac58a8decc7d": [["app"], " n’a pas pu ouvrir de nouveau fil."],
   "6e01e12de3f3f856": "Cette machine ne peut pas démarrer de fils sans projet.",
   "2154e532c4f5d9e7": "Lancement du tri…",
   "73a5d7d37a9886ae": "Actions sur le fil indisponibles",
@@ -9136,7 +9164,7 @@
     " pour modifier ses paramètres."
   ],
   "886648d451e3a22e": "L’aperçu est réservé à l’app desktop",
-  "b44015f535b8976b": "Open {app} in the desktop app to use the in-app preview.",
+  "c7aa79a33379646e": ["Ouvrez ", ["app"], " dans l’app desktop pour utiliser l’aperçu intégré."],
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9367,26 +9395,30 @@
   "984c25ffcae69300": "Ajouter le backend",
   "08570ee0982df89d": "Appairage...",
   "3bbae7c96b6cbfc3": "Ouvrir l’app",
-  "a14cd05459c6a7aa": "Board breadcrumb",
-  "058012a7a06970e1": "The request was interrupted before the board answered.",
-  "9bd7165a60112ab9": ["The board's page did not answer at ", ["url"], "."],
-  "d87d4b86b53b4374": "Checking the board…",
-  "693d630d1673d305": "Could not read the board's status",
-  "5a47d75b6b26d399": ["Connected to rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Connected to rstack-board",
-  "6c4dd40c4ab1e2fe": "Board environment",
-  "a60c558b5f514b25": "Refresh the board",
-  "d282ed128c77b2b8": "Open the board in your browser",
+  "a14cd05459c6a7aa": "Fil d’Ariane du tableau",
+  "058012a7a06970e1": "La requête a été interrompue avant que le tableau ne réponde.",
+  "9bd7165a60112ab9": ["La page du tableau n’a pas répondu à ", ["url"], "."],
+  "d87d4b86b53b4374": "Vérification du tableau…",
+  "693d630d1673d305": "Impossible de lire l’état du tableau",
+  "5a47d75b6b26d399": ["Connecté à rstack-board ", ["version"]],
+  "ea0f7556f9c54ee4": "Connecté à rstack-board",
+  "6c4dd40c4ab1e2fe": "Environnement du tableau",
+  "a60c558b5f514b25": "Actualiser le tableau",
+  "d282ed128c77b2b8": "Ouvrir le tableau dans votre navigateur",
   "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "The board is running on the server",
+  "6ffd626c0bd49459": "Le tableau tourne sur le serveur",
   "42323e86ecbd3803": [
-    "Its page is at ",
+    "Sa page se trouve à ",
     ["url"],
-    " on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine."
+    " sur la machine du serveur, que ce navigateur ne peut pas joindre. Ouvrez-la depuis l'application de bureau, ou redirigez le port vers cette machine."
   ],
-  "866525c94a98f124": "Could not open the board",
-  "f4e29fab5706a965": [["reason"], " To start its page on the server, run: ", ["command"]],
-  "2c4086e7d25bd723": "Opening the board…",
+  "866525c94a98f124": "Impossible d’ouvrir le tableau",
+  "f4e29fab5706a965": [
+    ["reason"],
+    " Pour démarrer sa page sur le serveur, exécutez : ",
+    ["command"]
+  ],
+  "2c4086e7d25bd723": "Ouverture du tableau…",
   "e9e147dba54adeaa": "Aucun environnement n’a le tableau",
   "3ac551dc1139f2d0": "Activez Paramètres → Fils → Tableau → Connecter rstack-board dans un environnement, puis revenez ici.",
   "3a7af88ec9320547": "Tableau",
@@ -9638,8 +9670,8 @@
   "c073826b4a985c97": "Aucune commande correspondante.",
   "4d6e99a8f2d89906": "Ouvrir les paramètres des fournisseurs",
   "4a2910e1cc245da8": "Aucun fournisseur disponible",
-  "b5ebfb2b64ee0506": "Coordinator: delegates implementation to workers",
-  "805e1688900ae457": "Make this thread a coordinator",
+  "b5ebfb2b64ee0506": "Coordinateur : délègue l’implémentation à des workers",
+  "805e1688900ae457": "Faire de ce fil un coordinateur",
   "bfe31dadc9126bc6": "L’API Presse-papiers n’est pas disponible pour copier l’ID du fil de feedback Codex.",
   "d76cb55304e8b30c": "Impossible de copier l’ID du fil de feedback Codex dans le presse-papiers.",
   "868c5460ca1ae356": "Impossible de copier l’ID du fil",
@@ -10283,7 +10315,7 @@
   "0cd7bc65f49511c7": "Plan enregistré dans l’espace de travail",
   "63dd1b5421a581ed": "Impossible d’enregistrer le plan",
   "a5f71ece2dcb7510": "Une erreur s’est produite lors de l’enregistrement.",
-  "aa777039f667dfd0": "Plan",
+  "aa777039f667dfd0": "Forfait",
   "edc383735f7efaa6": "Actions du plan",
   "b873028b281c2720": "Copié !",
   "493f112918702671": "Copier dans le presse-papiers",
@@ -10414,15 +10446,23 @@
   ],
   "ded43a280aed9f20": "Ouvrir le fil",
   "7635dd64bbbe10ec": "Ouvrir l’automatisation",
-  "4f46e7ff1e98cfd0": "Recent threads",
-  "fd899b773646ae8e": "Recent",
-  "89e97f6ce9412b22": "Other projects",
-  "39780848d05304b6": "Show more",
+  "4f46e7ff1e98cfd0": "Fils récents",
+  "fd899b773646ae8e": "Récents",
+  "89e97f6ce9412b22": "Autres projets",
+  "39780848d05304b6": "Afficher plus",
   "5d941e754e3b1b2f": "Reporté",
   "6f0e108a57a89d78": "Pull requests indisponibles",
-  "3e94846abe6b86bc": ["Update this environment's ", ["app"], " server to browse pull requests."],
+  "3e94846abe6b86bc": [
+    "Mettez à jour le serveur ",
+    ["app"],
+    " de cet environnement pour parcourir les pull requests."
+  ],
   "9d4dd7d1d3c2c1bf": "Tickets indisponibles",
-  "2c125ff131d25b0d": ["Update this environment's ", ["app"], " server to browse issues."],
+  "2c125ff131d25b0d": [
+    "Mettez à jour le serveur ",
+    ["app"],
+    " de cet environnement pour parcourir les tickets."
+  ],
   "d11234c744676a1e": ["Afficher ", ["label"]],
   "993dcd04611f9571": "Enregistrer de façon sécurisée",
   "c4e024a0269050de": ["Supprimer la discussion annexe « ", ["title"], " » ?"],
@@ -10599,7 +10639,7 @@
   "2a38ecc77815d9a8": "Les agents attendent sans cesse que le système libère de la mémoire.",
   "b4d3e3d43fd03323": "Disque",
   "76e2fbdd0af19a6b": [["free"], " libres"],
-  "b632576738268369": ["Where ", ["app"], " keeps its data and worktrees"],
+  "b632576738268369": ["Là où ", ["app"], " conserve ses données et ses worktrees"],
   "8ab1235557b08956": "Choisir ce qui s’affiche",
   "f3e7ef7251a8e6f4": "Ajouté à la zone de saisie",
   "14f9582ca9470f21": "La tâche est dans la zone de saisie. Relisez-la, puis envoyez.",
@@ -10710,7 +10750,7 @@
     ],
     ")"
   ],
-  "bd19c64b0c1c2d42": ["Stop auto-fix for #", ["number"]],
+  "bd19c64b0c1c2d42": ["Arrêter la correction auto de #", ["number"]],
   "29271645ae45d161": ["Arrêter de surveiller #", ["number"]],
   "4d9d14fdf6313400": [
     "Fusionner la ",
@@ -10961,7 +11001,7 @@
   "7ac4455553fe632a": "Continuer",
   "dbdefddd97dbdbac": "Déplacer le fil",
   "2eb5dc55455e0d27": "(réponse vide)",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "Impossible d’envoyer la réponse",
   "afe99176d9110617": "Créer un fork depuis cette réponse",
   "11fc20f20336b19a": "Répondre à cette réponse",
   "f6958f38dc87c712": "Créer un fork depuis cette réponse",
@@ -11966,11 +12006,11 @@
   "3b60fb128c3c1e17": "Installer le client relais ?",
   "0e9b1449bf775bff": [
     ["app"],
-    " is preparing this environment for secure access through T3 Connect."
+    " prépare cet environnement pour un accès sécurisé via T3 Connect."
   ],
   "3b4a4f08bf0b92f8": [
     ["app"],
-    " needs the relay client to make this environment available through T3 Connect."
+    " a besoin du client relais pour rendre cet environnement disponible via T3 Connect."
   ],
   "6ea64dac7a097177": [["step"], " sur ", ["total"]],
   "8ad71d41ce8a808e": "Progression de l’installation du client relais",
@@ -12989,7 +13029,7 @@
     ". Chaque app nécessite toujours votre approbation."
   ],
   "0433d09e488ada99": ["Connectez-vous d’abord à ", ["environment"], "."],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": ["Mettez à jour ", ["app"], " sur ", ["environment"]],
   "77270e69fabec88c": [
     "Cet appareil a besoin de l’autorisation Voir le relais sur ",
     ["environment"],
@@ -13131,7 +13171,7 @@
   "4c55f95d7bf70897": "Impossible de lire les paramètres",
   "a88b5d1676f9a308": "Connexion en cours",
   "a57764994115b134": "Impossible de charger vos paramètres enregistrés.",
-  "fc9772325a311915": [["app"], " could not confirm this workspace."],
+  "fc9772325a311915": [["app"], " n’a pas pu confirmer cet espace de travail."],
   "cc423ba542c74378": "Recharger",
   "d3552539c76d387a": "Limite d’analyse atteinte. Certains projets ou certaines conversations peuvent manquer.",
   "27e2c59b9e59f246": "Cette connexion ne peut pas importer de projets ni d’historique de fils.",
@@ -13214,7 +13254,7 @@
   ],
   "7f07dbeb56cf7789": ["Impossible de vérifier à nouveau les projets. ", ["error"]],
   "37594e7aadec2c39": "Téléphone",
-  "af3c1ca49cae55a3": [["app"], " app for iPhone and Android"],
+  "af3c1ca49cae55a3": ["App ", ["app"], " pour iPhone et Android"],
   "d555ef79e7e50037": "Vérifier T3 Connect",
   "13cf23e550bff7c3": "T3 Connect est activé, mais l’app ne parvient pas à joindre cet ordinateur.",
   "2a87380f9cfca8b4": "Connecté. Partagez cet ordinateur pour que l’app puisse le joindre.",
@@ -13451,7 +13491,7 @@
   ],
   "ea8745cfdf25286d": "Effacer les cookies",
   "2f7b5572591cd41e": "Vider le cache",
-  "69851af6d5b5eb3f": ["Preview is only available in the ", ["app"], " desktop app."],
+  "69851af6d5b5eb3f": ["L’aperçu n’est disponible que dans l’app desktop ", ["app"], "."],
   "4c3c081c81a78125": "Appairez à nouveau ce client avec l’accès à l’aperçu pour contrôler les aperçus du navigateur.",
   "62b5ae473fdf126c": ["Retirer ", ["url"], " de l’historique"],
   "88520f583bd9918c": "Masquer les détails",
@@ -13558,7 +13598,11 @@
   "38227f5b6b4c543f": "Ouvrir ce prompt",
   "167cf684e9d85641": "Il s’ouvre en brouillon. Rien ne s’exécute tant que vous n’appuyez pas sur Envoyer.",
   "7c0f0bd5e505a698": "Ouvrir ce fil",
-  "e2d20c882edfb692": ["It opens in ", ["app"], " if you're connected to the machine it runs on."],
+  "e2d20c882edfb692": [
+    "Il s’ouvre dans ",
+    ["app"],
+    " si vous êtes connecté à la machine sur laquelle il tourne."
+  ],
   "cbc73ea0c2e9b6cb": "Ouvre l’un de vos fils.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Dépôt ", ["repository"]],
@@ -13595,7 +13639,6 @@
     }
   ],
   "d2e48075c05360e5": "Mémoriser mon choix",
-  "d84bac58a8decc7d": [["app"], " could not open a new thread."],
   "f3498c9e655a4498": [
     "Le lien demandait ",
     ["provider"],
@@ -13610,9 +13653,9 @@
   ],
   "4b20f4873b1cf837": "Aucune de vos machines ne peut démarrer de fil sans projet pour le moment.",
   "be27bf7d62bdcd9f": [
-    "This machine cannot clone from a link. Update ",
+    "Cette machine ne peut pas cloner depuis un lien. Mettez-y ",
     ["app"],
-    " on it, or clone the repository from the command palette."
+    " à jour, ou clonez le dépôt depuis la palette de commandes."
   ],
   "d15324f768b3e25e": "Le clonage a démarré, mais son projet n’est pas apparu.",
   "59be9c259fa76f57": ["Clonage de ", ["repository"]],
@@ -13640,7 +13683,7 @@
   "25aabb11cf5057a7": "Tests",
   "5adf6b20efd9050f": "Mocks",
   "a797a614624e676b": "Générés",
-  "287c3a4af473530e": "Docs",
+  "287c3a4af473530e": "Documentation",
   "9ede48a932e48a47": "Total",
   "a4c17fd463f82866": "Impossible d’associer la pull request.",
   "074b2e6983bd5858": "Collez l’URL d’une pull request ou saisissez 123 / #123.",
@@ -15295,7 +15338,11 @@
   "a29603c0eaad2794": "Rechercher des pull requests, ou label:bug",
   "15ee8bc75c1646fe": "Sélectionnez d’abord une pull request",
   "73b5306b70c02abc": "Chargement des pull requests…",
-  "1574c7f6d7d61b00": ["Update your ", ["app"], " servers to browse pull requests."],
+  "1574c7f6d7d61b00": [
+    "Mettez à jour vos serveurs ",
+    ["app"],
+    " pour parcourir les pull requests."
+  ],
   "afacf4f25b6a2a2a": [["error"], " Affichage des dernières pull requests chargées."],
   "0dbb6316a2cd3f42": "Mise à jour des pull requests",
   "46980a32845968e2": "Chargement d’autres éléments",
@@ -15313,7 +15360,7 @@
   "3b86a20ad2f01d95": "Trouvée dans la pile",
   "edd5611a96a67013": "Écartée",
   "3d6039f3e56f6448": "En attente de l’état de l’hôte",
-  "1b1cbcf165d09ff4": "Auto-fix on",
+  "1b1cbcf165d09ff4": "Correction auto activée",
   "e1a0ce2e00552177": "Surveillance",
   "ec8cd2e1f02440f1": [
     "Pile ",
@@ -15337,9 +15384,9 @@
     " chaînées par branche de base."
   ],
   "3050b8972fc460c8": ["Actions pour #", ["number"]],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "Arrêter la correction auto",
   "37cf0f199f9afac1": "Arrêter la surveillance",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "Correction auto",
   "4b45e056cfaefaf6": "Écarter du fil",
   "5f029a6440de2840": "Éléments associés indisponibles",
   "f4c3f09d10b451b3": "L’environnement du fil n’est pas disponible.",
@@ -15392,7 +15439,7 @@
     ],
     ", son code peut donc différer. Les commits locaux ou le travail non commité maintiennent une extraction là où elle est."
   ],
-  "c16daa997ef15f38": "Merge",
+  "c16daa997ef15f38": "Fusionner",
   "6cc017d9a8cb9ab3": "Squash and merge",
   "04d5b11def8ab0fe": "Rebase and merge",
   "861dd46ff249853c": "Fusion fast-forward",
@@ -15454,7 +15501,7 @@
   "37305383d6d62f7a": "Autres",
   "7b11edc242a29002": "En revue",
   "5fdab46eb9ca236f": "Créées par moi",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "Vous attendent",
   "bfe64d19a9ab2aa8": "Prête à fusionner",
   "b6edb2d330721604": "Bloquées par moi",
   "331f9006b4859f9c": "Plus récentes affichées",
@@ -15462,12 +15509,12 @@
   "570cc7f3230efa0a": "Plus grandes affichées",
   "6e494a3d9c29d14a": "Plus petites affichées",
   "331f996f662b518c": "En attente de revue",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "00fc5b2c45e1e66c": "Failing checks",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "e4069c27c3532b77": "Checks running",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "Prête à fusionner",
+  "1f6bf0aa23fdd986": "Conflits",
+  "00fc5b2c45e1e66c": "Vérifications en échec",
+  "bdcc25ed7f3837cc": "Agent en veille",
+  "e4069c27c3532b77": "Vérifications en cours",
+  "56428d94e4c563d2": "En attente de revue",
   "4fc09b0b8e318d50": ["En conflit avec ", ["baseBranch"]],
   "d967b0104ee266d8": "A des conflits",
   "00fa39796ba143d1": "En cours",
@@ -15865,9 +15912,9 @@
   "b39959839820cb3f": "Composer les formules LaTeX, comme $x^2$ ou \\[x^2\\], dans les messages et les aperçus Markdown. La zone de saisie garde la source TeX modifiable.",
   "fbf55f7b88a7ed01": "Réinitialiser le rendu des mathématiques à la valeur par défaut",
   "742e09370bcf1022": "Afficher les formules",
-  "22392eb5589a090e": "List recently active threads below the composer when starting a thread.",
-  "a0cb5dc04c02df8a": "Reset recent sessions to default",
-  "aa4b86c2bc39dc9f": "Show recent sessions on the new thread screen",
+  "22392eb5589a090e": "Lister les fils récemment actifs sous la zone de saisie au démarrage d’un fil.",
+  "a0cb5dc04c02df8a": "Réinitialiser les fils récents à la valeur par défaut",
+  "aa4b86c2bc39dc9f": "Afficher les fils récents sur l’écran de nouveau fil",
   "d63c0bde4186681f": "Définissez la vitesse d’ouverture et de fermeture des panneaux.",
   "a7bf434e6b31c8fd": "Durée d’animation des panneaux",
   "2d88cd7fbd517a40": "Réinitialiser les animations des panneaux à la valeur par défaut",
@@ -16014,35 +16061,35 @@
   "3943d8479dc44551": "Interroger l’état d’alimentation de l’hôte quand aucun client n’est au premier plan.",
   "d13f97c11d2f322b": "Tout réinitialiser",
   "cc310b2ec0179edf": "Configurer l’activité en arrière-plan",
-  "ba8ad68ef0fa46a0": "replies: on",
-  "55ba4e390a8e7467": "replies: off",
-  "7c3163126f019c7d": "replies: board update needed",
-  "c9e227816fc2a680": "auto status: on",
-  "19b946c532c9e0d0": "auto status: off",
-  "23b08ee1ad561e8b": "Your board replies are not sent to threads until rstack-board on the server is updated.",
-  "ee4051c08ebe723c": ["Board page: ", ["url"], " on the server."],
-  "b48e2c6dff5352a9": "Run rstack-board on the server to open its page.",
-  "7c1ed02d6310b075": "This server cannot report the board's status.",
-  "8bd7c4a230951341": "Board",
-  "9193da1bd10e6a31": "Give agents in every thread tools to post status and questions to rstack-board, a local message board, on the server's machine.",
-  "f0232d4c99dd5d01": "Reset board connection to default",
-  "044b2cc9f591b198": "Test connection",
-  "ac084fa947efe9cf": "Connect rstack-board",
-  "9d7286a6ab57dbb9": "The rstack-board executable on the server. Leave empty to find it on PATH, then in ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Reset board CLI path to default",
-  "8a023ad0d4eae28c": "Board CLI path",
-  "319d54f50b0ab28f": "Where agents start board threads when they name no channel. Leave empty to use the project's name.",
-  "2cafc273866ea388": "Reset default board channel to default",
-  "c40af4f432251411": "Default board channel",
-  "9cc7dd35c543f99f": "Post as a handle made from each thread's title, with workers filed under their coordinator. Off leaves the handle to the board.",
-  "b399315dc9e92b17": "Reset automatic board identity to default",
-  "9794612cae3a2904": "Automatic board identity",
-  "1a782639c06a5472": "Send your replies on a thread's board threads, and your approve, hold and release, to that thread as messages. Agents' board posts are never sent.",
-  "36a0688d42428162": "Reset board replies to threads to default",
-  "6af64365d04ac7b6": "Board replies to threads",
-  "a46c83799c1e579a": "Check a coordinator's workers in on the board when they start, wait on you, and finish or fail, even when their agents forget to.",
-  "be86fe63c474e9bf": "Reset automatic board status to default",
-  "863f9b7d9c682dc5": "Automatic board status",
+  "ba8ad68ef0fa46a0": "réponses : activées",
+  "55ba4e390a8e7467": "réponses : désactivées",
+  "7c3163126f019c7d": "réponses : mise à jour du tableau requise",
+  "c9e227816fc2a680": "statut auto : activé",
+  "19b946c532c9e0d0": "statut auto : désactivé",
+  "23b08ee1ad561e8b": "Vos réponses sur le tableau ne sont pas envoyées aux fils tant que rstack-board n'est pas mis à jour sur le serveur.",
+  "ee4051c08ebe723c": ["Page du tableau : ", ["url"], " sur le serveur."],
+  "b48e2c6dff5352a9": "Lancez rstack-board sur le serveur pour ouvrir sa page.",
+  "7c1ed02d6310b075": "Ce serveur ne peut pas indiquer l’état du tableau.",
+  "8bd7c4a230951341": "Tableau",
+  "9193da1bd10e6a31": "Donne aux agents de chaque fil des outils pour publier leur statut et leurs questions sur rstack-board, un tableau de messages local sur la machine du serveur.",
+  "f0232d4c99dd5d01": "Réinitialiser la connexion au tableau",
+  "044b2cc9f591b198": "Tester la connexion",
+  "ac084fa947efe9cf": "Connecter rstack-board",
+  "9d7286a6ab57dbb9": "L’exécutable rstack-board sur le serveur. Laissez vide pour le chercher dans le PATH, puis dans ~/.local/bin.",
+  "ae0eddcc3d4e6eb4": "Réinitialiser le chemin de la CLI du tableau",
+  "8a023ad0d4eae28c": "Chemin de la CLI du tableau",
+  "319d54f50b0ab28f": "Où les agents ouvrent des fils du tableau quand ils ne nomment pas de canal. Laissez vide pour utiliser le nom du projet.",
+  "2cafc273866ea388": "Réinitialiser le canal par défaut du tableau",
+  "c40af4f432251411": "Canal par défaut du tableau",
+  "9cc7dd35c543f99f": "Publier sous un nom tiré du titre de chaque fil, les workers étant rangés sous leur coordinateur. Désactivé laisse le nom au tableau.",
+  "b399315dc9e92b17": "Réinitialiser l’identité automatique sur le tableau",
+  "9794612cae3a2904": "Identité automatique sur le tableau",
+  "1a782639c06a5472": "Envoyer vos réponses dans les fils du tableau d’un fil, ainsi que vos approbations, mises en attente et reprises, à ce fil sous forme de messages. Les publications des agents sur le tableau ne sont jamais envoyées.",
+  "36a0688d42428162": "Réinitialiser les réponses du tableau aux fils",
+  "6af64365d04ac7b6": "Réponses du tableau aux fils",
+  "a46c83799c1e579a": "Pointer les workers d’un coordinateur sur le tableau quand ils démarrent, vous attendent, puis terminent ou échouent, même si leurs agents l’oublient.",
+  "be86fe63c474e9bf": "Réinitialiser le statut automatique sur le tableau",
+  "863f9b7d9c682dc5": "Statut automatique sur le tableau",
   "f9808ed6776e5b04": "Préfixe fixe",
   "902116e86a4329e5": "Préfixe sémantique",
   "696d4f99ef8a6902": "Instructions personnalisées",
@@ -16075,14 +16122,14 @@
   "47fc369e9a4a7dd4": "Accès complet au disque",
   "a7d90441942c4c42": ["Lire les cookies de ", ["browser"], " pour cet import."],
   "64c87e474820caed": [
-    "Access is still required. Quit and reopen ",
+    "L’accès est toujours requis. Quittez et rouvrez ",
     ["app"],
-    " if you just allowed it, then retry the import."
+    " si vous venez de l’autoriser, puis relancez l’import."
   ],
   "4b2ec80581f38078": [
-    "If access doesn't update after you allow it, quit and reopen ",
+    "Si l’accès ne se met pas à jour après l’avoir autorisé, quittez et rouvrez ",
     ["app"],
-    ", then retry the import."
+    ", puis relancez l’import."
   ],
   "e4955b221bd7c8ed": "Vous avez atteint la limite de profils. Choisissez un profil existant dans lequel importer.",
   "85ad4f28189b521f": "Depuis",
@@ -16239,7 +16286,7 @@
   "23c1cb8450787fa4": "Préparation des modifications…",
   "e5303c69b96c06dc": "Vérifier les modifications",
   "c2ab637b0bf64772": "Connexion à votre bureau…",
-  "9b59243b3350a3f5": ["Restart ", ["app"], " to finish connecting your shortcut."],
+  "9b59243b3350a3f5": ["Redémarrez ", ["app"], " pour terminer la connexion de votre raccourci."],
   "85474a0da7454f91": "Utilisez le fichier de paramètres des raccourcis de votre bureau. Un --config personnalisé ou NIRI_CONFIG peut changer son emplacement.",
   "b62fb1454a000d47": "Utilisez le fichier de paramètres des raccourcis de votre bureau. Sous Omarchy, utilisez votre propre fichier de raccourcis, pas celui par défaut.",
   "1fea9b88e86bfcea": ["Sauvegarde : ", ["path"]],
@@ -16327,13 +16374,17 @@
   "53d25c6a8148e181": "Impossible de supprimer t3",
   "c5e4d388ae5d901d": "Impossible d’ajouter t3 au PATH",
   "e2a8a13f2488618d": [
-    "Another t3 at ",
+    "Un autre t3 situé à ",
     ["path"],
-    " runs first in a new terminal. Remove it to use ",
+    " passe en premier dans un nouveau terminal. Supprimez-le pour utiliser celui de ",
     ["app"],
-    "'s."
+    "."
   ],
-  "875115a5fded9040": ["Run ", ["app"], "'s CLI as `t3` from any terminal."],
+  "875115a5fded9040": [
+    "Exécutez la CLI de ",
+    ["app"],
+    " sous le nom `t3` depuis n’importe quel terminal."
+  ],
   "497204e7b2dfae2d": ["Installé dans ", ["path"], ". Ouvrez un nouveau terminal pour l’utiliser."],
   "08a21c563e58a6e1": [
     "Installé dans ",
@@ -16455,10 +16506,10 @@
   "73e395d4cb08ad28": "Installation de Codex.",
   "2d911c334e9f2a0d": "Vérification de Codex.",
   "cbbe7293960a5d6f": ["Utilise votre Codex installé · v", ["version"], "."],
-  "0be9acc982a54793": ["Managed by ", ["app"], " · v", ["version"], "."],
+  "0be9acc982a54793": ["Géré par ", ["app"], " · v", ["version"], "."],
   "ce84e0c74d921247": "Utilise votre Codex installé.",
-  "e86e8d3dcfcbe2c3": ["Managed by ", ["app"], "."],
-  "063297032637bc41": [["app"], " downloads and manages Codex for you."],
+  "e86e8d3dcfcbe2c3": ["Géré par ", ["app"], "."],
+  "063297032637bc41": [["app"], " télécharge et gère Codex pour vous."],
   "66f98835467ce801": "Finalisation de la connexion...",
   "222f13f4adfb81ed": ["Continuez en tant que ", ["email"], " sur OpenAI."],
   "ba40572040ee5f0f": "Terminez la connexion dans votre navigateur.",
@@ -16478,7 +16529,7 @@
   "9556324c52e143d4": "Configuration de Codex",
   "564d9e9e3de4ea8d": "Impossible de lire l’état de la configuration de Codex. Reconnectez-vous et réessayez.",
   "9a12ec418f919ea5": "Chemin du binaire",
-  "fd68eb0d040b8850": ["Selected by ", ["app"], "."],
+  "fd68eb0d040b8850": ["Sélectionné par ", ["app"], "."],
   "5154ad8f04662671": "Chemin du binaire Codex",
   "3dade534f028d632": "Impossible de lire le chemin du runtime",
   "9fe8ab688d5a67b8": "Chemin CODEX_HOME",
@@ -16655,7 +16706,11 @@
   "4b3ae2362abf9fda": "Backend WSL",
   "40054beb65cb31c5": "(par défaut)",
   "d239ed7c6e542da6": "WSL uniquement",
-  "a96ef874bb4500d0": ["Run only the WSL backend. ", ["app"], " restarts when this changes."],
+  "a96ef874bb4500d0": [
+    "Exécuter uniquement le backend WSL. ",
+    ["app"],
+    " redémarre quand ce paramètre change."
+  ],
   "ba3bf51fa2a6ae22": "Exécuter uniquement WSL",
   "6a8d63ab52d247dd": "Utiliser Tailscale Serve pour exposer ce backend via une URL HTTPS MagicDNS.",
   "98d6a6eacdf5ff2b": "Activer Tailscale HTTPS",
@@ -16683,16 +16738,16 @@
   "320abbac2c297ca3": "Activer l’accès réseau ?",
   "e3f8e8aa11137a18": "Désactiver l’accès réseau ?",
   "09bdd66b8160d27d": [
-    "Let your other devices connect to ",
+    "Permettez à vos autres appareils de se connecter à ",
     ["app"],
-    " over the network. Pair devices to give them access. ",
+    " via le réseau. Appairez des appareils pour leur donner accès. ",
     ["app"],
-    " will restart."
+    " va redémarrer."
   ],
   "73fd7ba92158fb4b": [
-    "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. ",
+    "Les appareils connectés via votre réseau local seront déconnectés. Les tunnels existants, comme T3 Connect ou Tailscale HTTPS, continuent de fonctionner. ",
     ["app"],
-    " will restart."
+    " va redémarrer."
   ],
   "cbe80eca0e698d0a": "Redémarrer et activer",
   "2628614d596fcd69": "Redémarrer et désactiver",
@@ -16704,25 +16759,25 @@
   "c3e67c8230a47a12": "Réactiver le backend Windows ?",
   "a75e046587db96bc": [
     ["app"],
-    " will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL."
+    " va redémarrer sur le backend Windows. Les fils et projets ouverts dans WSL restent en sécurité dans la distribution et redeviennent disponibles quand vous réactivez WSL."
   ],
   "ebd6015fce482c78": [
-    "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in ",
+    "Le backend WSL va s’arrêter. Les fils et projets ouverts dans WSL restent en sécurité dans la distribution, mais ils seront indisponibles dans ",
     ["app"],
-    " until you re-enable WSL."
+    " jusqu’à ce que vous réactiviez WSL."
   ],
   "57067f9820c35afe": [
     ["app"],
-    " will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted."
+    " va redémarrer le backend WSL sur la nouvelle distribution. Les sessions encore en cours sur la distribution actuelle seront interrompues."
   ],
   "bf5ef5a44a36a059": "Exécuter le backend WSL en parallèle du backend Windows, ou arrêter le backend Windows et utiliser uniquement WSL ? Vous pourrez changer cela plus tard dans les Paramètres.",
   "d2b5a670ea12d802": [
     ["app"],
-    " will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again."
+    " va redémarrer et lancer uniquement le backend WSL. Vos projets côté Windows ne seront pas accessibles tant que vous n’aurez pas désactivé cette option."
   ],
   "3e8900414db3346c": [
     ["app"],
-    " will restart and bring the Windows backend back up alongside WSL."
+    " va redémarrer et relancer le backend Windows en parallèle de WSL."
   ],
   "033c5775e5fb5b00": "Utiliser uniquement WSL",
   "c920939b5c6dd8af": "Exécuter les deux backends",
@@ -16771,26 +16826,26 @@
   "2a0148ea9068a814": "Port HTTPS",
   "7f4f2ba57d3d1c76": "Saisissez un port entre 1 et 65535.",
   "82af9c66caf2f40c": "Point de terminaison HTTPS",
-  "6b0b7bd863d42fd6": "Own worktree",
-  "c36554e77d2284e9": "Coordinator's checkout",
-  "5b798834216ff3a8": "Worker model not saved",
-  "22e18a62399d020f": "Coordinator",
-  "5d088d1d8e470d27": "Model and effort for workers a coordinator thread delegates to, unless it names another. Off gives workers the coordinator's own model.",
-  "c1ea0da661abc196": "Connect an environment to choose its worker model.",
-  "dd6ddefb747109fd": "Worker model",
-  "d845b7cc23fb07a3": "Use a separate worker model",
-  "4c4fdbd7a3838cdc": "Where each worker makes its changes. Projects without a git repository use the coordinator's checkout.",
-  "2510c498e1978b2f": "Reset worker workspace to default",
-  "130879b5aa8435a0": "Worker workspace",
-  "dada07d30a912b28": "Most workers one coordinator runs at once. It waits for one to finish before starting another. Off runs every worker it starts.",
-  "8f8362627c175629": "Fewer parallel workers",
-  "549db5e04b8ee57c": "Maximum parallel workers",
-  "dfb9982e367cef5c": "More parallel workers",
-  "5f14ad151b345ff7": "Limit parallel workers",
-  "66fb28160a681cbc": "Appended to every task a coordinator thread delegates.",
-  "9fa9d2f78c8b7331": "Reset standing instructions to default",
-  "142f65c00ff84d1d": "Standing instructions for workers",
-  "54470cdce7b4828b": "Open a pull request when done. Run the checks beside your change first.",
+  "6b0b7bd863d42fd6": "Worktree dédié",
+  "c36554e77d2284e9": "Checkout du coordinateur",
+  "5b798834216ff3a8": "Modèle des workers non enregistré",
+  "22e18a62399d020f": "Coordinateur",
+  "5d088d1d8e470d27": "Modèle et effort des workers auxquels un fil coordinateur délègue, sauf s'il en nomme un autre. Désactivé donne aux workers le modèle du coordinateur.",
+  "c1ea0da661abc196": "Connectez un environnement pour choisir son modèle de workers.",
+  "dd6ddefb747109fd": "Modèle des workers",
+  "d845b7cc23fb07a3": "Utiliser un modèle distinct pour les workers",
+  "4c4fdbd7a3838cdc": "Où chaque worker fait ses modifications. Les projets sans dépôt git utilisent le checkout du coordinateur.",
+  "2510c498e1978b2f": "Réinitialiser l'espace de travail des workers",
+  "130879b5aa8435a0": "Espace de travail des workers",
+  "dada07d30a912b28": "Nombre maximal de workers qu'un coordinateur exécute en même temps. Il attend qu'un worker termine avant d'en lancer un autre. Désactivé exécute tous les workers qu'il lance.",
+  "8f8362627c175629": "Moins de workers en parallèle",
+  "549db5e04b8ee57c": "Nombre maximal de workers en parallèle",
+  "dfb9982e367cef5c": "Plus de workers en parallèle",
+  "5f14ad151b345ff7": "Limiter les workers en parallèle",
+  "66fb28160a681cbc": "Ajouté à chaque tâche qu'un fil coordinateur délègue.",
+  "9fa9d2f78c8b7331": "Réinitialiser les instructions permanentes",
+  "142f65c00ff84d1d": "Instructions permanentes pour les workers",
+  "54470cdce7b4828b": "Ouvrez une pull request une fois terminé. Lancez d'abord les vérifications proches de votre modification.",
   "7925ae502ce5cf55": "valeur",
   "ed9c8f4da4edf8e3": "Valeur du choix",
   "05464c1206795a4e": "Libellé du choix",
@@ -16819,12 +16874,12 @@
   "60edca873aeab5aa": "Ces bases de données occupent encore l’espace libéré par le nettoyage de l’historique. Lancez la commande sur chaque machine pour le récupérer. Elle redémarre le service en arrière-plan. Quittez d’abord l’app de bureau si elle héberge l’environnement.",
   "63e94f9165c2d8be": [["amount"], " sur ", ["environment"]],
   "5e566004b35a229c": ["Récupération de ", ["amount"], " sur ", ["environment"]],
-  "ad6ff94bec7a8aa4": [["app"], " there restarts and is back in about ", ["minutes"], " min."],
+  "ad6ff94bec7a8aa4": [["app"], " y redémarre et revient dans environ ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Impossible de récupérer l’espace sur ", ["environment"]],
   "e7b059587703bfde": [
-    "Restarts ",
+    "Redémarre ",
     ["app"],
-    " there. It will be offline for about ",
+    " sur cette machine. Il sera hors ligne pendant environ ",
     ["minutes"],
     " min."
   ],
@@ -16974,7 +17029,7 @@
   "3eb589386105b027": "Processus actifs",
   "0f76b72a688bd2b0": "Actualiser les diagnostics des processus",
   "f12e33ac6932d443": "Processus enfants",
-  "ba2773577c0b84a6": "CPU",
+  "ba2773577c0b84a6": "Processeur",
   "943e8f73326031c1": "CPU total des processus enfants actifs du processus serveur actuel. Le shell de bureau et les autres processus parents ne sont pas inclus.",
   "9a7160012020a576": "Mémoire",
   "63bef48529d7bdb4": "Mémoire résidente totale des processus enfants actifs du processus serveur actuel. Le shell de bureau et les autres processus parents ne sont pas inclus.",
@@ -17028,7 +17083,7 @@
   "80a98fbe1ba4772d": "Moyenne",
   "a1a3b45ced645479": "Max",
   "1ee723c0197d6afc": "Chargement des noms de spans...",
-  "ee028b4f46a2c336": "CPU",
+  "ee028b4f46a2c336": "Processeur",
   "09cc0b4b5cb9b64b": "Mémoire",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Type",
@@ -17455,12 +17510,16 @@
   "31d7676b713825e4": "Utilisez %s à l’emplacement des termes de recherche.",
   "a34a786b38317a5a": "Saisissez une URL http ou https contenant %s. En attendant, les recherches utilisent DuckDuckGo.",
   "71b4aff0e6c10d6f": [
-    "Clicking a pull request link opens it in ",
+    "Un clic sur un lien de pull request l’ouvre dans ",
     ["app"],
-    ". Turn off to open pull request links like any other link, on your git host."
+    ". Désactivez cette option pour ouvrir ces liens comme les autres, sur votre hébergeur git."
   ],
-  "79b285a9f594b2b7": ["Reset open pull requests in ", ["app"], " to default"],
-  "b1fd95a1de9cb753": ["Open pull requests in ", ["app"]],
+  "79b285a9f594b2b7": [
+    "Réinitialiser l’ouverture des pull requests dans ",
+    ["app"],
+    " à la valeur par défaut"
+  ],
+  "b1fd95a1de9cb753": ["Ouvrir les pull requests dans ", ["app"]],
   "62017ef7b25bf4cd": "Paramètres des appareils non enregistrés dans tous les environnements",
   "1fa14cc049b3d8bc": ["Impossible de mettre à jour ", ["environments"], "."],
   "b54d5742ca89d371": "Mettre à jour",
@@ -17855,9 +17914,9 @@
   "6ae265d3fb660da8": "Impossible de charger les environnements associés",
   "0b6c86f601844b68": "Aucun environnement associé",
   "a5dde0508c4c4d4b": [
-    "Link another machine running ",
+    "Associez une autre machine qui exécute ",
     ["app"],
-    ", such as a VPS, so agents here can launch and drive threads there."
+    ", comme un VPS, pour que les agents d’ici puissent y lancer et piloter des fils."
   ],
   "193ef0f7d070bed2": [["via"], " n’a pas pu obtenir de code d’appairage auprès de ", ["target"]],
   "bd3cdefd7c725f7f": "Saisissez plutôt son adresse et un code d’appairage fourni par cette machine.",
@@ -17899,7 +17958,7 @@
   "122c3e355699e69d": "Les agents d’ici pourront alors lancer des fils là-bas, leur envoyer des messages et les attendre. L’association apparaît sous Clients autorisés dans Partage et accès de cet environnement, où elle peut être révoquée.",
   "dc9a0b68d101e904": "Déjà associé. Associer à nouveau renouvelle l’association avec l’accès que vous choisissez.",
   "9920fdb274a59504": "Privilégier",
-  "ca272a649715dd4d": "Normal",
+  "ca272a649715dd4d": "Normale",
   "796905c02c52d80b": "Moins souvent",
   "830cff6cd71685a3": "Manuel uniquement",
   "96fd7b15a8863857": [["environment"], " privilégié"],
@@ -17911,9 +17970,9 @@
   "a49a651079f9664d": "Les nouveaux fils des projets partagés démarrent sur la machine qui a le plus de CPU et de mémoire libres, pondéré par la préférence de chaque machine.",
   "eee9cceb562f819c": "Impossible de modifier ce paramètre.",
   "e3ce125e2b163783": [
-    "Run agents on this computer. Turn off to use ",
+    "Exécute des agents sur cet ordinateur. Désactivez l’option pour utiliser ",
     ["app"],
-    " only with remote environments."
+    " uniquement avec des environnements distants."
   ],
   "6dae9abc78e31699": "Désactivé. Les agents ne s’exécutent que dans des environnements distants.",
   "c876a52d35e9bda6": "Environnement local",
@@ -17921,9 +17980,12 @@
   "b0923967c1b81c03": "Activer l’environnement local ?",
   "2ae8642a5540cda6": [
     ["app"],
-    " will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected."
+    " va redémarrer sans exécuter de serveur sur cet ordinateur. Les agents et terminaux en cours ici s’arrêteront, et les autres appareils ne pourront plus se connecter à cet ordinateur. Vos projets, votre historique et vos environnements distants ne sont pas affectés."
   ],
-  "d831725571f2ab8d": [["app"], " will restart and start running a server on this computer again."],
+  "d831725571f2ab8d": [
+    ["app"],
+    " va redémarrer et exécuter à nouveau un serveur sur cet ordinateur."
+  ],
   "ad4c0dc7cb149010": "Redémarrer et désactiver",
   "6cf55bab5d92fa90": "Redémarrer et activer",
   "cf6dd5eb5d624b4b": "Microphones, par ordre de préférence",
@@ -17974,9 +18036,9 @@
     }
   ],
   "a68df2eecaa3c599": [
-    "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while ",
+    "Alertes système quand un fil se termine, échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que ",
     ["app"],
-    " is open."
+    " est ouvert."
   ],
   "8f3543ce0f2efc8f": "Les notifications nécessitent un navigateur compatible via HTTPS, ou l’app de bureau. Le son seul reste disponible.",
   "ef17f1556922239b": "Les notifications ne sont pas disponibles dans ce navigateur. Le son seul reste disponible.",
@@ -18438,7 +18500,7 @@
   "49c842ce00271970": "Chemin du binaire de la CLI Kiro.",
   "8c50f508a32ef536": "Chemin du binaire Muse Code sur cet environnement. Connectez-vous avec muse login sur cet hôte.",
   "55c5e772a15a272b": "Chemin du binaire OpenCode.",
-  "5e5d4e8feb9cbb80": ["Leave blank to let ", ["app"], " spawn the server when needed."],
+  "5e5d4e8feb9cbb80": ["Laissez vide pour que ", ["app"], " lance le serveur quand nécessaire."],
   "85ed7d87f9d82e97": "Stocké séparément sur l’hôte.",
   "05100e67460b0231": "Chemin du binaire de l’agent de code Pi.",
   "0cd1d572e8d4d0de": "Arguments CLI supplémentaires passés à pi --mode rpc au démarrage de la session.",
@@ -18818,7 +18880,11 @@
   "62af7bbbac72b205": "T3 Connect est activé. L’accessibilité n’a pas encore été vérifiée.",
   "fecead165d17a845": "T3 Connect est désynchronisé. Cet environnement est associé uniquement pour publier l’activité des agents, les autres appareils ne peuvent donc pas se connecter. Activez T3 Connect pour le réparer.",
   "96c9afd98d0a44c0": "Cet environnement a été retiré de T3 Connect. Lancez `t3 connect link` sur l’hôte pour l’associer à nouveau.",
-  "f5284d54472aea06": ["Run `t3 connect link` on the host, then restart ", ["app"], " there."],
+  "f5284d54472aea06": [
+    "Lancez `t3 connect link` sur l’hôte, puis redémarrez ",
+    ["app"],
+    " sur cette machine."
+  ],
   "6e2e0ba1e1976ebf": "Connectez-vous pour envoyer l’activité vers les notifications mobiles et les Live Activities.",
   "ca17332d83eb1bd3": "Envoie l’activité vers les notifications mobiles et les Live Activities sans T3 Connect.",
   "d7034d415686736e": "Publier l’activité des agents sur les clients mobiles",
@@ -18929,9 +18995,9 @@
   "20ff7cde5d7004c3": "Saisissez un intervalle d’au moins une minute.",
   "5e234c337a1af33b": "Une fois n’est pas disponible ici",
   "0a8e4bdfdffb6426": [
-    "This environment runs an older ",
+    "Cet environnement exécute une ancienne version de ",
     ["app"],
-    ". Update it to schedule a one-time task, or pick another schedule."
+    ". Mettez-le à jour pour planifier une tâche ponctuelle, ou choisissez une autre planification."
   ],
   "99799e968e7056d2": "Le chemin du checkout est requis",
   "cab08d42617e77cc": "Saisissez le chemin du checkout où exécuter la tâche.",
@@ -19247,17 +19313,17 @@
   "34e6a30e96e3a25c": "Regroupement des projets",
   "c1ad7ceaf68ebad5": "Ordre des projets",
   "557a6e22489fb58d": "Section En cours",
-  "47dfbd250c66f179": "Group coordinators",
+  "47dfbd250c66f179": "Regrouper les coordinateurs",
   "2cbe9321e5d8acd4": "Clore automatiquement les fils inactifs",
   "388f38e8ab00ab3f": "Garder les fils avec une PR",
   "b30df6c651944a20": "Clore automatiquement les fils fusionnés",
   "0b9bf3c26e587da8": "Reprendre après les limites d’utilisation",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
+  "fc9297d890219aa6": "Corriger automatiquement les pull requests ouvertes par les agents",
   "f969738f6417c716": "Reporter jusqu’à la réinitialisation des limites",
   "d5110e041bd41b25": "Options de report",
   "ce4c1599719b5fd0": "Retour à la ligne",
   "50ae4184e50fc9f0": "Contexte de la zone de saisie",
-  "e6055e691a6bfe3b": "Recent sessions on the new thread screen",
+  "e6055e691a6bfe3b": "Fils récents sur l’écran de nouveau fil",
   "5b0e2687bc15a535": "Lignes de fil de la barre latérale",
   "7ab7e47220db2448": "État par défaut des fichiers du diff",
   "705185649eb930eb": "Modifications d’espaces dans le diff",
@@ -19294,7 +19360,7 @@
   "dc07aa37cbf0c321": "Regroupement des projets",
   "2d56fec612cd7754": "Réinitialiser l’ordre des projets à la valeur par défaut",
   "a5169b903d6a9126": "Réinitialiser la section En cours à la valeur par défaut",
-  "6db0983b4d925fdd": "Reset coordinator grouping to default",
+  "6db0983b4d925fdd": "Réinitialiser le regroupement des coordinateurs",
   "3ab816eed991790d": "Confirmations",
   "4eb6ec087020ac5a": "Réinitialiser la confirmation avant de désépingler à la valeur par défaut",
   "9bbc5272ef9e9c14": "Confirmer avant de désépingler un fil",
@@ -19386,8 +19452,8 @@
   "487cb8e319034ca3": "Report",
   "537b13fd9a0e132a": "Reprend automatiquement les fils quand leurs limites d’utilisation sont réinitialisées. Vous pouvez annuler la reprise automatique dans chaque fil.",
   "a2311e0445c5d648": "Reporte les fils jusqu’à la réinitialisation de leurs limites d’utilisation. Activez la reprise automatique pour que l’agent continue après la réinitialisation.",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
-  "bb71861a9e963151": "Reset auto-fix pull requests to default",
+  "38359c1d37edde10": "Surveiller chaque pull request ouverte par un agent jusqu’à sa fusion et réveiller l’agent pour corriger les vérifications en échec, les conflits et les commentaires de revue. Vous pouvez arrêter la correction auto sur la pull request à tout moment.",
+  "bb71861a9e963151": "Réinitialiser la correction auto des pull requests",
   "c3f360650bc87130": "Clôture automatique",
   "228fbe1ed8abbc08": "Clôt un fil quand sa pull request est fusionnée. Les pull requests fermées sont toujours closes automatiquement.",
   "044afcb0ca6a65e0": "Réinitialiser la clôture automatique à la fusion à la valeur par défaut",
@@ -19422,13 +19488,13 @@
   "f21837892a7c1322": "Voyez vos agents, importez des projets et configurez votre téléphone.",
   "4caaafb5bd6e5556": "Mentions légales",
   "45d944fd72c4d123": [
-    "How we handle your data, including the pseudonymous product usage data ",
+    "Comment nous traitons vos données, y compris les données d’utilisation du produit pseudonymisées collectées par ",
     ["app"],
-    " collects."
+    "."
   ],
   "839480a750be0623": ["Comment nous traitons vos données. ", ["telemetryOff"]],
   "909059948b8512e8": [
-    "Notices for dependencies, assets, and optional tools used by ",
+    "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par ",
     ["app"],
     "."
   ],
@@ -19780,7 +19846,7 @@
   "7c4ba57761477cff": "Impossible d’autoriser la capture du texte des apps",
   "f39eb68f8fe1edc6": "Impossible de vérifier ce raccourci.",
   "33de3826e1268c6a": "Appuyez sur votre raccourci. Esc pour annuler.",
-  "8a46f4484277f65e": [["app"], " already uses this for \"", ["command"], "\"."],
+  "8a46f4484277f65e": [["app"], " utilise déjà ce raccourci pour « ", ["command"], " »."],
   "eb34ce091b425e55": "Vérification du raccourci…",
   "8babdbdd84de9c84": "Prêt à enregistrer.",
   "3f6cbae9912730a2": "Essayez un raccourci comme Ctrl+Shift+2.",
@@ -19843,8 +19909,9 @@
   "09b4a36d585552d2": "Mettre à jour l’assistant de capture",
   "b360e6afc4560223": "Autoriser les captures",
   "9930025f00922f29": [
+    "L’assistant de capture de ",
     ["app"],
-    "'s capture helper lets you capture other apps and return to your draft. It's included with ",
+    " vous permet de capturer d’autres apps et de revenir à votre brouillon. Il est inclus avec ",
     ["app"],
     "."
   ],
@@ -20698,7 +20765,7 @@
   "2d5c2ae988aab0e2": "Ce fichier de thème n’est pas valide.",
   "e0dba26c06830eb7": "Choisir des fichiers",
   "7a0519cb192a9918": "Lecture…",
-  "566614c796da15a2": ["Drop ", ["app"], " or VS Code .json files"],
+  "566614c796da15a2": ["Déposez des fichiers .json ", ["app"], " ou VS Code"],
   "d9b33fc9ec6e71e5": "Ajouter un thème",
   "bd980445dcea2bc1": "ou importer un fichier",
   "00980f2deaad3a4c": "JSON du thème",
@@ -20903,7 +20970,11 @@
   ],
   "203b0c7de6b8a59b": ["Passer à ", ["label"], " ?"],
   "b12bea69716ccd10": "Les mises à jour de cette app sont désactivées ici, réinstallez-la vous-même pour changer.",
-  "70cc550fd2b08712": ["If ", ["app"], " does not reopen after it restarts, open it again."],
+  "70cc550fd2b08712": [
+    "Si ",
+    ["app"],
+    " ne se rouvre pas après le redémarrage, ouvrez-le à nouveau."
+  ],
   "af1ffbe630449b72": ["Passer à ", ["label"]],
   "3f2a49a89d19f97d": [
     "Passer à ",
@@ -21121,8 +21192,8 @@
   "6c454ad3dfb0f8f3": "Réflexion",
   "3b240ec4e6df5717": "Désactivé",
   "a520461deea14bce": "Minimal",
-  "9c53bd6985434b6b": "Build",
-  "6ed51e90d2c55baf": "Plan",
+  "9c53bd6985434b6b": "Compiler",
+  "6ed51e90d2c55baf": "Forfait",
   "9e38d44d094d1f21": ["L’option ", ["position"], " nécessite un ID."],
   "83a7ec0c25191300": ["Option ", ["position"], " : l’ID « ", ["id"], " » est utilisé deux fois."],
   "be47f6895a3c32ec": ["L’option ", ["position"], " nécessite un libellé."],
@@ -21157,7 +21228,7 @@
   "8666717172688da8": "Vérification du statut du fournisseur",
   "e855a298a345f695": "En attente des détails d’installation et d’authentification du serveur.",
   "9b7c6379dea7e12d": [
-    "This provider is installed but disabled for new sessions in ",
+    "Ce fournisseur est installé mais désactivé pour les nouvelles sessions dans ",
     ["app"],
     "."
   ],
@@ -21217,7 +21288,11 @@
   "12036a935185b94f": "Connectez un environnement pour enregistrer ce paramètre.",
   "a13bf104e9658b64": "Connectez les checkouts sélectionnés, ou mettez à jour leurs environnements, pour réinitialiser ce remplacement.",
   "ccbf9b85953438d9": "Connectez les environnements pour réinitialiser ces remplacements.",
-  "392eefc05f72f181": "This environment does not support this setting. Update {app} on it.",
+  "07bcda82bea2c448": [
+    "Cet environnement ne prend pas en charge ce paramètre. Mettez-y ",
+    ["app"],
+    " à jour."
+  ],
   "bb07d11abf370eed": "Détails de la règle d’arrière-plan",
   "0a8e9faa011e7f80": ["Réinitialiser ", ["title"], " à la valeur par défaut"],
   "c0b6755ebd063022": "Réinitialiser le remplacement à la valeur par défaut",
@@ -21285,7 +21360,7 @@
   "b5c67211f1634ede": "personnaliser disposition barre latérale fil ligne carte branche worktree environnement machine projet pull request tickets terminaux agents masquer déplacer",
   "a9c3ac6e1ee4a822": "effort de raisonnement réflexion barres graphique mot libellé niveau zone de saisie",
   "d588ba32a73e7116": "latex tex katex équations formules markdown",
-  "c6552e5d489b121a": "recent threads history home new thread draft list",
+  "c6552e5d489b121a": "récents fils historique accueil nouveau fil brouillon liste recent",
   "083607c9731cf2e5": "dev nightly dernière canal illustration pastille libellé masquer aucun",
   "d63f5cf5fed19b5b": "typographie famille taille système sans",
   "12133f2f0cd67b83": "typographie famille taille zone de saisie saisie",
@@ -21299,19 +21374,19 @@
   "f1057208d1899124": "reporter préréglages heures plus tard ce soir demain semaine prochaine rappel",
   "79cc709a153be9b7": "utilisation quota limite de débit réinitialisation réveil récupérer continuer",
   "97159b8f9c3349a4": "utilisation quota limite de débit réinitialisation récupérer continuer",
-  "8b0062befdbd68af": "watch babysit ci checks failing conflicts review comments merge",
-  "7d97409bb1e195ff": "coordinator delegate subagent worker default provider effort",
-  "2565b49d312e2c88": "coordinator delegate worker isolation worktree shared checkout branch",
-  "7296aa4fb5e25bdd": "coordinator delegate worker limit cap concurrent parallel",
-  "3d69194d9e24c67c": "coordinator delegate worker prompt custom rules task",
-  "3366e9b1bf1f0c60": "rstack-board board message status check in agents coordinator workers",
-  "a19185b28bcd749e": "rstack-board executable binary path install",
-  "928301314f15311f": "rstack-board channel post project",
-  "103b05d85d248d45": "rstack-board handle identity name profile coordinator",
-  "6eebf8324ed00e9d": "rstack-board reply answer approve hold message deliver thread",
-  "389c8b9ff02be49f": "rstack-board check in status workers coordinator automatic",
+  "8b0062befdbd68af": "surveiller ci vérifications échec conflits revue commentaires fusion",
+  "7d97409bb1e195ff": "coordinateur déléguer sous-agent worker défaut fournisseur effort",
+  "2565b49d312e2c88": "coordinateur déléguer worker isolation worktree partagé checkout branche",
+  "7296aa4fb5e25bdd": "coordinateur déléguer worker limite plafond simultanés parallèle",
+  "3d69194d9e24c67c": "coordinateur déléguer worker prompt règles personnalisées tâche",
+  "3366e9b1bf1f0c60": "rstack-board tableau message statut pointage agents coordinateur workers",
+  "a19185b28bcd749e": "rstack-board exécutable binaire chemin installer",
+  "928301314f15311f": "rstack-board canal publier projet",
+  "103b05d85d248d45": "rstack-board nom identité profil coordinateur",
+  "6eebf8324ed00e9d": "rstack-board réponse approuver attente message livrer fil",
+  "389c8b9ff02be49f": "rstack-board pointage statut workers coordinateur automatique",
   "cac7d70a0cd22347": "masquer regrouper en cours surveillance fils boîte de réception barre latérale étagère",
-  "572ad87f85aff0a2": "coordinator workers sidebar group threads section",
+  "572ad87f85aff0a2": "coordinateur workers barre latérale groupe fils section",
   "743dda5e37bdd614": "bêta dossiers arborescence de projets barre latérale classique",
   "43eeee8c6cc810b8": "bêta barre latérale classique lignes de dossier multiligne branche détails pull request",
   "87826b0c9c56666e": "masquer appels d’outils commandes modifications recherches journal de travail activité discussion silencieuse zen réponses finales uniquement",
@@ -21538,8 +21613,8 @@
   "a294d1740aa48375": "Appuyez sur le raccourci…",
   "9648647691fbd9e4": "Changer le raccourci",
   "5d79960ab601b701": "Choisir un raccourci",
-  "1d332513876a4091": ["Hide subagents: ", ["summary"]],
-  "d296acbe8f04d0e9": ["Show subagents: ", ["summary"]],
+  "1d332513876a4091": ["Masquer les sous-agents : ", ["summary"]],
+  "d296acbe8f04d0e9": ["Afficher les sous-agents : ", ["summary"]],
   "90ff5483238fdcdd": [
     [
       "count",
@@ -21552,8 +21627,8 @@
   ],
   "2fbd421139ce3c29": "Revenir en arrière",
   "c4828c33d09ed09c": "Avancer",
-  "9e9cf54808a7ff24": [["app"], " home"],
-  "e1f4c30050417cea": "Board",
+  "9e9cf54808a7ff24": ["Accueil ", ["app"]],
+  "e1f4c30050417cea": "Tableau",
   "2c116731c8bff4f1": [
     "Board, ",
     [
@@ -21567,7 +21642,7 @@
   ],
   "b1b6544a2908aef6": "Tickets",
   "883cb1fd1467ce6f": "Utilisation",
-  "064031158ffb297d": "Section name",
+  "064031158ffb297d": "Nom de la section",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21585,7 +21660,7 @@
   "559c03ba240f117f": "Le serveur de cet ordinateur n’est pas encore connecté",
   "4f9941ad8ed5c541": "Réessayez quand il sera connecté.",
   "9a31dcf7a4717ebd": ["Impossible d’ajouter « ", ["name"], " »"],
-  "af929ce215553ab2": [["app"], " could not read the folder's path."],
+  "af929ce215553ab2": [["app"], " n’a pas pu lire le chemin du dossier."],
   "975137f883225ea8": "Seuls des dossiers peuvent être ajoutés comme projets",
   "b1334089f58d4000": "Déposez des fichiers sur un fil pour les joindre.",
   "ba96aa0a018ba351": "Déposez des dossiers pour ajouter des projets",
@@ -21604,10 +21679,11 @@
   "cc68f10e6c5a1150": "Les agents attendent sans cesse que le système libère de la mémoire, ils peuvent donc cesser de répondre. Arrêter le plus gros agent aide les autres.",
   "86bfd4007360f1b2": "Les agents échouent une fois le disque plein. Supprimez les worktrees dont vous n’avez plus besoin.",
   "2eb10f56e125fd1a": [
+    "Il reste ",
     ["free"],
-    " left where ",
+    " là où ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
   ],
   "79c1175191d93fb9": "Le travail attend un processeur libre la plupart du temps, les agents et les builds sont donc lents.",
   "a6932d527b6e3772": "Le travail attend la plupart du temps des lectures et écritures disque, les agents sont donc lents.",
@@ -21668,7 +21744,7 @@
   "f2c2d92538d121a6": "Échec",
   "615d2fdc0a93bb24": "Réveillé",
   "3289313a9cc92802": "Terminé",
-  "1ce888f9fd54ffb2": ["Move to ", ["section"]],
+  "1ce888f9fd54ffb2": ["Déplacer vers ", ["section"]],
   "915c92ecde05b381": "En attente",
   "231c9f85d96ddef0": ["Ticket ", ["key"], " : ", ["title"], ", ", ["state"]],
   "aa39617918698ec0": [
@@ -21940,7 +22016,7 @@
       }
     ]
   ],
-  "0a0a01619ce14c68": ["update ", ["app"], " on that machine"],
+  "0a0a01619ce14c68": ["mettez à jour ", ["app"], " sur cette machine"],
   "4a537961b4c9ed6d": "non connecté",
   "b65827a0bb2842d9": "nécessite une mise à jour manuelle",
   "034c3b83bc55849a": ["sur le canal ", ["channel"]],
@@ -22193,11 +22269,11 @@
   "2d7f09fb99b5c4a9": "La mise à jour ne s’est pas appliquée",
   "bd7a16e0e0d865fe": [
     ["app"],
-    " is still on ",
+    " est toujours en ",
     ["current"],
-    ". Install ",
+    ". Installez à nouveau ",
     ["version"],
-    " again from the update button."
+    " depuis le bouton de mise à jour."
   ],
   "9e415f0ae5ad30e1": "Mise à jour du fournisseur interrompue",
   "aed147971ae54e39": "Échec de la copie",

@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["organization"], " hanterar uppdateringar av ", ["app"], "."],
   "c57bc70f2169e6d4": [
     ["organization"],
-    " manages ",
+    " hanterar uppdateringar av ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    ". Bara stabila versioner kan installeras."
   ],
   "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
   "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
@@ -60,9 +60,9 @@
   "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
   "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
   "ab03b40b8e176792": [
-    "Give ",
+    "Ge ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    " Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen."
   ],
   "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
   "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
@@ -2640,24 +2640,24 @@
     "."
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
+    "Den här klienten kräver en nyare server. Uppdatera ",
     ["app"],
-    " on ",
+    " på ",
     ["host"],
-    " to connect."
+    " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
   "7ada273df5553bca": "Den här enheten läser fortfarande in sin T3 Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], " kör en äldre ", ["app"]],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
   "7f1fbbeca06af652": [["host"], " är inte länkad till ditt T3 Connect-konto"],
   "a74cb03733de05dd": "T3 Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
   "57dea97fc7fb406f": ["T3 Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": ["Tunneln fungerar, men ", ["app"], " på ", ["host"], " svarade inte"],
+  "5971ad36a4d35b4f": [["app"], " på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
@@ -2667,16 +2667,24 @@
   "c987a6d0235cc6c4": "Den här enheten når inte T3 Connect",
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["app"], " på ", ["host"], " godtog inte den här enheten"],
+  "58262c8394ba918f": [["app"], " på ", ["host"], " svarade inte"],
   "bb54c41bcdcd711b": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
     " eller kör `t3 connect status`."
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": [
+    "Anslut den här enheten till internet. ",
+    ["app"],
+    " återansluter av sig själv."
+  ],
+  "a20066d94988a9be": ["Vänta en stund. ", ["app"], " försöker igen av sig själv."],
+  "6eb8383a003ce7a3": [
+    "Om den fortsätter att vänta, läs in igen eller starta om ",
+    ["app"],
+    " på den här enheten."
+  ],
   "d8acbd125d2486c5": [
     "Öppna Inställningar > Delning och åtkomst på en enhet som redan är ansluten till ",
     ["host"],
@@ -2696,7 +2704,7 @@
     ["host"],
     "."
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": ["Uppdatera ", ["app"], " på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
@@ -2708,18 +2716,18 @@
     ["host"],
     " och aktivera T3 Connect."
   ],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["Vänta en minut. ", ["app"], " försöker igen av sig själv."],
+  "785a966354b950a6": ["Vänta några minuter. ", ["app"], " försöker igen av sig själv."],
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": ["Se till att ", ["host"], " är vaken och att ", ["app"], " körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": ["Öppna eller starta om ", ["app"], " på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["Starta om ", ["app"], " på den här enheten."],
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
@@ -2737,11 +2745,11 @@
     ["host"],
     "."
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": ["Se till att ", ["app"], " körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "d794ec1b0592d85a": "Den här enheten",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["app"], " på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -2787,7 +2795,7 @@
     ],
     ")."
   ],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["app"], " på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -2798,8 +2806,14 @@
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
   "91944040850cf263": "Miljöns etikett får inte vara tom.",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    "Uppdatera ",
+    ["app"],
+    " på ",
+    ["host"],
+    " manuellt; det kan inte uppdatera sig självt."
+  ],
+  "fb08f0bdd13a22fd": [["host"], " kom inte tillbaka med en kompatibel version av ", ["app"], "."],
   "967e098b5f1cd486": "Tillgänglig",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Ansluter...",
@@ -2934,9 +2948,9 @@
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    " på den datorn och uppdatera till den senaste versionen för att återansluta."
   ],
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
@@ -3308,22 +3322,22 @@
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "De trådarna och eventuella arkiverade trådar tas bort från ",
     ["app"],
-    ". Provider sessions are kept."
+    ". Leverantörssessioner behålls."
   ],
   "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
+    "Eventuella arkiverade trådar tas bort från ",
     ["app"],
-    ". Provider sessions are kept."
+    ". Leverantörssessioner behålls."
   ],
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna ",
     ["app"],
-    "."
+    " igen."
   ],
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
@@ -3332,19 +3346,19 @@
   "a73d2c3ed489108b": ["Miljön ", ["environmentId"], " är blockerad."],
   "c1600e511e771dce": ["Miljön ", ["environmentId"], " är inte ansluten."],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "Kunde inte bekräfta att servern startade igen på ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    ". Anslut igen för att kontrollera resultatet av uppdateringen."
   ],
   "f1b3c324c87226ac": [
-    "The update to ",
+    "Uppdateringen till ",
     ["version"],
-    " ended before the server accepted the restart."
+    " avslutades innan servern godkände omstarten."
   ],
   "a21dc78925a16ea3": "Skrivbordsappen startade igen utan att installera den förberedda uppdateringen.",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": ["Uppdateringen till ", ["version"], " genomfördes."],
+  "ca64a255bf9f0918": ["Uppdateringen till ", ["version"], " återställdes."],
+  "14d0f630775deb8e": ["Uppdateringen till ", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
   "65a0c52354e19a48": [
     "Den här ",
@@ -3565,9 +3579,9 @@
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. ",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    " kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig."
   ],
   "1c7d050a23500052": [
     [
@@ -5602,20 +5616,20 @@
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "Den här prompten är längre än ",
     ["maxLength"],
-    " characters, so ",
+    " tecken, så ",
     ["app"],
-    " did not open it."
+    " öppnade den inte."
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. ",
     ["app"],
-    " did not open it."
+    " öppnade den inte."
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": ["Den här länken pekar på en pull request som ", ["app"], " inte kan läsa."],
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": ["Den här länken pekar på ett repo som ", ["app"], " inte kan läsa."],
   "f6dd82054d2c8b75": [
     "När du stoppar skickar ",
     ["environment"],
@@ -5909,7 +5923,7 @@
   "5d4dcc8a1fbee6bf": "Förhandsversion",
   "11d80d67a8861a8c": "Beta",
   "72204cfcf2944f48": "Mobil kontrollyta för dina aktiva kodmiljöer",
-  "f3847163903d9342": [["app"], ", Threads"],
+  "f3847163903d9342": [["app"], ", trådar"],
   "fef8fba3d31d6e90": ["Försök ladda upp ", ["name"], " igen"],
   "c487d01b5d9e8bf4": ["Laddar upp ", ["name"], ", ", ["percent"], " %"],
   "6958c12e7c5bf16f": "Försök igen",
@@ -6908,14 +6922,14 @@
     ["reason"],
     " Du kan fortfarande använda den strömmade webbläsaren för den här fliken."
   ],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": ["Uppdatera ", ["app"], " på ", ["environment"]],
   "75468727bc97f171": ["Inte ansluten till ", ["environment"]],
   "ef0966762e0bc8a2": ["Kan inte nå ", ["host"]],
   "a84b9dd8710eee42": [
     ["environment"],
-    " runs a version of ",
+    " kör en version av ",
     ["app"],
-    " that can't open its localhost pages on this device. Update it there, then try again."
+    " som inte kan öppna sina localhost-sidor på den här enheten. Uppdatera den där och försök sedan igen."
   ],
   "e0024a2eaf9b5531": [
     "Sidor på localhost i ",
@@ -7084,11 +7098,11 @@
   "25ac3bfd75b701a9": ["Ny enhet inloggad på ", ["environment"]],
   "8c1f09d77117979e": [
     ["device"],
-    " connected through ",
+    " anslöt via ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in ",
+    ". Om det inte var du, ta bort den under Inställningar → Åtkomst i ",
     ["app"],
-    " on that computer."
+    " på den datorn."
   ],
   "dcf7ca2edd10255e": [
     [
@@ -7571,9 +7585,9 @@
   "86bfd4007360f1b2": "Agenterna misslyckas när disken är full. Ta bort worktrees du inte längre behöver.",
   "2eb10f56e125fd1a": [
     ["free"],
-    " left where ",
+    " kvar där ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
   ],
   "79c1175191d93fb9": "Arbetet väntar på en ledig processor större delen av tiden, så agenter och byggen går långsamt.",
   "a6932d527b6e3772": "Arbetet väntar på läsningar och skrivningar till disken större delen av tiden, så agenterna går långsamt.",
@@ -7829,7 +7843,7 @@
   "a20baba0c6f9c47f": "Anslut en miljö",
   "ae0851d12d2bdf5d": "Ärenden från dina miljöers projekt visas här.",
   "d499607681259951": "Anslut igen för att läsa in ärenden.",
-  "ab88575b166a7270": ["Update the environment's ", ["app"], " server to browse issues."],
+  "ab88575b166a7270": ["Uppdatera miljöns ", ["app"], "-server för att bläddra bland ärenden."],
   "6302509a41c43566": "Lägg till en miljö i Inställningar för att bläddra bland dess ärenden.",
   "fc6d5dcb13f10325": "Den här enheten får inte ändra versionshantering i den här miljön.",
   "e3637d4c1e914b96": "Anslut igen för att göra ändringar.",
@@ -8239,7 +8253,7 @@
   "cc499174112e9433": "Misslyckade",
   "966ec889649149e8": "Godkända kontroller",
   "00fc5b2c45e1e66c": "Misslyckade kontroller",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "Behöver dig",
   "17b859921fce5ab1": "Senast skapade",
   "093d5b4900e8179d": "Äldst uppdaterade",
   "a64c7bd52cb72534": "Utkast",
@@ -9037,11 +9051,11 @@
   "218e27e503f25235": "Granskningar godkända",
   "205d0815dc742152": "Din granskning begärd",
   "1fa0046331b64509": "Granskning",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "aa33f1bf18961089": "Review requested",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "Redo att mergas",
+  "aa33f1bf18961089": "Granskning begärd",
+  "1f6bf0aa23fdd986": "Konflikter",
+  "bdcc25ed7f3837cc": "Agent bevakar",
+  "56428d94e4c563d2": "Väntar på granskning",
   "e21086c6eecee99f": [
     ["additions"],
     " tillägg, ",
@@ -10167,8 +10181,8 @@
   "537b13fd9a0e132a": "Återuppta trådar automatiskt när deras användningsgränser återställs. Du kan avbryta automatisk återupptagning i varje tråd.",
   "f969738f6417c716": "Snooza tills gränserna återställs",
   "a2311e0445c5d648": "Snooza trådar tills deras användningsgränser återställs. Aktivera automatisk återupptagning för att fortsätta agenten efter återställningen.",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
+  "fc9297d890219aa6": "Autofixa pull requests som agenter öppnar",
+  "38359c1d37edde10": "Bevaka varje pull request som en agent öppnar tills den är mergad, och väck agenten för att åtgärda misslyckade kontroller, konflikter och granskningskommentarer. Stoppa autofix på pull requesten när som helst.",
   "c3f360650bc87130": "Markera som klar automatiskt",
   "b30df6c651944a20": "Markera mergade trådar som klara automatiskt",
   "2cbe9321e5d8acd4": "Markera inaktiva trådar som klara automatiskt",
@@ -10737,7 +10751,7 @@
       }
     ]
   ],
-  "3fc0fccceacf035a": "auto-fix on",
+  "3fc0fccceacf035a": "autofix på",
   "9f88f92f3dc304d1": "bevakar",
   "97210a58e2dd7845": "Tryck och håll för åtgärder.",
   "d9154846aa52a7cf": [
@@ -11146,7 +11160,7 @@
     ]
   ],
   "52dc93a40982a2a0": "Kunde inte uppdatera tråden",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "Det gick inte att skicka svaret",
   "4ae5ac137a95b084": "Det gick inte att uppdatera målet",
   "2ac326714c36ea39": "Stoppa",
   "8464aaadfb90bbfd": "Stoppa bakgrundsarbete",
@@ -11184,7 +11198,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " token"],
   "a2195e7a986c1341": "Väntar",
   "c2cd1abeed1da46d": "Kontextkomprimering",
-  "c1dbaccb44d5a19c": "Sent by {app}",
+  "f9fe38beed6ed285": ["Skickat av ", ["app"]],
   "c37f986818531665": "Redigera väntande meddelande",
   "de5331276861cb54": "Kopiera meddelande",
   "afe99176d9110617": "Forka från det här svaret",
@@ -11420,7 +11434,6 @@
   ],
   "660cc8dae49b790d": "Kunde inte skicka köat meddelande",
   "5d10a3131a8d5949": "Automatisering",
-  "f9fe38beed6ed285": ["Sent by ", ["app"]],
   "9df6e76c54408bf3": "Återuppta kön",
   "4fb2612d7b539d95": "Kunde inte återuppta kön",
   "509a461bc24d0107": "Bilagor",
@@ -11898,9 +11911,9 @@
       }
     ]
   ],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "Stoppa autofix",
   "37cf0f199f9afac1": "Sluta bevaka",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "Autofix",
   "4b45e056cfaefaf6": "Avfärda från tråden",
   "3891abbe6d922b98": "Ta bort länk från tråd",
   "4f605ca23f5b9a99": "Kunde inte ändra bevakningen",
@@ -11972,7 +11985,7 @@
   "411d9136c9e0dae3": "Visa agenternas användning?",
   "b10ab8c08223904a": [
     ["app"],
-    " reads these from each agent, system-wide. Pick which agents to allow."
+    " läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter."
   ],
   "16d1331d666983ae": "Du kan ändra detta för varje agent under Inställningar → Leverantörer på webben eller i skrivbordsappen.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
@@ -12223,7 +12236,7 @@
   "3c3a60f7ed588826": "Inspelningen kunde inte läsas. Försök spela in igen.",
   "136e886dfbe5951a": "Röstinspelaren är inte redo. Försök igen.",
   "a10ccb794f8ad2a5": "Installera en transkriberingsmodell för den här miljön under Inställningar → Röst och försök sedan igen.",
-  "eb6ec7e689c436aa": "Update {app} to transcribe on an environment.",
+  "95cb8becb66f4503": ["Uppdatera ", ["app"], " för att transkribera i en miljö."],
   "392ddd7038b5cc2b": "Förbereder",
   "357e12a1c75e47a0": ["Spelar in ", ["time"]],
   "ab3942bf93ba68fc": "Transkriberar",

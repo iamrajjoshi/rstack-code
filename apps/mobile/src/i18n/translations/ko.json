@@ -16,12 +16,12 @@
   "ece7c59acc26a52f": "델타 처리 중",
   "72ff7998c0bc5796": "파일 체크아웃 중",
   "f999afca00c8768e": "멈춤",
-  "313b37e67dd358f9": [["organization"], " manages ", ["app"], " updates."],
+  "313b37e67dd358f9": [["organization"], "에서 ", ["app"], " 업데이트를 관리합니다."],
   "c57bc70f2169e6d4": [
     ["organization"],
-    " manages ",
+    "에서 ",
     ["app"],
-    " updates. Only stable releases can be installed."
+    " 업데이트를 관리합니다. 안정 버전만 설치할 수 있습니다."
   ],
   "78f24f0bffc911e5": [["organization"], "에서 스레드를 감독 모드로 제한합니다."],
   "3d01047596ba4f86": [["organization"], "에서 스레드를 편집 자동 수락 모드로 제한합니다."],
@@ -51,9 +51,9 @@
   "844111bf06abda7b": "쿠키를 읽으려면 키체인 액세스 권한이 필요합니다.",
   "5200d1e06ba2b6af": "키체인에 암호화 키가 없습니다. 해당 브라우저에 한 번 로그인한 후 다시 시도하세요.",
   "ab03b40b8e176792": [
-    "Give ",
+    "시스템 설정 → 개인정보 보호 및 보안에서 ",
     ["app"],
-    " Full Disk Access in System Settings → Privacy & Security, then retry."
+    "에 전체 디스크 접근 권한을 준 후 다시 시도하세요."
   ],
   "0014fd338f658c7e": "쿠키 데이터베이스를 읽을 수 있도록 먼저 브라우저를 종료하세요.",
   "a9c9b92f663fa340": "이 플랫폼에서는 이 브라우저에서 가져올 수 없습니다.",
@@ -2322,24 +2322,24 @@
     "에 연결하려면 앱을 업데이트하거나 호환되는 릴리스를 사용하세요."
   ],
   "b76fccc785b533a4": [
-    "This client requires a newer server. Update ",
-    ["app"],
-    " on ",
+    "이 클라이언트에는 더 최신 서버가 필요합니다. 연결하려면 ",
     ["host"],
-    " to connect."
+    "의 ",
+    ["app"],
+    "를 업데이트하세요."
   ],
   "061db4286660c980": "이 기기는 오프라인입니다",
   "7ada273df5553bca": "이 기기에서 아직 T3 Connect 로그인을 불러오는 중입니다",
   "bc1e9f13486ec3a5": [["host"], "에서 이 기기의 승인을 기다리는 중입니다"],
-  "0bf6a7e424127a66": [["host"], " runs an older ", ["app"]],
+  "0bf6a7e424127a66": [["host"], "에서 이전 버전의 ", ["app"], "를 실행 중입니다"],
   "1264a8595d7f54c0": "이 기기의 시계가 맞지 않습니다",
   "7f1fbbeca06af652": [["host"], "이(가) T3 Connect 계정에 연결되어 있지 않습니다"],
   "a74cb03733de05dd": "T3 Connect에서 오류를 반환했습니다",
   "9cb566bb725d2984": [["host"], "의 터널을 아직 설정하는 중입니다"],
   "57dea97fc7fb406f": [["host"], "에서 T3 Connect가 켜져 있지 않습니다"],
   "ec84381209552a7a": [["host"], "의 터널이 오프라인입니다"],
-  "3f8dfc109b792561": ["Tunnel works, but ", ["app"], " on ", ["host"], " did not answer"],
-  "5971ad36a4d35b4f": [["app"], " on ", ["host"], " sent an unexpected answer"],
+  "3f8dfc109b792561": ["터널은 작동하지만 ", ["host"], "의 ", ["app"], "가 응답하지 않았습니다"],
+  "5971ad36a4d35b4f": [["host"], "의 ", ["app"], "가 예상치 못한 응답을 보냈습니다"],
   "1eaee247ae41504e": [["host"], "의 터널 주소를 확인할 수 없습니다"],
   "e10f24b8aaffb6cc": [["host"], "의 터널에 대한 보안 연결에 실패했습니다"],
   "89afd6fd3f7e1da0": [["host"], "의 터널이 연결을 거부했습니다"],
@@ -2349,15 +2349,19 @@
   "c987a6d0235cc6c4": "이 기기에서 T3 Connect에 연결할 수 없습니다",
   "8f820ec6dbabefd2": ["이 기기에서 ", ["host"], "의 터널에 연결할 수 없습니다"],
   "5ec39810fe974f5c": ["T3 Connect에서 ", ["host"], "의 터널에 연결할 수 없습니다"],
-  "4a3c2ec644845c17": [["app"], " on ", ["host"], " did not accept this device"],
-  "58262c8394ba918f": [["app"], " on ", ["host"], " did not answer"],
+  "4a3c2ec644845c17": [["host"], "의 ", ["app"], "가 이 기기를 수락하지 않았습니다"],
+  "58262c8394ba918f": [["host"], "의 ", ["app"], "가 응답하지 않았습니다"],
   "bb54c41bcdcd711b": [
     ["host"],
     "에서 설정 > 공유 및 액세스를 확인하거나 `t3 connect status`를 실행하세요."
   ],
-  "ab527b93259febca": ["Connect this device to the internet. ", ["app"], " reconnects on its own."],
-  "a20066d94988a9be": ["Wait a moment. ", ["app"], " retries on its own."],
-  "6eb8383a003ce7a3": ["If it keeps waiting, reload or restart ", ["app"], " on this device."],
+  "ab527b93259febca": ["이 기기를 인터넷에 연결하세요. ", ["app"], "가 자동으로 다시 연결합니다."],
+  "a20066d94988a9be": ["잠시 기다리세요. ", ["app"], "가 자동으로 다시 시도합니다."],
+  "6eb8383a003ce7a3": [
+    "계속 대기 중이면 이 기기에서 ",
+    ["app"],
+    "를 새로 고치거나 다시 시작하세요."
+  ],
   "d8acbd125d2486c5": [
     ["host"],
     "에 이미 연결된 기기에서 설정 > 공유 및 액세스를 열고 ",
@@ -2375,7 +2379,7 @@
     ["code"],
     "`를 실행하세요."
   ],
-  "3c06a54cc89ad2b6": ["Update ", ["app"], " on ", ["host"], "."],
+  "3c06a54cc89ad2b6": [["host"], "의 ", ["app"], "를 업데이트하세요."],
   "1bac9f2b328d0f1a": [
     "이 기기와 ",
     ["host"],
@@ -2383,17 +2387,17 @@
   ],
   "959db46811a67482": "이 기기가 호스트와 같은 T3 Connect 계정에 로그인되어 있는지 확인하세요.",
   "08623649139481e8": [["host"], "에서 설정 > 공유 및 액세스를 열고 T3 Connect를 켜세요."],
-  "a1ff207920ca349b": ["Wait a minute. ", ["app"], " retries on its own."],
-  "785a966354b950a6": ["Wait a few minutes. ", ["app"], " retries on its own."],
+  "a1ff207920ca349b": ["1분 정도 기다리세요. ", ["app"], "가 자동으로 다시 시도합니다."],
+  "785a966354b950a6": ["몇 분 기다리세요. ", ["app"], "가 자동으로 다시 시도합니다."],
   "e3f82d69d5f4af68": "계속 실패하면 진단 정보를 복사하여 보고하세요.",
-  "e85043b28f9b4b18": ["Make sure ", ["host"], " is awake and ", ["app"], " is running on it."],
+  "e85043b28f9b4b18": [["host"], "이(가) 깨어 있고 ", ["app"], "가 실행 중인지 확인하세요."],
   "39eb7a38b5f05efa": [
     ["host"],
     "의 VPN 또는 Tailscale 출구 노드가 터널(포트 7844)을 차단할 수 있습니다. 끄거나 터널을 허용하세요."
   ],
-  "f3cd6cee635e6b82": ["Open or restart ", ["app"], " on ", ["host"], "."],
+  "f3cd6cee635e6b82": [["host"], "에서 ", ["app"], "를 열거나 다시 시작하세요."],
   "9bf7e48e6694d2cf": [["host"], "이(가) 깨어 있고 온라인인지 확인하세요."],
-  "8bf1bf0badcf601f": ["Restart ", ["app"], " on this device."],
+  "8bf1bf0badcf601f": ["이 기기에서 ", ["app"], "를 다시 시작하세요."],
   "a06bdd94d9a766d7": ["계속 실패하면 이 기기에서 ", ["host"], "을(를) 제거한 후 다시 추가하세요."],
   "a300aff809415eee": "T3 Connect에서 로그아웃한 후 다시 로그인하세요.",
   "e074b845dd506894": "이 기기의 인터넷 연결을 확인하세요.",
@@ -2407,11 +2411,11 @@
     ["host"],
     "의 새 페어링 링크로 다시 페어링하세요."
   ],
-  "4a4b3f7c4e2ca3a1": ["Make sure ", ["app"], " is running on ", ["host"], "."],
+  "4a4b3f7c4e2ca3a1": [["host"], "에서 ", ["app"], "가 실행 중인지 확인하세요."],
   "908211dc25baaa25": "다시 시도하세요. 계속 실패하면 진단 정보를 복사하세요.",
   "d794ec1b0592d85a": "이 기기",
   "febd60fc49e52e52": [["host"], " 터널"],
-  "e8c6257557302a87": [["app"], " on ", ["host"]],
+  "e8c6257557302a87": [["host"], "의 ", ["app"]],
   "19525502f7f9d83d": "원인",
   "142615b813f083e3": "HTTP 상태",
   "5097e97ca9105f0b": "시도 횟수",
@@ -2446,7 +2450,7 @@
     ["load"],
     ")."
   ],
-  "0638e2fdf195635e": [["app"], " on ", ["host"], " was too busy to answer."],
+  "0638e2fdf195635e": [["host"], "의 ", ["app"], "가 너무 바빠서 응답하지 못했습니다."],
   "8abbb805af80b2a5": "페어링 정보가 올바르지 않습니다.",
   "f0d1a3ad1f6a872f": [
     "이 주소는 다른 머신인 ",
@@ -2457,8 +2461,13 @@
   "78b74c9039fcde9a": "저장된 bearer 환경만 편집할 수 있습니다.",
   "3aebd53b885b54da": "저장된 bearer 자격 증명을 사용할 수 없습니다.",
   "91944040850cf263": "환경 레이블은 비워 둘 수 없습니다.",
-  "021aee2d03f02b60": ["Update ", ["app"], " on ", ["host"], " manually; it cannot update itself."],
-  "fb08f0bdd13a22fd": [["host"], " did not come back on a compatible ", ["app"], " version."],
+  "021aee2d03f02b60": [
+    ["host"],
+    "의 ",
+    ["app"],
+    "는 스스로 업데이트할 수 없으니 직접 업데이트하세요."
+  ],
+  "fb08f0bdd13a22fd": [["host"], "이(가) 호환되는 ", ["app"], " 버전으로 돌아오지 않았습니다."],
   "967e098b5f1cd486": "사용 가능",
   "7ca97056e5a14fad": "오프라인",
   "e5178e2feb17b236": "연결하는 중...",
@@ -2585,9 +2594,9 @@
   "451052f59781a678": "릴레이가 요청을 완료하기 전에 시간이 초과되었습니다(HTTP 504). 몇 분 후 다시 시도하세요. 계속 실패하면 보고할 때 추적 ID를 복사하세요.",
   "cd1b7f7fe4209f60": ["릴레이가 예상치 못한 HTTP ", ["status"], "을(를) 반환했습니다."],
   "a0c5abeed598a4a1": [
-    "Offline for a while, so its T3 Connect tunnel was removed. Start ",
+    "한동안 오프라인이어서 T3 Connect 터널이 제거되었습니다. 해당 컴퓨터에서 ",
     ["app"],
-    " on that computer and update it to the latest version to reconnect."
+    "를 시작하고 최신 버전으로 업데이트하면 다시 연결됩니다."
   ],
   "2047a3b7ca77f365": "릴레이 DPoP 증명 키를 불러올 수 없습니다.",
   "9516251633488486": "릴레이 DPoP 액세스 토큰 교환 시간이 초과되었습니다.",
@@ -2975,22 +2984,18 @@
   "ff56417bdb195448": ["환경: ", ["environment"]],
   "d4c2ae84e841347e": ["그룹화된 프로젝트 항목 ", ["count"], "개를 제거합니다."],
   "1c853be86d1e9335": [
-    "Those threads and any archived threads are deleted from ",
+    "해당 스레드와 보관된 스레드는 ",
     ["app"],
-    ". Provider sessions are kept."
+    "에서 삭제됩니다. 제공자 세션은 유지됩니다."
   ],
-  "66defefc19b0d639": [
-    "Any archived threads are deleted from ",
-    ["app"],
-    ". Provider sessions are kept."
-  ],
+  "66defefc19b0d639": ["보관된 스레드는 ", ["app"], "에서 삭제됩니다. 제공자 세션은 유지됩니다."],
   "bebcd316dae945d9": "디스크의 파일이 아닌 프로젝트 항목만 제거합니다.",
   "35dbd4fa0d95b57e": "이 그룹화된 프로젝트의 다른 항목은 영향을 받지 않습니다.",
   "0e54bead1984a4c7": "이 작업은 되돌릴 수 없습니다.",
   "edaa72448549949d": [
-    "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen ",
+    "이 환경 세션은 더 이상 유효하지 않습니다(invalid_credential). 페이지를 새로 고치거나 ",
     ["app"],
-    "."
+    "를 종료했다가 다시 여세요."
   ],
   "f35ed412353e4761": "환경이 PR 요청에 응답하지 않았습니다.",
   "fbd8f6c6e68baa18": "환경이 제거되었습니다.",
@@ -2999,19 +3004,19 @@
   "a73d2c3ed489108b": ["환경 ", ["environmentId"], "이(가) 차단되었습니다."],
   "c1600e511e771dce": ["환경 ", ["environmentId"], "이(가) 연결되어 있지 않습니다."],
   "458b17e0379dd518": [
-    "Could not confirm that the server resumed on ",
+    "서버가 ",
     ["version"],
-    ". Reconnect to check the update outcome."
+    "(으)로 다시 시작되었는지 확인할 수 없습니다. 업데이트 결과를 확인하려면 다시 연결하세요."
   ],
   "f1b3c324c87226ac": [
-    "The update to ",
+    "서버가 다시 시작을 수락하기 전에 ",
     ["version"],
-    " ended before the server accepted the restart."
+    " 업데이트가 종료되었습니다."
   ],
   "a21dc78925a16ea3": "준비된 업데이트를 설치하지 않고 데스크톱 앱이 다시 시작되었습니다.",
-  "4cd087e35ce853b1": ["The update to ", ["version"], " committed."],
-  "ca64a255bf9f0918": ["The update to ", ["version"], " rolled back."],
-  "14d0f630775deb8e": ["The update to ", ["version"], " failed."],
+  "4cd087e35ce853b1": [["version"], " 업데이트가 적용되었습니다."],
+  "ca64a255bf9f0918": [["version"], " 업데이트가 롤백되었습니다."],
+  "14d0f630775deb8e": [["version"], " 업데이트에 실패했습니다."],
   "271334d88b8554f9": "서버 업데이트에 실패했습니다.",
   "65a0c52354e19a48": [
     "이 ",
@@ -3223,9 +3228,9 @@
   "983f531acc51c3c2": "왜 이 질문을 받나요?",
   "2f74dfe54d8347e3": "전체 액세스는 승인을 건너뛰지만, 에이전트 자체 설정의 ask 규칙이 이 작업과 일치하므로 계속 확인을 요청합니다. 이 메시지를 멈추려면 해당 규칙을 제거하거나 범위를 좁히세요.",
   "2ba4a35b55198dfd": [
-    "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
+    "전체 액세스는 승인을 건너뛰지만, 에이전트는 경로를 확인할 수 없는 삭제처럼 어떤 설정으로도 건너뛸 수 없는 자체 안전 검사에서는 여전히 멈춥니다. ",
     ["app"],
-    " can't turn these off, so check the request and approve it if it's what you expect."
+    "는 이를 끌 수 없으므로 요청을 확인하고 예상한 내용이면 승인하세요."
   ],
   "1c7d050a23500052": [
     [
@@ -5231,20 +5236,20 @@
   "28876a1af0f91aaf": [["name"], "(설정)"],
   "88cabe9d3d76aa3c": [["name"], "(정리 시)"],
   "d1e4e9b86e1b5b7c": [
-    "This prompt is longer than ",
+    "이 프롬프트는 ",
     ["maxLength"],
-    " characters, so ",
+    "자를 넘어 ",
     ["app"],
-    " did not open it."
+    "에서 열지 않았습니다."
   ],
   "c344e331cdb7752b": [
-    "This prompt had only hidden characters, so it may be malicious. ",
+    "이 프롬프트에는 숨겨진 문자만 있어 악성일 수 있습니다. ",
     ["app"],
-    " did not open it."
+    "에서 열지 않았습니다."
   ],
-  "93018ce06562aa10": ["This link names a pull request ", ["app"], " cannot read."],
+  "93018ce06562aa10": ["이 링크는 ", ["app"], "가 읽을 수 없는 풀 리퀘스트를 가리킵니다."],
   "7e2a2a42f64ae9aa": "이 링크에는 프롬프트가 없습니다.",
-  "0308169e82db484f": ["This link names a repository ", ["app"], " cannot read."],
+  "0308169e82db484f": ["이 링크는 ", ["app"], "가 읽을 수 없는 저장소를 가리킵니다."],
   "f6dd82054d2c8b75": [
     "녹음을 멈추면 ",
     ["environment"],
@@ -5527,10 +5532,10 @@
   "67f96a9db7400aa3": "초안에서 제거",
   "cf063d4a1ffd5c6e": "댓글 때문에 메시지가 너무 길어져 보낼 수 없습니다. 댓글을 줄여야 저장하고 닫을 수 있습니다.",
   "359a378d204fef31": "Dev",
-  "5d4dcc8a1fbee6bf": "Preview",
+  "5d4dcc8a1fbee6bf": "미리보기",
   "11d80d67a8861a8c": "Beta",
   "72204cfcf2944f48": "실행 중인 코딩 환경을 위한 모바일 제어 화면",
-  "f3847163903d9342": [["app"], ", Threads"],
+  "f3847163903d9342": [["app"], ", 스레드"],
   "fef8fba3d31d6e90": [["name"], " 다시 업로드"],
   "c487d01b5d9e8bf4": [["name"], " 업로드 중, ", ["percent"], "%"],
   "6958c12e7c5bf16f": "다시 시도",
@@ -6423,14 +6428,14 @@
   "82bcca755b3375da": "그곳에서 미리보기 터널이 꺼져 있어 로컬 서버는 스트리밍 브라우저에서만 열립니다.",
   "02149a5e94cf92b9": "이 기기에서는 localhost 페이지를 열 수 없습니다",
   "01e9eeba94f16e47": [["reason"], " 이 탭에서는 스트리밍 브라우저를 계속 사용할 수 있습니다."],
-  "6e644f79409d3e8b": ["Update ", ["app"], " on ", ["environment"]],
+  "6e644f79409d3e8b": [["environment"], "의 ", ["app"], "를 업데이트하세요"],
   "75468727bc97f171": [["environment"], "에 연결되지 않음"],
   "ef0966762e0bc8a2": [["host"], "에 연결할 수 없음"],
   "a84b9dd8710eee42": [
     ["environment"],
-    " runs a version of ",
+    "에서 실행 중인 ",
     ["app"],
-    " that can't open its localhost pages on this device. Update it there, then try again."
+    " 버전은 이 기기에서 localhost 페이지를 열 수 없습니다. 그곳에서 업데이트한 후 다시 시도하세요."
   ],
   "e0024a2eaf9b5531": [
     ["environment"],
@@ -6592,11 +6597,11 @@
   "25ac3bfd75b701a9": [["environment"], "에 새 기기가 로그인했습니다"],
   "8c1f09d77117979e": [
     ["device"],
-    " connected through ",
+    "이(가) ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in ",
+    "를 통해 연결되었습니다. 본인이 아니라면 해당 컴퓨터의 ",
     ["app"],
-    " on that computer."
+    "에서 설정 → 액세스에서 제거하세요."
   ],
   "dcf7ca2edd10255e": [
     [
@@ -7060,10 +7065,10 @@
   "cc68f10e6c5a1150": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리므로 응답하지 않을 수 있습니다. 가장 큰 에이전트를 중지하면 나머지에 도움이 됩니다.",
   "86bfd4007360f1b2": "디스크가 가득 차면 에이전트가 실패합니다. 더 이상 필요 없는 워크트리를 삭제하세요.",
   "2eb10f56e125fd1a": [
-    ["free"],
-    " left where ",
     ["app"],
-    " keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    "가 데이터와 워크트리를 보관하는 곳에 ",
+    ["free"],
+    " 남았습니다. 가득 차면 에이전트가 실패합니다. 더 이상 필요 없는 워크트리를 삭제하세요."
   ],
   "79c1175191d93fb9": "작업이 대부분의 시간 동안 여유 CPU를 기다리고 있어 에이전트와 빌드가 느리게 실행됩니다.",
   "a6932d527b6e3772": "작업이 대부분의 시간 동안 디스크 읽기와 쓰기를 기다리고 있어 에이전트가 느리게 실행됩니다.",
@@ -7307,7 +7312,7 @@
   "a20baba0c6f9c47f": "환경 연결",
   "ae0851d12d2bdf5d": "환경에 있는 프로젝트의 이슈가 여기에 표시됩니다.",
   "d499607681259951": "이슈를 불러오려면 다시 연결하세요.",
-  "ab88575b166a7270": ["Update the environment's ", ["app"], " server to browse issues."],
+  "ab88575b166a7270": ["이슈를 탐색하려면 환경의 ", ["app"], " 서버를 업데이트하세요."],
   "6302509a41c43566": "이슈를 탐색하려면 설정에서 환경을 추가하세요.",
   "fc6d5dcb13f10325": "이 기기는 이 환경에서 소스 제어를 변경할 수 없습니다.",
   "e3637d4c1e914b96": "변경하려면 다시 연결하세요.",
@@ -7696,7 +7701,7 @@
   "cc499174112e9433": "실패",
   "966ec889649149e8": "검사 통과",
   "00fc5b2c45e1e66c": "검사 실패",
-  "4b4347a583a51a97": "Needs you",
+  "4b4347a583a51a97": "확인 필요",
   "17b859921fce5ab1": "최근 생성순",
   "093d5b4900e8179d": "업데이트 오래된순",
   "a64c7bd52cb72534": "초안",
@@ -8480,11 +8485,11 @@
   "218e27e503f25235": "검토 승인됨",
   "205d0815dc742152": "내 검토 요청됨",
   "1fa0046331b64509": "검토 필요",
-  "cd5ecc149906cb2e": "Ready to merge",
-  "aa33f1bf18961089": "Review requested",
-  "1f6bf0aa23fdd986": "Conflicts",
-  "bdcc25ed7f3837cc": "Agent watching",
-  "56428d94e4c563d2": "Waiting on review",
+  "cd5ecc149906cb2e": "병합 준비됨",
+  "aa33f1bf18961089": "검토 요청됨",
+  "1f6bf0aa23fdd986": "충돌",
+  "bdcc25ed7f3837cc": "에이전트 감시 중",
+  "56428d94e4c563d2": "리뷰 대기 중",
   "e21086c6eecee99f": ["추가 ", ["additions"], "개, 삭제 ", ["deletions"], "개"],
   "936d9a0e60f04dcf": [
     "이 ",
@@ -9569,8 +9574,8 @@
   "537b13fd9a0e132a": "사용량 한도가 초기화되면 스레드를 자동으로 재개합니다. 각 스레드에서 자동 재개를 취소할 수 있습니다.",
   "f969738f6417c716": "한도가 초기화될 때까지 다시 알림",
   "a2311e0445c5d648": "사용량 한도가 초기화될 때까지 스레드를 미룹니다. 초기화 후 에이전트를 계속하려면 자동 재개를 사용하세요.",
-  "fc9297d890219aa6": "Auto-fix pull requests agents open",
-  "38359c1d37edde10": "Watch each pull request an agent opens until it merges, and wake the agent to fix failing checks, conflicts, and review comments. Stop auto-fix on the pull request at any time.",
+  "fc9297d890219aa6": "에이전트가 연 풀 리퀘스트 자동 수정",
+  "38359c1d37edde10": "에이전트가 연 각 풀 리퀘스트를 병합될 때까지 지켜보고, 실패한 검사, 충돌, 리뷰 댓글을 수정하도록 에이전트를 깨웁니다. 자동 수정은 풀 리퀘스트에서 언제든지 중지할 수 있습니다.",
   "c3f360650bc87130": "자동 정리",
   "b30df6c651944a20": "병합된 스레드 자동 정리",
   "2cbe9321e5d8acd4": "비활성 스레드 자동 정리",
@@ -10128,7 +10133,7 @@
       }
     ]
   ],
-  "3fc0fccceacf035a": "auto-fix on",
+  "3fc0fccceacf035a": "자동 수정 켜짐",
   "9f88f92f3dc304d1": "지켜보는 중",
   "97210a58e2dd7845": "길게 눌러 작업 보기.",
   "d9154846aa52a7cf": [
@@ -10519,7 +10524,7 @@
     ]
   ],
   "52dc93a40982a2a0": "스레드를 업데이트할 수 없습니다",
-  "bf5181ce71943d7f": "Could not send the reply",
+  "bf5181ce71943d7f": "답장을 보낼 수 없습니다",
   "4ae5ac137a95b084": "목표를 업데이트할 수 없습니다",
   "2ac326714c36ea39": "중지",
   "8464aaadfb90bbfd": "백그라운드 작업 중지",
@@ -10557,7 +10562,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " 토큰"],
   "a2195e7a986c1341": "전송 대기 중",
   "c2cd1abeed1da46d": "컨텍스트 압축",
-  "c1dbaccb44d5a19c": "Sent by {app}",
+  "f9fe38beed6ed285": [["app"], "에서 보냄"],
   "c37f986818531665": "전송 대기 중인 메시지 편집",
   "de5331276861cb54": "메시지 복사",
   "afe99176d9110617": "이 응답에서 포크",
@@ -10793,7 +10798,6 @@
   ],
   "660cc8dae49b790d": "대기 중인 메시지를 보낼 수 없습니다",
   "5d10a3131a8d5949": "자동화",
-  "f9fe38beed6ed285": ["Sent by ", ["app"]],
   "9df6e76c54408bf3": "대기열 재개",
   "4fb2612d7b539d95": "대기열을 재개할 수 없습니다",
   "509a461bc24d0107": "첨부 파일",
@@ -11260,9 +11264,9 @@
       }
     ]
   ],
-  "cbf8061270372778": "Stop auto-fix",
+  "cbf8061270372778": "자동 수정 중지",
   "37cf0f199f9afac1": "지켜보기 중지",
-  "b2c31e2fcffe3587": "Auto-fix",
+  "b2c31e2fcffe3587": "자동 수정",
   "4b45e056cfaefaf6": "스레드에서 제외",
   "3891abbe6d922b98": "스레드에서 연결 해제",
   "4f605ca23f5b9a99": "지켜보기를 변경할 수 없습니다",
@@ -11329,7 +11333,7 @@
   "411d9136c9e0dae3": "에이전트 사용량을 표시할까요?",
   "b10ab8c08223904a": [
     ["app"],
-    " reads these from each agent, system-wide. Pick which agents to allow."
+    "는 시스템 전체에서 각 에이전트의 이 정보를 읽습니다. 허용할 에이전트를 선택하세요."
   ],
   "16d1331d666983ae": "웹 또는 데스크톱의 설정 → 제공자에서 에이전트별로 변경할 수 있습니다.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
@@ -11568,7 +11572,7 @@
   "3c3a60f7ed588826": "이 녹음을 읽을 수 없습니다. 다시 녹음해 보세요.",
   "136e886dfbe5951a": "음성 녹음기가 준비되지 않았습니다. 다시 시도하세요.",
   "a10ccb794f8ad2a5": "설정 → 음성에서 이 환경용 받아쓰기 모델을 설치한 뒤 다시 시도하세요.",
-  "eb6ec7e689c436aa": "Update {app} to transcribe on an environment.",
+  "95cb8becb66f4503": ["환경에서 받아쓰려면 ", ["app"], "를 업데이트하세요."],
   "392ddd7038b5cc2b": "준비 중",
   "357e12a1c75e47a0": ["녹음 중 ", ["time"]],
   "ab3942bf93ba68fc": "받아쓰는 중",
