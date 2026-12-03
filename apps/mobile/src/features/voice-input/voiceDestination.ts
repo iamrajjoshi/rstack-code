@@ -179,7 +179,7 @@ function environmentTranscriber(
       if (!native?.decodeRecording)
         throw new VoiceTranscriptionError({
           code: "unavailable",
-          message: m(msg("Update {app} to transcribe on an environment."), { app: PRODUCT_NAME }),
+          message: m(msg`Update ${{ app: PRODUCT_NAME }} to transcribe on an environment.`),
         });
       return native.decodeRecording(uri);
     },

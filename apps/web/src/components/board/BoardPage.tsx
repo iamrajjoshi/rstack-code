@@ -12,7 +12,7 @@ import {
   type ThreadId,
 } from "@t3tools/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { ExternalLinkIcon, MessagesSquareIcon, RotateCwIcon } from "lucide-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
@@ -131,7 +131,7 @@ function BoardHeader(props: { readonly children?: ReactNode }) {
   const gt = useGT();
   return (
     <WorkspacePageHeader electron={isElectron} className="relative bg-background">
-      <WorkspaceBreadcrumb ariaLabel={gt("Board breadcrumb")}>
+      <WorkspaceBreadcrumb ariaLabel={gt`Board breadcrumb`}>
         <WorkspaceBreadcrumbItem current>
           <h1 className="truncate">
             <T context="page title, rstack-board">Board</T>
@@ -170,10 +170,9 @@ function BoardNeedsYouCount(props: { readonly environmentId: EnvironmentId }) {
   return (
     <span className="text-muted-foreground">
       {" · "}
-      {gt("{count, plural, one {{count} needs you} other {{count} need you}}", {
-        count: needsYou,
-        $context: "board threads waiting on you",
-      })}
+      {gt({
+        context: "board threads waiting on you",
+      })`${plural({ count: needsYou }, { one: part`${{ count: needsYou }} needs you`, other: part`${{ count: needsYou }} need you` })}`}
     </span>
   );
 }
@@ -209,8 +208,8 @@ function BoardView(props: {
     result: Extract<AtomCommandResult<unknown, unknown>, { readonly _tag: "Failure" }>,
   ) =>
     isAtomCommandInterrupted(result)
-      ? gt("The request was interrupted before the board answered.")
-      : (thrownErrorMessage(squashAtomCommandFailure(result), m) ?? gt("An error occurred."));
+      ? gt`The request was interrupted before the board answered.`
+      : (thrownErrorMessage(squashAtomCommandFailure(result), m) ?? gt`An error occurred.`);
 
   const resolveLoad = async (): Promise<BoardLoad> => {
     const opened = await runOpen({ environmentId, input: threadId ? { threadId } : {} });
@@ -223,7 +222,7 @@ function BoardView(props: {
       try {
         url = forwardedUrl(await forwardPort(environmentId, boardPort(serverUrl)), serverUrl);
       } catch (error) {
-        const reason = thrownErrorMessage(error, m) ?? gt("An error occurred.");
+        const reason = thrownErrorMessage(error, m) ?? gt`An error occurred.`;
         return { kind: "failed", reason, command: false };
       }
     }
@@ -233,7 +232,7 @@ function BoardView(props: {
     } catch {
       return {
         kind: "failed",
-        reason: gt("The board's page did not answer at {url}.", { url }),
+        reason: gt`The board's page did not answer at ${{ url }}.`,
         command: false,
       };
     }
@@ -261,14 +260,14 @@ function BoardView(props: {
   const frameUrl = load.kind === "ready" ? boardUrlWithTheme(load.url, appearance) : null;
   const statusText =
     status === null
-      ? gt("Checking the board…")
+      ? gt`Checking the board…`
       : status === "failed"
-        ? gt("Could not read the board's status")
+        ? gt`Could not read the board's status`
         : status.error !== null
           ? status.error
           : status.version !== null
-            ? gt("Connected to rstack-board {version}", { version: status.version })
-            : gt("Connected to rstack-board");
+            ? gt`Connected to rstack-board ${{ version: status.version }}`
+            : gt`Connected to rstack-board`;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-background">
@@ -282,7 +281,7 @@ function BoardView(props: {
               }}
             >
               <SelectTrigger
-                aria-label={gt("Board environment")}
+                aria-label={gt`Board environment`}
                 size="compact"
                 variant="ghost"
                 className="w-auto min-w-0"
@@ -314,8 +313,8 @@ function BoardView(props: {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={gt("Refresh the board")}
-            title={gt("Refresh the board")}
+            aria-label={gt`Refresh the board`}
+            title={gt`Refresh the board`}
             onClick={props.onRefresh}
           >
             <RotateCwIcon />
@@ -324,8 +323,8 @@ function BoardView(props: {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label={gt("Open the board in your browser")}
-              title={gt("Open the board in your browser")}
+              aria-label={gt`Open the board in your browser`}
+              title={gt`Open the board in your browser`}
               onClick={() => void readLocalApi()?.shell.openExternal(frameUrl)}
             >
               <ExternalLinkIcon />
@@ -343,27 +342,21 @@ function BoardView(props: {
       ) : frameUrl !== null ? (
         // oxlint-disable-next-line react/iframe-missing-sandbox -- the board's own app on its own origin needs its scripts and same-origin API, which a sandbox would only re-grant.
         <iframe
-          title={gt("rstack-board")}
+          title={gt`rstack-board`}
           src={frameUrl}
           className="min-h-0 w-full flex-1 border-0 bg-background"
         />
       ) : load.kind === "address" ? (
         <BoardEmpty
-          title={gt("The board is running on the server")}
-          description={gt(
-            "Its page is at {url} on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine.",
-            { url: load.url },
-          )}
+          title={gt`The board is running on the server`}
+          description={gt`Its page is at ${{ url: load.url }} on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine.`}
         />
       ) : load.kind === "failed" ? (
         <BoardEmpty
-          title={gt("Could not open the board")}
+          title={gt`Could not open the board`}
           description={
             load.command
-              ? gt("{reason} To start its page on the server, run: {command}", {
-                  reason: load.reason,
-                  command: BOARD_OPEN_COMMAND,
-                })
+              ? gt`${{ reason: load.reason }} To start its page on the server, run: ${{ command: BOARD_OPEN_COMMAND }}`
               : load.reason
           }
         >
@@ -373,7 +366,7 @@ function BoardView(props: {
         </BoardEmpty>
       ) : (
         <BoardEmpty
-          title={gt("Opening the board…")}
+          title={gt`Opening the board…`}
           description={<T>The server starts the board's page if it is not running.</T>}
         />
       )}

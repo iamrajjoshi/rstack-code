@@ -87,7 +87,7 @@ export function CoordinatorSettings() {
     if (reason) {
       toastManager.add({
         type: "error",
-        title: gt("Worker model not saved"),
+        title: gt`Worker model not saved`,
         description: reason,
       });
       return;
@@ -96,19 +96,17 @@ export function CoordinatorSettings() {
   };
 
   return (
-    <SettingsSection id="coordinator" title={gt("Coordinator")}>
+    <SettingsSection id="coordinator" title={gt`Coordinator`}>
       <SettingsRow
         serverScoped
         settingKeys={["coordinatorWorkerModelSelection"]}
         mixed={mixedModel}
         {...setting("coordinator-worker-model")}
-        description={gt(
-          "Model and effort for workers a coordinator thread delegates to, unless it names another. Off gives workers the coordinator's own model.",
-        )}
+        description={gt`Model and effort for workers a coordinator thread delegates to, unless it names another. Off gives workers the coordinator's own model.`}
         control={
           connectedEnvironments.length === 0 ? (
             <span className="text-sm text-muted-foreground">
-              {gt("Connect an environment to choose its worker model.")}
+              {gt`Connect an environment to choose its worker model.`}
             </span>
           ) : (
             <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
@@ -121,9 +119,9 @@ export function CoordinatorSettings() {
                   instanceEntries={entries}
                   modelOptionsByInstance={modelOptions}
                   triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
-                  triggerAriaLabel={gt("Worker model")}
+                  triggerAriaLabel={gt`Worker model`}
                   {...(mixedModel
-                    ? { triggerLabel: gt("Mixed", { $context: "values differ across targets" }) }
+                    ? { triggerLabel: gt({ context: "values differ across targets" })`Mixed` }
                     : {})}
                   getModelDisabledReason={modelDisabledReason}
                   onInstanceModelChange={(instanceId, model) =>
@@ -152,7 +150,7 @@ export function CoordinatorSettings() {
                   if (!checked) updateSettings({ coordinatorWorkerModelSelection: null });
                   else if (seedSelection !== null) setModel(seedSelection);
                 }}
-                aria-label={gt("Use a separate worker model")}
+                aria-label={gt`Use a separate worker model`}
               />
             </div>
           )
@@ -163,14 +161,12 @@ export function CoordinatorSettings() {
         settingKeys={["coordinatorWorkerIsolation"]}
         mixed={mixedIsolation}
         {...setting("coordinator-worker-isolation")}
-        description={gt(
-          "Where each worker makes its changes. Projects without a git repository use the coordinator's checkout.",
-        )}
+        description={gt`Where each worker makes its changes. Projects without a git repository use the coordinator's checkout.`}
         resetAction={
           mixedIsolation ||
           settings.coordinatorWorkerIsolation !== defaults.coordinatorWorkerIsolation ? (
             <SettingResetButton
-              ariaLabel={gt("Reset worker workspace to default")}
+              ariaLabel={gt`Reset worker workspace to default`}
               onClick={() =>
                 updateSettings({ coordinatorWorkerIsolation: defaults.coordinatorWorkerIsolation })
               }
@@ -185,11 +181,11 @@ export function CoordinatorSettings() {
                 updateSettings({ coordinatorWorkerIsolation: value });
             }}
           >
-            <SelectTrigger size="sm" className="w-full sm:w-56" aria-label={gt("Worker workspace")}>
+            <SelectTrigger size="sm" className="w-full sm:w-56" aria-label={gt`Worker workspace`}>
               <SelectValue>
                 {(value: CoordinatorWorkerIsolation | null) =>
                   value === null
-                    ? gt("Mixed", { $context: "values differ across targets" })
+                    ? gt({ context: "values differ across targets" })`Mixed`
                     : messages(ISOLATION_LABELS[value])
                 }
               </SelectValue>
@@ -210,9 +206,7 @@ export function CoordinatorSettings() {
         settingKeys={["coordinatorMaxParallelWorkers"]}
         mixed={mixedMaxWorkers}
         {...setting("coordinator-max-workers")}
-        description={gt(
-          "Most workers one coordinator runs at once. It waits for one to finish before starting another. Off runs every worker it starts.",
-        )}
+        description={gt`Most workers one coordinator runs at once. It waits for one to finish before starting another. Off runs every worker it starts.`}
         control={
           <div className="flex items-center justify-end gap-2">
             {mixedMaxWorkers || maxWorkers !== null ? (
@@ -231,9 +225,9 @@ export function CoordinatorSettings() {
                 }}
               >
                 <NumberFieldGroup>
-                  <NumberFieldDecrement aria-label={gt("Fewer parallel workers")} />
-                  <NumberFieldInput aria-label={gt("Maximum parallel workers")} />
-                  <NumberFieldIncrement aria-label={gt("More parallel workers")} />
+                  <NumberFieldDecrement aria-label={gt`Fewer parallel workers`} />
+                  <NumberFieldInput aria-label={gt`Maximum parallel workers`} />
+                  <NumberFieldIncrement aria-label={gt`More parallel workers`} />
                 </NumberFieldGroup>
               </NumberField>
             ) : null}
@@ -245,7 +239,7 @@ export function CoordinatorSettings() {
                   coordinatorMaxParallelWorkers: checked ? DEFAULT_WORKER_LIMIT : null,
                 })
               }
-              aria-label={gt("Limit parallel workers")}
+              aria-label={gt`Limit parallel workers`}
             />
           </div>
         }
@@ -254,11 +248,11 @@ export function CoordinatorSettings() {
         serverScoped
         settingKeys={["coordinatorStandingInstructions"]}
         {...setting("coordinator-standing-instructions")}
-        description={gt("Appended to every task a coordinator thread delegates.")}
+        description={gt`Appended to every task a coordinator thread delegates.`}
         resetAction={
           mixedInstructions || settings.coordinatorStandingInstructions !== "" ? (
             <SettingResetButton
-              ariaLabel={gt("Reset standing instructions to default")}
+              ariaLabel={gt`Reset standing instructions to default`}
               onClick={() => updateSettings({ coordinatorStandingInstructions: "" })}
             />
           ) : null
@@ -267,7 +261,7 @@ export function CoordinatorSettings() {
         <div className="mt-3 max-w-2xl pb-3.5">
           <Textarea
             key={`${scopeKey}:${mixedInstructions}:${settings.coordinatorStandingInstructions}`}
-            aria-label={gt("Standing instructions for workers")}
+            aria-label={gt`Standing instructions for workers`}
             onChange={() => {
               instructionsEdited.current = true;
             }}
@@ -275,8 +269,8 @@ export function CoordinatorSettings() {
             defaultValue={mixedInstructions ? "" : settings.coordinatorStandingInstructions}
             placeholder={
               mixedInstructions
-                ? gt("Mixed. Enter instructions to apply to all selected targets.")
-                : gt("Open a pull request when done. Run the checks beside your change first.")
+                ? gt`Mixed. Enter instructions to apply to all selected targets.`
+                : gt`Open a pull request when done. Run the checks beside your change first.`
             }
             onBlur={(event) => {
               const value = event.target.value.trim();

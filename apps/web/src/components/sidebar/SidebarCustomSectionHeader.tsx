@@ -45,7 +45,7 @@ function SectionNameInput(props: { name: string; onDone: (name: string | null) =
       value={value}
       dir="auto"
       maxLength={120}
-      aria-label={gt("Section name")}
+      aria-label={gt`Section name`}
       onChange={(event) => setValue(event.target.value)}
       onFocus={(event) => event.currentTarget.select()}
       onKeyDown={handleKeyDown}

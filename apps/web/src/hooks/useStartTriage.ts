@@ -30,7 +30,7 @@ const copyTriageCliCommand = () =>
   }).catch(() =>
     toastManager.add({
       type: "error",
-      title: m(msg("Could not copy. Type {command} instead.", { command: TRIAGE_CLI_COMMAND })),
+      title: m(msg`Could not copy. Type ${{ command: TRIAGE_CLI_COMMAND }} instead.`),
     }),
   );
 
@@ -54,10 +54,7 @@ export function useStartTriage() {
         type: "error",
         title: m(msg("Could not start triage")),
         description: m(
-          msg("{description} Run {command} in a terminal on that machine instead.", {
-            description,
-            command: TRIAGE_CLI_COMMAND,
-          }),
+          msg`${{ description }} Run ${{ command: TRIAGE_CLI_COMMAND }} in a terminal on that machine instead.`,
         ),
         timeout: 0,
         actionProps: {
@@ -90,7 +87,7 @@ export function useStartTriage() {
     // A null result means the user went elsewhere; only a throw is a failure.
     await handleNewThread(scopeProjectRef(project.value.environmentId, project.value.id), {
       prompt: prepared.value.prompt,
-    }).catch(() => fail(m(msg("{app} could not open a new thread."), { app: APP_BASE_NAME })));
+    }).catch(() => fail(m(msg`${{ app: APP_BASE_NAME }} could not open a new thread.`)));
   };
 
   return async (environmentId: EnvironmentId) => {

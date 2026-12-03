@@ -18,7 +18,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages, plural, part } from "gt-react";
 
 import { cn } from "~/lib/utils";
 import { contextMenuSourceOf } from "../../contextMenuSource";
@@ -111,9 +111,7 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
         data-sidebar-parent={parentKey}
         aria-expanded={expanded}
         aria-label={
-          expanded
-            ? gt("Hide subagents: {summary}", { summary })
-            : gt("Show subagents: {summary}", { summary })
+          expanded ? gt`Hide subagents: ${{ summary }}` : gt`Show subagents: ${{ summary }}`
         }
         onClick={() => setExpanded(parentKey, !expanded)}
         className="flex h-6 w-full cursor-pointer items-center gap-1.5 rounded-md px-1.5 text-left text-xs text-sidebar-muted-foreground outline-none hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
@@ -154,10 +152,9 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
                 onClick={() => setShowAll(true)}
                 className="flex h-6 w-full cursor-pointer items-center rounded-md px-1.5 text-left text-xs text-sidebar-muted-foreground outline-none hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                {gt("{count, plural, one {Show {count} more} other {Show {count} more}}", {
-                  count: moreCount,
-                  $context: "sidebar subagent list",
-                })}
+                {gt({
+                  context: "sidebar subagent list",
+                })`${plural({ count: moreCount }, { one: part`Show ${{ count: moreCount }} more`, other: part`Show ${{ count: moreCount }} more` })}`}
               </button>
             </li>
           ) : null}

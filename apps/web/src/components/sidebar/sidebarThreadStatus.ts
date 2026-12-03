@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT, plural, part } from "gt-react";
 
 import type { SidebarThreadStatus } from "../Sidebar.logic";
 import type { summarizeChildThreads } from "./SidebarChildThreads.logic";
@@ -7,18 +7,18 @@ import type { summarizeChildThreads } from "./SidebarChildThreads.logic";
 export function useSidebarThreadStatusLabels(): Readonly<Record<SidebarThreadStatus, string>> {
   const gt = useGT();
   return {
-    connecting: gt("Connecting"),
-    reconnecting: gt("Reconnecting"),
-    offline: gt("Offline"),
-    preparing: gt("Setting up"),
-    working: gt("Working", { $context: "thread status" }),
-    waiting: gt("Waiting", { $context: "thread status" }),
-    approval: gt("Approval", { $context: "thread status: needs approval" }),
-    input: gt("Input", { $context: "thread status: needs user input" }),
-    request: gt("Request", { $context: "thread status: guest request" }),
-    limited: gt("Limited", { $context: "thread status: usage limited" }),
-    failed: gt("Failed", { $context: "thread status" }),
-    ready: gt("Done", { $context: "thread status" }),
+    connecting: gt`Connecting`,
+    reconnecting: gt`Reconnecting`,
+    offline: gt`Offline`,
+    preparing: gt`Setting up`,
+    working: gt({ context: "thread status" })`Working`,
+    waiting: gt({ context: "thread status" })`Waiting`,
+    approval: gt({ context: "thread status: needs approval" })`Approval`,
+    input: gt({ context: "thread status: needs user input" })`Input`,
+    request: gt({ context: "thread status: guest request" })`Request`,
+    limited: gt({ context: "thread status: usage limited" })`Limited`,
+    failed: gt({ context: "thread status" })`Failed`,
+    ready: gt({ context: "thread status" })`Done`,
   };
 }
 
@@ -44,28 +44,24 @@ export function useChildThreadRollupSummary(
   const gt = useGT();
   return [
     rollup.working > 0
-      ? gt("{count, plural, one {{count} working} other {{count} working}}", {
-          count: rollup.working,
-          $context: "sidebar subagent rollup",
-        })
+      ? gt({
+          context: "sidebar subagent rollup",
+        })`${plural({ count: rollup.working }, { one: part`${{ count: rollup.working }} working`, other: part`${{ count: rollup.working }} working` })}`
       : null,
     rollup.input > 0
-      ? gt("{count, plural, one {{count} needs input} other {{count} need input}}", {
-          count: rollup.input,
-          $context: "sidebar subagent rollup",
-        })
+      ? gt({
+          context: "sidebar subagent rollup",
+        })`${plural({ count: rollup.input }, { one: part`${{ count: rollup.input }} needs input`, other: part`${{ count: rollup.input }} need input` })}`
       : null,
     rollup.failed > 0
-      ? gt("{count, plural, one {{count} failed} other {{count} failed}}", {
-          count: rollup.failed,
-          $context: "sidebar subagent rollup",
-        })
+      ? gt({
+          context: "sidebar subagent rollup",
+        })`${plural({ count: rollup.failed }, { one: part`${{ count: rollup.failed }} failed`, other: part`${{ count: rollup.failed }} failed` })}`
       : null,
     rollup.done > 0
-      ? gt("{count, plural, one {{count} done} other {{count} done}}", {
-          count: rollup.done,
-          $context: "sidebar subagent rollup",
-        })
+      ? gt({
+          context: "sidebar subagent rollup",
+        })`${plural({ count: rollup.done }, { one: part`${{ count: rollup.done }} done`, other: part`${{ count: rollup.done }} done` })}`
       : null,
   ]
     .filter((part) => part !== null)

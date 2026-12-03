@@ -19,7 +19,7 @@ export function FailedRunRetryCard(props: {
   return (
     <View className="mx-3 mb-2 flex-row items-center gap-3 rounded-xl border border-danger-border bg-screen p-3">
       <Text numberOfLines={2} className="min-w-0 flex-1 text-sm text-destructive">
-        {props.error ?? gt("The last turn failed.")}
+        {props.error ?? gt`The last turn failed.`}
       </Text>
       <Pressable
         accessibilityRole="button"

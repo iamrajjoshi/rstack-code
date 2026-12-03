@@ -117,10 +117,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg("Update {app} on {host} manually; it cannot update itself.", {
-            host: descriptor.label,
-            app: PRODUCT_NAME,
-          }),
+          msg`Update ${{ app: PRODUCT_NAME }} on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -243,10 +240,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg("{host} did not come back on a compatible {app} version.", {
-            host: descriptor.label,
-            app: PRODUCT_NAME,
-          }),
+          msg`${{ host: descriptor.label }} did not come back on a compatible ${{ app: PRODUCT_NAME }} version.`,
         ),
       });
     }

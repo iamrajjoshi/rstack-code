@@ -178,18 +178,18 @@ export function RecentSessions(props: { readonly activeProjectRef: ScopedProject
   return (
     <section
       data-recent-sessions=""
-      aria-label={gt("Recent threads")}
+      aria-label={gt`Recent threads`}
       className="chat-composer-lane pointer-events-auto w-full pb-6"
     >
       <div className="mx-auto w-full max-w-(--chat-content-max-width)">
         <h2 className="px-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          {gt("Recent", { $context: "heading: recently active threads" })}
+          {gt({ context: "heading: recently active threads" })`Recent`}
         </h2>
         {grouped ? (
           <>
             <h3 className={subheadClassName}>{activeGroup?.displayName}</h3>
             {renderRows(projectThreads)}
-            <h3 className={subheadClassName}>{gt("Other projects")}</h3>
+            <h3 className={subheadClassName}>{gt`Other projects`}</h3>
             {renderRows(otherThreads)}
           </>
         ) : (
@@ -201,7 +201,7 @@ export function RecentSessions(props: { readonly activeProjectRef: ScopedProject
             onClick={() => setLimit((current) => current + RECENT_SESSIONS_PAGE_SIZE)}
             className="mt-1 rounded-md px-2 py-1 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           >
-            {gt("Show more", { $context: "recent threads list" })}
+            {gt({ context: "recent threads list" })`Show more`}
           </button>
         ) : null}
       </div>
@@ -364,7 +364,7 @@ function IdleLabel(props: { readonly thread: EnvironmentThreadShell }) {
   const gt = useGT();
   const nowMinute = useNowMinute();
   if (effectiveSnoozed(props.thread, { now: `${nowMinute}:00.000Z` })) {
-    return gt("Snoozed", { $context: "thread status" });
+    return gt({ context: "thread status" })`Snoozed`;
   }
   return <RelativeTimeLabel timestamp={resolveThreadActivityTimestamp(props.thread)} />;
 }

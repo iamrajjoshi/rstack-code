@@ -32,8 +32,8 @@ export function ComposerCoordinatorToggle(props: {
   const coordinator =
     serverThread !== null ? serverThread.coordinator === true : draftSession?.coordinator === true;
   const label = coordinator
-    ? gt("Coordinator: delegates implementation to workers")
-    : gt("Make this thread a coordinator");
+    ? gt`Coordinator: delegates implementation to workers`
+    : gt`Make this thread a coordinator`;
   const toggle = () => {
     if (serverThread !== null) {
       void updateThreadMetadata({

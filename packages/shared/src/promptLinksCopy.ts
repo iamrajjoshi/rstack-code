@@ -1,5 +1,5 @@
 import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 
 import {
   type LinkedPrompt,
@@ -12,37 +12,29 @@ import {
 } from "./promptLinks.ts";
 import { PRODUCT_NAME } from "./appIdentity.ts";
 
-function promptLinkErrorMessage(error: PromptLinkError, resolve: MFunctionType): string {
+function promptLinkErrorMessage(error: PromptLinkError, resolve: M): string {
   switch (error) {
     case "prompt-too-long":
       return resolve(
-        msg("This prompt is longer than {maxLength} characters, so {app} did not open it.", {
-          maxLength: PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US"),
-          app: PRODUCT_NAME,
-        }),
+        msg`This prompt is longer than ${{ maxLength: PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US") }} characters, so ${{ app: PRODUCT_NAME }} did not open it.`,
       );
     case "prompt-only-hidden":
       return resolve(
-        msg(
-          "This prompt had only hidden characters, so it may be malicious. {app} did not open it.",
-          { app: PRODUCT_NAME },
-        ),
+        msg`This prompt had only hidden characters, so it may be malicious. ${{ app: PRODUCT_NAME }} did not open it.`,
       );
     case "unreadable-pull-request":
-      return resolve(
-        msg("This link names a pull request {app} cannot read.", { app: PRODUCT_NAME }),
-      );
+      return resolve(msg`This link names a pull request ${{ app: PRODUCT_NAME }} cannot read.`);
     case "missing-prompt":
       return resolve(msg("This link has no prompt."));
     case "unreadable-repository":
-      return resolve(msg("This link names a repository {app} cannot read.", { app: PRODUCT_NAME }));
+      return resolve(msg`This link names a repository ${{ app: PRODUCT_NAME }} cannot read.`);
   }
 }
 
 /** @public */
 export function parseNewThreadLink(
   search: string,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): PromptLinkResult<NewThreadLink> {
   return parseNewThreadLinkWith(search, (error) => promptLinkErrorMessage(error, resolve));
 }
@@ -50,7 +42,7 @@ export function parseNewThreadLink(
 /** @public */
 export function parseThreadLinkPrompt(
   search: string,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): PromptLinkResult<LinkedPrompt | null> {
   return parseThreadLinkPromptWith(search, (error) => promptLinkErrorMessage(error, resolve));
 }
