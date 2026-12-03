@@ -118,6 +118,60 @@ describe("createThreadFamilyAtoms", () => {
     registry.dispose();
   });
 
+  it("stops counting a subagent as omitted while its loaded row is merged", () => {
+    const runtime = Atom.runtime(
+      Layer.succeed(
+        EnvironmentRegistry.EnvironmentRegistry,
+        {} as unknown as EnvironmentRegistry.EnvironmentRegistry["Service"],
+      ),
+    );
+    const parentThreadId = ThreadId.make("parent");
+    const idle = (id: string, archivedAt: string | null = null) =>
+      ({
+        ...row(id),
+        archivedAt,
+        lineage: { parentThreadId, relationshipToParent: "subagent", rootThreadId: parentThreadId },
+      }) as unknown as OrchestrationV2ThreadShell;
+    const snapshot = {
+      schemaVersion: 1,
+      snapshotSequence: 9,
+      projects: [],
+      threads: [row("parent"), idle("sent")],
+      archivedThreads: [],
+      omittedSubagents: [{ parentThreadId, count: 2 }],
+    } as unknown as OrchestrationV2ShellSnapshot;
+    const state = (value: OrchestrationV2ShellSnapshot) =>
+      AsyncResult.success<EnvironmentShellState>({
+        ...EMPTY_SHELL_STATE,
+        status: "live",
+        generation: 1,
+        snapshot: Option.some(value),
+      });
+    const shellState = Atom.make<AsyncResult.AsyncResult<EnvironmentShellState>>(state(snapshot));
+    const families = createThreadFamilyAtoms(runtime, () => shellState);
+    const registry = AtomRegistry.make();
+    const omitted = () =>
+      registry.get(families.snapshotAtom(TARGET.environmentId))?.omittedSubagents;
+    registry.mount(families.snapshotAtom(TARGET.environmentId));
+    expect(omitted()).toEqual([{ parentThreadId, count: 2 }]);
+    const read = Atom.make<ReadonlyArray<OrchestrationV2ThreadFamily>>([
+      {
+        snapshotSequence: 9,
+        threads: [idle("sent"), idle("omitted-1"), idle("archived", "2026-12-01T00:00:00.000Z")],
+      },
+    ]);
+    const release = families.mountRows(registry, TARGET.environmentId, "family", read);
+    expect(omitted()).toEqual([{ parentThreadId, count: 1 }]);
+    // A cursor-only shell update keeps the corrected count.
+    registry.set(shellState, state({ ...snapshot, snapshotSequence: 10 }));
+    expect(omitted()).toEqual([{ parentThreadId, count: 1 }]);
+    registry.set(read, [{ snapshotSequence: 9, threads: [idle("omitted-1"), idle("omitted-2")] }]);
+    expect(omitted()).toEqual([]);
+    release();
+    expect(omitted()).toEqual([{ parentThreadId, count: 2 }]);
+    registry.dispose();
+  });
+
   it.effect("reads a family per shell generation and retries a failed read", () =>
     Effect.gen(function* () {
       const replies =

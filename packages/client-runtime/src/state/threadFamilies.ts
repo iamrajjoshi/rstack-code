@@ -67,6 +67,25 @@ export function threadFamilyRowsMissingFromShell(input: {
   return missing;
 }
 
+/** The omitted counts left once `loaded` family rows are listed; those no longer count as omitted. */
+function omittedSubagentsWithoutLoaded(
+  omitted: NonNullable<OrchestrationV2ShellSnapshot["omittedSubagents"]>,
+  loaded: ReadonlyArray<Pick<OrchestrationV2ThreadShell, "lineage" | "archivedAt">>,
+): NonNullable<OrchestrationV2ShellSnapshot["omittedSubagents"]> {
+  const loadedByParent = new Map<ThreadId, number>();
+  for (const { lineage, archivedAt } of loaded) {
+    const parentId = lineage.parentThreadId;
+    if (lineage.relationshipToParent !== "subagent" || parentId === null || archivedAt !== null) {
+      continue;
+    }
+    loadedByParent.set(parentId, (loadedByParent.get(parentId) ?? 0) + 1);
+  }
+  return omitted.flatMap((entry) => {
+    const count = entry.count - (loadedByParent.get(entry.parentThreadId) ?? 0);
+    return count > 0 ? [{ ...entry, count }] : [];
+  });
+}
+
 /**
  * Shells with `omitIdleSubagents` or `omitOlderSettled` leave rows to on-demand reads: a family is
  * every active thread sharing a `lineage.rootThreadId`, read once per shell generation; shelf pages
@@ -221,6 +240,7 @@ export function createThreadFamilyAtoms<R, ER, E>(
       const unchanged =
         previous !== null &&
         previous.snapshot.threads === snapshot.threads &&
+        previous.snapshot.omittedSubagents === snapshot.omittedSubagents &&
         previous.removedAt === state.removedAt &&
         arrayElementsEqual(previous.families, families);
       if (unchanged && previous !== null && previous.snapshot === snapshot) return previous.merged;
@@ -229,7 +249,13 @@ export function createThreadFamilyAtoms<R, ER, E>(
         merged =
           previous.merged === previous.snapshot
             ? snapshot
-            : { ...snapshot, threads: previous.merged.threads };
+            : {
+                ...snapshot,
+                threads: previous.merged.threads,
+                ...(previous.merged.omittedSubagents === undefined
+                  ? {}
+                  : { omittedSubagents: previous.merged.omittedSubagents }),
+              };
       } else {
         const extras = threadFamilyRowsMissingFromShell({
           shellThreads: snapshot.threads,
@@ -239,7 +265,18 @@ export function createThreadFamilyAtoms<R, ER, E>(
         merged =
           extras.length === 0
             ? snapshot
-            : { ...snapshot, threads: [...snapshot.threads, ...extras] };
+            : {
+                ...snapshot,
+                threads: [...snapshot.threads, ...extras],
+                ...(snapshot.omittedSubagents === undefined
+                  ? {}
+                  : {
+                      omittedSubagents: omittedSubagentsWithoutLoaded(
+                        snapshot.omittedSubagents,
+                        extras,
+                      ),
+                    }),
+              };
       }
       previous = { snapshot, removedAt: state.removedAt, families, merged };
       return merged;

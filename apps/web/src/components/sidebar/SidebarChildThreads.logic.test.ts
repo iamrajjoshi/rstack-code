@@ -127,6 +127,24 @@ describe("resolveChildThreadsExpanded", () => {
   });
 });
 
+describe("omitted children", () => {
+  it("count as done, so the header matches the rows behind show more", () => {
+    const children = [
+      child("running", "root", { runtime: runtime("running") }),
+      ...Array.from({ length: 5 }, (_, index) => child(`done-${index}`, "root")),
+    ];
+    const { rollup, kindByKey } = summarizeChildThreads(children, children, 7);
+    const { hidden } = visibleChildThreads({
+      children,
+      kindByKey,
+      openAncestry: new Set(),
+      showAll: false,
+    });
+    expect(rollup).toEqual({ working: 1, input: 0, failed: 0, done: 12 });
+    expect(hidden + 7).toBe(rollup.done);
+  });
+});
+
 describe("visibleChildThreads", () => {
   const settledChild = (index: number) =>
     child(`settled-${index}`, "root", {
@@ -138,15 +156,19 @@ describe("visibleChildThreads", () => {
       ...Array.from({ length: 30 }, (_, index) => settledChild(index)),
       child("running", "root", { runtime: runtime("running") }),
       child("failed", "root", { runtime: runtime("failed") }),
-      child("sub", "root"),
+      child("finished-sub", "root"),
+      child("busy-sub", "root"),
     ];
-    const descendants = [...children, child("worker", "sub")];
+    const descendants = [
+      ...children,
+      child("finished-worker", "finished-sub"),
+      child("busy-worker", "busy-sub", { runtime: runtime("running") }),
+    ];
     const { kindByKey } = summarizeChildThreads(children, descendants);
     const open = openThreadAncestry(key("settled-0"), descendants);
     const { visible, hidden } = visibleChildThreads({
       children,
       kindByKey,
-      descendants,
       openAncestry: open,
       showAll: false,
     });
@@ -155,19 +177,31 @@ describe("visibleChildThreads", () => {
       "settled-0",
       "running",
       "failed",
-      // It holds other threads.
-      "sub",
+      // A sub-coordinator shows while its workers run and folds away once they all finish.
+      "busy-sub",
     ]);
-    expect(hidden).toBe(29);
+    expect(hidden).toBe(30);
     expect(
       visibleChildThreads({
         children,
         kindByKey,
-        descendants,
         openAncestry: open,
         showAll: true,
       }).hidden,
     ).toBe(0);
+  });
+
+  it("keeps a finished sub-coordinator listed while a thread under it is open", () => {
+    const children = [child("finished-sub", "root")];
+    const descendants = [...children, child("finished-worker", "finished-sub")];
+    const { kindByKey } = summarizeChildThreads(children, descendants);
+    const { visible } = visibleChildThreads({
+      children,
+      kindByKey,
+      openAncestry: openThreadAncestry(key("finished-worker"), descendants),
+      showAll: false,
+    });
+    expect(visible.map((thread) => thread.id)).toEqual(["finished-sub"]);
   });
 });
 

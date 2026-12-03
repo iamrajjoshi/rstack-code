@@ -16,9 +16,6 @@ type ChildThreadStatusInput = NestedThread &
 
 type ChildThreadRollupKind = "working" | "input" | "failed" | "done";
 
-/** Finished children a parent lists before "show more"; idle workers stay out of the way. */
-const SETTLED_CHILD_THREADS_SHOWN = 0;
-
 const threadKeyOf = (thread: Pick<NestedThread, "environmentId" | "id">) =>
   scopedThreadKey({ environmentId: thread.environmentId, threadId: thread.id });
 
@@ -72,10 +69,12 @@ type ChildThreadRollup = Readonly<Record<ChildThreadRollupKind, number>>;
 /**
  * Counts direct children once each, by the most pressing state in its own tree: a sub-coordinator
  * whose workers still run, or one of which needs the user, counts as working or needing input.
+ * `omitted` idle children the shell left out count as done.
  */
 export function summarizeChildThreads(
   children: ReadonlyArray<ChildThreadStatusInput>,
   descendants: ReadonlyArray<ChildThreadStatusInput> = [],
+  omitted = 0,
 ): { readonly rollup: ChildThreadRollup; readonly kindByKey: ReadonlyMap<string, string> } {
   const kindByKey = new Map<string, ChildThreadRollupKind>();
   for (const child of children) kindByKey.set(threadKeyOf(child), ownRollupKind(child));
@@ -98,7 +97,7 @@ export function summarizeChildThreads(
       current = parentKey === null ? undefined : byKey.get(parentKey);
     }
   }
-  const rollup = { working: 0, input: 0, failed: 0, done: 0 };
+  const rollup = { working: 0, input: 0, failed: 0, done: omitted };
   for (const kind of kindByKey.values()) rollup[kind] += 1;
   return { rollup, kindByKey };
 }
@@ -132,32 +131,20 @@ export function openThreadAncestry(
 }
 
 /**
- * Children a parent lists: every active or failed one, and any above more children or the open
- * thread, in creation order. `hidden` counts the finished rest.
+ * Children a parent lists: every active or failed one, and any above the open thread, in creation
+ * order. `hidden` counts the finished rest, finished sub-coordinators included.
  */
 export function visibleChildThreads<T extends ChildThreadStatusInput>(input: {
   readonly children: ReadonlyArray<T>;
   readonly kindByKey: ReadonlyMap<string, string>;
-  readonly descendants: ReadonlyArray<NestedThread>;
   readonly openAncestry: ReadonlySet<string>;
   readonly showAll: boolean;
 }): { readonly visible: ReadonlyArray<T>; readonly hidden: number } {
   if (input.showAll) return { visible: input.children, hidden: 0 };
-  const parentKeys = new Set(input.descendants.map(nestedParentKey));
-  const settled = input.children.filter((child) => {
+  const visible = input.children.filter((child) => {
     const key = threadKeyOf(child);
-    const kind = input.kindByKey.get(key);
-    return kind === "done" && !parentKeys.has(key) && !input.openAncestry.has(key);
+    return input.kindByKey.get(key) !== "done" || input.openAncestry.has(key);
   });
-  const shownSettled = new Set(
-    settled
-      .toSorted((left, right) => right.updatedAt.localeCompare(left.updatedAt))
-      .slice(0, SETTLED_CHILD_THREADS_SHOWN),
-  );
-  const settledSet = new Set(settled);
-  const visible = input.children.filter(
-    (child) => !settledSet.has(child) || shownSettled.has(child),
-  );
   return { visible, hidden: input.children.length - visible.length };
 }
 

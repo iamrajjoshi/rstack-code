@@ -81,12 +81,13 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   const setExpanded = useUiStateStore((state) => state.setThreadChildrenExpanded);
   const [showAll, setShowAll] = useState(false);
   const depth = props.depth ?? 0;
-  const { rollup, kindByKey } = summarizeChildThreads(children, descendants);
+  const { rollup, kindByKey } = summarizeChildThreads(children, descendants, omitted);
   const openAncestry = openThreadAncestry(props.openThreadKey, descendants);
   const expanded = resolveChildThreadsExpanded(stored, rollup, openAncestry.size > 0);
   const summary = useChildThreadRollupSummary(rollup);
   // The shell sends only a parent's newest idle children; the rest come with its family.
-  const loadsFamily = expanded && showAll && omitted > 0;
+  // Loading them lowers `omitted`, so it cannot decide whether they stay loaded.
+  const loadsFamily = expanded && showAll;
   const { environmentId, threadId } = props.parentRef;
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- holds the parent's thread family in the registry while its full child list is shown
   useEffect(() => {
@@ -97,7 +98,6 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   const { visible, hidden } = visibleChildThreads({
     children,
     kindByKey,
-    descendants,
     openAncestry,
     showAll,
   });
