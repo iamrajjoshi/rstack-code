@@ -208,7 +208,8 @@ the tip on top of that (or on top of `main`, when nothing merged cleanly):
 `agent --ref <upstream sha>` starts the merge with the same path rules, runs `claude -p` (model
 `opus`, capped in turns and time) with [`scripts/rstack-sync-agent.md`](../../scripts/rstack-sync-agent.md)
 and the merge state, then `continue` regenerates, commits and gates; if the gate fails, the agent
-gets one more pass with the gate output and the gate runs again. The agent may read and edit files,
+gets one more pass with the gate output and the gate runs again. The agent also runs when the
+merge itself was clean or partial and only its gate failed. The agent may read and edit files,
 `git add`, and run targeted `vp` checks; it has no command that commits, pushes or reaches GitHub,
 the checkout credentials are dropped while it runs, and only the `claude` process gets its token.
 Only a passing gate is pushed and released, together with the partial merge under it.
@@ -222,7 +223,7 @@ applied and the conflict markers committed; never merge that branch. The run del
 lists the range left to merge, each conflicted file with the fork commits that touch it, failing
 checks, whether the agent tried, and the commands to finish; with issues disabled the same text
 goes to the run's summary. Later runs update that issue, and the first sync that leaves nothing
-behind closes it.
+behind closes it. A run that pushes nothing, though upstream has new commits, fails.
 
 To turn the agent on, once: run `claude setup-token` (needs a Claude subscription; it prints a
 token valid for a year without saving it), then `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo

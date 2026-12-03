@@ -123,13 +123,13 @@ jobs:
             echo "passed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Upstream's tip still conflicts: a Claude Code agent resolves it on top of the gated partial
-      # merge (or of main, when nothing merged cleanly). Skipped without the optional secret.
+      # Upstream's tip still conflicts, or the gate failed: a Claude Code agent finishes it on top of
+      # the partial merge (or of main, when there is none). Skipped without the optional secret.
       - id: claude
         name: Check for the Claude Code token
         if: >-
           env.DRY_RUN != 'true' &&
-          (steps.merge.outputs.status == 'conflicts' ||
+          (steps.merge.outputs.status == 'conflicts' || steps.gate.outputs.passed == 'false' ||
           (steps.gate.outputs.passed == 'true' && steps.merge.outputs.blocked == 'true'))
         shell: bash
         env:
@@ -158,14 +158,19 @@ jobs:
           GH_TOKEN: ""
           CHECK_CHANGED_TIMEOUT: "3600"
           STATUS: ${{ steps.merge.outputs.status }}
+          BLOCKED: ${{ steps.merge.outputs.blocked }}
+          GATE: ${{ steps.gate.outputs.passed }}
           TIP: ${{ steps.merge.outputs.tip }}
           OLD_MAIN: ${{ steps.check.outputs.old_main }}
         run: |
           set -euo pipefail
           npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.330
           start="$(git rev-parse HEAD)"
-          # Nothing merged cleanly, so HEAD is the committed conflict markers.
-          if [[ "$STATUS" == "conflicts" ]]; then git reset --quiet --hard "$OLD_MAIN"; fi
+          # HEAD is committed conflict markers, or a merge of the whole tip that failed the gate:
+          # the agent merges again from main, or it would find the tip already merged.
+          if [[ "$STATUS" == "conflicts" || ("$GATE" == "false" && "$BLOCKED" != "true") ]]; then
+            git reset --quiet --hard "$OLD_MAIN"
+          fi
           echo "short=${TIP:0:10}" >> "$GITHUB_OUTPUT"
           if node scripts/rstack-sync-upstream.ts agent --ref "$TIP"; then
             echo "passed=true" >> "$GITHUB_OUTPUT"
@@ -339,6 +344,16 @@ jobs:
           if (( $(date +%s) - last > 45 * 86400 )); then
             echo "::warning::main has not changed in 45 days; GitHub disables this schedule at 60. Resolve the attention issue or push to main."
           fi
+
+      # A run that had upstream commits and pushed none of them is not a success.
+      - name: Fail when nothing was pushed
+        if: >-
+          env.DRY_RUN != 'true' && steps.check.outputs.changed == 'true' &&
+          steps.push.outputs.pushed != 'true'
+        shell: bash
+        run: |
+          echo "::error::Upstream was not merged into main. See the attention issue and the run summary."
+          exit 1
 
   release:
     name: Release

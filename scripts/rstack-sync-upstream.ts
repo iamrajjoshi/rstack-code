@@ -624,8 +624,9 @@ function agent(options: Options) {
   const report = merge({ ...options, partial: false, onConflict: "leave" });
   let passed = report.status === "up-to-date";
   try {
-    if (report.status === "merged") passed = gate(options);
-    else if (report.status === "conflicts" && resolve(options)) {
+    if (report.status === "merged") {
+      passed = gate(options) || (resolve(options) && gate(options));
+    } else if (report.status === "conflicts" && resolve(options)) {
       passed = continueMerge(options) || (resolve(options) && gate(options));
     }
   } catch (error) {
