@@ -23130,5 +23130,8 @@
       "v": "v"
     },
     "."
-  ]
+  ],
+  "f4968a952f042420": "Choisir les comptes selon l'utilisation",
+  "97c740aa290d23d4": "Démarre les nouveaux fils avec le compte connecté dont la limite se réinitialise le plus tôt, en évitant les comptes proches d'une limite. Un fil conserve son compte, et un compte que vous choisissez est respecté.",
+  "8f9ba4bbaffb0f47": "limite d'utilisation compte routage équilibrer personnel professionnel"
 }

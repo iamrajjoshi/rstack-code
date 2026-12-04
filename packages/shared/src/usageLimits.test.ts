@@ -1,6 +1,7 @@
 import {
   DEFAULT_SERVER_SETTINGS,
   EnvironmentId,
+  ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
@@ -26,6 +27,7 @@ import {
   paceRemainingPercent,
   usesChatGptSharing,
   resolveNewThreadModelSelection,
+  routeNewThreadAccount,
 } from "./usageLimits.ts";
 import { collectLimitNotices } from "./usageLimitsCopy.ts";
 
@@ -56,6 +58,137 @@ function provider(overrides: Partial<ServerProvider>): ServerProvider {
     ...overrides,
   };
 }
+
+describe("routing new threads by usage", () => {
+  const selection = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-6.1-sol" };
+  const models = [{ slug: selection.model, name: "Sol", isCustom: false, capabilities: null }];
+  const weekly = (usedPercent: number, resetsAt: string) => ({
+    checkedAt: "2026-09-03T11:00:00.000Z",
+    windows: [
+      {
+        id: "secondary",
+        kind: "weekly" as const,
+        label: "Weekly",
+        usedPercent,
+        resetsAt: `2026-09-${resetsAt}T00:00:00Z`,
+      },
+    ],
+  });
+  const account = (id: string, overrides: Partial<ServerProvider> = {}) =>
+    provider({ instanceId: ProviderInstanceId.make(id), models, ...overrides });
+  const settings = {
+    ...DEFAULT_SERVER_SETTINGS,
+    routeNewThreadsByUsage: true,
+    providerInstances: {
+      [ProviderInstanceId.make("business")]: {
+        driver: ProviderDriverKind.make("codex"),
+        enabled: true,
+        config: {},
+      },
+    },
+  };
+  const route = (
+    personal: Partial<ServerProvider>,
+    business: Partial<ServerProvider>,
+    from = selection,
+    options: { enabled?: boolean } = {},
+  ) =>
+    routeNewThreadAccount(from, {
+      providers: [account("codex", personal), account("business", business)],
+      settings: { ...settings, routeNewThreadsByUsage: options.enabled ?? true },
+      projectId: null,
+      now,
+    }).instanceId;
+  const later = { usageLimits: weekly(10, "10") };
+  const sooner = { usageLimits: weekly(60, "05") };
+  const unreadable = {};
+
+  it.each([
+    ["soonest reset wins over lower use", later, sooner, "business"],
+    ["current account already resets soonest", sooner, later, "codex"],
+    ["skips an account near its limit", later, { usageLimits: weekly(97, "05") }, "codex"],
+    [
+      "equal resets go to the less used account",
+      sooner,
+      { usageLimits: weekly(20, "05") },
+      "business",
+    ],
+    ["an ended window does not count as soon", later, { usageLimits: weekly(99, "02") }, "codex"],
+    ["readable limits beat unreadable ones", unreadable, later, "business"],
+    ["unreadable is the last resort", { usageLimits: weekly(99, "10") }, unreadable, "business"],
+    ["both unreadable keeps the choice", unreadable, unreadable, "codex"],
+    [
+      "both near a limit keeps the choice",
+      { usageLimits: weekly(99, "10") },
+      { usageLimits: weekly(99, "05") },
+      "codex",
+    ],
+    ["needs the same model", later, { ...sooner, models: [] }, "codex"],
+    [
+      "needs a sign-in",
+      later,
+      { ...sooner, auth: { status: "unauthenticated" as const } },
+      "codex",
+    ],
+    [
+      "never moves onto an API key",
+      later,
+      { ...sooner, auth: { status: "authenticated" as const, type: "apiKey" } },
+      "codex",
+    ],
+    [
+      "never moves off a custom endpoint",
+      { ...later, auth: { status: "authenticated" as const, endpoint: "https://router.test" } },
+      sooner,
+      "codex",
+    ],
+    [
+      "stays on the same agent",
+      later,
+      { ...sooner, driver: ProviderDriverKind.make("claudeAgent") },
+      "codex",
+    ],
+  ])("%s", (_name, personal, business, expected) => {
+    expect(route(personal, business)).toBe(expected);
+  });
+
+  it("does nothing while off, and keeps an explicit choice", () => {
+    expect(route(later, sooner, selection, { enabled: false })).toBe("codex");
+    const input = {
+      defaultSelection: selection,
+      fallbackSelection: null,
+      providers: [account("codex", later), account("business", sooner)],
+      settings,
+      now,
+    };
+    expect(resolveNewThreadModelSelection(input)).toMatchObject({
+      selection: { instanceId: "business", model: selection.model },
+      routed: true,
+    });
+    expect(
+      resolveNewThreadModelSelection({ ...input, explicitSelection: selection }).selection,
+    ).toBe(selection);
+  });
+
+  it("skips accounts turned off for the project", () => {
+    const projectId = ProjectId.make("work");
+    expect(
+      routeNewThreadAccount(selection, {
+        providers: [account("codex", later), account("business", sooner)],
+        settings: {
+          ...settings,
+          projectSettingsOverrides: {
+            [projectId]: {
+              providerInstances: { [ProviderInstanceId.make("business")]: { enabled: false } },
+            },
+          },
+        },
+        projectId,
+        now,
+      }),
+    ).toBe(selection);
+  });
+});
 
 describe("new thread model fallback", () => {
   const selection = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-6.1-sol" };

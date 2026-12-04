@@ -14048,5 +14048,7 @@
   "729aee320c60dae6": "Ukryj wszystko",
   "85e05be6a9ae3c23": "Zen",
   "9ef3a733ac26bb62": "Wywołania narzędzi na czacie",
-  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne."
+  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne.",
+  "f4968a952f042420": "Wybieraj konta według użycia",
+  "97c740aa290d23d4": "Rozpoczyna nowe wątki na zalogowanym koncie, którego limit odnawia się najwcześniej, pomijając konta bliskie limitu. Wątek zachowuje swoje konto, a konto wybrane samodzielnie pozostaje bez zmian."
 }

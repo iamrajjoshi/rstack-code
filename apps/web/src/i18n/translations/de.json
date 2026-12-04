@@ -23097,5 +23097,8 @@
       "v": "v"
     },
     "."
-  ]
+  ],
+  "f4968a952f042420": "Konten nach Nutzung wählen",
+  "97c740aa290d23d4": "Startet neue Threads mit dem angemeldeten Konto, dessen Limit am frühesten zurückgesetzt wird, und überspringt Konten kurz vor einem Limit. Ein Thread behält sein Konto, und ein selbst gewähltes Konto bleibt erhalten.",
+  "8f9ba4bbaffb0f47": "Nutzungslimit Konto Weiterleitung Ausgleich privat geschäftlich"
 }

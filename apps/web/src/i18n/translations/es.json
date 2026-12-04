@@ -23015,5 +23015,8 @@
       "v": "v"
     },
     "."
-  ]
+  ],
+  "f4968a952f042420": "Elegir cuentas según el uso",
+  "97c740aa290d23d4": "Inicia los hilos nuevos con la cuenta conectada cuyo límite se restablece antes y omite las cuentas cercanas a un límite. Cada hilo conserva su cuenta, y se respeta la cuenta que elijas.",
+  "8f9ba4bbaffb0f47": "límite de uso cuenta enrutar equilibrar personal empresa"
 }

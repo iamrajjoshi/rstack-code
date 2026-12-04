@@ -230,6 +230,11 @@ vi.mock("../lib/chatThreadActions", async (importOriginal) => ({
   hasExplicitComposerModelSelection: () => testState.draftHasExplicitModelPick,
   resolveNewThreadModelSelectionOverride: () => ({ instanceId: "codex", model: "project-model" }),
 }));
+const routeNewThreadAccount = vi.hoisted(() => vi.fn((selection: unknown) => selection));
+vi.mock("@t3tools/shared/usageLimits", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/shared/usageLimits")>()),
+  routeNewThreadAccount,
+}));
 vi.mock("../providerInstances", () => ({ resolveDefaultProviderModelSelection: () => null }));
 vi.mock("../lib/t3ProjectFileDefaults", () => ({
   readT3ProjectFile: () => testState.projectFileRead,
@@ -395,6 +400,25 @@ describe.each([
 });
 
 describe("useNewThreadHandler", () => {
+  it("starts the draft on the account usage routing picks", async () => {
+    testState.reset(null);
+    const routed = { instanceId: "codexBusiness", model: "project-model" };
+    routeNewThreadAccount.mockReturnValueOnce(routed);
+
+    const opened = await useNewThreadHandler()({
+      environmentId: "environment-ssh",
+      projectId: "project-remote",
+    } as never);
+
+    expect(routeNewThreadAccount).toHaveBeenLastCalledWith(
+      { instanceId: "codex", model: "project-model" },
+      expect.objectContaining({ settings: testState.targetSettings, projectId: "project-remote" }),
+    );
+    expect(testState.draftStore.setModelSelection).toHaveBeenCalledWith(opened?.draftId, routed, {
+      replaceOptions: true,
+    });
+  });
+
   it("seeds the prompt into the empty draft that is already open", async () => {
     testState.reset(null);
     testState.openEmptyDraft("draft-open");

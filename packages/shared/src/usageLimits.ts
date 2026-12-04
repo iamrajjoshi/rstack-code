@@ -28,11 +28,12 @@ export function exhaustedUsageWindow(
   provider: ServerProvider | undefined,
   now: number,
   model?: string,
+  usedPercent = 100,
 ) {
   const windows = provider?.usageLimits?.windows ?? [];
   const exhausted = windows.filter(
     (window) =>
-      (window.usedPercent ?? 0) >= 100 &&
+      (window.usedPercent ?? 0) >= usedPercent &&
       (model === undefined || window.modelIds === undefined || window.modelIds.includes(model)) &&
       (model === undefined ||
         window.providerIds === undefined ||
@@ -76,6 +77,74 @@ export function exhaustedUsageWindow(
   }
 }
 
+const NEAR_LIMIT_PERCENT = 95;
+
+/** Billing the user set up by hand, such as an API key or a router, is never swapped in or out. */
+const isPlanAccount = (provider: ServerProvider) =>
+  provider.auth.status === "authenticated" &&
+  provider.auth.type !== "apiKey" &&
+  provider.auth.endpoint === undefined;
+
+/**
+ * rstack-code: moves a new thread to the account of the same agent whose plan resets soonest, so
+ * quota that is about to expire is spent first. Accounts near a limit are skipped. A started thread
+ * keeps its account, which keeps its prompt cache.
+ */
+export function routeNewThreadAccount(
+  selection: ModelSelection,
+  input: {
+    readonly providers: readonly ServerProvider[];
+    readonly settings: ServerSettings | undefined;
+    readonly projectId: ProjectId | null;
+    readonly now: number;
+  },
+): ModelSelection {
+  const { settings, now } = input;
+  if (settings?.routeNewThreadsByUsage !== true) return selection;
+  const current = input.providers.find((entry) => entry.instanceId === selection.instanceId);
+  if (current === undefined || !isPlanAccount(current)) return selection;
+  const accounts = input.providers.filter(
+    (entry) =>
+      entry.driver === current.driver &&
+      entry.enabled &&
+      entry.installed &&
+      entry.status !== "error" &&
+      entry.status !== "disabled" &&
+      isProviderAvailable(entry) &&
+      isPlanAccount(entry) &&
+      entry.models.some((model) => model.slug === selection.model) &&
+      resolveProjectProviderInstanceEnabled(settings, input.projectId, entry.instanceId) &&
+      !exhaustedUsageWindow(entry, now, selection.model, NEAR_LIMIT_PERCENT),
+  );
+  const ranked = accounts.flatMap((account) => {
+    const windows = (account.usageLimits?.windows ?? []).filter(
+      (window) => window.modelIds === undefined || window.modelIds.includes(selection.model),
+    );
+    if (windows.length === 0) return [];
+    const longest =
+      ["weekly" as const, "monthly" as const]
+        .map((kind) => windows.filter((window) => window.kind === kind))
+        .find((group) => group.length > 0) ?? windows;
+    const live = longest.filter((window) => Date.parse(window.resetsAt ?? "") > now);
+    return [
+      {
+        account,
+        resetsAt: Math.min(...live.map((window) => Date.parse(window.resetsAt ?? ""))),
+        usedPercent: Math.max(0, ...live.map((window) => window.usedPercent)),
+      },
+    ];
+  });
+  ranked.sort(
+    (a, b) =>
+      (a.resetsAt === b.resetsAt ? 0 : a.resetsAt - b.resetsAt) ||
+      a.usedPercent - b.usedPercent ||
+      Number(b.account === current) - Number(a.account === current),
+  );
+  const target =
+    ranked[0]?.account ?? accounts.find((entry) => entry === current) ?? accounts[0] ?? current;
+  return target === current ? selection : { ...selection, instanceId: target.instanceId };
+}
+
 export function resolveNewThreadModelSelection(input: {
   readonly defaultSelection: ModelSelection | null;
   readonly explicitSelection?: ModelSelection | null;
@@ -85,8 +154,17 @@ export function resolveNewThreadModelSelection(input: {
   readonly settings?: ServerSettings;
   readonly projectId?: ProjectId | null;
 }) {
-  const selection = input.explicitSelection ?? input.defaultSelection;
-  const unchanged = { selection, fallback: null };
+  const preferred = input.explicitSelection ?? input.defaultSelection;
+  const selection =
+    preferred === null || input.explicitSelection
+      ? preferred
+      : routeNewThreadAccount(preferred, {
+          providers: input.providers,
+          settings: input.settings,
+          projectId: input.projectId ?? null,
+          now: input.now,
+        });
+  const unchanged = { selection, fallback: null, routed: selection !== preferred };
   if (input.explicitSelection || !selection || !input.fallbackSelection) return unchanged;
   const provider = input.providers.find((entry) => entry.instanceId === selection.instanceId);
   const window = exhaustedUsageWindow(provider, input.now, selection.model);
@@ -111,6 +189,7 @@ export function resolveNewThreadModelSelection(input: {
     return unchanged;
   return {
     selection: input.fallbackSelection,
+    routed: false,
     fallback: { provider, resetsAt: window.resetsAt ?? null },
   };
 }

@@ -12879,5 +12879,7 @@
   "729aee320c60dae6": "Dölj alla",
   "85e05be6a9ae3c23": "Zen",
   "9ef3a733ac26bb62": "Verktygsanrop i chatten",
-  "8d545d54c0a9e950": "Dölj kommandon, redigeringar och sökningar som agenter kör. Dölj lyckade behåller misslyckanden. Zen visar bara slutliga svar. Godkännanden, frågor och fel visas alltid."
+  "8d545d54c0a9e950": "Dölj kommandon, redigeringar och sökningar som agenter kör. Dölj lyckade behåller misslyckanden. Zen visar bara slutliga svar. Godkännanden, frågor och fel visas alltid.",
+  "f4968a952f042420": "Välj konton efter användning",
+  "97c740aa290d23d4": "Startar nya trådar på det inloggade konto vars gräns återställs först och hoppar över konton nära en gräns. En tråd behåller sitt konto, och ett konto du själv väljer behålls."
 }

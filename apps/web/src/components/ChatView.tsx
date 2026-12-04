@@ -966,8 +966,9 @@ export default function ChatView(props: ChatViewProps) {
     ? buildLocalDraftThread(
         threadId,
         draftThread,
-        (draftFallback ? draftFallback.selection : draftDefaultModelSelection) ??
-          NO_PROVIDER_MODEL_SELECTION,
+        (draftFallback || draftModelResolution?.routed
+          ? draftModelResolution?.selection
+          : draftDefaultModelSelection) ?? NO_PROVIDER_MODEL_SELECTION,
         messages,
       )
     : undefined;

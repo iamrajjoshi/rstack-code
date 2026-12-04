@@ -22854,5 +22854,8 @@
       "v": "v"
     },
     "."
-  ]
+  ],
+  "f4968a952f042420": "Välj konton efter användning",
+  "97c740aa290d23d4": "Startar nya trådar på det inloggade konto vars gräns återställs först och hoppar över konton nära en gräns. En tråd behåller sitt konto, och ett konto du själv väljer behålls.",
+  "8f9ba4bbaffb0f47": "användningsgräns konto dirigera balansera privat företag"
 }

@@ -106,6 +106,7 @@ export function AutoSettleSettingsRows(props: {
   const writeToAll = (
     patch: Partial<AutoSettleSettings> & {
       autoResumeLimitedThreads?: boolean;
+      routeNewThreadsByUsage?: boolean;
       snoozeLimitedThreads?: boolean;
       autoFixAgentPullRequests?: boolean;
     },
@@ -141,6 +142,14 @@ export function AutoSettleSettingsRows(props: {
             value={uniformMobileSetting(displayTargets, "autoResumeLimitedThreads")}
             disabled={disabledFor("autoResumeLimitedThreads")}
             onValueChange={(value) => writeToAll({ autoResumeLimitedThreads: value })}
+          />
+          <SettingsSwitchRow
+            icon="arrow.triangle.branch"
+            label={gt`Choose accounts by usage`}
+            subtitle={gt`Start new threads on the signed-in account whose limit resets soonest, skipping accounts near a limit. A thread keeps its account, and an account you pick yourself is kept.`}
+            value={uniformMobileSetting(displayTargets, "routeNewThreadsByUsage")}
+            disabled={disabledFor("routeNewThreadsByUsage")}
+            onValueChange={(value) => writeToAll({ routeNewThreadsByUsage: value })}
           />
           <SettingsSwitchRow
             icon="clock"

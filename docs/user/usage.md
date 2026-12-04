@@ -43,6 +43,14 @@ Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigr
   - Pure API-key accounts generally do not report subscription limits.
 - **Mobile widget**: Add the **Subscription usage** widget on iOS or Android to monitor Codex and Claude quotas from your home screen.
 
+## Choose accounts by usage
+
+With two sign-ins for the same agent, such as a personal and a business account, turn on **Settings → Threads → Choose accounts by usage**. New threads, and the threads and workers agents start, then begin on the account whose weekly limit resets soonest, so quota that is about to expire is used first.
+
+- Accounts at 95% or more of any limit are skipped. An account whose limits can't be read is used only when no other account has room.
+- A thread stays on the account it started with. An account you pick in the composer, or one an agent names, is kept.
+- API keys and custom endpoints are never chosen. To keep a project on one account, turn the other off for it in **Settings → Providers** with the project selected.
+
 ## Connect a CLIProxyAPI hub
 
 Open **Settings → Providers → Usage providers → Add hub**, choose the environment, and enter the hub URL and management key. Pools Codex, Claude, and Grok accounts under **Usage → Limits** (including Codex **Use reset**). Configure the provider's endpoint to the same URL if you want threads to display that hub's limits.

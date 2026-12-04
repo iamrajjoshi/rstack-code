@@ -24606,5 +24606,8 @@
       "v": "v"
     },
     "."
-  ]
+  ],
+  "f4968a952f042420": "Wybieraj konta według użycia",
+  "97c740aa290d23d4": "Rozpoczyna nowe wątki na zalogowanym koncie, którego limit odnawia się najwcześniej, pomijając konta bliskie limitu. Wątek zachowuje swoje konto, a konto wybrane samodzielnie pozostaje bez zmian.",
+  "8f9ba4bbaffb0f47": "limit użycia konto kierowanie równoważenie prywatne firmowe"
 }

@@ -12796,5 +12796,7 @@
   "729aee320c60dae6": "Hide all",
   "85e05be6a9ae3c23": "Zen",
   "9ef3a733ac26bb62": "Tool calls in chat",
-  "8d545d54c0a9e950": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show."
+  "8d545d54c0a9e950": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
+  "f4968a952f042420": "Choose accounts by usage",
+  "97c740aa290d23d4": "Start new threads on the signed-in account whose limit resets soonest, skipping accounts near a limit. A thread keeps its account, and an account you pick yourself is kept."
 }

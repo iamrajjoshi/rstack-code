@@ -520,6 +520,14 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("usage quota rate limit reset recover continue")],
   },
   {
+    id: "route-new-threads-by-usage",
+    title: msg("Choose accounts by usage"),
+    to: "/settings/threads",
+    scope: "environment-defaults",
+    searchTerms: [msg("usage limit account route balance personal business")],
+    environmentOnly: true,
+  },
+  {
     id: "auto-fix-agent-pull-requests",
     title: msg("Auto-fix pull requests agents open"),
     to: "/settings/threads",

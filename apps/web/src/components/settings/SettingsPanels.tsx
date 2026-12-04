@@ -577,6 +577,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.autoResumeLimitedThreads !== DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads
       ? [gt`Resume after usage limits`]
       : []),
+    ...(settings.routeNewThreadsByUsage !== DEFAULT_UNIFIED_SETTINGS.routeNewThreadsByUsage
+      ? [gt`Choose accounts by usage`]
+      : []),
     ...(settings.autoFixAgentPullRequests !== DEFAULT_UNIFIED_SETTINGS.autoFixAgentPullRequests
       ? [gt`Auto-fix pull requests agents open`]
       : []),
@@ -773,6 +776,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       sidebarAutoSettleKeepPullRequests: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleKeepPullRequests,
       sidebarAutoSettleOnMerge: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleOnMerge,
       autoResumeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads,
+      routeNewThreadsByUsage: DEFAULT_UNIFIED_SETTINGS.routeNewThreadsByUsage,
       autoFixAgentPullRequests: DEFAULT_UNIFIED_SETTINGS.autoFixAgentPullRequests,
       snoozeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads,
       snoozePresets: DEFAULT_UNIFIED_SETTINGS.snoozePresets,
@@ -2090,6 +2094,24 @@ export function ThreadsSettingsPanel() {
       ) : null}
 
       <SettingsSection id="usage-limits" title={gt`Usage limits`}>
+        {!isProjectScope ? (
+          <SettingsRow
+            serverScoped
+            {...setting("route-new-threads-by-usage")}
+            description={gt`Start new threads on the signed-in account whose limit resets soonest, skipping accounts near a limit. A thread keeps its account, and an account you pick yourself is kept.`}
+            settingKeys={["routeNewThreadsByUsage"]}
+            control={
+              <ScopedSwitch
+                settingKeys={["routeNewThreadsByUsage"]}
+                checked={settings.routeNewThreadsByUsage}
+                onCheckedChange={(checked) =>
+                  updateSettings({ routeNewThreadsByUsage: Boolean(checked) })
+                }
+                aria-label={gt`Choose accounts by usage`}
+              />
+            }
+          />
+        ) : null}
         <SettingsRow
           serverScoped
           {...setting("auto-resume-limited-threads")}

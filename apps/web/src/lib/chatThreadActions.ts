@@ -56,6 +56,13 @@ export function resolveNewThreadModelSelectionOverride(input: {
   );
 }
 
+export function activeDraftModelSelection(
+  draft: ComposerModelSelectionState | null | undefined,
+): ModelSelection | null {
+  const activeProvider = draft?.activeProvider;
+  return activeProvider ? (draft?.modelSelectionByProvider[activeProvider] ?? null) : null;
+}
+
 export function hasExplicitComposerModelSelection(
   draft: ComposerModelSelectionState | null | undefined,
 ): boolean {

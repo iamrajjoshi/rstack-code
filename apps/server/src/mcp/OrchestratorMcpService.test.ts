@@ -3196,6 +3196,7 @@ describe("OrchestratorMcpService provider resolution", () => {
 
   describe("from a coordinator thread", () => {
     const claudeInstanceId = ProviderInstanceId.make("claudeAgent");
+    const claudeBusinessId = ProviderInstanceId.make("claudeBusiness");
     const workerTask = (index: number, status: string) => ({
       id: NodeId.make(`node:mcp-coordinator-worker-${index}`),
       threadId: parentThreadId,
@@ -3212,6 +3213,8 @@ describe("OrchestratorMcpService provider resolution", () => {
       readonly resolveCommit?: GitVcsDriver.GitVcsDriver["Service"]["resolveCommit"];
       /** Leaves the worker model and parallel limit at their defaults. */
       readonly unsetDefaults?: boolean;
+      /** Adds a second Claude account whose plan resets sooner. */
+      readonly routeByUsage?: boolean;
     }) =>
       Effect.gen(function* () {
         const commands: Array<Record<string, unknown>> = [];
@@ -3228,6 +3231,38 @@ describe("OrchestratorMcpService provider resolution", () => {
             thread: { ...base.thread, ...(input.coordinator ? { coordinator: true } : {}) },
           } as OrchestrationV2ThreadProjection;
         };
+        const claude = (instanceId: ProviderInstanceId, resetsAt: string): ServerProvider => ({
+          ...providerSnapshot({
+            instanceId,
+            driver: ProviderDriverKind.make("claudeAgent"),
+          }),
+          models: [
+            {
+              slug: "claude-opus-5-5",
+              name: "Opus 5.5",
+              isCustom: false,
+              capabilities: {
+                optionDescriptors: [
+                  {
+                    id: "effort",
+                    label: "Effort",
+                    type: "select",
+                    options: [
+                      { id: "medium", label: "Medium" },
+                      { id: "high", label: "High", isDefault: true },
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+          usageLimits: {
+            checkedAt: "2026-09-13T00:00:00.000Z",
+            windows: [
+              { id: "seven_day", kind: "weekly", label: "Weekly", usedPercent: 5, resetsAt },
+            ],
+          },
+        });
         const layerDependencies = Layer.mergeAll(
           NodeServices.layer,
           NodeCrypto.layer,
@@ -3259,6 +3294,18 @@ describe("OrchestratorMcpService provider resolution", () => {
                   },
                   coordinatorMaxParallelWorkers: 2,
                 }),
+            ...(input.routeByUsage
+              ? {
+                  routeNewThreadsByUsage: true,
+                  providerInstances: {
+                    [claudeBusinessId]: {
+                      driver: ProviderDriverKind.make("claudeAgent"),
+                      enabled: true,
+                      config: {},
+                    },
+                  },
+                }
+              : {}),
             coordinatorStandingInstructions: "Name branches raj--<area>--<topic>.",
           }),
           providerRegistryLayer([
@@ -3267,34 +3314,10 @@ describe("OrchestratorMcpService provider resolution", () => {
               driver: ProviderDriverKind.make("codex"),
               model: "gpt-5.4",
             }),
-            {
-              ...providerSnapshot({
-                instanceId: claudeInstanceId,
-                driver: ProviderDriverKind.make("claudeAgent"),
-              }),
-              models: [
-                {
-                  slug: "claude-opus-5-5",
-                  name: "Opus 5.5",
-                  isCustom: false,
-                  capabilities: {
-                    optionDescriptors: [
-                      {
-                        id: "effort",
-                        label: "Effort",
-                        type: "select",
-                        options: [
-                          { id: "medium", label: "Medium" },
-                          { id: "high", label: "High", isDefault: true },
-                        ],
-                      },
-                    ],
-                  },
-                },
-              ],
-            },
+            claude(claudeInstanceId, "2099-01-08T00:00:00Z"),
+            ...(input.routeByUsage ? [claude(claudeBusinessId, "2099-01-02T00:00:00Z")] : []),
           ]),
-          adapterRegistryLayer([codexInstanceId, claudeInstanceId]),
+          adapterRegistryLayer([codexInstanceId, claudeInstanceId, claudeBusinessId]),
           Layer.mock(ProjectService.ProjectService)({
             getById: () =>
               Effect.succeedSome({ id: projectId, title: "Repo", workspaceRoot: "/repo" } as never),
@@ -3361,6 +3384,32 @@ describe("OrchestratorMcpService provider resolution", () => {
         );
         assert.equal(command?.coordinator, true);
         assert.isUndefined(command?.workspaceStrategy);
+      }),
+    );
+
+    it.effect("starts a worker on the account that resets soonest unless one is named", () =>
+      Effect.gen(function* () {
+        const routed = yield* delegate({
+          coordinator: true,
+          runningChildren: 0,
+          routeByUsage: true,
+          request: {},
+        });
+        assert.deepEqual(routed.command?.modelSelection, {
+          instanceId: claudeBusinessId,
+          model: "claude-opus-5-5",
+          options: [{ id: "effort", value: "medium" }],
+        });
+        const named = yield* delegate({
+          coordinator: true,
+          runningChildren: 0,
+          routeByUsage: true,
+          request: { target: { providerInstanceId: claudeInstanceId, model: "claude-opus-5-5" } },
+        });
+        assert.deepEqual(named.command?.modelSelection, {
+          instanceId: claudeInstanceId,
+          model: "claude-opus-5-5",
+        });
       }),
     );
 

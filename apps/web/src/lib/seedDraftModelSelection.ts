@@ -1,12 +1,12 @@
 import type { ScopedProjectRef } from "@t3tools/contracts";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+import { resolveNewThreadModelSelection, routeNewThreadAccount } from "@t3tools/shared/usageLimits";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
 import { readProject } from "../state/entities";
 import { readEnvironment, readEnvironmentProviders } from "../state/environments";
-import { hasExplicitComposerModelSelection } from "./chatThreadActions";
+import { activeDraftModelSelection, hasExplicitComposerModelSelection } from "./chatThreadActions";
 
 /** Gives a draft that moved project or machine the model a new thread there would start with. */
 export function seedDraftModelSelection(draftId: DraftId, projectRef: ScopedProjectRef): void {
@@ -32,6 +32,17 @@ export function seedDraftModelSelection(draftId: DraftId, projectRef: ScopedProj
     projectId: projectRef.projectId,
     now: Date.now(),
   });
-  const selection = resolution.fallback ? resolution.selection : defaultSelection;
-  if (selection) store.setModelSelection(draftId, selection, { replaceOptions: true });
+  const override =
+    resolution.fallback || resolution.routed ? resolution.selection : defaultSelection;
+  const seeded = override ?? activeDraftModelSelection(store.getComposerDraft(draftId));
+  const selection =
+    seeded &&
+    routeNewThreadAccount(seeded, {
+      providers,
+      settings,
+      projectId: projectRef.projectId,
+      now: Date.now(),
+    });
+  if (selection && (override || selection !== seeded))
+    store.setModelSelection(draftId, selection, { replaceOptions: true });
 }

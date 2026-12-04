@@ -23045,5 +23045,8 @@
       "v": "v"
     },
     "."
-  ]
+  ],
+  "f4968a952f042420": "Escolher contas pelo uso",
+  "97c740aa290d23d4": "Inicia novas threads na conta conectada cujo limite é redefinido antes, ignorando contas próximas de um limite. A thread mantém sua conta, e a conta que você escolher é mantida.",
+  "8f9ba4bbaffb0f47": "limite de uso conta rotear equilibrar pessoal empresa"
 }

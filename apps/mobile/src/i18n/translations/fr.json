@@ -13065,5 +13065,7 @@
   "729aee320c60dae6": "Tout masquer",
   "85e05be6a9ae3c23": "Zen",
   "9ef3a733ac26bb62": "Appels d’outils dans la discussion",
-  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours."
+  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
+  "f4968a952f042420": "Choisir les comptes selon l'utilisation",
+  "97c740aa290d23d4": "Démarre les nouveaux fils avec le compte connecté dont la limite se réinitialise le plus tôt, en évitant les comptes proches d'une limite. Un fil conserve son compte, et un compte que vous choisissez est respecté."
 }

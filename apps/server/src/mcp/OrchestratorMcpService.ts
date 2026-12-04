@@ -125,6 +125,7 @@ import { userFacingDispatchErrorMessage } from "../orchestration-v2/UserFacingEr
 import * as ProjectService from "../project/ProjectService.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
+import { routeNewThreadAccount } from "@t3tools/shared/usageLimits";
 import * as ServerSettings from "../serverSettings.ts";
 import {
   clientModeCeiling,
@@ -1805,7 +1806,11 @@ const make = Effect.gen(function* () {
       .pipe(Effect.mapError(threadManagementFailure));
 
   const resolveTargetRechecking = (
-    input: Parameters<typeof resolveTarget>[0] & { readonly cwd: string | undefined },
+    input: Parameters<typeof resolveTarget>[0] & {
+      readonly cwd: string | undefined;
+      /** The caller named an account, or this replays a thread that already has one. */
+      readonly keepAccount: boolean;
+    },
   ) => {
     const instanceId =
       input.target?.providerInstanceId ??
@@ -1816,7 +1821,9 @@ const make = Effect.gen(function* () {
       ...input,
       providers: withWorkspaceModels(input.providers, input.cwd),
     });
-    if (instanceId === undefined) return resolved;
+    const route = (target: ResolvedTarget) =>
+      input.keepAccount ? Effect.succeed(target) : routeTargetAccount(input.parent, target);
+    if (instanceId === undefined) return resolved.pipe(Effect.flatMap(route));
     return resolved.pipe(
       Effect.catchIf(
         (error) => error.code === "provider_unavailable" || error.code === "model_unavailable",
@@ -1832,8 +1839,33 @@ const make = Effect.gen(function* () {
             ),
           ),
       ),
+      Effect.flatMap(route),
     );
   };
+
+  const routeTargetAccount = Effect.fn("OrchestratorMcpService.routeTargetAccount")(function* (
+    parent: Pick<OrchestrationV2ThreadProjection, "thread">,
+    target: ResolvedTarget,
+  ): Effect.fn.Return<ResolvedTarget, OrchestratorMcpFailure> {
+    const settings = yield* serverSettings.getSettings.pipe(
+      Effect.mapError(() => failure("orchestration_error", "Unable to read server settings.")),
+    );
+    if (!settings.routeNewThreadsByUsage) return target;
+    const capable = yield* loadOrchestrationCapableInstanceIds();
+    const providers = (yield* loadProviders).filter((provider) => capable.has(provider.instanceId));
+    const modelSelection = routeNewThreadAccount(target.modelSelection, {
+      providers,
+      settings,
+      projectId: parent.thread.projectId,
+      now: yield* Clock.currentTimeMillis,
+    });
+    return {
+      modelSelection,
+      supportedRuntimeModes: providers.find(
+        (provider) => provider.instanceId === modelSelection.instanceId,
+      )?.supportedRuntimeModes,
+    };
+  });
 
   const resolveTarget = Effect.fn("OrchestratorMcpService.resolveTarget")(function* (input: {
     readonly parent: Pick<OrchestrationV2ThreadProjection, "thread">;
@@ -3085,6 +3117,7 @@ const make = Effect.gen(function* () {
           "Only a coordinator thread can start a sub-coordinator. Omit `coordinator`.",
         );
       }
+      const namesAccount = input.target?.providerInstanceId !== undefined;
       const title = firstLineTitle(input.title);
       const environmentId =
         input.target === undefined
@@ -3192,6 +3225,7 @@ const make = Effect.gen(function* () {
                     target: input.target,
                     providers,
                     cwd: yield* parentWorkspaceCwd(parent),
+                    keepAccount: namesAccount || isRetryOfAcceptedDelegation,
                     skipProjectEnablementFilter: isRetryOfAcceptedDelegation,
                     skipAgentModeRefusal: isRetryOfAcceptedDelegation,
                   });
@@ -3647,6 +3681,10 @@ const make = Effect.gen(function* () {
                       },
                 providers,
                 cwd,
+                keepAccount:
+                  committedThread !== null ||
+                  isRetryOfAcceptedCreation ||
+                  request.target?.providerInstanceId !== undefined,
                 skipProjectEnablementFilter: isRetryOfAcceptedCreation,
                 skipAgentModeRefusal: isRetryOfAcceptedCreation,
               });
