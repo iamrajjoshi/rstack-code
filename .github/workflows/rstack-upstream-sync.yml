@@ -127,6 +127,11 @@ jobs:
           echo "blocked=$(jq -r '.blocked != null' "$REPORT")" >> "$GITHUB_OUTPUT"
           echo "tip=$(jq -r '.blocked.target // .target' "$REPORT")" >> "$GITHUB_OUTPUT"
 
+      # After the merge, which can change the Playwright version and so the browser it needs.
+      - name: Install Chromium for browser tests
+        if: steps.check.outputs.changed == 'true'
+        run: node apps/web/node_modules/playwright/cli.js install --with-deps --only-shell chromium
+
       - id: gate
         name: Gate the merge
         if: steps.merge.outputs.status == 'merged'
