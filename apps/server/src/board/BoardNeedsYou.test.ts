@@ -53,13 +53,34 @@ const posted = (threadId: string, cursor: number, root = false): BoardService.Bo
   },
 });
 
+const summary = (id: string, task: boolean): BoardService.BoardThreadSummary => ({
+  id,
+  channel: "ship/workers",
+  title: id,
+  labels: task ? { state: "ready" } : { needs: "decision", t3: "thread-1", env: "env-1" },
+  last: {
+    id,
+    threadId: id,
+    channel: "ship/workers",
+    author: id.endsWith("answered") ? "raj" : "ship-worker-1x2y3z",
+    text: "Which one?",
+    createdAt: "t",
+  },
+  replyCount: 0,
+  updatedAt: "t",
+});
+
 const setup = Effect.gen(function* () {
   const events = yield* Queue.unbounded<BoardService.BoardEvent>();
   // Every event the tail hands on, so a test knows a burst has arrived before moving the clock.
   const seen = yield* Queue.unbounded<BoardService.BoardEvent>();
   const capabilities = yield* Queue.unbounded<BoardService.BoardCapabilities>();
   const tails = yield* Queue.unbounded<ReadonlyArray<string>>();
-  const board = { needs: 0, reads: 0 };
+  const board = {
+    questions: [] as Array<string>,
+    tasks: [] as Array<string>,
+    reads: 0,
+  };
   const layer = BoardNeedsYou.layer.pipe(
     Layer.provide(
       Layer.mock(BoardService.BoardService)({
@@ -72,16 +93,14 @@ const setup = Effect.gen(function* () {
               ),
             ),
           ),
+        capabilities: Effect.succeed(connected),
         run: (command) =>
           Effect.sync(() => {
-            if (command.args[0] !== "channels") return { cursor: 5 } as never;
+            if (command.args.includes("1")) return { cursor: 5 } as never;
             board.reads += 1;
-            // Spread over channels as the board reports them.
+            const tasks = command.args.includes("state=ready");
             return {
-              channels: [
-                { channel: "ship/workers", needs: board.needs },
-                { channel: "threads", needs: 0 },
-              ],
+              threads: (tasks ? board.tasks : board.questions).map((id) => summary(id, tasks)),
             } as never;
           }),
       }),
@@ -91,58 +110,66 @@ const setup = Effect.gen(function* () {
   return { events, seen, capabilities, tails, board, layer };
 });
 
-/** Follows the count as a client does. */
+/** Follows the lists as a client does, as the ids listed. */
 const watch = Effect.gen(function* () {
-  const counts = yield* Queue.unbounded<number | null>();
+  const counts = yield* Queue.unbounded<ReadonlyArray<string> | null>();
   const needsYou = yield* BoardNeedsYou.BoardNeedsYou;
   yield* needsYou.changes.pipe(
-    Stream.runForEach((count) => Queue.offer(counts, count)),
+    Stream.runForEach((items) =>
+      Queue.offer(counts, items === null ? null : items.map((item) => `${item.kind}:${item.id}`)),
+    ),
     Effect.forkScoped,
   );
   return counts;
 });
 
 describe("BoardNeedsYou", () => {
-  it.effect("reads the board once per burst and follows `needs` set then cleared", () =>
+  it.effect("reads the board once per burst and lists unanswered questions and ready tasks", () =>
     Effect.gen(function* () {
       const { events, seen, capabilities, tails, board, layer } = yield* setup;
       yield* Effect.gen(function* () {
-        const counts = yield* watch;
+        const lists = yield* watch;
         yield* Queue.offer(capabilities, connected);
         // Tails from the board's newest event, so nothing written meanwhile is missed.
         assert.deepEqual(yield* Queue.take(tails), ["--after", "5"]);
         yield* TestClock.adjust(BoardNeedsYou.NEEDS_YOU_DEBOUNCE);
-        assert.strictEqual(yield* Queue.take(counts), 0);
-        assert.strictEqual(board.reads, 1);
+        assert.deepEqual(yield* Queue.take(lists), []);
+        assert.strictEqual(board.reads, 2);
 
-        // Replies and other labels do not change who waits, so they cost no read.
-        const unrelated = [posted("msg_a", 6), labelsChanged("msg_a", 7, { state: "blocked" })];
+        // Replies to unlisted threads and other labels change no list, so they cost no read.
+        const unrelated = [posted("msg_a", 6), labelsChanged("msg_a", 7, { branch: "main" })];
         yield* Queue.offerAll(events, unrelated);
         yield* Queue.takeN(seen, unrelated.length);
         yield* TestClock.adjust(BoardNeedsYou.NEEDS_YOU_DEBOUNCE);
-        assert.strictEqual(board.reads, 1);
+        assert.strictEqual(board.reads, 2);
 
-        // A burst: a question asked on the board, a new thread posted with `needs`, more noise.
-        board.needs = 1;
+        // A burst: a question asked, a new thread posted with `needs`, a task made ready.
+        board.questions = ["msg_a", "msg_b-answered"];
+        board.tasks = ["msg_t"];
         const burst = [
           labelsChanged("msg_a", 8, { needs: "decision" }),
-          posted("msg_b", 9, true),
-          posted("msg_b", 10),
-          labelsChanged("msg_b", 11, { needs: "approval" }),
-          labelsChanged("msg_b", 12, {}, ["needs"]),
+          posted("msg_b-answered", 9, true),
+          labelsChanged("msg_t", 10, { state: "ready" }),
         ];
         yield* Queue.offerAll(events, burst);
         yield* Queue.takeN(seen, burst.length);
         yield* TestClock.adjust(BoardNeedsYou.NEEDS_YOU_DEBOUNCE);
-        assert.strictEqual(yield* Queue.take(counts), 1);
-        assert.strictEqual(board.reads, 2);
+        // The person wrote last on msg_b, so it waits on the agent, not on them.
+        assert.deepEqual(yield* Queue.take(lists), ["question:msg_a", "task:msg_t"]);
+        assert.strictEqual(board.reads, 4);
 
-        board.needs = 0;
-        yield* Queue.offer(events, labelsChanged("msg_a", 13, { decision: "approved" }, ["needs"]));
+        // A reply to a listed thread re-reads; unchanged lists reach no client.
+        yield* Queue.offer(events, posted("msg_a", 11));
         yield* Queue.take(seen);
         yield* TestClock.adjust(BoardNeedsYou.NEEDS_YOU_DEBOUNCE);
-        assert.strictEqual(yield* Queue.take(counts), 0);
-        assert.strictEqual(board.reads, 3);
+        assert.strictEqual(board.reads, 6);
+
+        board.questions = [];
+        yield* Queue.offer(events, labelsChanged("msg_a", 12, { decision: "approved" }, ["needs"]));
+        yield* Queue.take(seen);
+        yield* TestClock.adjust(BoardNeedsYou.NEEDS_YOU_DEBOUNCE);
+        assert.deepEqual(yield* Queue.take(lists), ["task:msg_t"]);
+        assert.strictEqual(board.reads, 8);
       }).pipe(Effect.scoped, Effect.provide(layer));
     }),
   );
@@ -155,7 +182,7 @@ describe("BoardNeedsYou", () => {
         yield* Queue.offer(capabilities, { ...connected, features: [] });
         assert.deepEqual(yield* Queue.take(tails), []);
         yield* TestClock.adjust(BoardNeedsYou.NEEDS_YOU_DEBOUNCE);
-        assert.strictEqual(yield* Queue.take(counts), 0);
+        assert.deepEqual(yield* Queue.take(counts), []);
 
         yield* Queue.offer(capabilities, { person: null, features: [], database: null });
         assert.isNull(yield* Queue.take(counts));

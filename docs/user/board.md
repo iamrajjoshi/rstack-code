@@ -17,39 +17,37 @@ command. `replies: board update needed` means the installed rstack-board is too
 old to tell your own writes apart, so no replies are sent until you update it. The server looks for `rstack-board` on its
 `PATH`, then in `~/.local/bin`; set **Board CLI path** to use another one.
 
-## See the board
+## Triage
 
-The board has its own page in the app. Open it with **Board** in the sidebar
-footer or **Open board** in the command palette; both appear while any
-connected environment has the board connected. **Open on board** in a
-coordinator thread's menu opens the page at that coordinator's channels.
+**Triage** in the sidebar footer, or **Open triage** in the command palette,
+collects everything waiting on you in one list, board or not:
 
-The **Board** button shows how many board threads need you: those the board
-lists under "needs you", with a `needs` label you have not answered yet, summed
-over your environments. The page header and its environment picker show the
-same count per environment.
+- **Needs you**: threads waiting on an approval, a question, a guest's message,
+  a usage limit or a failure you have not opened, and board questions (a
+  `needs` label) you have not answered. Oldest wait first.
+- **Ready to review**: finished threads you have not looked at.
+- **Tasks**: board tasks ready for someone to start.
+- **Working** and **Parked** (idle threads you have seen; folded away).
 
-The page shows the board's own web page, following the app's light or dark
-appearance. When more than one environment has the board, pick one at the top;
-the app remembers your choice on this device, and otherwise starts with the
-environment of the thread you last had open. The header shows the board's
-connection status, **Refresh**, and a button to open the page in your browser.
-The server starts the board's page if it is not running. If it cannot start,
-the page shows the reason, the command to run on the server, and **Retry**.
+Settled threads only show when they need you. The sidebar shows the top of
+**Needs you** above your threads, and the footer button shows its count.
 
-The board's page listens only on the server's machine:
+Pick an entry to work on it beside the list: a thread opens with its full
+chat, so you can approve, answer or reply there. A board question shows its
+messages with **Reply**, **Approve** and **Resolve** (clear it without a
+decision); when the thread that asked is here, it shows above that thread's
+chat. A task has **Start a thread**, which opens a new thread asking the agent
+to claim the task, do it and complete it. An entry you are looking at stays
+where it is until you move on.
 
-- In the desktop app, an environment on this computer shows the board directly.
-  For a remote environment, such as one reached over SSH, the app forwards the
-  board's port to your computer (see
-  [forwarded ports](./remote-access.md#browser-on-a-remote-environment)) and
-  shows it from there.
-- In a web browser on the server's machine, the board shows directly. For a
-  remote server, the page shows the board's address instead: open it from the
-  desktop app, or forward its port to your machine.
+Keys: <kbd>J</kbd> and <kbd>K</kbd> move, <kbd>Enter</kbd> opens the thread,
+<kbd>E</kbd> settles it and <kbd>S</kbd> snoozes it, each moving to the next
+entry. Once you answer a board question, it leaves **Needs you** until the
+agent writes again; one whose thread you have since written to is left out.
 
-In the desktop app, a board thread's link to its rstack code thread opens that
-thread here.
+**Open board** opens the board's own page in your browser, for its channels
+and feed, when the board runs on this computer. **Open on board** in a
+coordinator thread's menu opens Triage at that coordinator.
 
 ## What agents can do
 
@@ -84,7 +82,7 @@ such as a worker's check-in, the reply reaches that thread as a queued message
 that starts with `[rstack-board]` and the board thread's id, and ends by asking
 the agent to answer on that board thread. Approving, holding
 or releasing it, or clearing what it needs, arrives as a one-line note the same
-way. Only what you write on the board's own page is sent, each once; posts by
+way. Only what you write on the board's own page or in Triage is sent, each once; posts by
 agents, including ones made with the CLI under your name, are never sent to
 another thread. Replies you write while the server is stopped are sent when it
 starts again. Turn this off with **Board replies to threads**.

@@ -22159,17 +22159,6 @@
     ["app"],
     " y te ayuda a abrir una issue"
   ],
-  "85409ca587990be9": "Abrir tablero",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": ["Usar ", ["app"], " en otra app (MCP)"],
   "97b2dc44850c975b": ["Entorno de ", ["app"]],
   "05b54619dff0c9ed": ["Ayuda mucho a que ", ["app"], " crezca."],
@@ -22299,36 +22288,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Ruta del tablero",
-  "058012a7a06970e1": "La solicitud se interrumpió antes de que el tablero respondiera.",
-  "9bd7165a60112ab9": ["La página del tablero no respondió en ", ["url"], "."],
   "d87d4b86b53b4374": "Comprobando el tablero…",
-  "693d630d1673d305": "No se pudo leer el estado del tablero",
   "5a47d75b6b26d399": ["Conectado a rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Conectado a rstack-board",
-  "6c4dd40c4ab1e2fe": "Entorno del tablero",
-  "a60c558b5f514b25": "Actualizar el tablero",
-  "d282ed128c77b2b8": "Abrir el tablero en tu navegador",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "El tablero se está ejecutando en el servidor",
-  "42323e86ecbd3803": [
-    "Su página está en ",
-    ["url"],
-    " en la máquina del servidor, a la que este navegador no llega. Ábrela desde la app de escritorio o reenvía el puerto a esta máquina."
-  ],
-  "866525c94a98f124": "No se pudo abrir el tablero",
-  "f4e29fab5706a965": [
-    ["reason"],
-    " Para iniciar su página en el servidor, ejecuta: ",
-    ["command"]
-  ],
-  "2c4086e7d25bd723": "Abriendo el tablero…",
-  "e9e147dba54adeaa": "Ningún entorno tiene el tablero",
-  "3ac551dc1139f2d0": "Activa Ajustes → Hilos → Tablero → Conectar rstack-board en un entorno y vuelve aquí.",
-  "3a7af88ec9320547": "Tablero",
-  "e38f0460570fd6ab": "Esta conexión no puede abrir el tablero",
-  "656b4d2496443c62": "Abrir el tablero requiere permiso para operar hilos en este entorno.",
-  "1aabd0f647253c6e": "El servidor inicia la página del tablero si no se está ejecutando.",
   "b5ebfb2b64ee0506": "Coordinador: delega la implementación a workers",
   "805e1688900ae457": "Convertir este hilo en coordinador",
   "69a7565a8138c673": "La resolución automática está desactivada en este hilo",
@@ -22927,18 +22888,6 @@
     ]
   ],
   "9e9cf54808a7ff24": ["Inicio de ", ["app"]],
-  "e1f4c30050417cea": "Tablero",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Nombre de la sección",
   "af929ce215553ab2": [["app"], " no pudo leer la ruta de la carpeta."],
   "2eb10f56e125fd1a": [
@@ -23018,5 +22967,71 @@
   ],
   "f4968a952f042420": "Elegir cuentas según el uso",
   "97c740aa290d23d4": "Inicia los hilos nuevos con la cuenta conectada cuyo límite se restablece antes y omite las cuentas cercanas a un límite. Cada hilo conserva su cuenta, y se respeta la cuenta que elijas.",
-  "8f9ba4bbaffb0f47": "límite de uso cuenta enrutar equilibrar personal empresa"
+  "8f9ba4bbaffb0f47": "límite de uso cuenta enrutar equilibrar personal empresa",
+  "c98667e123e9bc71": "Abrir triaje",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " te necesita"],
+        "other": [["count"], " te necesitan"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Triaje",
+  "39a67e8144351814": [
+    "Triaje, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " te necesita"],
+        "other": [["count"], " te necesitan"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Te necesita",
+  "0df14d6ba5f05dc2": [["count"], " más en Triaje"],
+  "05de2a9595edd103": "No se pudo archivar el hilo",
+  "40c375979cc84612": "No se pudo posponer el hilo",
+  "cffcedcd6c7bae8c": "Te necesita",
+  "7aac15f4a389fafe": "Listo para revisar",
+  "2da01e4238a4e3d6": "Tareas",
+  "5ec5dac09dcadb83": "En curso",
+  "53fda2e466d97ebc": "Aparcados",
+  "371b3abc21a2ace4": "Ruta de triaje",
+  "2a1adc374948a52f": "Nada te necesita",
+  "34a764d1fd0fdea6": "Lista de triaje",
+  "88260fd2a4fb9a66": "Abrir tablero",
+  "c3d5a58cb513c115": "Abrir hilo",
+  "5e9499ea050a2a1d": "Posponer",
+  "0a455df6855c59ed": "Archivar",
+  "3cff9ac81efa679f": "Primero añade un proyecto en ese entorno",
+  "be3c1ab706380f67": ["En el tablero, en ", ["channel"]],
+  "f4989ab69cb5b213": "Iniciar un hilo",
+  "6fe4f489900bd86c": "Responder en el tablero…",
+  "2bf2c56e5b0e9c92": "Responder",
+  "150965ca2cb073c1": "Aprobar",
+  "2bd410189aa16cba": "Resolver",
+  "6a2178a1ec45e0aa": "Triaje",
+  "dfe9564f7d48816c": "Estás al día.",
+  "ed2a854b1ef196a6": "Elige algo para revisar",
+  "56aaa950d7c3d7df": "Aquí se reúnen aprobaciones, preguntas, fallos y preguntas del tablero.",
+  "229a621118d0e176": "mover",
+  "9592b45175623ae5": "archivar",
+  "2afb653dc56d16f8": "posponer",
+  "685e3c87551dee31": "No se pudo leer este hilo del tablero.",
+  "1992d7816d623621": "Cargando el hilo del tablero…",
+  "807fadce555c5e67": "Aprobación en el tablero",
+  "00d9cf8dfc8eb4e3": "Decisión en el tablero",
+  "c0390ee6002ff2c5": "Pregunta en el tablero",
+  "4b30b246b1539ae9": "Lista para empezar",
+  "15805bdba401002e": "Aprobación",
+  "ed8e65cbafcd410b": "Pregunta",
+  "5e5c7e72ec2e9db0": "Mensaje de invitado",
+  "250b255641668653": "Límite de uso",
+  "73fc59ee5b463c74": "Falló",
+  "c8a7ca74889fff94": "Listo",
+  "49202dee6bb404d4": "En curso"
 }

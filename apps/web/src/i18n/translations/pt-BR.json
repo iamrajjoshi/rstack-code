@@ -22171,17 +22171,6 @@
     ["app"],
     " e ajuda a abrir uma issue"
   ],
-  "85409ca587990be9": "Abrir quadro",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": ["Usar o ", ["app"], " em outro app (MCP)"],
   "97b2dc44850c975b": ["Ambiente do ", ["app"]],
   "05b54619dff0c9ed": ["Isso ajuda muito o ", ["app"], " a crescer."],
@@ -22311,32 +22300,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Trilha do quadro",
-  "058012a7a06970e1": "A solicitação foi interrompida antes de o quadro responder.",
-  "9bd7165a60112ab9": ["A página do quadro não respondeu em ", ["url"], "."],
   "d87d4b86b53b4374": "Verificando o quadro…",
-  "693d630d1673d305": "Não foi possível ler o status do quadro",
   "5a47d75b6b26d399": ["Conectado ao rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Conectado ao rstack-board",
-  "6c4dd40c4ab1e2fe": "Ambiente do quadro",
-  "a60c558b5f514b25": "Atualizar o quadro",
-  "d282ed128c77b2b8": "Abrir o quadro no navegador",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "O quadro está em execução no servidor",
-  "42323e86ecbd3803": [
-    "A página está em ",
-    ["url"],
-    " na máquina do servidor, que este navegador não alcança. Abra-a pelo app para desktop ou encaminhe a porta para esta máquina."
-  ],
-  "866525c94a98f124": "Não foi possível abrir o quadro",
-  "f4e29fab5706a965": [["reason"], " Para iniciar a página no servidor, execute: ", ["command"]],
-  "2c4086e7d25bd723": "Abrindo o quadro…",
-  "e9e147dba54adeaa": "Nenhum ambiente tem o quadro",
-  "3ac551dc1139f2d0": "Ative Configurações → Threads → Quadro → Conectar rstack-board em um ambiente e volte aqui.",
-  "3a7af88ec9320547": "Quadro",
-  "e38f0460570fd6ab": "Esta conexão não pode abrir o quadro",
-  "656b4d2496443c62": "Abrir o quadro exige permissão para operar threads neste ambiente.",
-  "1aabd0f647253c6e": "O servidor inicia a página do quadro se ela não estiver em execução.",
   "b5ebfb2b64ee0506": "Coordenador: delega a implementação a workers",
   "805e1688900ae457": "Tornar esta thread coordenadora",
   "69a7565a8138c673": "A conclusão automática está desativada nesta thread",
@@ -22956,18 +22921,6 @@
     ]
   ],
   "9e9cf54808a7ff24": ["Início do ", ["app"]],
-  "e1f4c30050417cea": "Quadro",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Nome da seção",
   "af929ce215553ab2": ["O ", ["app"], " não conseguiu ler o caminho da pasta."],
   "2eb10f56e125fd1a": [
@@ -23048,5 +23001,71 @@
   ],
   "f4968a952f042420": "Escolher contas pelo uso",
   "97c740aa290d23d4": "Inicia novas threads na conta conectada cujo limite é redefinido antes, ignorando contas próximas de um limite. A thread mantém sua conta, e a conta que você escolher é mantida.",
-  "8f9ba4bbaffb0f47": "limite de uso conta rotear equilibrar pessoal empresa"
+  "8f9ba4bbaffb0f47": "limite de uso conta rotear equilibrar pessoal empresa",
+  "c98667e123e9bc71": "Abrir triagem",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " precisa de você"],
+        "other": [["count"], " precisam de você"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Triagem",
+  "39a67e8144351814": [
+    "Triagem, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " precisa de você"],
+        "other": [["count"], " precisam de você"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Precisa de você",
+  "0df14d6ba5f05dc2": ["Mais ", ["count"], " na Triagem"],
+  "05de2a9595edd103": "Não foi possível concluir o thread",
+  "40c375979cc84612": "Não foi possível adiar o thread",
+  "cffcedcd6c7bae8c": "Precisa de você",
+  "7aac15f4a389fafe": "Pronto para revisar",
+  "2da01e4238a4e3d6": "Tarefas",
+  "5ec5dac09dcadb83": "Em andamento",
+  "53fda2e466d97ebc": "Parados",
+  "371b3abc21a2ace4": "Trilha da triagem",
+  "2a1adc374948a52f": "Nada precisa de você",
+  "34a764d1fd0fdea6": "Lista de triagem",
+  "88260fd2a4fb9a66": "Abrir quadro",
+  "c3d5a58cb513c115": "Abrir thread",
+  "5e9499ea050a2a1d": "Adiar",
+  "0a455df6855c59ed": "Concluir",
+  "3cff9ac81efa679f": "Primeiro adicione um projeto nesse ambiente",
+  "be3c1ab706380f67": ["No quadro, em ", ["channel"]],
+  "f4989ab69cb5b213": "Iniciar um thread",
+  "6fe4f489900bd86c": "Responder no quadro…",
+  "2bf2c56e5b0e9c92": "Responder",
+  "150965ca2cb073c1": "Aprovar",
+  "2bd410189aa16cba": "Resolver",
+  "6a2178a1ec45e0aa": "Triagem",
+  "dfe9564f7d48816c": "Tudo em dia.",
+  "ed2a854b1ef196a6": "Escolha algo para triar",
+  "56aaa950d7c3d7df": "Aprovações, perguntas, falhas e perguntas do quadro ficam aqui.",
+  "229a621118d0e176": "mover",
+  "9592b45175623ae5": "concluir",
+  "2afb653dc56d16f8": "adiar",
+  "685e3c87551dee31": "Não foi possível ler este thread do quadro.",
+  "1992d7816d623621": "Carregando o thread do quadro…",
+  "807fadce555c5e67": "Aprovação no quadro",
+  "00d9cf8dfc8eb4e3": "Decisão no quadro",
+  "c0390ee6002ff2c5": "Pergunta no quadro",
+  "4b30b246b1539ae9": "Pronta para começar",
+  "15805bdba401002e": "Aprovação",
+  "ed8e65cbafcd410b": "Pergunta",
+  "5e5c7e72ec2e9db0": "Mensagem de convidado",
+  "250b255641668653": "Limite de uso",
+  "73fc59ee5b463c74": "Falhou",
+  "c8a7ca74889fff94": "Concluído",
+  "49202dee6bb404d4": "Em andamento"
 }

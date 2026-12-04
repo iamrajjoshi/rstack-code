@@ -2,10 +2,9 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
-  MessagesSquareIcon,
+  InboxIcon,
   SettingsIcon,
 } from "lucide-react";
-import type { EnvironmentId } from "@t3tools/contracts";
 import type { ReactNode } from "react";
 import { T, useGT, plural, part } from "gt-react";
 import { memo } from "react";
@@ -49,7 +48,7 @@ import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { needsYouBadgeText } from "~/components/board/boardEntry.logic";
-import { useBoardEnvironments, useBoardNeedsYouTotal } from "~/components/board/useBoardEntry";
+import { useTriageLists } from "~/components/triage/useTriageLists";
 import { observeResize } from "~/lib/observeResize";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -232,23 +231,17 @@ function SidebarUtilityItem({
   );
 }
 
-/** Board, with how many board threads wait on the person; only this re-renders when it changes. */
-function SidebarBoardItem({
-  environmentIds,
-  onClick,
-}: {
-  environmentIds: ReadonlyArray<EnvironmentId>;
-  onClick: () => void;
-}) {
+/** Triage, with how many threads and board questions wait on the person; only this re-renders. */
+function SidebarTriageItem({ onClick }: { onClick: () => void }) {
   const gt = useGT();
-  const needsYou = useBoardNeedsYouTotal(environmentIds);
+  const needsYou = useTriageLists().needsYou.length;
   const badge = needsYouBadgeText(needsYou);
   return (
     <SidebarUtilityItem
       icon={
         // The button truncates its last span; the badge has to spill past the icon.
         <span className="relative grid size-4 place-items-center overflow-visible!">
-          <MessagesSquareIcon className="size-4" />
+          <InboxIcon className="size-4" />
           {badge === null ? null : (
             <span
               className="absolute -top-1.5 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-foreground px-0.5 text-4xs font-semibold leading-none tabular-nums text-background ring-2 ring-sidebar"
@@ -260,11 +253,11 @@ function SidebarBoardItem({
         </span>
       }
       label={
-        badge === null || needsYou === null
-          ? gt({ context: "sidebar button that opens rstack-board" })`Board`
+        badge === null
+          ? gt({ context: "sidebar button that opens Triage" })`Triage`
           : gt({
-              context: "sidebar button that opens rstack-board, with board threads waiting on you",
-            })`Board, ${plural({ count: needsYou }, { one: part`${{ count: needsYou }} needs you`, other: part`${{ count: needsYou }} need you` })}`
+              context: "sidebar button that opens Triage, with things waiting on you",
+            })`Triage, ${plural({ count: needsYou }, { one: part`${{ count: needsYou }} needs you`, other: part`${{ count: needsYou }} need you` })}`
       }
       onClick={onClick}
     />
@@ -281,9 +274,6 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   });
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
-  const boardEnvironmentIds = useBoardEnvironments().map(
-    (environment) => environment.environmentId,
-  );
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -349,15 +339,12 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleIssuesClick}
             />
           ) : null}
-          {boardEnvironmentIds.length > 0 ? (
-            <SidebarBoardItem
-              environmentIds={boardEnvironmentIds}
-              onClick={() => {
-                closeMobileSidebar();
-                void navigate({ to: "/board" });
-              }}
-            />
-          ) : null}
+          <SidebarTriageItem
+            onClick={() => {
+              closeMobileSidebar();
+              void navigate({ to: "/board" });
+            }}
+          />
           <SidebarUtilityItem
             icon={<ChartNoAxesColumnIcon />}
             label={gt`Usage`}

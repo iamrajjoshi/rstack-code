@@ -22263,17 +22263,6 @@
     ["app"],
     " et vous aide à ouvrir un ticket"
   ],
-  "85409ca587990be9": "Ouvrir le tableau",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": ["Utiliser ", ["app"], " dans une autre app (MCP)"],
   "97b2dc44850c975b": ["Environnement ", ["app"]],
   "05b54619dff0c9ed": ["Ça aide vraiment ", ["app"], " à grandir."],
@@ -22399,36 +22388,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Fil d’Ariane du tableau",
-  "058012a7a06970e1": "La requête a été interrompue avant que le tableau ne réponde.",
-  "9bd7165a60112ab9": ["La page du tableau n’a pas répondu à ", ["url"], "."],
   "d87d4b86b53b4374": "Vérification du tableau…",
-  "693d630d1673d305": "Impossible de lire l’état du tableau",
   "5a47d75b6b26d399": ["Connecté à rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Connecté à rstack-board",
-  "6c4dd40c4ab1e2fe": "Environnement du tableau",
-  "a60c558b5f514b25": "Actualiser le tableau",
-  "d282ed128c77b2b8": "Ouvrir le tableau dans votre navigateur",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "Le tableau tourne sur le serveur",
-  "42323e86ecbd3803": [
-    "Sa page se trouve à ",
-    ["url"],
-    " sur la machine du serveur, que ce navigateur ne peut pas joindre. Ouvrez-la depuis l'application de bureau, ou redirigez le port vers cette machine."
-  ],
-  "866525c94a98f124": "Impossible d’ouvrir le tableau",
-  "f4e29fab5706a965": [
-    ["reason"],
-    " Pour démarrer sa page sur le serveur, exécutez : ",
-    ["command"]
-  ],
-  "2c4086e7d25bd723": "Ouverture du tableau…",
-  "e9e147dba54adeaa": "Aucun environnement n’a le tableau",
-  "3ac551dc1139f2d0": "Activez Paramètres → Fils → Tableau → Connecter rstack-board dans un environnement, puis revenez ici.",
-  "3a7af88ec9320547": "Tableau",
-  "e38f0460570fd6ab": "Cette connexion ne peut pas ouvrir le tableau",
-  "656b4d2496443c62": "Ouvrir le tableau nécessite l’autorisation d’utiliser les fils dans cet environnement.",
-  "1aabd0f647253c6e": "Le serveur démarre la page du tableau si elle ne tourne pas.",
   "b5ebfb2b64ee0506": "Coordinateur : délègue l’implémentation à des workers",
   "805e1688900ae457": "Faire de ce fil un coordinateur",
   "69a7565a8138c673": "La clôture automatique est désactivée pour ce fil",
@@ -23042,18 +23003,6 @@
     ]
   ],
   "9e9cf54808a7ff24": ["Accueil ", ["app"]],
-  "e1f4c30050417cea": "Tableau",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Nom de la section",
   "af929ce215553ab2": [["app"], " n’a pas pu lire le chemin du dossier."],
   "2eb10f56e125fd1a": [
@@ -23133,5 +23082,71 @@
   ],
   "f4968a952f042420": "Choisir les comptes selon l'utilisation",
   "97c740aa290d23d4": "Démarre les nouveaux fils avec le compte connecté dont la limite se réinitialise le plus tôt, en évitant les comptes proches d'une limite. Un fil conserve son compte, et un compte que vous choisissez est respecté.",
-  "8f9ba4bbaffb0f47": "limite d'utilisation compte routage équilibrer personnel professionnel"
+  "8f9ba4bbaffb0f47": "limite d'utilisation compte routage équilibrer personnel professionnel",
+  "c98667e123e9bc71": "Ouvrir le tri",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vous attend"],
+        "other": [["count"], " vous attendent"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Tri",
+  "39a67e8144351814": [
+    "Tri, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vous attend"],
+        "other": [["count"], " vous attendent"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Vous attend",
+  "0df14d6ba5f05dc2": [["count"], " de plus dans Tri"],
+  "05de2a9595edd103": "Impossible de classer le fil",
+  "40c375979cc84612": "Impossible de mettre le fil en veille",
+  "cffcedcd6c7bae8c": "Vous attend",
+  "7aac15f4a389fafe": "Prêt à relire",
+  "2da01e4238a4e3d6": "Tâches",
+  "5ec5dac09dcadb83": "En cours",
+  "53fda2e466d97ebc": "En attente",
+  "371b3abc21a2ace4": "Fil d’Ariane du tri",
+  "2a1adc374948a52f": "Rien ne vous attend",
+  "34a764d1fd0fdea6": "Liste de tri",
+  "88260fd2a4fb9a66": "Ouvrir le tableau",
+  "c3d5a58cb513c115": "Ouvrir le fil",
+  "5e9499ea050a2a1d": "Mettre en veille",
+  "0a455df6855c59ed": "Classer",
+  "3cff9ac81efa679f": "Ajoutez d’abord un projet dans cet environnement",
+  "be3c1ab706380f67": ["Sur le tableau, dans ", ["channel"]],
+  "f4989ab69cb5b213": "Démarrer un fil",
+  "6fe4f489900bd86c": "Répondre sur le tableau…",
+  "2bf2c56e5b0e9c92": "Répondre",
+  "150965ca2cb073c1": "Approuver",
+  "2bd410189aa16cba": "Résoudre",
+  "6a2178a1ec45e0aa": "Tri",
+  "dfe9564f7d48816c": "Vous êtes à jour.",
+  "ed2a854b1ef196a6": "Choisissez un élément à trier",
+  "56aaa950d7c3d7df": "Les approbations, questions, échecs et questions du tableau arrivent ici.",
+  "229a621118d0e176": "naviguer",
+  "9592b45175623ae5": "classer",
+  "2afb653dc56d16f8": "mettre en veille",
+  "685e3c87551dee31": "Impossible de lire ce fil du tableau.",
+  "1992d7816d623621": "Chargement du fil du tableau…",
+  "807fadce555c5e67": "Approbation sur le tableau",
+  "00d9cf8dfc8eb4e3": "Décision sur le tableau",
+  "c0390ee6002ff2c5": "Question sur le tableau",
+  "4b30b246b1539ae9": "Prête à démarrer",
+  "15805bdba401002e": "Approbation",
+  "ed8e65cbafcd410b": "Question",
+  "5e5c7e72ec2e9db0": "Message d’invité",
+  "250b255641668653": "Limite d’utilisation",
+  "73fc59ee5b463c74": "Échec",
+  "c8a7ca74889fff94": "Terminé",
+  "49202dee6bb404d4": "En cours"
 }

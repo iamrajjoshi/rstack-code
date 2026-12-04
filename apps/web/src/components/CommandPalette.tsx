@@ -73,10 +73,10 @@ import {
   FolderGit2Icon,
   FolderIcon,
   FolderPlusIcon,
+  InboxIcon,
   MessageSquareDashedIcon,
   LinkIcon,
   MessageSquareIcon,
-  MessagesSquareIcon,
   PaletteIcon,
   RotateCcwIcon,
   SettingsIcon,
@@ -271,7 +271,7 @@ import {
   PORT_FORWARD_GROUP_PREFIX,
   useCommandPalettePortForwardItem,
 } from "./CommandPalettePortForwardItems";
-import { useBoardEnvironments, useBoardNeedsYouTotal } from "./board/useBoardEntry";
+import { useTriageLists } from "./triage/useTriageLists";
 import {
   CommandPaletteVirtualizedResults,
   scrollCommandPaletteRowIntoView,
@@ -597,10 +597,7 @@ function OpenCommandPaletteDialog(props: {
     activeThread: activeThread ?? null,
     query: deferredQuery,
   });
-  const boardEnvironmentIds = useBoardEnvironments().map(
-    (environment) => environment.environmentId,
-  );
-  const boardNeedsYou = useBoardNeedsYouTotal(boardEnvironmentIds);
+  const needsYou = useTriageLists().needsYou.length;
   const currentView = viewStack.at(-1)?.view ?? null;
   const threadSearchQuery = currentView === null && !isActionsOnly ? deferredQuery : "";
   const [browseGeneration, setBrowseGeneration] = useState(0);
@@ -1679,25 +1676,23 @@ function OpenCommandPaletteDialog(props: {
     });
   }
 
-  if (boardEnvironmentIds.length > 0) {
-    actionItems.push({
-      kind: "action",
-      value: "action:open-board",
-      searchTerms: ["board", "rstack-board", "check in", "status", "workers", "needs you"],
-      title: gt`Open board`,
-      ...(boardNeedsYou !== null && boardNeedsYou > 0
-        ? {
-            description: gt({
-              context: "board threads waiting on you",
-            })`${plural({ count: boardNeedsYou }, { one: part`${{ count: boardNeedsYou }} needs you`, other: part`${{ count: boardNeedsYou }} need you` })}`,
-          }
-        : {}),
-      icon: <MessagesSquareIcon className={ITEM_ICON_CLASS} />,
-      run: async () => {
-        await navigate({ to: "/board" });
-      },
-    });
-  }
+  actionItems.push({
+    kind: "action",
+    value: "action:open-triage",
+    searchTerms: ["triage", "inbox", "board", "rstack-board", "approvals", "needs you"],
+    title: gt`Open triage`,
+    ...(needsYou > 0
+      ? {
+          description: gt({
+            context: "threads and board questions waiting on you",
+          })`${plural({ count: needsYou }, { one: part`${{ count: needsYou }} needs you`, other: part`${{ count: needsYou }} need you` })}`,
+        }
+      : {}),
+    icon: <InboxIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/board" });
+    },
+  });
 
   if (activeThread !== null) {
     const thread = activeThread;

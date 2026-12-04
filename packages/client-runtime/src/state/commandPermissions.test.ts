@@ -236,6 +236,8 @@ describe("command permissions", () => {
     ORCHESTRATION_V2_WS_METHODS.stopWorkflow,
     WS_METHODS.boardStatus,
     WS_METHODS.boardOpen,
+    WS_METHODS.boardReadThread,
+    WS_METHODS.boardRespond,
     WS_METHODS.workflowsAnswer,
     WS_METHODS.workflowsResume,
     WS_METHODS.workflowsCancel,

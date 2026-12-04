@@ -502,11 +502,15 @@ import {
 } from "./sourceControl.ts";
 import { VcsError } from "./vcs.ts";
 import {
+  BoardActionError,
   BoardNeedsYou,
   BoardOpenError,
   BoardOpenInput,
   BoardOpenResult,
+  BoardReadThreadInput,
+  BoardRespondInput,
   BoardStatus,
+  BoardThreadDetail,
 } from "./board.ts";
 import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
 
@@ -671,6 +675,8 @@ export const WS_METHODS = {
   boardStatus: "board.status",
   boardOpen: "board.open",
   boardSubscribeNeedsYou: "board.subscribeNeedsYou",
+  boardReadThread: "board.readThread",
+  boardRespond: "board.respond",
 
   workflowsSubscribe: "workflows.subscribe",
   workflowsCounts: "workflows.counts",
@@ -1288,6 +1294,18 @@ const WsBoardSubscribeNeedsYouRpc = Rpc.make(WS_METHODS.boardSubscribeNeedsYou, 
   success: BoardNeedsYou,
   error: EnvironmentAuthorizationError,
   stream: true,
+});
+
+const WsBoardReadThreadRpc = Rpc.make(WS_METHODS.boardReadThread, {
+  payload: BoardReadThreadInput,
+  success: BoardThreadDetail,
+  error: Schema.Union([BoardActionError, EnvironmentAuthorizationError]),
+});
+
+const WsBoardRespondRpc = Rpc.make(WS_METHODS.boardRespond, {
+  payload: BoardRespondInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([BoardActionError, EnvironmentAuthorizationError]),
 });
 
 const WsServerListTextGeneratorModelsRpc = Rpc.make(WS_METHODS.serverListTextGeneratorModels, {
@@ -2720,6 +2738,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsBoardStatusRpc,
   WsBoardOpenRpc,
   WsBoardSubscribeNeedsYouRpc,
+  WsBoardReadThreadRpc,
+  WsBoardRespondRpc,
   WsServerListTextGeneratorModelsRpc,
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,

@@ -333,6 +333,7 @@ import {
   SidebarSectionHeader,
   SidebarSectionPlaceholder,
 } from "./sidebar/SidebarListMarkers";
+import { SidebarNeedsYou } from "./sidebar/SidebarNeedsYou";
 
 const EMPTY_PROVIDER_ENTRIES: ReadonlyMap<string, SidebarProviderEntry> = new Map();
 const EMPTY_THREADS: readonly EnvironmentThreadShell[] = [];
@@ -4104,6 +4105,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               )}
             </div>
           ) : null}
+          {!isSearchingThreads ? <SidebarNeedsYou /> : null}
           {!isSearchingThreads ? (
             <DndContext
               sensors={dndSensors}

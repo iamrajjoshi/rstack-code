@@ -124,6 +124,7 @@ import * as PreviewBrowser from "./preview/PreviewBrowser.ts";
 import * as ProcessRunner from "./processRunner.ts";
 import * as BoardBridge from "./board/BoardBridge.ts";
 import * as BoardNeedsYou from "./board/BoardNeedsYou.ts";
+import * as BoardPerson from "./board/BoardPerson.ts";
 import * as BoardReplyReactor from "./board/BoardReplyReactor.ts";
 import * as BoardService from "./board/BoardService.ts";
 import * as BoardStatusReactor from "./board/BoardStatusReactor.ts";
@@ -825,6 +826,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   )
   .pipe(
     Layer.provideMerge(BoardNeedsYou.layer),
+    Layer.provideMerge(BoardPerson.layer),
     // One board probe cache for Settings, /mcp and the turns that add board instructions.
     Layer.provideMerge(BoardService.layer.pipe(Layer.provide(ProcessRunner.layer))),
     // Above the settings it writes when a theme is applied.

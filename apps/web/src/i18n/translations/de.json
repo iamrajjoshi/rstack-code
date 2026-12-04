@@ -22238,17 +22238,6 @@
     ["app"],
     " und hilft beim Erstellen eines Issues"
   ],
-  "85409ca587990be9": "Board öffnen",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": [["app"], " in einer anderen App verwenden (MCP)"],
   "97b2dc44850c975b": [["app"], "-Umgebung"],
   "05b54619dff0c9ed": ["Das hilft ", ["app"], " wirklich beim Wachsen."],
@@ -22369,36 +22358,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Board-Brotkrumen",
-  "058012a7a06970e1": "Die Anfrage wurde unterbrochen, bevor das Board geantwortet hat.",
-  "9bd7165a60112ab9": ["Die Seite des Boards hat unter ", ["url"], " nicht geantwortet."],
   "d87d4b86b53b4374": "Board wird geprüft …",
-  "693d630d1673d305": "Status des Boards konnte nicht gelesen werden",
   "5a47d75b6b26d399": ["Mit rstack-board ", ["version"], " verbunden"],
-  "ea0f7556f9c54ee4": "Mit rstack-board verbunden",
-  "6c4dd40c4ab1e2fe": "Umgebung des Boards",
-  "a60c558b5f514b25": "Board neu laden",
-  "d282ed128c77b2b8": "Board im Browser öffnen",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "Das Board läuft auf dem Server",
-  "42323e86ecbd3803": [
-    "Seine Seite liegt unter ",
-    ["url"],
-    " auf dem Rechner des Servers, den dieser Browser nicht erreicht. Öffne sie in der Desktop-App oder leite den Port auf diesen Rechner weiter."
-  ],
-  "866525c94a98f124": "Board konnte nicht geöffnet werden",
-  "f4e29fab5706a965": [
-    ["reason"],
-    " Um die Seite auf dem Server zu starten, führe aus: ",
-    ["command"]
-  ],
-  "2c4086e7d25bd723": "Board wird geöffnet …",
-  "e9e147dba54adeaa": "Keine Umgebung hat das Board",
-  "3ac551dc1139f2d0": "Aktiviere in einer Umgebung Einstellungen → Threads → Board → rstack-board verbinden und komm dann hierher zurück.",
-  "3a7af88ec9320547": "Board",
-  "e38f0460570fd6ab": "Diese Verbindung kann das Board nicht öffnen",
-  "656b4d2496443c62": "Zum Öffnen des Boards ist die Berechtigung nötig, Threads in dieser Umgebung zu steuern.",
-  "1aabd0f647253c6e": "Der Server startet die Seite des Boards, falls sie nicht läuft.",
   "b5ebfb2b64ee0506": "Koordinator: delegiert die Umsetzung an Worker",
   "805e1688900ae457": "Diesen Thread zum Koordinator machen",
   "69a7565a8138c673": "Automatisches Erledigen ist für diesen Thread aus",
@@ -23009,18 +22970,6 @@
     ]
   ],
   "9e9cf54808a7ff24": [["app"], " Startseite"],
-  "e1f4c30050417cea": "Board",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Abschnittsname",
   "af929ce215553ab2": [["app"], " konnte den Pfad des Ordners nicht lesen."],
   "2eb10f56e125fd1a": [
@@ -23100,5 +23049,71 @@
   ],
   "f4968a952f042420": "Konten nach Nutzung wählen",
   "97c740aa290d23d4": "Startet neue Threads mit dem angemeldeten Konto, dessen Limit am frühesten zurückgesetzt wird, und überspringt Konten kurz vor einem Limit. Ein Thread behält sein Konto, und ein selbst gewähltes Konto bleibt erhalten.",
-  "8f9ba4bbaffb0f47": "Nutzungslimit Konto Weiterleitung Ausgleich privat geschäftlich"
+  "8f9ba4bbaffb0f47": "Nutzungslimit Konto Weiterleitung Ausgleich privat geschäftlich",
+  "c98667e123e9bc71": "Triage öffnen",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " braucht dich"],
+        "other": [["count"], " brauchen dich"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Triage",
+  "39a67e8144351814": [
+    "Triage, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " braucht dich"],
+        "other": [["count"], " brauchen dich"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Braucht dich",
+  "0df14d6ba5f05dc2": [["count"], " weitere in Triage"],
+  "05de2a9595edd103": "Thread konnte nicht abgelegt werden",
+  "40c375979cc84612": "Thread konnte nicht zurückgestellt werden",
+  "cffcedcd6c7bae8c": "Braucht dich",
+  "7aac15f4a389fafe": "Bereit zur Durchsicht",
+  "2da01e4238a4e3d6": "Aufgaben",
+  "5ec5dac09dcadb83": "In Arbeit",
+  "53fda2e466d97ebc": "Geparkt",
+  "371b3abc21a2ace4": "Triage-Navigationspfad",
+  "2a1adc374948a52f": "Nichts braucht dich",
+  "34a764d1fd0fdea6": "Triage-Liste",
+  "88260fd2a4fb9a66": "Board öffnen",
+  "c3d5a58cb513c115": "Thread öffnen",
+  "5e9499ea050a2a1d": "Zurückstellen",
+  "0a455df6855c59ed": "Ablegen",
+  "3cff9ac81efa679f": "Füge zuerst ein Projekt in dieser Umgebung hinzu",
+  "be3c1ab706380f67": ["Auf dem Board in ", ["channel"]],
+  "f4989ab69cb5b213": "Thread starten",
+  "6fe4f489900bd86c": "Auf dem Board antworten…",
+  "2bf2c56e5b0e9c92": "Antworten",
+  "150965ca2cb073c1": "Genehmigen",
+  "2bd410189aa16cba": "Erledigt",
+  "6a2178a1ec45e0aa": "Triage",
+  "dfe9564f7d48816c": "Alles erledigt.",
+  "ed2a854b1ef196a6": "Wähle etwas zum Sichten",
+  "56aaa950d7c3d7df": "Freigaben, Fragen, Fehler und Board-Fragen landen hier.",
+  "229a621118d0e176": "bewegen",
+  "9592b45175623ae5": "ablegen",
+  "2afb653dc56d16f8": "zurückstellen",
+  "685e3c87551dee31": "Dieser Board-Thread konnte nicht gelesen werden.",
+  "1992d7816d623621": "Board-Thread wird geladen…",
+  "807fadce555c5e67": "Freigabe auf dem Board",
+  "00d9cf8dfc8eb4e3": "Entscheidung auf dem Board",
+  "c0390ee6002ff2c5": "Frage auf dem Board",
+  "4b30b246b1539ae9": "Startbereit",
+  "15805bdba401002e": "Freigabe",
+  "ed8e65cbafcd410b": "Frage",
+  "5e5c7e72ec2e9db0": "Gastnachricht",
+  "250b255641668653": "Nutzungslimit",
+  "73fc59ee5b463c74": "Fehlgeschlagen",
+  "c8a7ca74889fff94": "Fertig",
+  "49202dee6bb404d4": "In Arbeit"
 }

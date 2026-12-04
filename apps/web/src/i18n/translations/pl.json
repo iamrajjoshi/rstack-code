@@ -23754,17 +23754,6 @@
     " tego środowiska, aby korzystać z czatów bocznych."
   ],
   "b61939f5803f70df": ["Agent bada problem z ", ["app"], " i pomaga utworzyć zgłoszenie"],
-  "85409ca587990be9": "Open board",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": ["Użyj ", ["app"], " w innej aplikacji (MCP)"],
   "97b2dc44850c975b": ["Środowisko ", ["app"]],
   "05b54619dff0c9ed": ["To naprawdę pomaga ", ["app"], " rosnąć."],
@@ -23894,32 +23883,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Board breadcrumb",
-  "058012a7a06970e1": "The request was interrupted before the board answered.",
-  "9bd7165a60112ab9": ["The board's page did not answer at ", ["url"], "."],
   "d87d4b86b53b4374": "Checking the board…",
-  "693d630d1673d305": "Could not read the board's status",
   "5a47d75b6b26d399": ["Connected to rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Connected to rstack-board",
-  "6c4dd40c4ab1e2fe": "Board environment",
-  "a60c558b5f514b25": "Refresh the board",
-  "d282ed128c77b2b8": "Open the board in your browser",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "The board is running on the server",
-  "42323e86ecbd3803": [
-    "Its page is at ",
-    ["url"],
-    " on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine."
-  ],
-  "866525c94a98f124": "Could not open the board",
-  "f4e29fab5706a965": [["reason"], " To start its page on the server, run: ", ["command"]],
-  "2c4086e7d25bd723": "Opening the board…",
-  "e9e147dba54adeaa": "No environment has the board",
-  "3ac551dc1139f2d0": "Turn on Settings → Threads → Board → Connect rstack-board on an environment, then come back here.",
-  "3a7af88ec9320547": "Board",
-  "e38f0460570fd6ab": "This connection can't open the board",
-  "656b4d2496443c62": "Opening the board needs permission to operate threads on this environment.",
-  "1aabd0f647253c6e": "The server starts the board's page if it is not running.",
   "b5ebfb2b64ee0506": "Coordinator: delegates implementation to workers",
   "805e1688900ae457": "Make this thread a coordinator",
   "69a7565a8138c673": "Automatyczne dokańczanie jest wyłączone dla tego wątku",
@@ -24518,18 +24483,6 @@
     ]
   ],
   "9e9cf54808a7ff24": ["Strona główna ", ["app"]],
-  "e1f4c30050417cea": "Board",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Section name",
   "af929ce215553ab2": [["app"], " nie mógł odczytać ścieżki folderu."],
   "2eb10f56e125fd1a": [
@@ -24609,5 +24562,71 @@
   ],
   "f4968a952f042420": "Wybieraj konta według użycia",
   "97c740aa290d23d4": "Rozpoczyna nowe wątki na zalogowanym koncie, którego limit odnawia się najwcześniej, pomijając konta bliskie limitu. Wątek zachowuje swoje konto, a konto wybrane samodzielnie pozostaje bez zmian.",
-  "8f9ba4bbaffb0f47": "limit użycia konto kierowanie równoważenie prywatne firmowe"
+  "8f9ba4bbaffb0f47": "limit użycia konto kierowanie równoważenie prywatne firmowe",
+  "c98667e123e9bc71": "Otwórz triaż",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " czeka"],
+        "other": [["count"], " czeka"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Triaż",
+  "39a67e8144351814": [
+    "Triaż, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " czeka"],
+        "other": [["count"], " czeka"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Czeka na ciebie",
+  "0df14d6ba5f05dc2": [["count"], " więcej w Triażu"],
+  "05de2a9595edd103": "Nie udało się odłożyć wątku",
+  "40c375979cc84612": "Nie udało się uśpić wątku",
+  "cffcedcd6c7bae8c": "Czeka na ciebie",
+  "7aac15f4a389fafe": "Gotowe do przejrzenia",
+  "2da01e4238a4e3d6": "Zadania",
+  "5ec5dac09dcadb83": "W toku",
+  "53fda2e466d97ebc": "Odłożone",
+  "371b3abc21a2ace4": "Ścieżka triażu",
+  "2a1adc374948a52f": "Nic na ciebie nie czeka",
+  "34a764d1fd0fdea6": "Lista triażu",
+  "88260fd2a4fb9a66": "Otwórz tablicę",
+  "c3d5a58cb513c115": "Otwórz wątek",
+  "5e9499ea050a2a1d": "Uśpij",
+  "0a455df6855c59ed": "Odłóż",
+  "3cff9ac81efa679f": "Najpierw dodaj projekt w tym środowisku",
+  "be3c1ab706380f67": ["Na tablicy w ", ["channel"]],
+  "f4989ab69cb5b213": "Rozpocznij wątek",
+  "6fe4f489900bd86c": "Odpowiedz na tablicy…",
+  "2bf2c56e5b0e9c92": "Odpowiedz",
+  "150965ca2cb073c1": "Zatwierdź",
+  "2bd410189aa16cba": "Rozwiąż",
+  "6a2178a1ec45e0aa": "Triaż",
+  "dfe9564f7d48816c": "Wszystko załatwione.",
+  "ed2a854b1ef196a6": "Wybierz coś do triażu",
+  "56aaa950d7c3d7df": "Tu trafiają zatwierdzenia, pytania, błędy i pytania z tablicy.",
+  "229a621118d0e176": "przejdź",
+  "9592b45175623ae5": "odłóż",
+  "2afb653dc56d16f8": "uśpij",
+  "685e3c87551dee31": "Nie udało się odczytać tego wątku z tablicy.",
+  "1992d7816d623621": "Wczytywanie wątku z tablicy…",
+  "807fadce555c5e67": "Zatwierdzenie na tablicy",
+  "00d9cf8dfc8eb4e3": "Decyzja na tablicy",
+  "c0390ee6002ff2c5": "Pytanie na tablicy",
+  "4b30b246b1539ae9": "Gotowe do rozpoczęcia",
+  "15805bdba401002e": "Zatwierdzenie",
+  "ed8e65cbafcd410b": "Pytanie",
+  "5e5c7e72ec2e9db0": "Wiadomość gościa",
+  "250b255641668653": "Limit użycia",
+  "73fc59ee5b463c74": "Niepowodzenie",
+  "c8a7ca74889fff94": "Gotowe",
+  "49202dee6bb404d4": "W toku"
 }

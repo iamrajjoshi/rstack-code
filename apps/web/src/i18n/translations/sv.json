@@ -22026,17 +22026,6 @@
     ["app"],
     " och hjälper till att skapa ett ärende"
   ],
-  "85409ca587990be9": "Öppna tavlan",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": ["Använd ", ["app"], " i en annan app (MCP)"],
   "97b2dc44850c975b": [["app"], "-miljö"],
   "05b54619dff0c9ed": ["Det hjälper verkligen ", ["app"], " att växa."],
@@ -22162,32 +22151,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Tavlans sökväg",
-  "058012a7a06970e1": "Begäran avbröts innan tavlan svarade.",
-  "9bd7165a60112ab9": ["Tavlans sida svarade inte på ", ["url"], "."],
   "d87d4b86b53b4374": "Kontrollerar tavlan…",
-  "693d630d1673d305": "Kunde inte läsa tavlans status",
   "5a47d75b6b26d399": ["Ansluten till rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Ansluten till rstack-board",
-  "6c4dd40c4ab1e2fe": "Tavlans miljö",
-  "a60c558b5f514b25": "Uppdatera tavlan",
-  "d282ed128c77b2b8": "Öppna tavlan i webbläsaren",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "Tavlan körs på servern",
-  "42323e86ecbd3803": [
-    "Sidan finns på ",
-    ["url"],
-    " på serverns dator, som den här webbläsaren inte når. Öppna den i skrivbordsappen eller vidarebefordra porten till den här datorn."
-  ],
-  "866525c94a98f124": "Kunde inte öppna tavlan",
-  "f4e29fab5706a965": [["reason"], " Kör detta för att starta sidan på servern: ", ["command"]],
-  "2c4086e7d25bd723": "Öppnar tavlan …",
-  "e9e147dba54adeaa": "Ingen miljö har tavlan",
-  "3ac551dc1139f2d0": "Slå på Inställningar → Trådar → Tavla → Anslut rstack-board i en miljö och kom sedan tillbaka hit.",
-  "3a7af88ec9320547": "Tavla",
-  "e38f0460570fd6ab": "Den här anslutningen kan inte öppna tavlan",
-  "656b4d2496443c62": "Att öppna tavlan kräver behörighet att styra trådar i den här miljön.",
-  "1aabd0f647253c6e": "Servern startar tavlans sida om den inte körs.",
   "b5ebfb2b64ee0506": "Koordinator: delegerar implementeringen till arbetare",
   "805e1688900ae457": "Gör den här tråden till koordinator",
   "69a7565a8138c673": "Automatisk klarmarkering är av för den här tråden",
@@ -22767,18 +22732,6 @@
     ]
   ],
   "9e9cf54808a7ff24": [["app"], " start"],
-  "e1f4c30050417cea": "Tavla",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Avsnittets namn",
   "af929ce215553ab2": [["app"], " kunde inte läsa mappens sökväg."],
   "2eb10f56e125fd1a": [
@@ -22857,5 +22810,71 @@
   ],
   "f4968a952f042420": "Välj konton efter användning",
   "97c740aa290d23d4": "Startar nya trådar på det inloggade konto vars gräns återställs först och hoppar över konton nära en gräns. En tråd behåller sitt konto, och ett konto du själv väljer behålls.",
-  "8f9ba4bbaffb0f47": "användningsgräns konto dirigera balansera privat företag"
+  "8f9ba4bbaffb0f47": "användningsgräns konto dirigera balansera privat företag",
+  "c98667e123e9bc71": "Öppna triage",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " väntar på dig"],
+        "other": [["count"], " väntar på dig"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Triage",
+  "39a67e8144351814": [
+    "Triage, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " väntar på dig"],
+        "other": [["count"], " väntar på dig"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Väntar på dig",
+  "0df14d6ba5f05dc2": [["count"], " till i Triage"],
+  "05de2a9595edd103": "Det gick inte att lägga undan tråden",
+  "40c375979cc84612": "Det gick inte att snooza tråden",
+  "cffcedcd6c7bae8c": "Väntar på dig",
+  "7aac15f4a389fafe": "Redo att granska",
+  "2da01e4238a4e3d6": "Uppgifter",
+  "5ec5dac09dcadb83": "Pågår",
+  "53fda2e466d97ebc": "Parkerade",
+  "371b3abc21a2ace4": "Triage-sökväg",
+  "2a1adc374948a52f": "Inget väntar på dig",
+  "34a764d1fd0fdea6": "Triagelista",
+  "88260fd2a4fb9a66": "Öppna tavlan",
+  "c3d5a58cb513c115": "Öppna tråden",
+  "5e9499ea050a2a1d": "Snooza",
+  "0a455df6855c59ed": "Lägg undan",
+  "3cff9ac81efa679f": "Lägg först till ett projekt i den miljön",
+  "be3c1ab706380f67": ["På tavlan i ", ["channel"]],
+  "f4989ab69cb5b213": "Starta en tråd",
+  "6fe4f489900bd86c": "Svara på tavlan…",
+  "2bf2c56e5b0e9c92": "Svara",
+  "150965ca2cb073c1": "Godkänn",
+  "2bd410189aa16cba": "Lös",
+  "6a2178a1ec45e0aa": "Triage",
+  "dfe9564f7d48816c": "Du är ikapp.",
+  "ed2a854b1ef196a6": "Välj något att triagera",
+  "56aaa950d7c3d7df": "Godkännanden, frågor, fel och frågor från tavlan samlas här.",
+  "229a621118d0e176": "flytta",
+  "9592b45175623ae5": "lägg undan",
+  "2afb653dc56d16f8": "snooza",
+  "685e3c87551dee31": "Det gick inte att läsa tråden på tavlan.",
+  "1992d7816d623621": "Läser in tråden på tavlan…",
+  "807fadce555c5e67": "Godkännande på tavlan",
+  "00d9cf8dfc8eb4e3": "Beslut på tavlan",
+  "c0390ee6002ff2c5": "Fråga på tavlan",
+  "4b30b246b1539ae9": "Redo att starta",
+  "15805bdba401002e": "Godkännande",
+  "ed8e65cbafcd410b": "Fråga",
+  "5e5c7e72ec2e9db0": "Gästmeddelande",
+  "250b255641668653": "Användningsgräns",
+  "73fc59ee5b463c74": "Misslyckades",
+  "c8a7ca74889fff94": "Klar",
+  "49202dee6bb404d4": "Pågår"
 }

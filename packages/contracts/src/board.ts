@@ -34,11 +34,29 @@ export type BoardStatus = typeof BoardStatus.Type;
  * Board threads waiting on the person: those carrying a `needs` label, as the board's own "needs
  * you" view counts them. `null` while the board is not connected.
  */
-export const BoardNeedsYou = Schema.Struct({ needsYou: Schema.NullOr(Schema.Number) });
-export type BoardNeedsYou = typeof BoardNeedsYou.Type;
+export const BoardItem = Schema.Struct({
+  id: Schema.String,
+  channel: Schema.String,
+  title: Schema.String,
+  /** A thread waiting on the person, or a task ready for someone to start. */
+  kind: Schema.Literals(["question", "task"]),
+  /** The `needs` label: what the question asks for, such as `approval`. */
+  needs: Schema.NullOr(Schema.String),
+  /** The latest message, cut short. */
+  author: Schema.String,
+  preview: Schema.String,
+  updatedAt: Schema.String,
+  /** The rstack-code thread that posted it, from its `t3` and `env` labels. */
+  thread: Schema.NullOr(Schema.Struct({ threadId: ThreadId, environmentId: Schema.String })),
+});
+export type BoardItem = typeof BoardItem.Type;
 
-/** Starts the board's page on the server's machine when it is not running. */
-export const BOARD_OPEN_COMMAND = "rstack-board open --no-open";
+export const BoardNeedsYou = Schema.Struct({
+  needsYou: Schema.NullOr(Schema.Number),
+  /** Questions not yet answered and ready tasks; servers before Triage omit it. */
+  items: Schema.optionalKey(Schema.Array(BoardItem)),
+});
+export type BoardNeedsYou = typeof BoardNeedsYou.Type;
 
 export const BoardOpenInput = Schema.Struct({
   /** A coordinator's thread, or one of its workers', opens that coordinator's channels. */
@@ -53,5 +71,43 @@ export const BoardOpenResult = Schema.Struct({
 export type BoardOpenResult = typeof BoardOpenResult.Type;
 
 export class BoardOpenError extends Schema.TaggedError<BoardOpenError>()("BoardOpenError", {
+  message: Schema.String,
+}) {}
+
+export const BoardMessageEntry = Schema.Struct({
+  id: Schema.String,
+  author: Schema.String,
+  text: Schema.String,
+  createdAt: Schema.String,
+});
+export type BoardMessageEntry = typeof BoardMessageEntry.Type;
+
+export const BoardReadThreadInput = Schema.Struct({
+  id: Schema.String.check(Schema.isMaxLength(80)),
+});
+export type BoardReadThreadInput = typeof BoardReadThreadInput.Type;
+
+export const BoardThreadDetail = Schema.Struct({
+  id: Schema.String,
+  channel: Schema.String,
+  title: Schema.String,
+  labels: Schema.Record(Schema.String, Schema.String),
+  message: BoardMessageEntry,
+  replies: Schema.Array(BoardMessageEntry),
+});
+export type BoardThreadDetail = typeof BoardThreadDetail.Type;
+
+/**
+ * The person's answer, written as the board's own page writes it, so it reaches the thread that
+ * asked. `approve` sets `decision=approved`; `dismiss` clears `needs` without a decision.
+ */
+export const BoardRespondInput = Schema.Struct({
+  id: Schema.String.check(Schema.isMaxLength(80)),
+  action: Schema.Literals(["reply", "approve", "dismiss"]),
+  text: Schema.optionalKey(Schema.String.check(Schema.isMaxLength(8_000))),
+});
+export type BoardRespondInput = typeof BoardRespondInput.Type;
+
+export class BoardActionError extends Schema.TaggedError<BoardActionError>()("BoardActionError", {
   message: Schema.String,
 }) {}

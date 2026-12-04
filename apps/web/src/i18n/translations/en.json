@@ -21845,17 +21845,6 @@
   ],
   "f3f4a8b5cc8d3a7d": ["Update this environment's ", ["app"], " server to use side chats."],
   "b61939f5803f70df": ["An agent investigates a ", ["app"], " problem and helps file an issue"],
-  "85409ca587990be9": "Open board",
-  "dd59fb4cf8f0401f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "ae07be8ec9a8c57b": ["Use ", ["app"], " in another app (MCP)"],
   "97b2dc44850c975b": [["app"], " environment"],
   "05b54619dff0c9ed": ["It really helps ", ["app"], " grow."],
@@ -21977,32 +21966,8 @@
     },
     " on this machine."
   ],
-  "a14cd05459c6a7aa": "Board breadcrumb",
-  "058012a7a06970e1": "The request was interrupted before the board answered.",
-  "9bd7165a60112ab9": ["The board's page did not answer at ", ["url"], "."],
   "d87d4b86b53b4374": "Checking the board…",
-  "693d630d1673d305": "Could not read the board's status",
   "5a47d75b6b26d399": ["Connected to rstack-board ", ["version"]],
-  "ea0f7556f9c54ee4": "Connected to rstack-board",
-  "6c4dd40c4ab1e2fe": "Board environment",
-  "a60c558b5f514b25": "Refresh the board",
-  "d282ed128c77b2b8": "Open the board in your browser",
-  "e3eecaaa23e83556": "rstack-board",
-  "6ffd626c0bd49459": "The board is running on the server",
-  "42323e86ecbd3803": [
-    "Its page is at ",
-    ["url"],
-    " on the server's machine, which this browser cannot reach. Open it from the desktop app, or forward the port to this machine."
-  ],
-  "866525c94a98f124": "Could not open the board",
-  "f4e29fab5706a965": [["reason"], " To start its page on the server, run: ", ["command"]],
-  "2c4086e7d25bd723": "Opening the board…",
-  "e9e147dba54adeaa": "No environment has the board",
-  "3ac551dc1139f2d0": "Turn on Settings → Threads → Board → Connect rstack-board on an environment, then come back here.",
-  "3a7af88ec9320547": "Board",
-  "e38f0460570fd6ab": "This connection can't open the board",
-  "656b4d2496443c62": "Opening the board needs permission to operate threads on this environment.",
-  "1aabd0f647253c6e": "The server starts the board's page if it is not running.",
   "b5ebfb2b64ee0506": "Coordinator: delegates implementation to workers",
   "805e1688900ae457": "Make this thread a coordinator",
   "69a7565a8138c673": "Auto-settle is off for this thread",
@@ -22576,18 +22541,6 @@
     ]
   ],
   "9e9cf54808a7ff24": [["app"], " home"],
-  "e1f4c30050417cea": "Board",
-  "2c116731c8bff4f1": [
-    "Board, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "064031158ffb297d": "Section name",
   "af929ce215553ab2": [["app"], " could not read the folder's path."],
   "2eb10f56e125fd1a": [
@@ -22666,5 +22619,71 @@
   ],
   "f4968a952f042420": "Choose accounts by usage",
   "97c740aa290d23d4": "Start new threads on the signed-in account whose limit resets soonest, skipping accounts near a limit. A thread keeps its account, and an account you pick yourself is kept.",
-  "8f9ba4bbaffb0f47": "usage limit account route balance personal business"
+  "8f9ba4bbaffb0f47": "usage limit account route balance personal business",
+  "c98667e123e9bc71": "Open triage",
+  "45cf60e8d1f8ec19": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " needs you"],
+        "other": [["count"], " need you"]
+      }
+    ]
+  ],
+  "e5c0be81f4f7d8c0": "Triage",
+  "39a67e8144351814": [
+    "Triage, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " needs you"],
+        "other": [["count"], " need you"]
+      }
+    ]
+  ],
+  "e292901804917c3f": "Needs you",
+  "0df14d6ba5f05dc2": [["count"], " more in Triage"],
+  "05de2a9595edd103": "Could not settle the thread",
+  "40c375979cc84612": "Could not snooze the thread",
+  "cffcedcd6c7bae8c": "Needs you",
+  "7aac15f4a389fafe": "Ready to review",
+  "2da01e4238a4e3d6": "Tasks",
+  "5ec5dac09dcadb83": "Working",
+  "53fda2e466d97ebc": "Parked",
+  "371b3abc21a2ace4": "Triage breadcrumb",
+  "2a1adc374948a52f": "Nothing needs you",
+  "34a764d1fd0fdea6": "Triage list",
+  "88260fd2a4fb9a66": "Open board",
+  "c3d5a58cb513c115": "Open thread",
+  "5e9499ea050a2a1d": "Snooze",
+  "0a455df6855c59ed": "Settle",
+  "3cff9ac81efa679f": "Add a project on that environment first",
+  "be3c1ab706380f67": ["On the board in ", ["channel"]],
+  "f4989ab69cb5b213": "Start a thread",
+  "6fe4f489900bd86c": "Answer on the board…",
+  "2bf2c56e5b0e9c92": "Reply",
+  "150965ca2cb073c1": "Approve",
+  "2bd410189aa16cba": "Resolve",
+  "6a2178a1ec45e0aa": "Triage",
+  "dfe9564f7d48816c": "You're caught up.",
+  "ed2a854b1ef196a6": "Pick something to triage",
+  "56aaa950d7c3d7df": "Approvals, questions, failures and board questions collect here.",
+  "229a621118d0e176": "move",
+  "9592b45175623ae5": "settle",
+  "2afb653dc56d16f8": "snooze",
+  "685e3c87551dee31": "Could not read this board thread.",
+  "1992d7816d623621": "Loading the board thread…",
+  "807fadce555c5e67": "Approval on board",
+  "00d9cf8dfc8eb4e3": "Decision on board",
+  "c0390ee6002ff2c5": "Question on board",
+  "4b30b246b1539ae9": "Ready to start",
+  "15805bdba401002e": "Approval",
+  "ed8e65cbafcd410b": "Question",
+  "5e5c7e72ec2e9db0": "Guest message",
+  "250b255641668653": "Usage limit",
+  "73fc59ee5b463c74": "Failed",
+  "c8a7ca74889fff94": "Done",
+  "49202dee6bb404d4": "Working"
 }

@@ -111,6 +111,7 @@ import {
   PersistChatAttachmentsError,
   RpcClientId,
   EnvironmentAuthorizationError,
+  BoardActionError,
   BoardOpenError,
   ThreadId,
   type TerminalMetadataStreamEvent,
@@ -288,6 +289,7 @@ import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.
 import * as OtlpEndpointCheck from "./observability/OtlpEndpointCheck.ts";
 import * as BoardBridge from "./board/BoardBridge.ts";
 import * as BoardNeedsYou from "./board/BoardNeedsYou.ts";
+import * as BoardPerson from "./board/BoardPerson.ts";
 import * as BoardService from "./board/BoardService.ts";
 import * as TextGenerators from "./textGeneration/TextGenerators.ts";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
@@ -1661,6 +1663,7 @@ export const layerWsRpc = (
       const board = yield* BoardService.BoardService;
       const boardBridge = yield* BoardBridge.BoardBridge;
       const boardNeedsYou = yield* BoardNeedsYou.BoardNeedsYou;
+      const boardPerson = yield* BoardPerson.BoardPerson;
       const textGenerators = yield* TextGenerators.TextGenerators;
       const sourceControlRepositories =
         yield* SourceControlRepositoryService.SourceControlRepositoryService;
@@ -3042,7 +3045,25 @@ export const layerWsRpc = (
             Effect.mapError((error) => new BoardOpenError({ message: error.message })),
           ),
         [WS_METHODS.boardSubscribeNeedsYou]: () =>
-          boardNeedsYou.changes.pipe(Stream.map((needsYou) => ({ needsYou }))),
+          boardNeedsYou.changes.pipe(
+            Stream.map((items) =>
+              items === null
+                ? { needsYou: null }
+                : {
+                    needsYou: items.filter((item) => item.kind === "question").length,
+                    items,
+                  },
+            ),
+          ),
+        [WS_METHODS.boardReadThread]: (input) =>
+          boardPerson
+            .read(input.id)
+            .pipe(Effect.mapError((error) => new BoardActionError({ message: error.message }))),
+        [WS_METHODS.boardRespond]: (input) =>
+          boardPerson.respond(input).pipe(
+            Effect.as({}),
+            Effect.mapError((error) => new BoardActionError({ message: error.message })),
+          ),
         [WS_METHODS.serverListTextGeneratorModels]: (input) => textGenerators.listModels(input),
         [WS_METHODS.serverPrepareTriage]: (input) => triage.prepare(input),
         [WS_METHODS.serverSignalProcess]: (input) => processDiagnostics.signal(input),
