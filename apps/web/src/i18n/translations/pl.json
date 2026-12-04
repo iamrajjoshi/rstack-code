@@ -24628,5 +24628,8 @@
   "250b255641668653": "Limit użycia",
   "73fc59ee5b463c74": "Niepowodzenie",
   "c8a7ca74889fff94": "Gotowe",
-  "49202dee6bb404d4": "W toku"
+  "49202dee6bb404d4": "W toku",
+  "b7f3c003eea8fe03": ["Konto: ", ["account"]],
+  "4e62bd1906961167": "Wybierz według użycia",
+  "8f0cf40d3674d62e": [["account"], " odnawia się najwcześniej"]
 }

@@ -85,6 +85,41 @@ const isPlanAccount = (provider: ServerProvider) =>
   provider.auth.type !== "apiKey" &&
   provider.auth.endpoint === undefined;
 
+const routableAccounts = (
+  providers: readonly ServerProvider[],
+  settings: ServerSettings,
+  projectId: ProjectId | null,
+  current: ServerProvider,
+) =>
+  providers.filter(
+    (entry) =>
+      entry.driver === current.driver &&
+      entry.enabled &&
+      entry.installed &&
+      entry.status !== "error" &&
+      entry.status !== "disabled" &&
+      isProviderAvailable(entry) &&
+      isPlanAccount(entry) &&
+      resolveProjectProviderInstanceEnabled(settings, projectId, entry.instanceId),
+  );
+
+/**
+ * rstack-code: the accounts routing picks between for `instanceId`'s agent, in provider order.
+ * Empty when routing is off or there is only one account to pick.
+ */
+export function usageRoutedAccounts(input: {
+  readonly instanceId: string;
+  readonly providers: readonly ServerProvider[];
+  readonly settings: ServerSettings | undefined;
+  readonly projectId: ProjectId | null;
+}): readonly ServerProvider[] {
+  if (input.settings?.routeNewThreadsByUsage !== true) return [];
+  const current = input.providers.find((entry) => entry.instanceId === input.instanceId);
+  if (current === undefined || !isPlanAccount(current)) return [];
+  const accounts = routableAccounts(input.providers, input.settings, input.projectId, current);
+  return accounts.length > 1 ? accounts : [];
+}
+
 /**
  * rstack-code: moves a new thread to the account of the same agent whose plan resets soonest, so
  * quota that is about to expire is spent first. Accounts near a limit are skipped. A started thread
@@ -103,17 +138,9 @@ export function routeNewThreadAccount(
   if (settings?.routeNewThreadsByUsage !== true) return selection;
   const current = input.providers.find((entry) => entry.instanceId === selection.instanceId);
   if (current === undefined || !isPlanAccount(current)) return selection;
-  const accounts = input.providers.filter(
+  const accounts = routableAccounts(input.providers, settings, input.projectId, current).filter(
     (entry) =>
-      entry.driver === current.driver &&
-      entry.enabled &&
-      entry.installed &&
-      entry.status !== "error" &&
-      entry.status !== "disabled" &&
-      isProviderAvailable(entry) &&
-      isPlanAccount(entry) &&
       entry.models.some((model) => model.slug === selection.model) &&
-      resolveProjectProviderInstanceEnabled(settings, input.projectId, entry.instanceId) &&
       !exhaustedUsageWindow(entry, now, selection.model, NEAR_LIMIT_PERCENT),
   );
   const ranked = accounts.flatMap((account) => {

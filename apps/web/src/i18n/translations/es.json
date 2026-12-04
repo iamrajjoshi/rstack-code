@@ -23033,5 +23033,8 @@
   "250b255641668653": "Límite de uso",
   "73fc59ee5b463c74": "Falló",
   "c8a7ca74889fff94": "Listo",
-  "49202dee6bb404d4": "En curso"
+  "49202dee6bb404d4": "En curso",
+  "b7f3c003eea8fe03": ["Cuenta: ", ["account"]],
+  "4e62bd1906961167": "Elegir según el uso",
+  "8f0cf40d3674d62e": [["account"], " se restablece antes"]
 }

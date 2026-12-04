@@ -15,10 +15,12 @@ import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import {
   Menu,
+  MenuItem,
   MenuPopup,
   MenuRadioGroup,
   MenuRadioItem,
   MenuRadioItemIndicator,
+  MenuSeparator,
   MenuTrigger,
 } from "../ui/menu";
 import { Switch } from "../ui/switch";
@@ -738,17 +740,90 @@ function PermissionsMenu(props: {
   );
 }
 
+export interface ComposerAccountChoice {
+  readonly instanceId: string;
+  readonly label: string;
+}
+
+/** rstack-code: which plan account a new thread starts on, when usage routing merges them. */
+function AccountMenu(props: {
+  accounts: ReadonlyArray<ComposerAccountChoice>;
+  current: string;
+  auto: ComposerAccountChoice;
+  onChange: (instanceId: string) => void;
+}) {
+  const gt = useGT();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const current = props.accounts.find((account) => account.instanceId === props.current);
+  if (!current) return null;
+  return (
+    <Menu open={menuOpen} onOpenChange={setMenuOpen}>
+      <MenuTrigger
+        render={
+          <button
+            type="button"
+            aria-label={gt`Account: ${{ account: current.label }}`}
+            className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-muted-foreground text-xs outline-none hover:bg-foreground/[0.09] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-popup-open:bg-foreground/[0.09] data-popup-open:text-foreground"
+          />
+        }
+      >
+        {current.label}
+        <ChevronUpIcon aria-hidden="true" className="size-3" />
+      </MenuTrigger>
+      <MenuPopup side="top" align="start" className="max-w-72" {...composerFloatingLayerProps}>
+        <MenuItem
+          closeOnClick
+          onClick={() => {
+            if (props.auto.instanceId !== props.current) props.onChange(props.auto.instanceId);
+          }}
+        >
+          <span className="flex min-w-0 flex-col">
+            <span>{gt`Pick by usage`}</span>
+            <span className="text-muted-foreground text-xs">
+              {gt`${{ account: props.auto.label }} resets soonest`}
+            </span>
+          </span>
+        </MenuItem>
+        <MenuSeparator />
+        <MenuRadioGroup
+          aria-label={gt`Account`}
+          value={props.current}
+          onValueChange={(next: string) => {
+            if (next !== props.current) props.onChange(next);
+          }}
+        >
+          {props.accounts.map((account) => (
+            <MenuRadioItem key={account.instanceId} value={account.instanceId} closeOnClick>
+              <span className="flex items-center gap-3">
+                <span className="min-w-0 flex-1 truncate">{account.label}</span>
+                <MenuRadioItemIndicator />
+              </span>
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuPopup>
+    </Menu>
+  );
+}
+
 /** The model picker's footer: speed stays one click away, permissions sit one menu deeper. */
 export function ComposerPickerFooter(props: {
   traits: TraitsSelectionInput | null;
   runtimeMode: RuntimeMode;
   runtimeModeOptions: ReadonlyArray<RuntimeModeOption>;
   onRuntimeModeChange: (mode: RuntimeMode) => void;
+  account?: {
+    accounts: ReadonlyArray<ComposerAccountChoice>;
+    current: string;
+    auto: ComposerAccountChoice;
+    onChange: (instanceId: string) => void;
+  } | null;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2 border-t border-border/70 bg-muted/40 px-3 py-2">
       {props.traits ? <SpeedControl traits={props.traits} /> : null}
       {props.traits ? <UltracodeControl traits={props.traits} /> : null}
+      {props.account ? <AccountMenu {...props.account} /> : null}
       <PermissionsMenu
         runtimeMode={props.runtimeMode}
         options={props.runtimeModeOptions}

@@ -23148,5 +23148,8 @@
   "250b255641668653": "Limite d’utilisation",
   "73fc59ee5b463c74": "Échec",
   "c8a7ca74889fff94": "Terminé",
-  "49202dee6bb404d4": "En cours"
+  "49202dee6bb404d4": "En cours",
+  "b7f3c003eea8fe03": ["Compte : ", ["account"]],
+  "4e62bd1906961167": "Choisir selon l’usage",
+  "8f0cf40d3674d62e": [["account"], " se réinitialise en premier"]
 }

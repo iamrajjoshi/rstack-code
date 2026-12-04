@@ -28,6 +28,7 @@ import {
   usesChatGptSharing,
   resolveNewThreadModelSelection,
   routeNewThreadAccount,
+  usageRoutedAccounts,
 } from "./usageLimits.ts";
 import { collectLimitNotices } from "./usageLimitsCopy.ts";
 
@@ -187,6 +188,23 @@ describe("routing new threads by usage", () => {
         now,
       }),
     ).toBe(selection);
+  });
+
+  it("lists the accounts it picks between", () => {
+    const accounts = (personal: Partial<ServerProvider>, enabled = true) =>
+      usageRoutedAccounts({
+        instanceId: "codex",
+        providers: [
+          account("codex", personal),
+          account("business", sooner),
+          account("claude", { driver: ProviderDriverKind.make("claudeAgent") }),
+        ],
+        settings: { ...settings, routeNewThreadsByUsage: enabled },
+        projectId: null,
+      }).map((entry) => entry.instanceId);
+    expect(accounts(later)).toEqual(["codex", "business"]);
+    expect(accounts(later, false)).toEqual([]);
+    expect(accounts({ ...later, auth: { status: "authenticated", type: "apiKey" } })).toEqual([]);
   });
 });
 

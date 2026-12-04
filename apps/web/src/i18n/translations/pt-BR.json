@@ -23067,5 +23067,8 @@
   "250b255641668653": "Limite de uso",
   "73fc59ee5b463c74": "Falhou",
   "c8a7ca74889fff94": "Concluído",
-  "49202dee6bb404d4": "Em andamento"
+  "49202dee6bb404d4": "Em andamento",
+  "b7f3c003eea8fe03": ["Conta: ", ["account"]],
+  "4e62bd1906961167": "Escolher pelo uso",
+  "8f0cf40d3674d62e": [["account"], " é redefinida primeiro"]
 }

@@ -16,6 +16,7 @@ import {
 import {
   type EnvironmentId,
   type ModelSelection,
+  type ProjectId,
   type ProviderDriverKind,
   type ProviderInstanceId,
   type RuntimeMode,
@@ -26,12 +27,14 @@ import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
 import { useStableCallback } from "../../hooks/useStableCallback";
+import { useNowMinute } from "../../hooks/useNowMinute";
 import {
   ComposerEffortColumn,
   ComposerPickerFooter,
   describeComposerEffort,
 } from "./ComposerModelEffort";
 import type { useComposerProviderModel } from "./useComposerProviderModel";
+import { routeNewThreadAccount, usageRoutedAccounts } from "@t3tools/shared/usageLimits";
 import { resolveComposerControlsOwnership } from "./composerControlsOwnership";
 
 /**
@@ -89,6 +92,8 @@ export function ComposerControlsBar(props: {
   onModelPickerOpenChange: (open: boolean) => void;
   modelPickerIconClassName: string | undefined;
   getModelDisabledReason: ChatComposerProps["getModelDisabledReason"];
+  settings: ChatComposerProps["settings"];
+  activeProjectId: ProjectId | null;
 }) {
   const {
     environmentId,
@@ -185,6 +190,74 @@ export function ComposerControlsBar(props: {
         },
       ]
     : [];
+  // rstack-code: with usage routing on, a new thread lists each agent once and routing (or the
+  // footer's Account menu) picks which signed-in account it runs on.
+  const nowMinute = useNowMinute();
+  const providers = providerInstanceEntries.map((entry) => entry.snapshot);
+  const routedAccountsOf = (instanceId: ProviderInstanceId) =>
+    routeKind === "draft"
+      ? usageRoutedAccounts({
+          instanceId,
+          providers,
+          settings: props.settings,
+          projectId: props.activeProjectId,
+        })
+      : [];
+  // The first account stands in for the agent, so its picker row stays put when the account changes.
+  const hiddenAccountIds = new Set(
+    providerInstanceEntries.flatMap((entry) =>
+      routedAccountsOf(entry.instanceId)
+        .slice(1)
+        .map((account) => account.instanceId),
+    ),
+  );
+  const pickerInstanceIdOf = (instanceId: ProviderInstanceId) =>
+    routedAccountsOf(instanceId)[0]?.instanceId ?? instanceId;
+  const pickerInstanceEntries =
+    hiddenAccountIds.size === 0
+      ? providerInstanceEntries
+      : providerInstanceEntries.filter((entry) => !hiddenAccountIds.has(entry.instanceId));
+  const routeAccount = (instanceId: ProviderInstanceId, model: string) =>
+    routeNewThreadAccount(
+      { instanceId, model },
+      {
+        providers,
+        settings: props.settings,
+        projectId: props.activeProjectId,
+        now: Date.parse(`${nowMinute}:00Z`),
+      },
+    ).instanceId;
+  const pickProviderModel: typeof onProviderModelSelect = (instanceId, model, options) => {
+    const accounts = routedAccountsOf(instanceId);
+    // Another model on the same agent keeps the account; a different agent is routed.
+    const target =
+      accounts.length === 0
+        ? instanceId
+        : accounts.some((account) => account.instanceId === selectedInstanceId)
+          ? selectedInstanceId
+          : routeAccount(instanceId, model);
+    onProviderModelSelect(target, model, options);
+  };
+  const selectedAccounts = routedAccountsOf(selectedInstanceId);
+  const accountLabel = (instanceId: string) =>
+    providerInstanceEntries.find((entry) => entry.instanceId === instanceId)?.displayName ??
+    instanceId;
+  const autoAccountId = routeAccount(selectedInstanceId, selectedModel);
+  const accountControl =
+    selectedAccounts.length === 0
+      ? null
+      : {
+          accounts: selectedAccounts.map((account) => ({
+            instanceId: account.instanceId,
+            label: accountLabel(account.instanceId),
+          })),
+          current: selectedInstanceId,
+          auto: { instanceId: autoAccountId, label: accountLabel(autoAccountId) },
+          onChange: (instanceId: string) =>
+            onProviderModelSelect(instanceId as ProviderInstanceId, selectedModel, {
+              focusComposer: false,
+            }),
+        };
   // Its own element, so typing (which rebuilds the controls around it) leaves it cached.
   const composerModelPicker = (
     <ComposerModelPicker
@@ -199,12 +272,12 @@ export function ComposerControlsBar(props: {
       multipleModelSelections={multipleModelSelections}
       onMultipleModelSelectionsChange={onMultipleModelSelectionsChange}
       selectedModelSelection={selectedModelSelection}
-      onProviderModelSelect={onProviderModelSelect}
-      activeInstanceId={
+      onProviderModelSelect={pickProviderModel}
+      activeInstanceId={pickerInstanceIdOf(
         providerCatalogPending
           ? (activeThreadModelSelection?.instanceId ?? selectedInstanceId)
-          : selectedInstanceId
-      }
+          : selectedInstanceId,
+      )}
       model={
         providerCatalogPending
           ? (activeThreadModelSelection?.model ?? selectedModelForPickerWithCustomFallback)
@@ -212,7 +285,7 @@ export function ComposerControlsBar(props: {
       }
       lockedProvider={lockedProvider}
       lockedContinuationGroupKey={lockedContinuationGroupKey}
-      instanceEntries={providerInstanceEntries}
+      instanceEntries={pickerInstanceEntries}
       keybindings={keybindings}
       modelOptionsByInstance={modelOptionsByInstance}
       size={controlSize}
@@ -233,6 +306,7 @@ export function ComposerControlsBar(props: {
           runtimeMode={compatibleRuntimeMode}
           runtimeModeOptions={compatibleRuntimeModeOptions}
           onRuntimeModeChange={handleRuntimeModeChange}
+          account={accountControl}
         />
       }
       terminalOpen={terminalOpen}

@@ -22685,5 +22685,8 @@
   "250b255641668653": "Usage limit",
   "73fc59ee5b463c74": "Failed",
   "c8a7ca74889fff94": "Done",
-  "49202dee6bb404d4": "Working"
+  "49202dee6bb404d4": "Working",
+  "b7f3c003eea8fe03": ["Account: ", ["account"]],
+  "4e62bd1906961167": "Pick by usage",
+  "8f0cf40d3674d62e": [["account"], " resets soonest"]
 }

@@ -22876,5 +22876,8 @@
   "250b255641668653": "Användningsgräns",
   "73fc59ee5b463c74": "Misslyckades",
   "c8a7ca74889fff94": "Klar",
-  "49202dee6bb404d4": "Pågår"
+  "49202dee6bb404d4": "Pågår",
+  "b7f3c003eea8fe03": ["Konto: ", ["account"]],
+  "4e62bd1906961167": "Välj efter användning",
+  "8f0cf40d3674d62e": [["account"], " återställs först"]
 }
