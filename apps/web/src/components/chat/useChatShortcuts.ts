@@ -1,5 +1,5 @@
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts";
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { resolveChatShortcutCommand, type ShortcutMatchContext } from "../../keybindings";
 import { isTerminalCloseConfirmPending } from "../../lib/terminalCloseConfirm";
@@ -7,6 +7,7 @@ import {
   preventRepeatedTerminalCloseShortcut,
   preventTerminalCloseShortcut,
 } from "../../lib/terminalCloseShortcut";
+import { isEditableFocused } from "../../lib/editableFocus";
 import { getTerminalFocusOwner, type TerminalFocusOwner } from "../../lib/terminalFocus";
 import type { ComposerHandleRef } from "../../composerHandleContext";
 import { isRightPanelShortcutBlockedByContextMenu } from "../../shortcuts/rightPanelShortcuts";
@@ -43,6 +44,31 @@ const OPEN_LAYER = `:is(${TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR}):not([data-slot
 
 // The mobile sidebar is a layer of the app, not a popup a chat opened.
 const PORTALLED_POPUP = `${OPEN_LAYER}:not([data-slot="sidebar"])`;
+
+const ESCAPE_STOP_WINDOW_MS = 500;
+
+// Escape closes these before it can count toward stopping the turn.
+const ESCAPE_LAYER = `${TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR},[data-composer-drawer-layer="true"],[data-chat-composer-floating-layer="true"]`;
+
+/** Whether an Escape press belongs to the chat or its composer, with nothing for it to dismiss. */
+function isPlainChatEscape(event: KeyboardEvent, context: ShortcutMatchContext): boolean {
+  return (
+    event.key === "Escape" &&
+    !event.repeat &&
+    !event.isComposing &&
+    event.keyCode !== 229 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.altKey &&
+    !event.shiftKey &&
+    !context.terminalFocus &&
+    !context.previewFocus &&
+    (!isEditableFocused(event.target) ||
+      (event.target instanceof Element &&
+        event.target.closest('[data-testid="composer-editor"]') !== null)) &&
+    document.querySelector(ESCAPE_LAYER) === null
+  );
+}
 
 // Popups portal out of the side chat pane, so DOM ancestry cannot name their chat;
 // the embedded pane that last took focus or a pointer press owns them instead.
@@ -121,7 +147,10 @@ interface ChatShortcutsInput {
 export function useChatShortcuts(input: ChatShortcutsInput) {
   const embedded = input.embedded === true;
   const composerElement = embedded ? (input.composerElement ?? null) : null;
+  const lastEscapeAtRef = useRef<number | null>(null);
   const handleShortcut = useEffectEvent((event: KeyboardEvent) => {
+    const lastEscapeAt = lastEscapeAtRef.current;
+    lastEscapeAtRef.current = null;
     if (event.target instanceof Element && event.target.closest("[data-keybinding-capture]")) {
       return;
     }
@@ -156,6 +185,17 @@ export function useChatShortcuts(input: ChatShortcutsInput) {
     const command = resolveChatShortcutCommand(event, keybindings, input.scriptKeybindings, {
       context: shortcutContext,
     });
+    if (!command && !inSideChatPane && isPlainChatEscape(event, shortcutContext)) {
+      if (lastEscapeAt === null || event.timeStamp - lastEscapeAt > ESCAPE_STOP_WINDOW_MS) {
+        lastEscapeAtRef.current = event.timeStamp;
+        return;
+      }
+      const stop = input.commands["thread.stop"];
+      if (!stop || stop({ event, terminalFocusOwner }) === false) return;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     if (!command || (inSideChatPane && !SIDE_CHAT_PANE_COMMANDS.has(command))) return;
     if (isRightPanelShortcutBlockedByContextMenu(command)) return;
     const isBlockedByOpenLayer =

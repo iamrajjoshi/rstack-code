@@ -1,7 +1,7 @@
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { expect, it, vi } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybindings";
@@ -623,6 +623,51 @@ it("lets Escape close the narrow right panel instead of stopping the thread", as
   await userEvent.keyboard("{Escape}");
 
   await vi.waitFor(() => expect(ran).toEqual(["close", "stop"]));
+});
+
+describe("double Escape", () => {
+  it("stops the thread on the second quick press", async () => {
+    const stops: string[] = [];
+    await using _screen = await render(<Chat composerKeys={[]} stops={stops} />, options);
+
+    await userEvent.keyboard("{Escape}");
+    expect(stops).toEqual([]);
+    await userEvent.keyboard("{Escape}");
+    expect(stops).toEqual(["main"]);
+    await userEvent.keyboard("{Escape}");
+    expect(stops).toEqual(["main"]);
+  });
+
+  it("does not count presses with another key between them, or a press that closes a menu", async () => {
+    const stops: string[] = [];
+    await using screen = await render(<Chat composerKeys={[]} stops={stops} />, options);
+
+    await userEvent.keyboard("{Escape}a{Escape}");
+    await userEvent.keyboard("b");
+    expect(stops).toEqual([]);
+
+    await screen.rerender(
+      <>
+        <Chat composerKeys={[]} stops={stops} />
+        <div data-composer-drawer-layer="true" />
+      </>,
+    );
+    await userEvent.keyboard("{Escape}{Escape}");
+    expect(stops).toEqual([]);
+  });
+
+  it("leaves Escape in other text fields alone", async () => {
+    const stops: string[] = [];
+    await using _screen = await render(
+      <>
+        <Chat composerKeys={[]} stops={stops} />
+        <input ref={focusOnMount} aria-label="Rename" />
+      </>,
+      options,
+    );
+    await userEvent.keyboard("{Escape}{Escape}");
+    expect(stops).toEqual([]);
+  });
 });
 
 it.each(["video", "audio"] as const)(
