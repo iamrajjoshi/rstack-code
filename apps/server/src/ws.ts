@@ -2336,6 +2336,9 @@ export const layerWsRpc = (
                         ...(input.coordinator === undefined
                           ? {}
                           : { coordinator: input.coordinator }),
+                        ...(input.settleOnMerge === undefined
+                          ? {}
+                          : { settleOnMerge: input.settleOnMerge }),
                         workspaceStrategy,
                         ...(input.initialMessage === undefined
                           ? {}

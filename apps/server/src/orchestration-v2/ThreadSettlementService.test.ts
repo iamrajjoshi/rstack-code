@@ -250,6 +250,21 @@ describe("resolveAutoSettlementAt", () => {
     ).toEqual(at(-4 * DAY_MS));
   });
 
+  it("lets a thread's own settle-on-merge choice win over the setting", () => {
+    const settledAt = (settleOnMerge: boolean | null, autoSettleOnMerge: boolean) =>
+      ThreadSettlementService.resolveAutoSettlementAt({
+        thread: { ...shell({ latestUserMessageAt: at(-DAY_MS) }), settleOnMerge },
+        pullRequest: { state: "merged", mergedAt: DateTime.formatIso(at(-1)) },
+        nowMs: NOW_MS,
+        autoSettleAfterDays: null,
+        autoSettleOnMerge,
+      });
+    expect(settledAt(true, false)).toEqual(at(-DAY_MS));
+    expect(settledAt(false, true)).toBeNull();
+    expect(settledAt(null, true)).toEqual(at(-DAY_MS));
+    expect(settledAt(null, false)).toBeNull();
+  });
+
   it("settles an idle thread with an open persisted link only while retention is off", () => {
     const input = {
       thread: shell({
@@ -1068,6 +1083,33 @@ describe("ThreadSettlementServiceV2 worker", () => {
         yield* startHarness(service, fixture.activation, fixture.snapshotReads);
         const commands = yield* Ref.get(fixture.commands);
         expect(commands.map((command) => command.threadId)).toEqual([thread.id]);
+      }).pipe(Effect.provide(fixture.layer));
+    }),
+  );
+
+  it.effect("settles only the merged thread that opted in while every setting is off", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(Date.parse(NOW));
+      const link = persistedLink("open", DateTime.makeUnsafe(NOW));
+      const merged = {
+        pullRequests: [
+          { ...link, snapshot: { ...link.snapshot!, state: "merged" as const, mergedAt: NOW } },
+        ],
+      };
+      const optedIn = { ...makeThread("opted-in", merged), settleOnMerge: true };
+      const fixture = yield* makeHarness({
+        snapshot: makeSnapshot([optedIn, makeThread("follows-setting", merged)]),
+        settings: {
+          ...DEFAULT_SERVER_SETTINGS,
+          sidebarAutoSettleAfterDays: null,
+          sidebarAutoSettleOnMerge: false,
+        },
+      });
+      yield* Effect.gen(function* () {
+        const service = yield* ThreadSettlementService.ThreadSettlementServiceV2;
+        yield* startHarness(service, fixture.activation, fixture.snapshotReads);
+        const commands = yield* Ref.get(fixture.commands);
+        expect(commands.map((command) => command.threadId)).toEqual([optedIn.id]);
       }).pipe(Effect.provide(fixture.layer));
     }),
   );

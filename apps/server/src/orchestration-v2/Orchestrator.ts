@@ -4319,6 +4319,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       runtimeMode: command.runtimeMode,
       interactionMode: command.interactionMode,
       ...(command.coordinator === true ? { coordinator: true } : {}),
+      ...(command.settleOnMerge == null ? {} : { settleOnMerge: command.settleOnMerge }),
       branch: command.branch,
       worktreePath: command.worktreePath,
       ...(command.toolOverrides === undefined ? {} : { toolOverrides: command.toolOverrides }),
@@ -5549,6 +5550,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             ...(command.branch === undefined ? {} : { branch: command.branch }),
             ...(command.worktreePath === undefined ? {} : { worktreePath: command.worktreePath }),
             ...(command.coordinator === undefined ? {} : { coordinator: command.coordinator }),
+            ...(command.settleOnMerge === undefined
+              ? {}
+              : { settleOnMerge: command.settleOnMerge }),
             ...(command.linkedPullRequest === undefined
               ? {}
               : {

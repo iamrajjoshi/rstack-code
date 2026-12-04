@@ -263,7 +263,15 @@ export function resolveAutoSettlementAt(input: {
   }
   if (!isAutoSettlementCandidate(thread, input.nowMs)) return null;
   const activityAtMs = threadActivityAtMs(thread);
-  if (pullRequest !== null && pullRequestSettles(thread, pullRequest, input.autoSettleOnMerge)) {
+  if (
+    pullRequest !== null &&
+    pullRequestSettles(
+      thread,
+      pullRequest,
+      // rstack-code: the thread's own choice wins over the setting.
+      thread.settleOnMerge ?? input.autoSettleOnMerge,
+    )
+  ) {
     return DateTime.makeUnsafe(activityAtMs);
   }
   // Snooze defers inactivity settlement only; a finished pull request still settles the thread.
@@ -385,7 +393,9 @@ export const make = Effect.gen(function* () {
     // Merge events resweep all candidates because unlinked threads settle through branch lookup.
     const candidates = threads.filter(
       (thread) =>
-        (automaticSettlementEnabled || isDelegatedAppThread(thread)) &&
+        (automaticSettlementEnabled ||
+          thread.settleOnMerge === true ||
+          isDelegatedAppThread(thread)) &&
         isAutoSettlementCandidate(thread, nowMs),
     );
 

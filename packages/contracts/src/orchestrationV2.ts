@@ -635,6 +635,8 @@ export const OrchestrationV2AppThread = Schema.Struct({
   titleRenamed: Schema.optional(Schema.Boolean),
   /** Coordinator threads delegate implementation to workers; absent reads as false. */
   coordinator: Schema.optional(Schema.Boolean),
+  /** This thread's `sidebarAutoSettleOnMerge`; absent or null follows the setting. */
+  settleOnMerge: Schema.optional(Schema.NullOr(Schema.Boolean)),
   /** The user's sidebar section; ids name entries in the `sidebarSections` setting. */
   sectionId: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   rollbackRequestId: Schema.optional(CommandId),
@@ -3486,6 +3488,7 @@ export const OrchestrationV2Command = Schema.Union([
     branch: Schema.NullOr(GitRefName),
     worktreePath: Schema.NullOr(TrimmedNonEmptyString),
     coordinator: Schema.optional(Schema.Boolean),
+    settleOnMerge: Schema.optional(Schema.NullOr(Schema.Boolean)),
     toolOverrides: Schema.optional(ThreadToolOverrides),
     /** Only the server sets this; a client's thread.create never carries one. */
     linkOrigin: Schema.optional(OrchestrationV2LinkOrigin),
@@ -3666,6 +3669,7 @@ export const OrchestrationV2Command = Schema.Union([
     /** Link (object) or unlink (null) a pull request; absent leaves it unchanged. */
     linkedPullRequest: Schema.optional(Schema.NullOr(ThreadLinkedPullRequest)),
     coordinator: Schema.optional(Schema.Boolean),
+    settleOnMerge: Schema.optional(Schema.NullOr(Schema.Boolean)),
   }),
   Schema.Struct({
     type: Schema.Literal("thread.pull-request.link"),
@@ -4417,6 +4421,7 @@ export const OrchestrationV2ThreadLaunchInput = Schema.Struct({
   runtimeMode: RuntimeMode,
   interactionMode: ProviderInteractionMode,
   coordinator: Schema.optional(Schema.Boolean),
+  settleOnMerge: Schema.optional(Schema.NullOr(Schema.Boolean)),
   workspaceStrategy: OrchestrationV2ThreadLaunchWorkspaceStrategy,
   initialMessage: Schema.optional(
     Schema.Struct({

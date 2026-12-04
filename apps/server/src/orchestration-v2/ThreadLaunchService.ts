@@ -115,6 +115,7 @@ export interface ThreadLaunchInput {
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
   readonly coordinator?: boolean;
+  readonly settleOnMerge?: boolean | null;
   readonly toolOverrides?: ThreadToolOverrides;
   readonly workspaceStrategy: ThreadLaunchWorkspaceStrategy;
   readonly initialMessage?: ThreadLaunchInitialMessage;
@@ -1590,6 +1591,9 @@ const make = Effect.gen(function* () {
                 threadId: candidateThreadId,
                 expectedEmpty: true,
                 ...(input.coordinator === undefined ? {} : { coordinator: input.coordinator }),
+                ...(input.settleOnMerge === undefined
+                  ? {}
+                  : { settleOnMerge: input.settleOnMerge }),
               })
             : threads.dispatch({
                 type: "thread.create",
@@ -1602,6 +1606,9 @@ const make = Effect.gen(function* () {
                 runtimeMode: input.runtimeMode,
                 interactionMode: input.interactionMode,
                 ...(input.coordinator === true ? { coordinator: true } : {}),
+                ...(input.settleOnMerge === undefined
+                  ? {}
+                  : { settleOnMerge: input.settleOnMerge }),
                 branch: initialBranch,
                 worktreePath: initialWorktreePath,
                 ...(input.toolOverrides === undefined

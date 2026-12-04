@@ -1603,6 +1603,9 @@ export function useComposerSend(input: ComposerSendInput) {
                       runtimeMode,
                       interactionMode: DEFAULT_INTERACTION_MODE,
                       ...(draftThread?.coordinator ? { coordinator: true } : {}),
+                      ...(draftThread?.settleOnMerge === undefined
+                        ? {}
+                        : { settleOnMerge: draftThread.settleOnMerge }),
                       branch: activeThreadBranch,
                       worktreePath: activeThread.worktreePath,
                       createdAt: activeThread.createdAt,

@@ -166,6 +166,7 @@ export interface UpdateThreadMetadataInput extends ThreadCommandInput {
   readonly linkedPullRequest?: ThreadLinkedPullRequest | null;
   readonly expectedEmpty?: boolean;
   readonly coordinator?: boolean;
+  readonly settleOnMerge?: boolean | null;
 }
 
 export interface SetThreadRuntimeModeInput extends ThreadCommandInput {
@@ -188,6 +189,7 @@ interface StartThreadBootstrap {
     readonly runtimeMode: RuntimeMode;
     readonly interactionMode: ProviderInteractionMode;
     readonly coordinator?: boolean;
+    readonly settleOnMerge?: boolean;
     readonly branch: string | null;
     readonly worktreePath: string | null;
     readonly createdAt: string;
@@ -772,7 +774,8 @@ export const updateThreadMetadata = Effect.fn("EnvironmentCommands.updateThreadM
       input.regenerateTitle !== undefined ||
       input.linkedPullRequest !== undefined ||
       input.limitRecovery !== undefined ||
-      input.coordinator !== undefined
+      input.coordinator !== undefined ||
+      input.settleOnMerge !== undefined
     ) {
       result = yield* dispatch({
         type: "thread.metadata.update",
@@ -788,6 +791,7 @@ export const updateThreadMetadata = Effect.fn("EnvironmentCommands.updateThreadM
           ? {}
           : { linkedPullRequest: input.linkedPullRequest }),
         ...(input.coordinator === undefined ? {} : { coordinator: input.coordinator }),
+        ...(input.settleOnMerge === undefined ? {} : { settleOnMerge: input.settleOnMerge }),
       });
     }
     if (input.modelSelection !== undefined) {
@@ -896,6 +900,7 @@ export const startThreadTurn = Effect.fn("EnvironmentCommands.startThreadTurn")(
       runtimeMode: input.runtimeMode,
       interactionMode: input.interactionMode,
       ...(bootstrap?.coordinator === true ? { coordinator: true } : {}),
+      ...(bootstrap?.settleOnMerge === undefined ? {} : { settleOnMerge: bootstrap.settleOnMerge }),
       workspaceStrategy,
       initialMessage: {
         messageId: input.message.messageId,

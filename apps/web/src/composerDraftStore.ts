@@ -414,6 +414,7 @@ const PersistedDraftThreadState = Schema.Struct({
   runtimeMode: RuntimeMode,
   interactionMode: ProviderInteractionMode,
   coordinator: Schema.optionalKey(Schema.Boolean),
+  settleOnMerge: Schema.optionalKey(Schema.Boolean),
   branch: Schema.NullOr(Schema.String),
   worktreePath: Schema.NullOr(Schema.String),
   envMode: DraftThreadEnvModeSchema,
@@ -517,6 +518,8 @@ export interface DraftSessionState {
   interactionMode: ProviderInteractionMode;
   /** The thread is created as a coordinator. */
   coordinator?: boolean;
+  /** The thread's own settle-on-merge choice; absent follows the setting. */
+  settleOnMerge?: boolean;
   branch: string | null;
   worktreePath: string | null;
   envMode: DraftThreadEnvMode;
@@ -637,6 +640,7 @@ interface ComposerDraftStoreState {
       runtimeMode?: RuntimeMode;
       interactionMode?: ProviderInteractionMode;
       coordinator?: boolean;
+      settleOnMerge?: boolean | null;
       environmentSelection?: "auto" | "manual";
       loadBalancedEnvironmentId?: EnvironmentId | null;
       checkoutPullRequest?: DraftCheckoutPullRequest | null;
@@ -1796,6 +1800,9 @@ function createDraftThreadState(
     interactionMode:
       options?.interactionMode ?? existingThread?.interactionMode ?? DEFAULT_INTERACTION_MODE,
     ...(existingThread?.coordinator ? { coordinator: true } : {}),
+    ...(existingThread?.settleOnMerge === undefined
+      ? {}
+      : { settleOnMerge: existingThread.settleOnMerge }),
     branch: nextBranch,
     worktreePath: nextWorktreePath,
     envMode:
@@ -2030,6 +2037,9 @@ function normalizePersistedDraftThreads(
             ? candidateDraftThread.interactionMode
             : DEFAULT_INTERACTION_MODE,
         ...(candidateDraftThread.coordinator === true ? { coordinator: true } : {}),
+        ...(typeof candidateDraftThread.settleOnMerge === "boolean"
+          ? { settleOnMerge: candidateDraftThread.settleOnMerge }
+          : {}),
         branch: typeof branch === "string" ? branch : null,
         worktreePath: normalizedWorktreePath,
         envMode: normalizeDraftThreadEnvMode(candidateDraftThread.envMode, normalizedWorktreePath),
@@ -2821,6 +2831,9 @@ function toHydratedDraftThreadState(
     runtimeMode: persistedDraftThread.runtimeMode,
     interactionMode: persistedDraftThread.interactionMode,
     ...(persistedDraftThread.coordinator ? { coordinator: true } : {}),
+    ...(persistedDraftThread.settleOnMerge === undefined
+      ? {}
+      : { settleOnMerge: persistedDraftThread.settleOnMerge }),
     branch: persistedDraftThread.branch,
     worktreePath: persistedDraftThread.worktreePath,
     envMode: persistedDraftThread.envMode,
@@ -3111,6 +3124,8 @@ const composerDraftStore = create<ComposerDraftStoreState>()(
                   ? undefined
                   : existing.worktreeRepositories
                 : (options.worktreeRepositories ?? undefined);
+            const settleOnMerge =
+              options.settleOnMerge === undefined ? existing.settleOnMerge : options.settleOnMerge;
             const nextDraftThread: DraftThreadState = {
               threadId: existing.threadId,
               environmentId: nextProjectRef.environmentId,
@@ -3130,6 +3145,7 @@ const composerDraftStore = create<ComposerDraftStoreState>()(
               runtimeMode: options.runtimeMode ?? existing.runtimeMode,
               interactionMode: options.interactionMode ?? existing.interactionMode,
               ...((options.coordinator ?? existing.coordinator) ? { coordinator: true } : {}),
+              ...(settleOnMerge == null ? {} : { settleOnMerge }),
               branch: nextBranch,
               worktreePath: nextWorktreePath,
               envMode:
@@ -3152,6 +3168,7 @@ const composerDraftStore = create<ComposerDraftStoreState>()(
               nextDraftThread.runtimeMode === existing.runtimeMode &&
               nextDraftThread.interactionMode === existing.interactionMode &&
               nextDraftThread.coordinator === existing.coordinator &&
+              nextDraftThread.settleOnMerge === existing.settleOnMerge &&
               nextDraftThread.branch === existing.branch &&
               nextDraftThread.worktreePath === existing.worktreePath &&
               nextDraftThread.envMode === existing.envMode &&
