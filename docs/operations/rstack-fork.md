@@ -177,9 +177,11 @@ fixtures; never commit real desktop metadata.
 
 ## Upstream sync
 
-**rstack upstream sync** (`.github/workflows/rstack-upstream-sync.yml`) runs every 6 hours and on
-demand (inputs: upstream `ref`, `dry_run`, `release`). When `main` already contains upstream it
-stops after the fetch. Otherwise it runs
+**rstack upstream sync** (`.github/workflows/rstack-upstream-sync.yml`) runs every night at 2 am
+Pacific and on demand (inputs: upstream `ref`, `dry_run`, `release`). Without a `ref` it syncs to
+upstream's newest published nightly, a commit upstream's own release build has passed. A second
+scheduled run 4 hours later covers a run GitHub dropped; it stops when `main` was synced in the last
+8 hours. When `main` already contains that commit it stops after the fetch. Otherwise it runs
 [`scripts/rstack-sync-upstream.ts`](../../scripts/rstack-sync-upstream.ts), which you also run
 locally:
 

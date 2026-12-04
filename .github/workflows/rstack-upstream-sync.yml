@@ -5,16 +5,18 @@
 name: rstack upstream sync
 
 on:
-  # Upstream ships several commits an hour and a stable release every few days. Four runs a day
-  # keep each merge small enough to resolve without paying for a gate run every hour.
+  # Once a night, 2 am Pacific, to upstream's newest nightly (one ships about every 6.5 hours, at
+  # drifting times). GitHub sometimes drops a scheduled run, so the second repeats it unless the
+  # first merged.
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 9 * * *"
+    - cron: "17 13 * * *"
   workflow_dispatch:
     inputs:
       ref:
-        description: Upstream branch, tag, or commit to sync to.
+        description: Upstream branch, tag, or commit to sync to. Empty uses the newest nightly.
         required: false
-        default: main
+        default: ""
         type: string
       dry_run:
         description: Merge and run the checks, but push nothing and touch no issue.
@@ -47,7 +49,6 @@ jobs:
       pushed: ${{ steps.push.outputs.pushed }}
       merge_commit: ${{ steps.push.outputs.merge_commit }}
     env:
-      UPSTREAM_REF: ${{ inputs.ref || 'main' }}
       DRY_RUN: ${{ inputs.dry_run == true }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       GH_TOKEN: ${{ github.token }}
@@ -69,17 +70,34 @@ jobs:
       - id: check
         name: Check for upstream changes
         shell: bash
+        env:
+          REF: ${{ inputs.ref }}
         run: |
           set -euo pipefail
           echo "REPORT=$RUNNER_TEMP/rstack-sync.json" >> "$GITHUB_ENV"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/pingdotgg/t3code.git
-          git fetch --quiet --no-tags upstream "$UPSTREAM_REF"
+          if [[ -z "$REF" ]]; then
+            tags="$(gh api 'repos/pingdotgg/t3code/releases?per_page=100' --jq \
+              '[.[] | select((.draft | not) and (.tag_name | test("^v[0-9.]+-nightly\\.")))] |
+               sort_by(.published_at) | reverse | .[].tag_name')"
+            REF="refs/tags/$(head -n 1 <<< "$tags")"
+            if [[ "$REF" == "refs/tags/" ]]; then
+              echo "::error::No upstream nightly release found."
+              exit 1
+            fi
+          fi
+          echo "UPSTREAM_REF=$REF" >> "$GITHUB_ENV"
+          echo "Upstream ref: $REF"
+          git fetch --quiet --no-tags upstream "$REF"
           target="$(git rev-parse 'FETCH_HEAD^{commit}')"
           echo "old_main=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           if git merge-base --is-ancestor "$target" HEAD; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == "schedule" && -n "$(git log -1 --format=%h \
+            --since='8 hours ago' --grep='ref\[upstream\]: merge upstream')" ]]; then
+            echo "changed=later" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -331,6 +349,8 @@ jobs:
             echo "### Upstream sync" >> "$GITHUB_STEP_SUMMARY"
             echo "" >> "$GITHUB_STEP_SUMMARY"
             echo "main already contains upstream \`$UPSTREAM_REF\`. Nothing released." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$CHANGED" == "later" ]]; then
+            echo "main was synced in the last 8 hours; the next nightly waits for tonight's run." >> "$GITHUB_STEP_SUMMARY"
           elif [[ -f "${REPORT:-}" ]]; then
             node scripts/rstack-sync-upstream.ts summary --from "$REPORT" --pushed "$PUSHED" >> "$GITHUB_STEP_SUMMARY"
             if [[ "$PUSHED" == "no" || "$RELEASE" != "true" ]]; then
