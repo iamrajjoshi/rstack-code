@@ -1,6 +1,6 @@
 import type { ChatComposerProps } from "./ChatComposer";
 import type { PromptUltrathink } from "./TraitsPicker";
-import type { ProviderInstanceEntry } from "../../providerInstances";
+import { foldLockedAccounts, type ProviderInstanceEntry } from "../../providerInstances";
 import { type AppModelOption } from "../../modelSelection";
 import { useGT, useMessages } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
@@ -190,12 +190,13 @@ export function ComposerControlsBar(props: {
         },
       ]
     : [];
-  // rstack-code: with usage routing on, a new thread lists each agent once and routing (or the
-  // footer's Account menu) picks which signed-in account it runs on.
+  // rstack-code: with usage routing on, a thread that can still pick its agent (a new thread, or
+  // one that hands off to another agent) lists each agent once, and routing (or the footer's
+  // Account menu) picks which signed-in account it runs on.
   const nowMinute = useNowMinute();
   const providers = providerInstanceEntries.map((entry) => entry.snapshot);
   const routedAccountsOf = (instanceId: ProviderInstanceId) =>
-    routeKind === "draft"
+    lockedProvider === null
       ? usageRoutedAccounts({
           instanceId,
           providers,
@@ -213,8 +214,12 @@ export function ComposerControlsBar(props: {
   );
   const pickerInstanceIdOf = (instanceId: ProviderInstanceId) =>
     routedAccountsOf(instanceId)[0]?.instanceId ?? instanceId;
-  const pickerInstanceEntries =
-    hiddenAccountIds.size === 0
+  const pickerInstanceEntries = lockedProvider
+    ? foldLockedAccounts(providerInstanceEntries, {
+        provider: lockedProvider,
+        continuationGroupKey: lockedContinuationGroupKey,
+      })
+    : hiddenAccountIds.size === 0
       ? providerInstanceEntries
       : providerInstanceEntries.filter((entry) => !hiddenAccountIds.has(entry.instanceId));
   const routeAccount = (instanceId: ProviderInstanceId, model: string) =>

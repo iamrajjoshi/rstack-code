@@ -48,8 +48,8 @@ Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigr
 With two sign-ins for the same agent, such as a personal and a business account, turn on **Settings → Threads → Choose accounts by usage**. New threads, and the threads and workers agents start, then begin on the account whose weekly limit resets soonest, so quota that is about to expire is used first.
 
 - Accounts at 95% or more of any limit are skipped. An account whose limits can't be read is used only when no other account has room.
-- A thread stays on the account it started with. An account an agent names is kept.
-- In a new thread's model picker each agent is listed once. The **Account** menu at the bottom of the picker shows which account the thread will use; pick one there to keep it, or choose **Pick by usage** to go back to the soonest reset.
+- A thread stays on the account it started with. Switching a thread to another agent picks that agent's account the same way. An account an agent names is kept.
+- The model picker lists each agent once. The **Account** menu at the bottom of the picker shows which account the thread will use; pick one there to keep it, or choose **Pick by usage** to go back to the soonest reset.
 - API keys and custom endpoints are never chosen. To keep a project on one account, turn the other off for it in **Settings → Providers** with the project selected.
 
 ## Connect a CLIProxyAPI hub

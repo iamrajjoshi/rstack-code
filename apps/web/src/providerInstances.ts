@@ -85,6 +85,28 @@ export function isProviderInstancePickerVisible(entry: ProviderInstanceEntry): b
   return entry.enabled;
 }
 
+/**
+ * rstack-code: a thread locked to one account can't pick the others, so each agent's greyed-out
+ * accounts fold into one icon and the thread's own account is the only one shown for its agent.
+ */
+export function foldLockedAccounts(
+  entries: ReadonlyArray<ProviderInstanceEntry>,
+  lock: { readonly provider: ProviderDriverKind; readonly continuationGroupKey: string | null },
+): ReadonlyArray<ProviderInstanceEntry> {
+  const matchesLock = (entry: ProviderInstanceEntry) =>
+    entry.driverKind === lock.provider &&
+    (!lock.continuationGroupKey || entry.continuationGroupKey === lock.continuationGroupKey);
+  const shownDrivers = new Set(
+    entries.filter((entry) => entry.enabled && matchesLock(entry)).map((e) => e.driverKind),
+  );
+  return entries.filter((entry) => {
+    if (!entry.enabled || matchesLock(entry)) return true;
+    if (shownDrivers.has(entry.driverKind)) return false;
+    shownDrivers.add(entry.driverKind);
+    return true;
+  });
+}
+
 export function deriveProviderInstanceEntries(
   providers: ReadonlyArray<ServerProvider>,
 ): ReadonlyArray<ProviderInstanceEntry> {

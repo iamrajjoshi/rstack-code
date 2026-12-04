@@ -11,6 +11,7 @@ import {
   brandProviderInstanceEntries,
   deriveProviderEntriesByEnvironment,
   deriveProviderInstanceEntries,
+  foldLockedAccounts,
   getDefaultProviderInstanceModel,
   isProviderInstancePickerReady,
   resolveDefaultProviderModelSelection,
@@ -338,6 +339,32 @@ describe("brandProviderInstanceEntries", () => {
     const personal = entries.find((entry) => entry.instanceId === "codex");
 
     expect(personal && shouldShowInstanceBadge(personal, entries)).toBe(true);
+  });
+});
+
+describe("foldLockedAccounts", () => {
+  it("shows one greyed icon per agent and only the thread's own account for its agent", () => {
+    const claude = ProviderDriverKind.make("claudeAgent");
+    const codex = ProviderDriverKind.make("codex");
+    const entries = deriveProviderInstanceEntries([
+      {
+        ...provider({ provider: claude, instanceId: "claudeAgent" }),
+        continuation: { groupKey: "claude:personal" },
+      },
+      {
+        ...provider({ provider: claude, instanceId: "claudeBusiness" }),
+        continuation: { groupKey: "claude:business" },
+      },
+      provider({ provider: codex, instanceId: "codex" }),
+      provider({ provider: codex, instanceId: "codexBusiness" }),
+    ]);
+
+    expect(
+      foldLockedAccounts(entries, {
+        provider: claude,
+        continuationGroupKey: "claude:business",
+      }).map((entry) => entry.instanceId),
+    ).toEqual(["claudeBusiness", "codex"]);
   });
 });
 
