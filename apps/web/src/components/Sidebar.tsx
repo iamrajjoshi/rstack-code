@@ -423,6 +423,7 @@ function resolveDraggedOrders(input: {
       ? sortInboxThreadsByReturn(
           [...others(activeThreads), applySidebarThreadDrop(thread, "active", drag.occurredAt)],
           inboxReturns.returnedAt,
+          { steadyCoordinators: true },
         ).map(threadShellKey)
       : undefined,
   };
@@ -840,7 +841,7 @@ function partitionSidebarThreads(input: SidebarThreadPartitionInput) {
   const sortedActive = sortActiveBySend
     ? sortWorkingThreadsBySend(active)
     : workingShelfEnabled
-      ? sortInboxThreadsByReturn(active, inboxObservation.returnedAt)
+      ? sortInboxThreadsByReturn(active, inboxObservation.returnedAt, { steadyCoordinators: true })
       : sortThreadsForSidebar(active);
   return {
     pinnedThreads:

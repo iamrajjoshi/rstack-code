@@ -291,3 +291,36 @@ describe("sortWorkingThreadsBySend", () => {
     ).toEqual(["sent-last", "sent-first", "launched"]);
   });
 });
+
+describe("sortInboxThreadsByReturn", () => {
+  it("keeps a coordinator in place while its runs come and go, when asked", () => {
+    const woken = {
+      ...thread("woken", false),
+      coordinator: true,
+      latestUserAuthoredMessageAt: "2026-06-01T01:00:00.000Z",
+      latestRun: {
+        runId: RunId.make("run:child-report"),
+        status: "completed" as const,
+        requestedAt: "2026-06-01T04:00:00.000Z",
+        startedAt: "2026-06-01T04:00:00.000Z",
+        completedAt: "2026-06-01T05:00:00.000Z",
+        assistantMessageId: null,
+      },
+    };
+    const sentLast = {
+      ...thread("sent-last", false),
+      coordinator: true,
+      latestUserAuthoredMessageAt: "2026-06-01T02:00:00.000Z",
+    };
+    const ids = (threads: readonly { readonly id: string }[]) => threads.map(({ id }) => id);
+    const returnedAt = (candidate: { readonly id: string }) =>
+      candidate.id === "woken" ? Date.parse("2026-06-01T06:00:00.000Z") : undefined;
+    expect(
+      ids(sortInboxThreadsByReturn([woken, sentLast], returnedAt, { steadyCoordinators: true })),
+    ).toEqual(["sent-last", "woken"]);
+    expect(ids(sortInboxThreadsByReturn([woken, sentLast], returnedAt))).toEqual([
+      "woken",
+      "sent-last",
+    ]);
+  });
+});

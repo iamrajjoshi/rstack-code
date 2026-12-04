@@ -54,22 +54,28 @@ export function asLaunchingThread<T extends EnvironmentThreadShell>(thread: T): 
 type InboxThreadInput = Pick<
   EnvironmentThreadShell,
   "id" | "environmentId" | "createdAt" | "unsettledAt" | "latestRun"
->;
+> &
+  Partial<Pick<EnvironmentThreadShell, "coordinator" | "latestUserAuthoredMessageAt">>;
 
+/** `steadyCoordinators` is for lists that keep a coordinator's row in place while it runs. */
 export function sortInboxThreadsByReturn<T extends InboxThreadInput>(
   threads: readonly T[],
   observedReturnAt?: (thread: T) => number | undefined,
+  options?: { readonly steadyCoordinators?: boolean },
 ): T[] {
   const timestamps = new Map(
     threads.map((thread) => [
       thread,
-      Math.max(
-        toSortableTimestamp(thread.createdAt) ?? 0,
-        toSortableTimestamp(thread.unsettledAt ?? undefined) ?? 0,
-        toSortableTimestamp(thread.latestRun?.requestedAt ?? undefined) ?? 0,
-        toSortableTimestamp(thread.latestRun?.completedAt ?? undefined) ?? 0,
-        observedReturnAt?.(thread) ?? 0,
-      ),
+      // Each child report wakes a coordinator, so ordering it by run would move it on every report.
+      options?.steadyCoordinators && thread.coordinator === true
+        ? Math.max(sendTimestamp(thread), toSortableTimestamp(thread.unsettledAt ?? undefined) ?? 0)
+        : Math.max(
+            toSortableTimestamp(thread.createdAt) ?? 0,
+            toSortableTimestamp(thread.unsettledAt ?? undefined) ?? 0,
+            toSortableTimestamp(thread.latestRun?.requestedAt ?? undefined) ?? 0,
+            toSortableTimestamp(thread.latestRun?.completedAt ?? undefined) ?? 0,
+            observedReturnAt?.(thread) ?? 0,
+          ),
     ]),
   );
   return sortNewestFirst(threads, timestamps);
@@ -80,20 +86,19 @@ type WorkingSortInput = Pick<
   "id" | "environmentId" | "createdAt" | "latestRun" | "latestUserAuthoredMessageAt"
 >;
 
-export function sortWorkingThreadsBySend<T extends WorkingSortInput>(threads: readonly T[]): T[] {
-  const timestamps = new Map(
-    threads.map((thread) => [
-      thread,
-      Math.max(
-        toSortableTimestamp(thread.createdAt) ?? 0,
-        toSortableTimestamp(
-          (thread.latestUserAuthoredMessageAt === undefined
-            ? thread.latestRun?.requestedAt
-            : thread.latestUserAuthoredMessageAt) ?? undefined,
-        ) ?? 0,
-      ),
-    ]),
+function sendTimestamp(thread: WorkingSortInput): number {
+  return Math.max(
+    toSortableTimestamp(thread.createdAt) ?? 0,
+    toSortableTimestamp(
+      (thread.latestUserAuthoredMessageAt === undefined
+        ? thread.latestRun?.requestedAt
+        : thread.latestUserAuthoredMessageAt) ?? undefined,
+    ) ?? 0,
   );
+}
+
+export function sortWorkingThreadsBySend<T extends WorkingSortInput>(threads: readonly T[]): T[] {
+  const timestamps = new Map(threads.map((thread) => [thread, sendTimestamp(thread)]));
   return sortNewestFirst(threads, timestamps);
 }
 

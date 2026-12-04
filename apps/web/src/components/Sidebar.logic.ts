@@ -1067,10 +1067,10 @@ export function shouldRecedeSidebarThread(input: {
   ) {
     return false;
   }
-  if (input.status === "preparing" || input.status === "working" || input.status === "waiting") {
+  if (input.status === "preparing" || input.status === "working") {
     return true;
   }
-  if (input.status === "ready" || input.status === "approval") {
+  if (input.status === "ready" || input.status === "waiting" || input.status === "approval") {
     return !input.isUnread && !input.isWoke;
   }
   return false;
