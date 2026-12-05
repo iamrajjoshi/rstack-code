@@ -378,6 +378,7 @@ export function omitIdleSubagentShells(
 }
 
 /**
+<<<<<<< HEAD
  * The active rows a shell subscriber gets, and the subagent ids whose transcript events its stream
  * drops. The ids come from every row, so an omitted child that wakes keeps that filter.
  */
@@ -396,6 +397,8 @@ export function activeShellRowsForSubscriber(
 }
 
 /**
+=======
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
  * Opted-in snapshots keep the 25 newest settled top-level threads (and ties) and count the rest per
  * project in `olderSettled`; clients page them with `getOlderSettledThreads`. Older rows stay while
  * pinned, snoozed, live, above a kept subagent or side chat, or the parent of a task in a linked

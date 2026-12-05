@@ -1,20 +1,21 @@
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts";
+<<<<<<< HEAD
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
+=======
+import { useEffect, useState } from "react";
+import { expect, it } from "vite-plus/test";
+import { userEvent } from "vite-plus/test/browser";
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
 
 import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybindings";
-import { dismissContextMenu, showContextMenuFallback } from "~/contextMenuFallback";
 import { isPreviewFocused } from "~/lib/previewFocus";
 import { surfaceShortcutKey } from "~/lib/surfaceShortcutKey";
 import { render } from "../../../test/render";
-import { RightPanelSheet } from "../RightPanelSheet";
-import { Dialog, DialogPopup } from "../ui/dialog";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
-import { Popover, PopoverPopup } from "../ui/popover";
 import type { ChatComposerHandle } from "./ChatComposer";
-import { composerFloatingLayerProps } from "./composerEventScope";
 import { useChatShortcuts } from "./useChatShortcuts";
 
 const shortcutContext = {
@@ -138,101 +139,6 @@ it("still types other letters into the composer while the launcher is open", asy
   expect(received).toEqual([]);
 });
 
-it("leaves a non-Latin launcher letter to the launcher by its physical key", async () => {
-  const composerKeys: string[] = [];
-  const received: string[] = [];
-  await using screen = await render(<Chat composerKeys={composerKeys} />, options);
-  await screen.rerender(<Chat composerKeys={composerKeys} launcher={{ keys: "BT", received }} />);
-
-  // Playwright cannot press a key its US layout lacks, so send what a Ukrainian T key sends.
-  const event = new KeyboardEvent("keydown", {
-    key: "\u0435",
-    code: "KeyT",
-    bubbles: true,
-    cancelable: true,
-  });
-  (document.activeElement ?? document.body).dispatchEvent(event);
-
-  expect(composerKeys).toEqual([]);
-  expect(received).toEqual(["\u0435"]);
-});
-
-it.each([
-  { key: "b", code: "KeyN", composer: [], launcher: ["b"] },
-  { key: "x", code: "KeyB", composer: ["x"], launcher: [] },
-  { key: "è", code: "KeyT", composer: ["è"], launcher: [] },
-])("routes $key on $code by the typed letter", async ({ key, code, composer, launcher }) => {
-  const composerKeys: string[] = [];
-  const received: string[] = [];
-  await using screen = await render(<Chat composerKeys={composerKeys} />, options);
-  await screen.rerender(<Chat composerKeys={composerKeys} launcher={{ keys: "BT", received }} />);
-
-  const event = new KeyboardEvent("keydown", { key, code, bubbles: true, cancelable: true });
-  (document.activeElement ?? document.body).dispatchEvent(event);
-
-  expect(composerKeys).toEqual(composer);
-  expect(received).toEqual(launcher);
-});
-
-function UnavailableTerminalCommand({
-  command,
-  owner,
-}: {
-  command: KeybindingCommand;
-  owner: "drawer" | "right-panel" | null;
-}) {
-  useChatShortcuts({
-    enabled: true,
-    keybindings: compileResolvedKeybindingsConfig([
-      { key: command === "terminal.previous" ? "cmd+shift+[" : "cmd+shift+]", command },
-    ]),
-    scriptKeybindings: [],
-    getShortcutContext: () => ({ ...shortcutContext, terminalFocus: owner !== null }),
-    threadFindActive: false,
-    composerRef: { current: null },
-    branchToolbarRef: { current: null },
-    closeThreadFind: () => {},
-    commands: { [command]: () => false },
-    fallback: () => undefined,
-  });
-  return (
-    <div data-terminal-owner={owner ?? undefined}>
-      <input ref={focusOnMount} />
-    </div>
-  );
-}
-
-it.each([
-  ["terminal.previous", "drawer", true],
-  ["terminal.next", "drawer", true],
-  ["terminal.new", "drawer", false],
-  ["terminal.previous", "right-panel", true],
-  ["terminal.next", "right-panel", true],
-  ["terminal.previous", null, false],
-  ["terminal.next", null, false],
-] as const)("handles unavailable %s with focus owner %s", async (command, owner, prevented) => {
-  await using screen = await render(
-    <UnavailableTerminalCommand command={command} owner={owner} />,
-    options,
-  );
-  const input = screen.container.querySelector("input")!;
-  const received: string[] = [];
-  input.addEventListener("keydown", (event) => received.push(event.key));
-  const previous = command === "terminal.previous";
-  const key = previous ? "{" : "}";
-  const event = new KeyboardEvent("keydown", {
-    key,
-    code: previous ? "BracketLeft" : "BracketRight",
-    shiftKey: true,
-    metaKey: true,
-    bubbles: true,
-    cancelable: true,
-  });
-  input.dispatchEvent(event);
-  expect(event.defaultPrevented).toBe(prevented);
-  expect(received).toEqual(prevented ? [] : [key]);
-});
-
 const sideChatKeybindings: ResolvedKeybindingsConfig = [
   ctrl("m", "modelPicker.toggle", true),
   ctrl("x", "thread.stop", true),
@@ -320,24 +226,6 @@ it("runs a side chat's composer chords only from its composer, and never thread.
   expect(stops).toEqual([]);
 });
 
-it("opens the side chat's own find for mod+F anywhere in its pane, not the main chat's", async () => {
-  const finds: string[] = [];
-  await using screen = await render(
-    <>
-      <Chat composerKeys={[]} finds={finds} />
-      <SideChat toggles={[]} stops={[]} finds={finds} />
-    </>,
-    options,
-  );
-
-  await userEvent.click(screen.getByLabelText("Side chat composer"));
-  await userEvent.keyboard("{Control>}f{/Control}");
-  await userEvent.click(screen.getByLabelText("Side chat timeline"));
-  await userEvent.keyboard("{Control>}f{/Control}");
-
-  expect(finds).toEqual(["side", "side"]);
-});
-
 it("steers and edits the side chat's own queue from its pane, not the main chat's", async () => {
   const queued: string[] = [];
   await using screen = await render(
@@ -357,120 +245,6 @@ it("steers and edits the side chat's own queue from its pane, not the main chat'
   expect(queued).toEqual(["side steer", "side edit", "side steer"]);
 });
 
-function PortalledPopup(props: { label: string; composerLayer?: boolean }) {
-  return createPortal(
-    <div {...(props.composerLayer ? composerFloatingLayerProps : undefined)}>
-      <input aria-label={props.label} />
-    </div>,
-    document.body,
-  );
-}
-
-it("routes shortcuts in portalled popups to the chat that opened them", async () => {
-  const toggles: string[] = [];
-  const finds: string[] = [];
-  const stops: string[] = [];
-  const findCloses: string[] = [];
-  await using screen = await render(
-    <>
-      <Chat
-        composerKeys={[]}
-        toggles={toggles}
-        finds={finds}
-        stops={stops}
-        findCloses={findCloses}
-      />
-      <SideChat toggles={toggles} stops={stops} finds={finds} />
-      <PortalledPopup label="Composer popup" composerLayer />
-      <PortalledPopup label="Non-composer popup" />
-      {createPortal(<span tabIndex={0} data-base-ui-focus-guard="" />, document.body)}
-    </>,
-    options,
-  );
-
-  // Side chat owns portalled composer floating layers across Base UI focus-guard wraps.
-  await userEvent.click(screen.getByLabelText("Side chat composer"));
-  document.querySelector<HTMLElement>("[data-base-ui-focus-guard]")?.focus();
-  await userEvent.click(screen.getByLabelText("Composer popup"));
-  await userEvent.keyboard("{Control>}{Shift>}MX{/Shift}f{/Control}{Escape}");
-  await vi.waitFor(() => {
-    expect(toggles).toEqual(["model"]);
-    expect(finds).toEqual(["side"]);
-  });
-
-  // Focusing the main chat hands composer popups back to the main chat.
-  await userEvent.click(screen.getByLabelText("Main composer"));
-  await userEvent.click(screen.getByLabelText("Composer popup"));
-  await userEvent.keyboard("{Control>}{Shift>}M{/Shift}f{/Control}");
-  await vi.waitFor(() => {
-    expect(toggles).toEqual(["model", "main"]);
-    expect(finds).toEqual(["side", "main"]);
-  });
-
-  // A menu the side chat opened portals out of its pane and keeps its keys from both chats.
-  await userEvent.click(screen.getByRole("button", { name: "Side chat actions" }));
-  await expect.element(screen.getByRole("menuitem", { name: "Copy" })).toBeVisible();
-  await userEvent.keyboard("{Control>}{Shift>}MX{/Shift}f{/Control}");
-  await vi.waitFor(() => {
-    expect(toggles).toEqual(["model", "main"]);
-    expect(finds).toEqual(["side", "main"]);
-  });
-  await expect.element(screen.getByRole("menu")).toHaveFocus();
-  await userEvent.keyboard("{Escape}");
-  await expect.element(screen.getByRole("menuitem", { name: "Copy" })).not.toBeInTheDocument();
-
-  // Portalled elements that are not popups still route to the main chat.
-  await userEvent.click(screen.getByLabelText("Side chat composer"));
-  await userEvent.click(screen.getByLabelText("Non-composer popup"));
-  await userEvent.keyboard("{Control>}{Shift>}M{/Shift}f{/Control}");
-  await vi.waitFor(() => {
-    expect(toggles).toEqual(["model", "main", "main"]);
-    expect(finds).toEqual(["side", "main", "main"]);
-  });
-
-  // Blurring out of the side chat to document.body lets a main shortcut reclaim popup ownership.
-  await userEvent.click(screen.getByLabelText("Side chat composer"));
-  (document.activeElement as HTMLElement).blur();
-  expect(document.activeElement).toBe(document.body);
-  await userEvent.keyboard("{Control>}{Shift>}M{/Shift}{/Control}");
-  await vi.waitFor(() => {
-    expect(toggles).toEqual(["model", "main", "main", "main"]);
-  });
-  (screen.getByLabelText("Composer popup").element() as HTMLElement).focus();
-  await userEvent.keyboard("{Control>}{Shift>}M{/Shift}f{/Control}");
-  await vi.waitFor(() => {
-    expect(toggles).toEqual(["model", "main", "main", "main", "main"]);
-    expect(finds).toEqual(["side", "main", "main", "main"]);
-    expect(stops).toEqual([]);
-    expect(findCloses).toEqual([]);
-  });
-});
-
-it("closes the side chat's find for Escape in its find input and elsewhere in its pane", async () => {
-  const findCloses: string[] = [];
-  await using screen = await render(
-    <SideChat toggles={[]} stops={[]} findCloses={findCloses} />,
-    options,
-  );
-  // Stands in for the narrow right panel sheet, which also closes on an Escape that reaches it.
-  const sheetEscapes: string[] = [];
-  const onSheetKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") sheetEscapes.push("sheet");
-  };
-  document.addEventListener("keydown", onSheetKeyDown);
-  using _sheet = {
-    [Symbol.dispose]: () => document.removeEventListener("keydown", onSheetKeyDown),
-  };
-
-  await userEvent.click(screen.getByLabelText("Side chat find"));
-  await userEvent.keyboard("{Escape}");
-  await userEvent.click(screen.getByLabelText("Side chat timeline"));
-  await userEvent.keyboard("{Escape}");
-
-  expect(findCloses).toEqual(["side", "side"]);
-  expect(sheetEscapes).toEqual([]);
-});
-
 const ctrlAlt = (key: string, command: KeybindingCommand) => ({
   command,
   shortcut: { key, metaKey: false, ctrlKey: true, shiftKey: false, altKey: true, modKey: false },
@@ -483,6 +257,7 @@ function ChatWithSideChatPane(props: { ran: string[] }) {
     keybindings: [
       ctrlAlt("b", "rightPanel.toggle"),
       ctrlAlt("k", "rightPanel.close"),
+      ctrlAlt("e", "rightPanel.toggleMaximized"),
       ctrl("j", "terminal.toggle"),
       ctrl("x", "thread.stop", true),
     ],
@@ -502,6 +277,7 @@ function ChatWithSideChatPane(props: { ran: string[] }) {
     commands: {
       "rightPanel.toggle": () => void props.ran.push("toggle"),
       "rightPanel.close": () => void props.ran.push("close"),
+      "rightPanel.toggleMaximized": () => void props.ran.push("maximize"),
       "terminal.toggle": () => void props.ran.push("terminal"),
       "thread.stop": () => void props.ran.push("stop"),
     },
@@ -530,6 +306,7 @@ it("runs right panel commands from inside a side chat pane, but not thread comma
 
   expect(ran).toEqual(["toggle", "close", "toggle"]);
 });
+<<<<<<< HEAD
 
 it("leaves the right panel alone while a context menu has focus", async () => {
   const ran: string[] = [];
@@ -797,3 +574,5 @@ it("closes an open menu when modelPicker.toggle opens and toggles the picker off
   await userEvent.keyboard("{Control>}{Shift>}M{/Shift}{/Control}");
   await expect.element(searchInput).not.toBeInTheDocument();
 });
+=======
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111

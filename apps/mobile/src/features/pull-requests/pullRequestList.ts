@@ -1,9 +1,15 @@
 import {
+<<<<<<< HEAD
   pullRequestNextStep,
   pullRequestNextStepRank,
   type PullRequestNextStep,
 } from "@t3tools/client-runtime/pull-request-next-step";
 import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-project-filter";
+=======
+  pullRequestListKey,
+  type PullRequestListControls,
+} from "@t3tools/client-runtime/pull-request-list";
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
 import {
   boundPullRequestFilters,
   combinePullRequestFilters,
@@ -12,7 +18,6 @@ import {
 import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
 import {
   ProjectId,
-  resolvePullRequestAuthorFilter,
   type EnvironmentId,
   type PullRequestDiffStat,
   type PullRequestListEntry,
@@ -20,68 +25,33 @@ import {
   type PullRequestListResult,
   type PullRequestListStatsInput,
 } from "@t3tools/contracts";
+<<<<<<< HEAD
 import { msg, plural, part, type Msg } from "gt-react-native";
 import type { PullRequestListControls } from "../../persistence/mobile-preferences";
 import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
+=======
+import { msg, plural, part } from "gt-react-native";
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
 import { compareTimestamps } from "../../lib/time";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 export const PR_LIST_PAGE_SIZE = 30;
-export type { PullRequestListControls } from "../../persistence/mobile-preferences";
-export const DEFAULT_PR_LIST_CONTROLS: PullRequestListControls = {
-  state: "open",
-  involvement: "all",
-  filters: {},
-  sort: "updated",
-};
-
-export function withoutScratchProjectScope(
-  controls: PullRequestListControls,
-  projects: readonly { id: string; environmentId: string; isScratch?: true }[],
-): PullRequestListControls {
-  return projects.some(
-    (project) =>
-      project.isScratch &&
-      project.id === controls.projectId &&
-      project.environmentId === controls.projectEnvironmentId,
-  )
-    ? { ...controls, projectId: undefined, projectEnvironmentId: undefined }
-    : controls;
-}
-
-type FilterProject = Parameters<typeof pullRequestFilterProjects>[0][number];
-
-export function pullRequestProjectChoices<
-  Project extends FilterProject & { readonly isScratch?: true },
->(
-  projects: readonly Project[],
-  input: {
-    readonly environmentId: string | null;
-    readonly controls: PullRequestListControls;
-    readonly environmentLabels: ReadonlyMap<EnvironmentId, string>;
-    readonly servesPullRequests: (environmentId: EnvironmentId) => boolean;
-  },
-) {
-  const isSelected = (project: Project) =>
-    project.id === input.controls.projectId &&
-    project.environmentId === input.controls.projectEnvironmentId;
-  return pullRequestFilterProjects(
-    projects.filter(
-      (project) =>
-        !project.isScratch &&
-        (input.environmentId === null || project.environmentId === input.environmentId) &&
-        (input.servesPullRequests(project.environmentId) || isSelected(project)),
-    ),
-    input.environmentLabels,
-    projects.find(isSelected),
-  );
-}
-
-export function pullRequestListKey(
-  item: Pick<PullRequestListEntry, "host" | "repository" | "number">,
-) {
-  return `${item.host.toLowerCase()}:${item.repository.toLowerCase()}:${item.number}`;
-}
+export {
+  DEFAULT_PR_LIST_CONTROLS,
+  distinctIgnoringCase,
+  filterPullRequestList,
+  includesIgnoringCase,
+  pullRequestFilterChoices,
+  pullRequestLabelColor,
+  pullRequestLabelColors,
+  pullRequestListFacets,
+  pullRequestListKey,
+  pullRequestListRowsAreEqual,
+  pullRequestProjectChoices,
+  toggledPullRequestLabels,
+  withoutScratchProjectScope,
+  type PullRequestListControls,
+} from "@t3tools/client-runtime/pull-request-list";
 
 export type EnvironmentPullRequestListEntry = PullRequestListEntry & {
   readonly environmentId: EnvironmentId;
@@ -198,42 +168,6 @@ export function withShownPullRequestStats(
     return { ...entry, additions: stat.additions, deletions: stat.deletions };
   });
   return changed ? next : entries;
-}
-
-export function pullRequestListRowsAreEqual(
-  previous: EnvironmentPullRequestListEntry,
-  next: EnvironmentPullRequestListEntry,
-) {
-  return (
-    previous === next ||
-    (previous.environmentId === next.environmentId &&
-      previous.projectId === next.projectId &&
-      previous.host === next.host &&
-      previous.repository === next.repository &&
-      previous.number === next.number &&
-      previous.title === next.title &&
-      previous.url === next.url &&
-      previous.state === next.state &&
-      previous.visibility === next.visibility &&
-      previous.isDraft === next.isDraft &&
-      previous.mergeability === next.mergeability &&
-      previous.baseBranch === next.baseBranch &&
-      previous.updatedAt === next.updatedAt &&
-      previous.additions === next.additions &&
-      previous.deletions === next.deletions &&
-      previous.checksState === next.checksState &&
-      previous.reviewDecision === next.reviewDecision &&
-      previous.viewerReviewRequested === next.viewerReviewRequested &&
-      previous.author?.login === next.author?.login &&
-      previous.author?.avatarUrl === next.author?.avatarUrl &&
-      previous.stack?.position === next.stack?.position &&
-      previous.stack?.size === next.stack?.size &&
-      previous.labels.length === next.labels.length &&
-      previous.labels.every(
-        (label, index) =>
-          label.name === next.labels[index]?.name && label.color === next.labels[index]?.color,
-      ))
-  );
 }
 
 export function mergeEnvironmentPullRequestPages(
@@ -368,6 +302,7 @@ export function appendPullRequestListPage(
   };
 }
 
+<<<<<<< HEAD
 /**
  * A filter picker's rows: what is picked stays in view, then the loaded rows' values that match,
  * then the host's answers, each once. The host matched its own way (an author's display name, say),
@@ -528,6 +463,8 @@ export function filterPullRequestList<
   );
 }
 
+=======
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
 export function pullRequestListReviewStatus(
   entry: Pick<PullRequestListEntry, "reviewDecision" | "viewerReviewRequested">,
   resolve: MessageResolver = m,
@@ -604,9 +541,4 @@ export function pullRequestListDiffStatsLabel(
       },
     )}`,
   );
-}
-
-export function pullRequestLabelColor(color: string | null) {
-  const hex = color?.replace(/^#/, "");
-  return hex && /^[\da-f]{6}$/i.test(hex) ? `#${hex}` : null;
 }

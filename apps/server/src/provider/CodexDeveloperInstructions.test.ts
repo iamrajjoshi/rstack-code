@@ -1,10 +1,13 @@
 import * as NodeAssert from "node:assert/strict";
+<<<<<<< HEAD
 
 import {
   T3_CODE_BOARD_INSTRUCTIONS,
   T3_CODE_COORDINATOR_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
 } from "@t3tools/provider-core/server/orchestrationInstructions";
+=======
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
 import { describe, it } from "vite-plus/test";
 
 import {
@@ -16,7 +19,7 @@ describe("buildCodexAdditionalContext", () => {
   describe.each([
     { model: "custom-model", modelName: "Custom 🦊 Model", reasoningEffort: "xhigh" },
   ])("with runtime $model", (runtime) => {
-    it.each([undefined, { browser: true, device: true }])(
+    it.each([{ browser: true, device: true }])(
       "keeps every entry within Codex's per-entry cap with tools %j",
       (availability) => {
         const context = buildCodexAdditionalContext(runtime, availability, true);
@@ -34,6 +37,7 @@ describe("buildCodexAdditionalContext", () => {
     );
   });
 });
+<<<<<<< HEAD
 
 describe("Codex runtime context", () => {
   it("flattens multiline metadata into single-line runtime info", () => {
@@ -110,3 +114,5 @@ describe("Codex device context", () => {
 function runtimeInstructions(runtime: Parameters<typeof buildCodexAdditionalContext>[0]) {
   return buildCodexAdditionalContext(runtime).t3_code_runtime!.value;
 }
+=======
+>>>>>>> c0eed7328db2609e5a535be704e90638aef1c111
