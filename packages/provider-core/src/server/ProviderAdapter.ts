@@ -612,8 +612,6 @@ export interface ProviderAdapterV2TurnInput {
     /** ISO time the note was last set, so a resent note reads as earlier state, not news. */
     readonly updatedAt?: string;
   }>;
-  /** rstack-code: a coordinator thread's turn while rstack-board is connected. */
-  readonly boardConnected?: true;
 }
 
 export type ProviderAdapterV2ResumeTurnInput = Omit<

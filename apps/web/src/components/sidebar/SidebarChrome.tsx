@@ -47,7 +47,7 @@ import { SidebarHostPressureWarning } from "./SidebarHostPressureWarning";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
-import { needsYouBadgeText } from "~/components/board/boardEntry.logic";
+import { needsYouBadgeText } from "~/components/triage/triage.logic";
 import { useTriageLists } from "~/components/triage/useTriageLists";
 import { observeResize } from "~/lib/observeResize";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -231,7 +231,7 @@ function SidebarUtilityItem({
   );
 }
 
-/** Triage, with how many threads and board questions wait on the person; only this re-renders. */
+/** Triage, with how many threads wait on the person; only this re-renders. */
 function SidebarTriageItem({ onClick }: { onClick: () => void }) {
   const gt = useGT();
   const needsYou = useTriageLists().needsYou.length;
@@ -342,7 +342,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
           <SidebarTriageItem
             onClick={() => {
               closeMobileSidebar();
-              void navigate({ to: "/board" });
+              void navigate({ to: "/triage" });
             }}
           />
           <SidebarUtilityItem

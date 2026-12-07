@@ -1679,18 +1679,18 @@ function OpenCommandPaletteDialog(props: {
   actionItems.push({
     kind: "action",
     value: "action:open-triage",
-    searchTerms: ["triage", "inbox", "board", "rstack-board", "approvals", "needs you"],
+    searchTerms: ["triage", "inbox", "approvals", "needs you"],
     title: gt`Open triage`,
     ...(needsYou > 0
       ? {
           description: gt({
-            context: "threads and board questions waiting on you",
+            context: "threads waiting on you",
           })`${plural({ count: needsYou }, { one: part`${{ count: needsYou }} needs you`, other: part`${{ count: needsYou }} need you` })}`,
         }
       : {}),
     icon: <InboxIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
-      await navigate({ to: "/board" });
+      await navigate({ to: "/triage" });
     },
   });
 

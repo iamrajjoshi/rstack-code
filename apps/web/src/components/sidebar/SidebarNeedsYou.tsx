@@ -22,7 +22,7 @@ export const SidebarNeedsYou = memo(function SidebarNeedsYou() {
   const { needsYou } = useTriageLists();
   if (needsYou.length === 0) return null;
   const openTriage = (item?: string) =>
-    void navigate({ to: "/board", search: item === undefined ? {} : { triageItem: item } });
+    void navigate({ to: "/triage", search: item === undefined ? {} : { triageItem: item } });
   const shown = needsYou.slice(0, PREVIEW_COUNT);
   return (
     <div className="mx-0.5 mb-1" data-testid="sidebar-needs-you">
@@ -41,15 +41,11 @@ export const SidebarNeedsYou = memo(function SidebarNeedsYou() {
               type="button"
               className="flex h-7 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-xs text-sidebar-foreground hover:bg-sidebar-row-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70"
               onClick={() =>
-                entry.kind === "thread"
-                  ? openThreadPage(scopeThreadRef(entry.thread.environmentId, entry.thread.id))
-                  : openTriage(entry.key)
+                openThreadPage(scopeThreadRef(entry.thread.environmentId, entry.thread.id))
               }
             >
               <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-warning" />
-              <span className="min-w-0 flex-1 truncate">
-                {entry.kind === "thread" ? entry.thread.title : entry.item.title}
-              </span>
+              <span className="min-w-0 flex-1 truncate">{entry.thread.title}</span>
               <span className="shrink-0 text-2xs text-sidebar-muted-foreground">
                 {reason(entry)}
               </span>

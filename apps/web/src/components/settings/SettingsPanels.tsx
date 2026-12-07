@@ -77,7 +77,6 @@ import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
 import { ThreadTitleInstructionsSettings } from "./ThreadTitleInstructionsSettings";
 import { SnoozePresetsRow, sameSnoozePresets } from "./SnoozePresetsSettings";
 import { CoordinatorSettings } from "./CoordinatorSettings";
-import { BoardSettings } from "./BoardSettings";
 import { useDesktopUpdateState } from "../../state/desktopUpdate";
 import { managedTelemetryOffMessage, usePrimaryManagedPolicy } from "../../state/managedPolicy";
 import {
@@ -2181,8 +2180,6 @@ export function ThreadsSettingsPanel() {
       ) : null}
 
       {!isProjectScope ? <CoordinatorSettings /> : null}
-
-      {!isProjectScope ? <BoardSettings /> : null}
 
       {hasServerTargets ? (
         <SettingsSection id="auto-settle" title={gt`Auto-settle`}>

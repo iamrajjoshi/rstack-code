@@ -1678,18 +1678,6 @@ export const ServerSettings = Schema.Struct({
   coordinatorStandingInstructions: TrimmedString.pipe(
     Schema.withDecodingDefault(Effect.succeed("")),
   ),
-  /** rstack-board: agents get the `board_*` tools once the CLI answers. */
-  boardEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-  /** Empty finds `rstack-board` on PATH, then in ~/.local/bin. */
-  boardCliPath: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
-  /** Where `board_post` goes when the agent names no channel. Empty uses the project's name. */
-  boardChannel: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
-  /** Post as a handle derived from the calling thread, under its coordinator. */
-  boardAutoIdentity: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
-  /** The person's board replies on a thread's board threads reach that thread as messages. */
-  boardDeliverReplies: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
-  /** The server checks coordinator workers in on the board when they start, wait and finish. */
-  boardAutoStatus: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
 
   pullRequestMergeMethod: Schema.NullOr(PullRequestMergeMethod).pipe(
     Schema.withDecodingDefault(Effect.succeed(null)),
@@ -2102,12 +2090,6 @@ export const ServerSettingsPatch = Schema.Struct({
   coordinatorWorkerIsolation: Schema.optionalKey(CoordinatorWorkerIsolation),
   coordinatorMaxParallelWorkers: Schema.optionalKey(Schema.NullOr(CoordinatorMaxParallelWorkers)),
   coordinatorStandingInstructions: Schema.optionalKey(TrimmedString),
-  boardEnabled: Schema.optionalKey(Schema.Boolean),
-  boardCliPath: Schema.optionalKey(TrimmedString),
-  boardChannel: Schema.optionalKey(TrimmedString),
-  boardAutoIdentity: Schema.optionalKey(Schema.Boolean),
-  boardDeliverReplies: Schema.optionalKey(Schema.Boolean),
-  boardAutoStatus: Schema.optionalKey(Schema.Boolean),
   pullRequestMergeMethod: Schema.optionalKey(Schema.NullOr(PullRequestMergeMethod)),
   observability: Schema.optionalKey(
     Schema.Struct({
@@ -2183,8 +2165,6 @@ export function requiredScopesForServerSettingsPatch(
       key === "usageLimitSources" ||
       key === "textGenerators" ||
       key === "secretProviders" ||
-      // The server runs this executable, as it runs a provider's binary.
-      key === "boardCliPath" ||
       // A server is a command T3 runs for every agent, like a provider binary.
       key === "mcpServers"
     ) {

@@ -111,8 +111,6 @@ import {
   PersistChatAttachmentsError,
   RpcClientId,
   EnvironmentAuthorizationError,
-  BoardActionError,
-  BoardOpenError,
   ThreadId,
   type TerminalMetadataStreamEvent,
   type PullRequestRef,
@@ -287,10 +285,6 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
 import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
 import * as OtlpEndpointCheck from "./observability/OtlpEndpointCheck.ts";
-import * as BoardBridge from "./board/BoardBridge.ts";
-import * as BoardNeedsYou from "./board/BoardNeedsYou.ts";
-import * as BoardPerson from "./board/BoardPerson.ts";
-import * as BoardService from "./board/BoardService.ts";
 import * as TextGenerators from "./textGeneration/TextGenerators.ts";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
 import * as SourceControlSignIn from "./sourceControl/SourceControlSignIn.ts";
@@ -1660,10 +1654,6 @@ export const layerWsRpc = (
       const sourceControlDiscovery = yield* SourceControlDiscovery.SourceControlDiscovery;
       const secretCheck = yield* SecretCheck.SecretCheck;
       const otlpEndpointCheck = yield* OtlpEndpointCheck.OtlpEndpointCheck;
-      const board = yield* BoardService.BoardService;
-      const boardBridge = yield* BoardBridge.BoardBridge;
-      const boardNeedsYou = yield* BoardNeedsYou.BoardNeedsYou;
-      const boardPerson = yield* BoardPerson.BoardPerson;
       const textGenerators = yield* TextGenerators.TextGenerators;
       const sourceControlRepositories =
         yield* SourceControlRepositoryService.SourceControlRepositoryService;
@@ -3033,37 +3023,6 @@ export const layerWsRpc = (
         [WS_METHODS.serverRefreshUsageRates]: (_input) => usage.refreshRates,
         [WS_METHODS.serverRetryResourceTelemetry]: (_input) => resourceTelemetry.retry,
         [WS_METHODS.serverCheckOtlpEndpoint]: (input) => otlpEndpointCheck.check(input),
-        [WS_METHODS.boardStatus]: () => board.status,
-        [WS_METHODS.boardOpen]: (input) =>
-          serverEnvironment.getDescriptor.pipe(
-            Effect.flatMap(({ environmentId }) =>
-              boardBridge.webUrl(
-                input.threadId === undefined ? null : { threadId: input.threadId, environmentId },
-              ),
-            ),
-            Effect.map((url) => ({ url })),
-            Effect.mapError((error) => new BoardOpenError({ message: error.message })),
-          ),
-        [WS_METHODS.boardSubscribeNeedsYou]: () =>
-          boardNeedsYou.changes.pipe(
-            Stream.map((items) =>
-              items === null
-                ? { needsYou: null }
-                : {
-                    needsYou: items.filter((item) => item.kind === "question").length,
-                    items,
-                  },
-            ),
-          ),
-        [WS_METHODS.boardReadThread]: (input) =>
-          boardPerson
-            .read(input.id)
-            .pipe(Effect.mapError((error) => new BoardActionError({ message: error.message }))),
-        [WS_METHODS.boardRespond]: (input) =>
-          boardPerson.respond(input).pipe(
-            Effect.as({}),
-            Effect.mapError((error) => new BoardActionError({ message: error.message })),
-          ),
         [WS_METHODS.serverListTextGeneratorModels]: (input) => textGenerators.listModels(input),
         [WS_METHODS.serverPrepareTriage]: (input) => triage.prepare(input),
         [WS_METHODS.serverSignalProcess]: (input) => processDiagnostics.signal(input),

@@ -21793,26 +21793,6 @@
     ["app"],
     " Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "Den här klienten kräver en nyare server. Uppdatera ",
     ["app"],
@@ -21890,104 +21870,6 @@
     "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. ",
     ["app"],
     " kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "Den här prompten är längre än ",
@@ -22115,7 +21997,6 @@
   "2146229c844c526d": "Flytta till avsnitt",
   "d7c528feb327d83e": "Nytt avsnitt…",
   "73a96153219f5db4": "Ta bort från avsnitt",
-  "356a431abecdb994": "Öppna på tavlan",
   "93645641c2bac591": [
     ["label"],
     " kör ",
@@ -22151,8 +22032,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "Kontrollerar tavlan…",
-  "5a47d75b6b26d399": ["Ansluten till rstack-board ", ["version"]],
   "b5ebfb2b64ee0506": "Koordinator: delegerar implementeringen till arbetare",
   "805e1688900ae457": "Gör den här tråden till koordinator",
   "69a7565a8138c673": "Automatisk klarmarkering är av för den här tråden",
@@ -22348,35 +22227,6 @@
   "22392eb5589a090e": "Visa nyligen aktiva trådar under inmatningsfältet när du startar en tråd.",
   "a0cb5dc04c02df8a": "Återställ senaste trådar till standard",
   "aa4b86c2bc39dc9f": "Visa senaste trådar på skärmen för ny tråd",
-  "ba8ad68ef0fa46a0": "svar: på",
-  "55ba4e390a8e7467": "svar: av",
-  "7c3163126f019c7d": "svar: tavlan behöver uppdateras",
-  "c9e227816fc2a680": "automatisk status: på",
-  "19b946c532c9e0d0": "automatisk status: av",
-  "23b08ee1ad561e8b": "Dina svar på tavlan skickas inte till trådar förrän rstack-board på servern har uppdaterats.",
-  "ee4051c08ebe723c": ["Tavlans sida: ", ["url"], " på servern."],
-  "b48e2c6dff5352a9": "Kör rstack-board på servern för att öppna dess sida.",
-  "7c1ed02d6310b075": "Den här servern kan inte rapportera tavlans status.",
-  "8bd7c4a230951341": "Tavla",
-  "9193da1bd10e6a31": "Ger agenter i alla trådar verktyg för att posta status och frågor till rstack-board, en lokal anslagstavla på serverns dator.",
-  "f0232d4c99dd5d01": "Återställ tavlans anslutning till standard",
-  "044b2cc9f591b198": "Testa anslutning",
-  "ac084fa947efe9cf": "Anslut rstack-board",
-  "9d7286a6ab57dbb9": "rstack-boards körbara fil på servern. Lämna tomt för att söka i PATH och sedan i ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Återställ tavlans CLI-sökväg till standard",
-  "8a023ad0d4eae28c": "Tavlans CLI-sökväg",
-  "319d54f50b0ab28f": "Var agenter startar trådar på tavlan när de inte anger en kanal. Lämna tomt för att använda projektets namn.",
-  "2cafc273866ea388": "Återställ tavlans standardkanal till standard",
-  "c40af4f432251411": "Tavlans standardkanal",
-  "9cc7dd35c543f99f": "Posta under ett namn från varje tråds titel, med arbetare under sin koordinator. Av låter tavlan välja namnet.",
-  "b399315dc9e92b17": "Återställ automatisk identitet på tavlan till standard",
-  "9794612cae3a2904": "Automatisk identitet på tavlan",
-  "1a782639c06a5472": "Skicka dina svar i en tråds trådar på tavlan, och dina godkännanden, pauser och återupptaganden, till den tråden som meddelanden. Agenters inlägg på tavlan skickas aldrig.",
-  "36a0688d42428162": "Återställ svar från tavlan till trådar till standard",
-  "6af64365d04ac7b6": "Svar från tavlan till trådar",
-  "a46c83799c1e579a": "Checka in en koordinators arbetare på tavlan när de startar, väntar på dig och blir klara eller misslyckas, även när deras agenter glömmer det.",
-  "be86fe63c474e9bf": "Återställ automatisk status på tavlan till standard",
-  "863f9b7d9c682dc5": "Automatisk status på tavlan",
   "64c87e474820caed": [
     "Åtkomst krävs fortfarande. Avsluta och öppna ",
     ["app"],
@@ -22712,12 +22562,6 @@
   "2565b49d312e2c88": "koordinator delegera worker isolering worktree delad checkout gren",
   "7296aa4fb5e25bdd": "koordinator delegera worker gräns tak samtidiga parallella",
   "3d69194d9e24c67c": "koordinator delegera worker prompt egna regler uppgift",
-  "3366e9b1bf1f0c60": "rstack-board tavla meddelande status incheckning agenter koordinator arbetare",
-  "a19185b28bcd749e": "rstack-board körbar fil binär sökväg installera",
-  "928301314f15311f": "rstack-board kanal posta projekt",
-  "103b05d85d248d45": "rstack-board namn identitet profil koordinator",
-  "6eebf8324ed00e9d": "rstack-board svar godkänn paus meddelande leverera tråd",
-  "389c8b9ff02be49f": "rstack-board incheckning status arbetare koordinator automatisk",
   "572ad87f85aff0a2": "koordinator arbetare sidofält grupp trådar avsnitt",
   "1d332513876a4091": ["Dölj subagenter: ", ["summary"]],
   "d296acbe8f04d0e9": ["Visa subagenter: ", ["summary"]],
@@ -22812,16 +22656,6 @@
   "97c740aa290d23d4": "Startar nya trådar på det inloggade konto vars gräns återställs först och hoppar över konton nära en gräns. En tråd behåller sitt konto, och ett konto du själv väljer behålls.",
   "8f9ba4bbaffb0f47": "användningsgräns konto dirigera balansera privat företag",
   "c98667e123e9bc71": "Öppna triage",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " väntar på dig"],
-        "other": [["count"], " väntar på dig"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "Triage",
   "39a67e8144351814": [
     "Triage, ",
@@ -22840,36 +22674,20 @@
   "40c375979cc84612": "Det gick inte att snooza tråden",
   "cffcedcd6c7bae8c": "Väntar på dig",
   "7aac15f4a389fafe": "Redo att granska",
-  "2da01e4238a4e3d6": "Uppgifter",
   "5ec5dac09dcadb83": "Pågår",
   "53fda2e466d97ebc": "Parkerade",
   "371b3abc21a2ace4": "Triage-sökväg",
   "2a1adc374948a52f": "Inget väntar på dig",
   "34a764d1fd0fdea6": "Triagelista",
-  "88260fd2a4fb9a66": "Öppna tavlan",
   "c3d5a58cb513c115": "Öppna tråden",
   "5e9499ea050a2a1d": "Snooza",
   "0a455df6855c59ed": "Lägg undan",
-  "3cff9ac81efa679f": "Lägg först till ett projekt i den miljön",
-  "be3c1ab706380f67": ["På tavlan i ", ["channel"]],
-  "f4989ab69cb5b213": "Starta en tråd",
-  "6fe4f489900bd86c": "Svara på tavlan…",
-  "2bf2c56e5b0e9c92": "Svara",
-  "150965ca2cb073c1": "Godkänn",
-  "2bd410189aa16cba": "Lös",
   "6a2178a1ec45e0aa": "Triage",
   "dfe9564f7d48816c": "Du är ikapp.",
   "ed2a854b1ef196a6": "Välj något att triagera",
-  "56aaa950d7c3d7df": "Godkännanden, frågor, fel och frågor från tavlan samlas här.",
   "229a621118d0e176": "flytta",
   "9592b45175623ae5": "lägg undan",
   "2afb653dc56d16f8": "snooza",
-  "685e3c87551dee31": "Det gick inte att läsa tråden på tavlan.",
-  "1992d7816d623621": "Läser in tråden på tavlan…",
-  "807fadce555c5e67": "Godkännande på tavlan",
-  "00d9cf8dfc8eb4e3": "Beslut på tavlan",
-  "c0390ee6002ff2c5": "Fråga på tavlan",
-  "4b30b246b1539ae9": "Redo att starta",
   "15805bdba401002e": "Godkännande",
   "ed8e65cbafcd410b": "Fråga",
   "5e5c7e72ec2e9db0": "Gästmeddelande",
@@ -22879,5 +22697,16 @@
   "49202dee6bb404d4": "Pågår",
   "b7f3c003eea8fe03": ["Konto: ", ["account"]],
   "4e62bd1906961167": "Välj efter användning",
-  "8f0cf40d3674d62e": [["account"], " återställs först"]
+  "8f0cf40d3674d62e": [["account"], " återställs först"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " väntar på dig"],
+        "other": [["count"], " väntar på dig"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "Godkännanden, frågor och fel samlas här."
 }

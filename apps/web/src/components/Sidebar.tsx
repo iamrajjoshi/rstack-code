@@ -165,8 +165,6 @@ import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orc
 import { readEnvironmentScope, useEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
-import { openOnBoardVisible } from "./board/boardEntry.logic";
-import { readBoardEntryState, useOpenBoardPage } from "./board/useBoardEntry";
 import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
 import { openThreadWorkspaceDialog, readCanMoveThreadWorkspace } from "../state/threadWorkspace";
@@ -1117,7 +1115,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
     reportFailure: false,
   });
-  const openBoardPage = useOpenBoardPage();
   const { copyToClipboard: copyPathToClipboard } = useCopyToClipboard<{ path: string }>({
     onError: (error) => {
       toastManager.add(
@@ -3292,10 +3289,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 threadCanStartHandoff(thread.handoff) &&
                 readCanMoveThreads(threadRef.environmentId),
               canTurnIntoProject: !isNested && canTurnThreadIntoProject(threadRef),
-              canOpenOnBoard: openOnBoardVisible({
-                ...readBoardEntryState(threadRef.environmentId),
-                coordinator: thread.coordinator === true,
-              }),
               // Nested rows render no inline title editor.
               canRename: !fromSearch && !isNested,
               supports: {
@@ -3451,9 +3444,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             return;
           case "share-guest":
             openGuestShareDialog(threadRef);
-            return;
-          case "open-on-board":
-            await openBoardPage(threadRef);
             return;
           case "move-workspace":
             openThreadWorkspaceDialog(threadRef, "project");

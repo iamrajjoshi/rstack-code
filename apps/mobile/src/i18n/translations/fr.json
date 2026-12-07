@@ -1331,26 +1331,6 @@
       }
     ]
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -5504,104 +5484,6 @@
         "inProgress": "Envoi d’un message",
         "other": "Envoi d’un message",
         "stopped": "Arrêt de l’envoi d’un message"
-      }
-    ]
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
       }
     ]
   ],
@@ -10316,6 +10198,8 @@
   "053874d81eaeaa89": "Limites d’utilisation",
   "0b9bf3c26e587da8": "Reprendre après les limites d’utilisation",
   "537b13fd9a0e132a": "Reprend automatiquement les fils quand leurs limites d’utilisation sont réinitialisées. Vous pouvez annuler la reprise automatique dans chaque fil.",
+  "f4968a952f042420": "Choisir les comptes selon l'utilisation",
+  "97c740aa290d23d4": "Démarre les nouveaux fils avec le compte connecté dont la limite se réinitialise le plus tôt, en évitant les comptes proches d'une limite. Un fil conserve son compte, et un compte que vous choisissez est respecté.",
   "f969738f6417c716": "Reporter jusqu’à la réinitialisation des limites",
   "a2311e0445c5d648": "Reporte les fils jusqu’à la réinitialisation de leurs limites d’utilisation. Activez la reprise automatique pour que l’agent continue après la réinitialisation.",
   "fc9297d890219aa6": "Corriger automatiquement les pull requests ouvertes par les agents",
@@ -13065,7 +12949,5 @@
   "729aee320c60dae6": "Tout masquer",
   "85e05be6a9ae3c23": "Zen",
   "9ef3a733ac26bb62": "Appels d’outils dans la discussion",
-  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
-  "f4968a952f042420": "Choisir les comptes selon l'utilisation",
-  "97c740aa290d23d4": "Démarre les nouveaux fils avec le compte connecté dont la limite se réinitialise le plus tôt, en évitant les comptes proches d'une limite. Un fil conserve son compte, et un compte que vous choisissez est respecté."
+  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours."
 }

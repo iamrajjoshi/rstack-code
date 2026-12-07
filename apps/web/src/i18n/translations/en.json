@@ -21634,26 +21634,6 @@
     ["app"],
     " Full Disk Access in System Settings → Privacy & Security, then retry."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "This client requires a newer server. Update ",
     ["app"],
@@ -21717,104 +21697,6 @@
     "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. ",
     ["app"],
     " can't turn these off, so check the request and approve it if it's what you expect."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "This prompt is longer than ",
@@ -21934,7 +21816,6 @@
   "2146229c844c526d": "Move to section",
   "d7c528feb327d83e": "New section…",
   "73a96153219f5db4": "Remove from section",
-  "356a431abecdb994": "Open on board",
   "93645641c2bac591": [
     ["label"],
     " runs ",
@@ -21966,8 +21847,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "Checking the board…",
-  "5a47d75b6b26d399": ["Connected to rstack-board ", ["version"]],
   "b5ebfb2b64ee0506": "Coordinator: delegates implementation to workers",
   "805e1688900ae457": "Make this thread a coordinator",
   "69a7565a8138c673": "Auto-settle is off for this thread",
@@ -22158,35 +22037,6 @@
   "22392eb5589a090e": "List recently active threads below the composer when starting a thread.",
   "a0cb5dc04c02df8a": "Reset recent sessions to default",
   "aa4b86c2bc39dc9f": "Show recent sessions on the new thread screen",
-  "ba8ad68ef0fa46a0": "replies: on",
-  "55ba4e390a8e7467": "replies: off",
-  "7c3163126f019c7d": "replies: board update needed",
-  "c9e227816fc2a680": "auto status: on",
-  "19b946c532c9e0d0": "auto status: off",
-  "23b08ee1ad561e8b": "Your board replies are not sent to threads until rstack-board on the server is updated.",
-  "ee4051c08ebe723c": ["Board page: ", ["url"], " on the server."],
-  "b48e2c6dff5352a9": "Run rstack-board on the server to open its page.",
-  "7c1ed02d6310b075": "This server cannot report the board's status.",
-  "8bd7c4a230951341": "Board",
-  "9193da1bd10e6a31": "Give agents in every thread tools to post status and questions to rstack-board, a local message board, on the server's machine.",
-  "f0232d4c99dd5d01": "Reset board connection to default",
-  "044b2cc9f591b198": "Test connection",
-  "ac084fa947efe9cf": "Connect rstack-board",
-  "9d7286a6ab57dbb9": "The rstack-board executable on the server. Leave empty to find it on PATH, then in ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Reset board CLI path to default",
-  "8a023ad0d4eae28c": "Board CLI path",
-  "319d54f50b0ab28f": "Where agents start board threads when they name no channel. Leave empty to use the project's name.",
-  "2cafc273866ea388": "Reset default board channel to default",
-  "c40af4f432251411": "Default board channel",
-  "9cc7dd35c543f99f": "Post as a handle made from each thread's title, with workers filed under their coordinator. Off leaves the handle to the board.",
-  "b399315dc9e92b17": "Reset automatic board identity to default",
-  "9794612cae3a2904": "Automatic board identity",
-  "1a782639c06a5472": "Send your replies on a thread's board threads, and your approve, hold and release, to that thread as messages. Agents' board posts are never sent.",
-  "36a0688d42428162": "Reset board replies to threads to default",
-  "6af64365d04ac7b6": "Board replies to threads",
-  "a46c83799c1e579a": "Check a coordinator's workers in on the board when they start, wait on you, and finish or fail, even when their agents forget to.",
-  "be86fe63c474e9bf": "Reset automatic board status to default",
-  "863f9b7d9c682dc5": "Automatic board status",
   "64c87e474820caed": [
     "Access is still required. Quit and reopen ",
     ["app"],
@@ -22521,12 +22371,6 @@
   "2565b49d312e2c88": "coordinator delegate worker isolation worktree shared checkout branch",
   "7296aa4fb5e25bdd": "coordinator delegate worker limit cap concurrent parallel",
   "3d69194d9e24c67c": "coordinator delegate worker prompt custom rules task",
-  "3366e9b1bf1f0c60": "rstack-board board message status check in agents coordinator workers",
-  "a19185b28bcd749e": "rstack-board executable binary path install",
-  "928301314f15311f": "rstack-board channel post project",
-  "103b05d85d248d45": "rstack-board handle identity name profile coordinator",
-  "6eebf8324ed00e9d": "rstack-board reply answer approve hold message deliver thread",
-  "389c8b9ff02be49f": "rstack-board check in status workers coordinator automatic",
   "572ad87f85aff0a2": "coordinator workers sidebar group threads section",
   "1d332513876a4091": ["Hide subagents: ", ["summary"]],
   "d296acbe8f04d0e9": ["Show subagents: ", ["summary"]],
@@ -22621,16 +22465,6 @@
   "97c740aa290d23d4": "Start new threads on the signed-in account whose limit resets soonest, skipping accounts near a limit. A thread keeps its account, and an account you pick yourself is kept.",
   "8f9ba4bbaffb0f47": "usage limit account route balance personal business",
   "c98667e123e9bc71": "Open triage",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "Triage",
   "39a67e8144351814": [
     "Triage, ",
@@ -22649,36 +22483,20 @@
   "40c375979cc84612": "Could not snooze the thread",
   "cffcedcd6c7bae8c": "Needs you",
   "7aac15f4a389fafe": "Ready to review",
-  "2da01e4238a4e3d6": "Tasks",
   "5ec5dac09dcadb83": "Working",
   "53fda2e466d97ebc": "Parked",
   "371b3abc21a2ace4": "Triage breadcrumb",
   "2a1adc374948a52f": "Nothing needs you",
   "34a764d1fd0fdea6": "Triage list",
-  "88260fd2a4fb9a66": "Open board",
   "c3d5a58cb513c115": "Open thread",
   "5e9499ea050a2a1d": "Snooze",
   "0a455df6855c59ed": "Settle",
-  "3cff9ac81efa679f": "Add a project on that environment first",
-  "be3c1ab706380f67": ["On the board in ", ["channel"]],
-  "f4989ab69cb5b213": "Start a thread",
-  "6fe4f489900bd86c": "Answer on the board…",
-  "2bf2c56e5b0e9c92": "Reply",
-  "150965ca2cb073c1": "Approve",
-  "2bd410189aa16cba": "Resolve",
   "6a2178a1ec45e0aa": "Triage",
   "dfe9564f7d48816c": "You're caught up.",
   "ed2a854b1ef196a6": "Pick something to triage",
-  "56aaa950d7c3d7df": "Approvals, questions, failures and board questions collect here.",
   "229a621118d0e176": "move",
   "9592b45175623ae5": "settle",
   "2afb653dc56d16f8": "snooze",
-  "685e3c87551dee31": "Could not read this board thread.",
-  "1992d7816d623621": "Loading the board thread…",
-  "807fadce555c5e67": "Approval on board",
-  "00d9cf8dfc8eb4e3": "Decision on board",
-  "c0390ee6002ff2c5": "Question on board",
-  "4b30b246b1539ae9": "Ready to start",
   "15805bdba401002e": "Approval",
   "ed8e65cbafcd410b": "Question",
   "5e5c7e72ec2e9db0": "Guest message",
@@ -22688,5 +22506,16 @@
   "49202dee6bb404d4": "Working",
   "b7f3c003eea8fe03": ["Account: ", ["account"]],
   "4e62bd1906961167": "Pick by usage",
-  "8f0cf40d3674d62e": [["account"], " resets soonest"]
+  "8f0cf40d3674d62e": [["account"], " resets soonest"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " needs you"],
+        "other": [["count"], " need you"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "Approvals, questions and failures collect here."
 }

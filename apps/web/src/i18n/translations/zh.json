@@ -20468,26 +20468,6 @@
     ["app"],
     " 完全磁盘访问权限，然后重试。"
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "此客户端需要更新的服务器。请更新 ",
     ["host"],
@@ -20539,104 +20519,6 @@
     "完全访问会跳过审批，但智能体仍会因少数自带的安全检查而暂停，任何设置都无法跳过，例如无法确认路径的删除操作。",
     ["app"],
     " 无法关闭这些检查，请核对请求，符合预期再批准。"
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": ["此提示词超过 ", ["maxLength"], " 个字符，因此 ", ["app"], " 未打开它。"],
   "c344e331cdb7752b": ["此提示词只包含隐藏字符，可能是恶意内容。", ["app"], " 未打开它。"],
@@ -20735,7 +20617,6 @@
   "2146229c844c526d": "移到分区",
   "d7c528feb327d83e": "新分区…",
   "73a96153219f5db4": "移出分区",
-  "356a431abecdb994": "在看板中打开",
   "93645641c2bac591": [
     ["label"],
     " 运行的是 ",
@@ -20767,8 +20648,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "正在检查看板…",
-  "5a47d75b6b26d399": ["已连接到 rstack-board ", ["version"]],
   "b5ebfb2b64ee0506": "协调者：将实现工作委派给工作代理",
   "805e1688900ae457": "将此线程设为协调者",
   "69a7565a8138c673": "此会话已关闭自动标为已搞定",
@@ -20953,35 +20832,6 @@
   "22392eb5589a090e": "开始新会话时，在输入框下方列出最近活跃的会话。",
   "a0cb5dc04c02df8a": "重置最近会话为默认值",
   "aa4b86c2bc39dc9f": "在新会话界面显示最近的会话",
-  "ba8ad68ef0fa46a0": "回复：开启",
-  "55ba4e390a8e7467": "回复：关闭",
-  "7c3163126f019c7d": "回复：需要更新看板",
-  "c9e227816fc2a680": "自动状态：开启",
-  "19b946c532c9e0d0": "自动状态：关闭",
-  "23b08ee1ad561e8b": "在服务器上的 rstack-board 更新之前，你在看板上的回复不会发送到会话。",
-  "ee4051c08ebe723c": ["看板页面：服务器上的 ", ["url"], "。"],
-  "b48e2c6dff5352a9": "在服务器上运行 rstack-board 以打开其页面。",
-  "7c1ed02d6310b075": "此服务器无法报告看板状态。",
-  "8bd7c4a230951341": "看板",
-  "9193da1bd10e6a31": "让每个线程中的智能体可以使用工具，向服务器所在机器上的本地留言板 rstack-board 发布状态和问题。",
-  "f0232d4c99dd5d01": "将看板连接重置为默认值",
-  "044b2cc9f591b198": "测试连接",
-  "ac084fa947efe9cf": "连接 rstack-board",
-  "9d7286a6ab57dbb9": "服务器上的 rstack-board 可执行文件。留空则先在 PATH 中查找，再在 ~/.local/bin 中查找。",
-  "ae0eddcc3d4e6eb4": "将看板 CLI 路径重置为默认值",
-  "8a023ad0d4eae28c": "看板 CLI 路径",
-  "319d54f50b0ab28f": "智能体未指定频道时在看板上创建线程的位置。留空则使用项目名称。",
-  "2cafc273866ea388": "将默认看板频道重置为默认值",
-  "c40af4f432251411": "默认看板频道",
-  "9cc7dd35c543f99f": "使用由每个线程标题生成的名称发布，工作线程归入其协调者之下。关闭后由看板决定名称。",
-  "b399315dc9e92b17": "将自动看板身份重置为默认值",
-  "9794612cae3a2904": "自动看板身份",
-  "1a782639c06a5472": "将你在某会话的看板会话中的回复，以及批准、暂缓和解除，作为消息发送到该会话。智能体在看板上的帖子永远不会被发送。",
-  "36a0688d42428162": "将看板回复发送到会话重置为默认值",
-  "6af64365d04ac7b6": "将看板回复发送到会话",
-  "a46c83799c1e579a": "在协调者的工作者开始、等待你、完成或失败时，即使其智能体忘记，也会在看板上为它们签到。",
-  "be86fe63c474e9bf": "将自动看板状态重置为默认值",
-  "863f9b7d9c682dc5": "自动看板状态",
   "64c87e474820caed": [
     "仍需要访问权限。如果你刚刚授权，请退出并重新打开 ",
     ["app"],
@@ -21280,12 +21130,6 @@
   "2565b49d312e2c88": "协调者 委派 工作者 隔离 工作树 共享 检出 分支 worktree",
   "7296aa4fb5e25bdd": "协调者 委派 工作者 上限 限制 同时 并行 parallel",
   "3d69194d9e24c67c": "协调者 委派 工作者 提示词 自定义 规则 任务 instructions",
-  "3366e9b1bf1f0c60": "rstack-board 看板 消息 状态 签到 智能体 协调者 工作线程",
-  "a19185b28bcd749e": "rstack-board 可执行文件 二进制 路径 安装",
-  "928301314f15311f": "rstack-board 频道 发布 项目",
-  "103b05d85d248d45": "rstack-board 名称 身份 配置 协调者",
-  "6eebf8324ed00e9d": "rstack-board 回复 答复 批准 暂缓 消息 投递 会话",
-  "389c8b9ff02be49f": "rstack-board 签到 状态 工作者 协调者 自动",
   "572ad87f85aff0a2": "协调者 工作者 侧边栏 分组 会话 部分",
   "1d332513876a4091": ["隐藏子智能体：", ["summary"]],
   "d296acbe8f04d0e9": ["显示子智能体：", ["summary"]],
@@ -21380,16 +21224,6 @@
   "97c740aa290d23d4": "在限额最早重置的已登录账户上启动新线程，并跳过接近限额的账户。线程会保留其账户，您自行选择的账户也会保留。",
   "8f9ba4bbaffb0f47": "用量 限额 账户 路由 均衡 个人 企业",
   "c98667e123e9bc71": "打开分诊",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " 项待处理"],
-        "other": [["count"], " 项待处理"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "分诊",
   "39a67e8144351814": [
     "分诊，",
@@ -21408,36 +21242,20 @@
   "40c375979cc84612": "无法稍后提醒该线程",
   "cffcedcd6c7bae8c": "待你处理",
   "7aac15f4a389fafe": "待查看",
-  "2da01e4238a4e3d6": "任务",
   "5ec5dac09dcadb83": "进行中",
   "53fda2e466d97ebc": "已搁置",
   "371b3abc21a2ace4": "分诊导航",
   "2a1adc374948a52f": "没有待你处理的事项",
   "34a764d1fd0fdea6": "分诊列表",
-  "88260fd2a4fb9a66": "打开看板",
   "c3d5a58cb513c115": "打开线程",
   "5e9499ea050a2a1d": "稍后提醒",
   "0a455df6855c59ed": "归档",
-  "3cff9ac81efa679f": "请先在该环境中添加项目",
-  "be3c1ab706380f67": ["位于看板的 ", ["channel"]],
-  "f4989ab69cb5b213": "开始线程",
-  "6fe4f489900bd86c": "在看板上回复…",
-  "2bf2c56e5b0e9c92": "回复",
-  "150965ca2cb073c1": "批准",
-  "2bd410189aa16cba": "解决",
   "6a2178a1ec45e0aa": "分诊",
   "dfe9564f7d48816c": "都处理完了。",
   "ed2a854b1ef196a6": "选择要处理的项目",
-  "56aaa950d7c3d7df": "审批、提问、失败和看板问题都会汇集到这里。",
   "229a621118d0e176": "移动",
   "9592b45175623ae5": "归档",
   "2afb653dc56d16f8": "稍后提醒",
-  "685e3c87551dee31": "无法读取此看板线程。",
-  "1992d7816d623621": "正在加载看板线程…",
-  "807fadce555c5e67": "看板审批",
-  "00d9cf8dfc8eb4e3": "看板决策",
-  "c0390ee6002ff2c5": "看板提问",
-  "4b30b246b1539ae9": "可开始",
   "15805bdba401002e": "审批",
   "ed8e65cbafcd410b": "提问",
   "5e5c7e72ec2e9db0": "访客消息",
@@ -21447,5 +21265,16 @@
   "49202dee6bb404d4": "进行中",
   "b7f3c003eea8fe03": ["账号：", ["account"]],
   "4e62bd1906961167": "按用量选择",
-  "8f0cf40d3674d62e": [["account"], " 最先重置"]
+  "8f0cf40d3674d62e": [["account"], " 最先重置"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " 项待处理"],
+        "other": [["count"], " 项待处理"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "审批、提问和失败都会汇集到这里。"
 }

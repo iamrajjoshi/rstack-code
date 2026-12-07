@@ -11,7 +11,6 @@ import {
 } from "@t3tools/contracts";
 import { ACP_SESSION_MODE_OPTION_ID } from "@t3tools/provider-acp/server/sessionConfig";
 import * as Effect from "effect/Effect";
-import { T3_CODE_BOARD_INSTRUCTIONS } from "@t3tools/provider-core/server/orchestrationInstructions";
 
 /** How much a runtime mode allows, narrowest first. */
 export function runtimeModeRank(mode: RuntimeMode): number {
@@ -104,8 +103,6 @@ export function withCoordinatorDefaults(
     /** Undefined leaves isolation to the agent and the target. */
     readonly isolation: "worktree" | "shared" | undefined;
     readonly standingInstructions: string;
-    /** rstack-code: rstack-board is connected, so the worker gets its paragraph. */
-    readonly boardConnected?: boolean;
   },
 ): OrchestratorMcpDelegateTaskInput {
   const isolation = input.isolation ?? defaults.isolation;
@@ -135,7 +132,6 @@ export function withCoordinatorDefaults(
       ...(defaults.standingInstructions === ""
         ? []
         : [`Standing instructions from the user:\n${defaults.standingInstructions}`]),
-      ...(defaults.boardConnected === true ? [T3_CODE_BOARD_INSTRUCTIONS] : []),
     ].join("\n\n"),
   };
 }

@@ -1,8 +1,6 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import { requestCustomSnooze } from "../components/CustomSnoozeDialog";
-import { openOnBoardVisible } from "../components/board/boardEntry.logic";
-import { useBoardEntryState, useOpenBoardPage } from "../components/board/useBoardEntry";
 import { openGuestShareDialog } from "../components/chat/guestShareDialogState";
 import {
   type AtomCommandResult,
@@ -122,8 +120,6 @@ export function useThreadActionMenu(input: {
   const { copyToClipboard: copyThreadIdToClipboard } = useCopyToClipboard<{ threadId: ThreadId }>({
     onError: (error) => failureToast(m(msg("Failed to copy thread ID")), error),
   });
-  const boardState = useBoardEntryState(threadRef?.environmentId ?? null);
-  const openBoardPage = useOpenBoardPage();
 
   /** The thread's menu as of now, and a runner for its actions. Null until the thread loads. */
   const readMenu = () => {
@@ -166,10 +162,6 @@ export function useThreadActionMenu(input: {
       canContinueElsewhere:
         threadCanStartHandoff(thread.handoff) && readCanMoveThreads(threadRef.environmentId),
       canTurnIntoProject: canTurnThreadIntoProject(threadRef),
-      canOpenOnBoard: openOnBoardVisible({
-        ...boardState,
-        coordinator: thread.coordinator === true,
-      }),
     });
     const run = async (action: ThreadActionMenuId) => {
       const api = readLocalApi();
@@ -296,9 +288,6 @@ export function useThreadActionMenu(input: {
           return;
         case "share-guest":
           openGuestShareDialog(threadRef);
-          return;
-        case "open-on-board":
-          await openBoardPage(threadRef);
           return;
         case "turn-into-project": {
           const result = await turnThreadIntoProject(threadRef);

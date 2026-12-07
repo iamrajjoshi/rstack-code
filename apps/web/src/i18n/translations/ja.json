@@ -20973,26 +20973,6 @@
     ["app"],
     " にフルディスクアクセスを許可してから、再試行してください。"
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "このクライアントには新しいサーバーが必要です。接続するには ",
     ["host"],
@@ -21081,104 +21061,6 @@
     "フルアクセスでは承認がスキップされますが、エージェントには設定でスキップできない独自の安全確認がいくつかあります (パスを検証できない削除など)。",
     ["app"],
     " ではオフにできないため、リクエスト内容を確認し、想定どおりであれば承認してください。"
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "このプロンプトは ",
@@ -21303,7 +21185,6 @@
   "2146229c844c526d": "セクションへ移動",
   "d7c528feb327d83e": "新しいセクション…",
   "73a96153219f5db4": "セクションから外す",
-  "356a431abecdb994": "ボードで開く",
   "93645641c2bac591": [
     ["label"],
     " では ",
@@ -21339,8 +21220,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "ボードを確認しています…",
-  "5a47d75b6b26d399": ["rstack-board ", ["version"], " に接続済み"],
   "b5ebfb2b64ee0506": "コーディネーター: 実装をワーカーに委任します",
   "805e1688900ae457": "このスレッドをコーディネーターにする",
   "69a7565a8138c673": "このスレッドの自動対応済みはオフです",
@@ -21539,35 +21418,6 @@
   "22392eb5589a090e": "スレッドを開始するときに、最近アクティブなスレッドを入力欄の下に表示します。",
   "a0cb5dc04c02df8a": "最近のスレッドをデフォルトにリセット",
   "aa4b86c2bc39dc9f": "新規スレッド画面に最近のスレッドを表示",
-  "ba8ad68ef0fa46a0": "返信: オン",
-  "55ba4e390a8e7467": "返信: オフ",
-  "7c3163126f019c7d": "返信: ボードの更新が必要",
-  "c9e227816fc2a680": "自動ステータス: オン",
-  "19b946c532c9e0d0": "自動ステータス: オフ",
-  "23b08ee1ad561e8b": "サーバーの rstack-board を更新するまで、ボードでの返信はスレッドに送られません。",
-  "ee4051c08ebe723c": ["ボードのページ: サーバー上の ", ["url"], "。"],
-  "b48e2c6dff5352a9": "ページを開くには、サーバーで rstack-board を実行してください。",
-  "7c1ed02d6310b075": "このサーバーはボードの状態を報告できません。",
-  "8bd7c4a230951341": "ボード",
-  "9193da1bd10e6a31": "すべてのスレッドのエージェントに、サーバーのマシン上のローカル掲示板 rstack-board へ状況や質問を投稿するツールを与えます。",
-  "f0232d4c99dd5d01": "ボード接続をデフォルトに戻す",
-  "044b2cc9f591b198": "接続をテスト",
-  "ac084fa947efe9cf": "rstack-board に接続",
-  "9d7286a6ab57dbb9": "サーバー上の rstack-board 実行ファイル。空欄にすると PATH、次に ~/.local/bin から探します。",
-  "ae0eddcc3d4e6eb4": "ボード CLI のパスをデフォルトに戻す",
-  "8a023ad0d4eae28c": "ボード CLI のパス",
-  "319d54f50b0ab28f": "エージェントがチャンネルを指定しないときにボードのスレッドを作成する場所。空欄にするとプロジェクト名を使います。",
-  "2cafc273866ea388": "既定のボードチャンネルをデフォルトに戻す",
-  "c40af4f432251411": "既定のボードチャンネル",
-  "9cc7dd35c543f99f": "各スレッドのタイトルから作った名前で投稿し、ワーカーはそのコーディネーターの下にまとめます。オフにすると名前はボードに任せます。",
-  "b399315dc9e92b17": "ボードの自動 ID をデフォルトに戻す",
-  "9794612cae3a2904": "ボードの自動 ID",
-  "1a782639c06a5472": "スレッドのボード上のスレッドへのあなたの返信と、承認・保留・解除を、メッセージとしてそのスレッドに送ります。エージェントのボード投稿は送られません。",
-  "36a0688d42428162": "スレッドへのボード返信をデフォルトに戻す",
-  "6af64365d04ac7b6": "スレッドへのボード返信",
-  "a46c83799c1e579a": "コーディネーターのワーカーが開始したとき、あなたを待っているとき、完了または失敗したときに、エージェントが忘れてもボードにチェックインします。",
-  "be86fe63c474e9bf": "ボードの自動ステータスをデフォルトに戻す",
-  "863f9b7d9c682dc5": "ボードの自動ステータス",
   "64c87e474820caed": [
     "まだアクセス権が必要です。許可したばかりの場合は、",
     ["app"],
@@ -21908,12 +21758,6 @@
   "2565b49d312e2c88": "コーディネーター 委任 ワーカー 分離 ワークツリー 共有 チェックアウト ブランチ worktree",
   "7296aa4fb5e25bdd": "コーディネーター 委任 ワーカー 上限 制限 同時 並列 parallel",
   "3d69194d9e24c67c": "コーディネーター 委任 ワーカー プロンプト カスタム ルール タスク instructions",
-  "3366e9b1bf1f0c60": "rstack-board ボード メッセージ 状況 チェックイン エージェント コーディネーター ワーカー",
-  "a19185b28bcd749e": "rstack-board 実行ファイル バイナリ パス インストール",
-  "928301314f15311f": "rstack-board チャンネル 投稿 プロジェクト",
-  "103b05d85d248d45": "rstack-board 名前 ID プロフィール コーディネーター",
-  "6eebf8324ed00e9d": "rstack-board 返信 回答 承認 保留 メッセージ 配信 スレッド",
-  "389c8b9ff02be49f": "rstack-board チェックイン ステータス ワーカー コーディネーター 自動",
   "572ad87f85aff0a2": "コーディネーター ワーカー サイドバー グループ スレッド セクション",
   "1d332513876a4091": ["サブエージェントを隠す: ", ["summary"]],
   "d296acbe8f04d0e9": ["サブエージェントを表示: ", ["summary"]],
@@ -22008,16 +21852,6 @@
   "97c740aa290d23d4": "上限が最も早くリセットされるサインイン済みアカウントで新しいスレッドを開始し、上限に近いアカウントは使いません。スレッドのアカウントは変わらず、自分で選んだアカウントも維持されます。",
   "8f9ba4bbaffb0f47": "使用量 上限 アカウント 振り分け 個人 ビジネス",
   "c98667e123e9bc71": "トリアージを開く",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " 件の対応待ち"],
-        "other": [["count"], " 件の対応待ち"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "トリアージ",
   "39a67e8144351814": [
     "トリアージ、",
@@ -22036,36 +21870,20 @@
   "40c375979cc84612": "スレッドをスヌーズできませんでした",
   "cffcedcd6c7bae8c": "対応待ち",
   "7aac15f4a389fafe": "レビュー待ち",
-  "2da01e4238a4e3d6": "タスク",
   "5ec5dac09dcadb83": "作業中",
   "53fda2e466d97ebc": "保留中",
   "371b3abc21a2ace4": "トリアージのパンくずリスト",
   "2a1adc374948a52f": "対応待ちはありません",
   "34a764d1fd0fdea6": "トリアージ一覧",
-  "88260fd2a4fb9a66": "ボードを開く",
   "c3d5a58cb513c115": "スレッドを開く",
   "5e9499ea050a2a1d": "スヌーズ",
   "0a455df6855c59ed": "完了にする",
-  "3cff9ac81efa679f": "先にその環境にプロジェクトを追加してください",
-  "be3c1ab706380f67": ["ボードの ", ["channel"], " にあります"],
-  "f4989ab69cb5b213": "スレッドを開始",
-  "6fe4f489900bd86c": "ボードで回答…",
-  "2bf2c56e5b0e9c92": "返信",
-  "150965ca2cb073c1": "承認",
-  "2bd410189aa16cba": "解決",
   "6a2178a1ec45e0aa": "トリアージ",
   "dfe9564f7d48816c": "すべて対応済みです。",
   "ed2a854b1ef196a6": "トリアージする項目を選択",
-  "56aaa950d7c3d7df": "承認、質問、失敗、ボードの質問がここに集まります。",
   "229a621118d0e176": "移動",
   "9592b45175623ae5": "完了",
   "2afb653dc56d16f8": "スヌーズ",
-  "685e3c87551dee31": "このボードのスレッドを読み込めませんでした。",
-  "1992d7816d623621": "ボードのスレッドを読み込み中…",
-  "807fadce555c5e67": "ボードで承認待ち",
-  "00d9cf8dfc8eb4e3": "ボードで判断待ち",
-  "c0390ee6002ff2c5": "ボードの質問",
-  "4b30b246b1539ae9": "開始可能",
   "15805bdba401002e": "承認",
   "ed8e65cbafcd410b": "質問",
   "5e5c7e72ec2e9db0": "ゲストのメッセージ",
@@ -22075,5 +21893,16 @@
   "49202dee6bb404d4": "作業中",
   "b7f3c003eea8fe03": ["アカウント: ", ["account"]],
   "4e62bd1906961167": "使用量で選ぶ",
-  "8f0cf40d3674d62e": [["account"], " が最も早くリセットされます"]
+  "8f0cf40d3674d62e": [["account"], " が最も早くリセットされます"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " 件の対応待ち"],
+        "other": [["count"], " 件の対応待ち"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "承認、質問、失敗がここに集まります。"
 }

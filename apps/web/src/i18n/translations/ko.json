@@ -20833,26 +20833,6 @@
     ["app"],
     "에 전체 디스크 접근 권한을 준 후 다시 시도하세요."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "이 클라이언트에는 더 최신 서버가 필요합니다. 연결하려면 ",
     ["host"],
@@ -20921,104 +20901,6 @@
     "전체 액세스는 승인을 건너뛰지만, 에이전트는 경로를 확인할 수 없는 삭제처럼 어떤 설정으로도 건너뛸 수 없는 자체 안전 검사에서는 여전히 멈춥니다. ",
     ["app"],
     "는 이를 끌 수 없으므로 요청을 확인하고 예상한 내용이면 승인하세요."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "이 프롬프트는 ",
@@ -21135,7 +21017,6 @@
   "2146229c844c526d": "섹션으로 이동",
   "d7c528feb327d83e": "새 섹션…",
   "73a96153219f5db4": "섹션에서 빼기",
-  "356a431abecdb994": "보드에서 열기",
   "93645641c2bac591": [
     ["label"],
     "은(는) ",
@@ -21167,8 +21048,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "보드를 확인하는 중…",
-  "5a47d75b6b26d399": ["rstack-board ", ["version"], "에 연결됨"],
   "b5ebfb2b64ee0506": "코디네이터: 구현을 워커에게 위임합니다",
   "805e1688900ae457": "이 스레드를 코디네이터로 만들기",
   "69a7565a8138c673": "이 스레드의 자동 정리가 꺼져 있습니다",
@@ -21360,35 +21239,6 @@
   "22392eb5589a090e": "스레드를 시작할 때 입력창 아래에 최근 활동한 스레드를 표시합니다.",
   "a0cb5dc04c02df8a": "최근 스레드 기본값으로 재설정",
   "aa4b86c2bc39dc9f": "새 스레드 화면에 최근 스레드 표시",
-  "ba8ad68ef0fa46a0": "답장: 켜짐",
-  "55ba4e390a8e7467": "답장: 꺼짐",
-  "7c3163126f019c7d": "답장: 보드 업데이트 필요",
-  "c9e227816fc2a680": "자동 상태: 켜짐",
-  "19b946c532c9e0d0": "자동 상태: 꺼짐",
-  "23b08ee1ad561e8b": "서버의 rstack-board를 업데이트할 때까지 보드 답장은 스레드로 전송되지 않습니다.",
-  "ee4051c08ebe723c": ["보드 페이지: 서버의 ", ["url"], "."],
-  "b48e2c6dff5352a9": "페이지를 열려면 서버에서 rstack-board를 실행하세요.",
-  "7c1ed02d6310b075": "이 서버는 보드 상태를 알려줄 수 없습니다.",
-  "8bd7c4a230951341": "보드",
-  "9193da1bd10e6a31": "모든 스레드의 에이전트가 서버 머신의 로컬 메시지 보드인 rstack-board에 상태와 질문을 올릴 수 있는 도구를 제공합니다.",
-  "f0232d4c99dd5d01": "보드 연결을 기본값으로 재설정",
-  "044b2cc9f591b198": "연결 테스트",
-  "ac084fa947efe9cf": "rstack-board 연결",
-  "9d7286a6ab57dbb9": "서버의 rstack-board 실행 파일입니다. 비워 두면 PATH에서, 그다음 ~/.local/bin에서 찾습니다.",
-  "ae0eddcc3d4e6eb4": "보드 CLI 경로를 기본값으로 재설정",
-  "8a023ad0d4eae28c": "보드 CLI 경로",
-  "319d54f50b0ab28f": "에이전트가 채널을 지정하지 않을 때 보드 스레드를 시작하는 곳입니다. 비워 두면 프로젝트 이름을 사용합니다.",
-  "2cafc273866ea388": "기본 보드 채널을 기본값으로 재설정",
-  "c40af4f432251411": "기본 보드 채널",
-  "9cc7dd35c543f99f": "각 스레드 제목으로 만든 이름으로 게시하고, 워커는 코디네이터 아래에 둡니다. 끄면 이름은 보드가 정합니다.",
-  "b399315dc9e92b17": "자동 보드 ID를 기본값으로 재설정",
-  "9794612cae3a2904": "자동 보드 ID",
-  "1a782639c06a5472": "스레드의 보드 스레드에 남긴 답글과 승인, 보류, 해제를 해당 스레드에 메시지로 보냅니다. 에이전트의 보드 게시물은 보내지 않습니다.",
-  "36a0688d42428162": "스레드로 보내는 보드 답글을 기본값으로 재설정",
-  "6af64365d04ac7b6": "스레드로 보내는 보드 답글",
-  "a46c83799c1e579a": "코디네이터의 워커가 시작할 때, 사용자를 기다릴 때, 완료하거나 실패할 때 에이전트가 잊더라도 보드에 체크인합니다.",
-  "be86fe63c474e9bf": "자동 보드 상태를 기본값으로 재설정",
-  "863f9b7d9c682dc5": "자동 보드 상태",
   "64c87e474820caed": [
     "아직 액세스 권한이 필요합니다. 방금 허용했다면 ",
     ["app"],
@@ -21723,12 +21573,6 @@
   "2565b49d312e2c88": "코디네이터 위임 워커 격리 워크트리 공유 체크아웃 브랜치",
   "7296aa4fb5e25bdd": "코디네이터 위임 워커 한도 제한 동시 병렬",
   "3d69194d9e24c67c": "코디네이터 위임 워커 프롬프트 사용자 지정 규칙 작업",
-  "3366e9b1bf1f0c60": "rstack-board 보드 메시지 상태 체크인 에이전트 코디네이터 워커",
-  "a19185b28bcd749e": "rstack-board 실행 파일 바이너리 경로 설치",
-  "928301314f15311f": "rstack-board 채널 게시 프로젝트",
-  "103b05d85d248d45": "rstack-board 이름 ID 프로필 코디네이터",
-  "6eebf8324ed00e9d": "rstack-board 답글 답변 승인 보류 메시지 전달 스레드",
-  "389c8b9ff02be49f": "rstack-board 체크인 상태 워커 코디네이터 자동",
   "572ad87f85aff0a2": "코디네이터 워커 사이드바 그룹 스레드 섹션",
   "1d332513876a4091": ["서브에이전트 숨기기: ", ["summary"]],
   "d296acbe8f04d0e9": ["서브에이전트 보기: ", ["summary"]],
@@ -21823,16 +21667,6 @@
   "97c740aa290d23d4": "한도가 가장 먼저 초기화되는 로그인 계정으로 새 스레드를 시작하고 한도에 가까운 계정은 건너뜁니다. 스레드는 계정을 유지하며 직접 선택한 계정도 유지됩니다.",
   "8f9ba4bbaffb0f47": "사용량 한도 계정 라우팅 분산 개인 비즈니스",
   "c98667e123e9bc71": "트리아지 열기",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], "개 확인 필요"],
-        "other": [["count"], "개 확인 필요"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "트리아지",
   "39a67e8144351814": [
     "트리아지, ",
@@ -21851,36 +21685,20 @@
   "40c375979cc84612": "스레드를 다시 알림으로 미루지 못했습니다",
   "cffcedcd6c7bae8c": "내 확인 필요",
   "7aac15f4a389fafe": "검토 준비됨",
-  "2da01e4238a4e3d6": "작업",
   "5ec5dac09dcadb83": "작업 중",
   "53fda2e466d97ebc": "보류됨",
   "371b3abc21a2ace4": "트리아지 경로",
   "2a1adc374948a52f": "확인할 항목이 없습니다",
   "34a764d1fd0fdea6": "트리아지 목록",
-  "88260fd2a4fb9a66": "보드 열기",
   "c3d5a58cb513c115": "스레드 열기",
   "5e9499ea050a2a1d": "다시 알림",
   "0a455df6855c59ed": "정리",
-  "3cff9ac81efa679f": "먼저 해당 환경에 프로젝트를 추가하세요",
-  "be3c1ab706380f67": ["보드의 ", ["channel"], " 채널"],
-  "f4989ab69cb5b213": "스레드 시작",
-  "6fe4f489900bd86c": "보드에서 답변…",
-  "2bf2c56e5b0e9c92": "답장",
-  "150965ca2cb073c1": "승인",
-  "2bd410189aa16cba": "해결",
   "6a2178a1ec45e0aa": "트리아지",
   "dfe9564f7d48816c": "모두 확인했습니다.",
   "ed2a854b1ef196a6": "트리아지할 항목을 선택하세요",
-  "56aaa950d7c3d7df": "승인, 질문, 실패, 보드 질문이 여기에 모입니다.",
   "229a621118d0e176": "이동",
   "9592b45175623ae5": "정리",
   "2afb653dc56d16f8": "다시 알림",
-  "685e3c87551dee31": "이 보드 스레드를 읽지 못했습니다.",
-  "1992d7816d623621": "보드 스레드를 불러오는 중…",
-  "807fadce555c5e67": "보드 승인 요청",
-  "00d9cf8dfc8eb4e3": "보드 결정 요청",
-  "c0390ee6002ff2c5": "보드 질문",
-  "4b30b246b1539ae9": "시작 준비됨",
   "15805bdba401002e": "승인",
   "ed8e65cbafcd410b": "질문",
   "5e5c7e72ec2e9db0": "게스트 메시지",
@@ -21890,5 +21708,16 @@
   "49202dee6bb404d4": "작업 중",
   "b7f3c003eea8fe03": ["계정: ", ["account"]],
   "4e62bd1906961167": "사용량으로 선택",
-  "8f0cf40d3674d62e": [["account"], " 한도가 가장 먼저 초기화됩니다"]
+  "8f0cf40d3674d62e": [["account"], " 한도가 가장 먼저 초기화됩니다"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "개 확인 필요"],
+        "other": [["count"], "개 확인 필요"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "승인, 질문, 실패가 여기에 모입니다."
 }

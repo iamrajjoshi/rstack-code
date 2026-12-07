@@ -28,7 +28,6 @@ export type ThreadActionMenuId =
   | "regenerate-title"
   | "mark-unread"
   | "share-guest"
-  | "open-on-board"
   | "move-workspace"
   | "continue-elsewhere"
   | "copy"
@@ -137,8 +136,6 @@ export interface ThreadActionMenuState {
   readonly canMoveWorkspace?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
-  /** A coordinator, on an environment with rstack-board turned on. */
-  readonly canOpenOnBoard?: boolean;
   /** The user's sidebar sections, for a top-level thread on a web or desktop sidebar. */
   readonly sections?: {
     readonly options: ReadonlyArray<{ readonly id: string; readonly name: string }>;
@@ -154,7 +151,6 @@ export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean
     "project-settings",
     "mark-unread",
     "share-guest",
-    "open-on-board",
     "copy",
     "copy-path",
     "copy-branch",
@@ -296,15 +292,6 @@ export function buildThreadActionMenuItems(
       : []),
     ...(state.canShareWithGuest
       ? [{ id: "share-guest" as const, label: resolve(msg("Share with guest")), icon: "user-plus" }]
-      : []),
-    ...(state.canOpenOnBoard
-      ? [
-          {
-            id: "open-on-board" as const,
-            label: resolve(msg`Open on board`),
-            icon: "message-square",
-          },
-        ]
       : []),
     ...(state.canMoveWorkspace
       ? [

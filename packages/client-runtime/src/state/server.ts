@@ -2150,27 +2150,6 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:check-secret-source",
       tag: WS_METHODS.serverCheckSecretSource,
     }),
-    boardStatus: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:board:status",
-      tag: WS_METHODS.boardStatus,
-      concurrency: { mode: "singleFlight", key: ({ environmentId }) => environmentId },
-    }),
-    boardOpen: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:board:open",
-      tag: WS_METHODS.boardOpen,
-    }),
-    boardNeedsYou: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
-      label: "environment-data:board:needs-you",
-      tag: WS_METHODS.boardSubscribeNeedsYou,
-    }),
-    boardReadThread: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:board:read-thread",
-      tag: WS_METHODS.boardReadThread,
-    }),
-    boardRespond: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:board:respond",
-      tag: WS_METHODS.boardRespond,
-    }),
     listTextGeneratorModels: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:list-text-generator-models",
       tag: WS_METHODS.serverListTextGeneratorModels,

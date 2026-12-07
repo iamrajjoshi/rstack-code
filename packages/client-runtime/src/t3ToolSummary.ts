@@ -1152,17 +1152,6 @@ export function summarizeT3ToolCalls(
           );
       break;
     }
-    case "board": {
-      const count = selected.length;
-      label = done
-        ? resolve(
-            msg`${plural({ count }, { one: part`Used the board ${{ count }} time`, other: part`Used the board ${{ count }} times` })}`,
-          )
-        : resolve(
-            msg`${plural({ count }, { one: part`Tried to use the board ${{ count }} time`, other: part`Tried to use the board ${{ count }} times` })}`,
-          );
-      break;
-    }
     case "thread-list": {
       const count = selected.length;
       label = done

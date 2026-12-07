@@ -501,17 +501,6 @@ import {
   SourceControlSignInResult,
 } from "./sourceControl.ts";
 import { VcsError } from "./vcs.ts";
-import {
-  BoardActionError,
-  BoardNeedsYou,
-  BoardOpenError,
-  BoardOpenInput,
-  BoardOpenResult,
-  BoardReadThreadInput,
-  BoardRespondInput,
-  BoardStatus,
-  BoardThreadDetail,
-} from "./board.ts";
 import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
 
 export const WS_METHODS = {
@@ -672,11 +661,6 @@ export const WS_METHODS = {
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
   serverRefreshUsageRates: "server.refreshUsageRates",
-  boardStatus: "board.status",
-  boardOpen: "board.open",
-  boardSubscribeNeedsYou: "board.subscribeNeedsYou",
-  boardReadThread: "board.readThread",
-  boardRespond: "board.respond",
 
   workflowsSubscribe: "workflows.subscribe",
   workflowsCounts: "workflows.counts",
@@ -1274,38 +1258,6 @@ const WsServerCheckOtlpEndpointRpc = Rpc.make(WS_METHODS.serverCheckOtlpEndpoint
   payload: OtlpEndpointCheckInput,
   success: OtlpEndpointCheckResult,
   error: EnvironmentAuthorizationError,
-});
-
-// Runs the board CLI, so it needs the grant to operate threads rather than a free read.
-const WsBoardStatusRpc = Rpc.make(WS_METHODS.boardStatus, {
-  payload: Schema.Struct({}),
-  success: BoardStatus,
-  error: EnvironmentAuthorizationError,
-});
-
-const WsBoardOpenRpc = Rpc.make(WS_METHODS.boardOpen, {
-  payload: BoardOpenInput,
-  success: BoardOpenResult,
-  error: Schema.Union([BoardOpenError, EnvironmentAuthorizationError]),
-});
-
-const WsBoardSubscribeNeedsYouRpc = Rpc.make(WS_METHODS.boardSubscribeNeedsYou, {
-  payload: Schema.Struct({}),
-  success: BoardNeedsYou,
-  error: EnvironmentAuthorizationError,
-  stream: true,
-});
-
-const WsBoardReadThreadRpc = Rpc.make(WS_METHODS.boardReadThread, {
-  payload: BoardReadThreadInput,
-  success: BoardThreadDetail,
-  error: Schema.Union([BoardActionError, EnvironmentAuthorizationError]),
-});
-
-const WsBoardRespondRpc = Rpc.make(WS_METHODS.boardRespond, {
-  payload: BoardRespondInput,
-  success: Schema.Struct({}),
-  error: Schema.Union([BoardActionError, EnvironmentAuthorizationError]),
 });
 
 const WsServerListTextGeneratorModelsRpc = Rpc.make(WS_METHODS.serverListTextGeneratorModels, {
@@ -2735,11 +2687,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerGetResourceTelemetryHistoryRpc,
   WsServerRetryResourceTelemetryRpc,
   WsServerCheckOtlpEndpointRpc,
-  WsBoardStatusRpc,
-  WsBoardOpenRpc,
-  WsBoardSubscribeNeedsYouRpc,
-  WsBoardReadThreadRpc,
-  WsBoardRespondRpc,
   WsServerListTextGeneratorModelsRpc,
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,

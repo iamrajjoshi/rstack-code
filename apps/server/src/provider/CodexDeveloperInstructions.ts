@@ -5,7 +5,7 @@ import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeI
 import {
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
-  t3CodeCoordinatorInstructions,
+  T3_CODE_COORDINATOR_INSTRUCTIONS,
   t3CodeOrchestrationSections,
 } from "@t3tools/provider-core/server/orchestrationInstructions";
 
@@ -44,7 +44,6 @@ export function buildCodexAdditionalContext(
   runtime: CodexRuntimeInfo,
   toolsAvailable: boolean | T3CodeToolAvailability = true,
   coordinator = false,
-  boardConnected = false,
 ): Record<string, V2TurnStartParams__AdditionalContextEntry> {
   const availability = normalizeAvailability(toolsAvailable);
   const tools = toolInstructions(availability);
@@ -65,7 +64,7 @@ export function buildCodexAdditionalContext(
       ? {
           t3_code_coordinator: {
             kind: "application",
-            value: t3CodeCoordinatorInstructions(boardConnected),
+            value: T3_CODE_COORDINATOR_INSTRUCTIONS,
           },
         }
       : {}),

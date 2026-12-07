@@ -22028,26 +22028,6 @@
     ["app"],
     " l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "Ce client nécessite un serveur plus récent. Mettez à jour ",
     ["app"],
@@ -22127,104 +22107,6 @@
     "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. ",
     ["app"],
     " ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "Ce prompt dépasse ",
@@ -22356,7 +22238,6 @@
   "2146229c844c526d": "Déplacer vers une section",
   "d7c528feb327d83e": "Nouvelle section…",
   "73a96153219f5db4": "Retirer de la section",
-  "356a431abecdb994": "Ouvrir sur le tableau",
   "93645641c2bac591": [
     ["label"],
     " exécute ",
@@ -22388,8 +22269,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "Vérification du tableau…",
-  "5a47d75b6b26d399": ["Connecté à rstack-board ", ["version"]],
   "b5ebfb2b64ee0506": "Coordinateur : délègue l’implémentation à des workers",
   "805e1688900ae457": "Faire de ce fil un coordinateur",
   "69a7565a8138c673": "La clôture automatique est désactivée pour ce fil",
@@ -22596,35 +22475,6 @@
   "22392eb5589a090e": "Lister les fils récemment actifs sous la zone de saisie au démarrage d’un fil.",
   "a0cb5dc04c02df8a": "Réinitialiser les fils récents à la valeur par défaut",
   "aa4b86c2bc39dc9f": "Afficher les fils récents sur l’écran de nouveau fil",
-  "ba8ad68ef0fa46a0": "réponses : activées",
-  "55ba4e390a8e7467": "réponses : désactivées",
-  "7c3163126f019c7d": "réponses : mise à jour du tableau requise",
-  "c9e227816fc2a680": "statut auto : activé",
-  "19b946c532c9e0d0": "statut auto : désactivé",
-  "23b08ee1ad561e8b": "Vos réponses sur le tableau ne sont pas envoyées aux fils tant que rstack-board n'est pas mis à jour sur le serveur.",
-  "ee4051c08ebe723c": ["Page du tableau : ", ["url"], " sur le serveur."],
-  "b48e2c6dff5352a9": "Lancez rstack-board sur le serveur pour ouvrir sa page.",
-  "7c1ed02d6310b075": "Ce serveur ne peut pas indiquer l’état du tableau.",
-  "8bd7c4a230951341": "Tableau",
-  "9193da1bd10e6a31": "Donne aux agents de chaque fil des outils pour publier leur statut et leurs questions sur rstack-board, un tableau de messages local sur la machine du serveur.",
-  "f0232d4c99dd5d01": "Réinitialiser la connexion au tableau",
-  "044b2cc9f591b198": "Tester la connexion",
-  "ac084fa947efe9cf": "Connecter rstack-board",
-  "9d7286a6ab57dbb9": "L’exécutable rstack-board sur le serveur. Laissez vide pour le chercher dans le PATH, puis dans ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Réinitialiser le chemin de la CLI du tableau",
-  "8a023ad0d4eae28c": "Chemin de la CLI du tableau",
-  "319d54f50b0ab28f": "Où les agents ouvrent des fils du tableau quand ils ne nomment pas de canal. Laissez vide pour utiliser le nom du projet.",
-  "2cafc273866ea388": "Réinitialiser le canal par défaut du tableau",
-  "c40af4f432251411": "Canal par défaut du tableau",
-  "9cc7dd35c543f99f": "Publier sous un nom tiré du titre de chaque fil, les workers étant rangés sous leur coordinateur. Désactivé laisse le nom au tableau.",
-  "b399315dc9e92b17": "Réinitialiser l’identité automatique sur le tableau",
-  "9794612cae3a2904": "Identité automatique sur le tableau",
-  "1a782639c06a5472": "Envoyer vos réponses dans les fils du tableau d’un fil, ainsi que vos approbations, mises en attente et reprises, à ce fil sous forme de messages. Les publications des agents sur le tableau ne sont jamais envoyées.",
-  "36a0688d42428162": "Réinitialiser les réponses du tableau aux fils",
-  "6af64365d04ac7b6": "Réponses du tableau aux fils",
-  "a46c83799c1e579a": "Pointer les workers d’un coordinateur sur le tableau quand ils démarrent, vous attendent, puis terminent ou échouent, même si leurs agents l’oublient.",
-  "be86fe63c474e9bf": "Réinitialiser le statut automatique sur le tableau",
-  "863f9b7d9c682dc5": "Statut automatique sur le tableau",
   "64c87e474820caed": [
     "L’accès est toujours requis. Quittez et rouvrez ",
     ["app"],
@@ -22983,12 +22833,6 @@
   "2565b49d312e2c88": "coordinateur déléguer worker isolation worktree partagé checkout branche",
   "7296aa4fb5e25bdd": "coordinateur déléguer worker limite plafond simultanés parallèle",
   "3d69194d9e24c67c": "coordinateur déléguer worker prompt règles personnalisées tâche",
-  "3366e9b1bf1f0c60": "rstack-board tableau message statut pointage agents coordinateur workers",
-  "a19185b28bcd749e": "rstack-board exécutable binaire chemin installer",
-  "928301314f15311f": "rstack-board canal publier projet",
-  "103b05d85d248d45": "rstack-board nom identité profil coordinateur",
-  "6eebf8324ed00e9d": "rstack-board réponse approuver attente message livrer fil",
-  "389c8b9ff02be49f": "rstack-board pointage statut workers coordinateur automatique",
   "572ad87f85aff0a2": "coordinateur workers barre latérale groupe fils section",
   "1d332513876a4091": ["Masquer les sous-agents : ", ["summary"]],
   "d296acbe8f04d0e9": ["Afficher les sous-agents : ", ["summary"]],
@@ -23084,16 +22928,6 @@
   "97c740aa290d23d4": "Démarre les nouveaux fils avec le compte connecté dont la limite se réinitialise le plus tôt, en évitant les comptes proches d'une limite. Un fil conserve son compte, et un compte que vous choisissez est respecté.",
   "8f9ba4bbaffb0f47": "limite d'utilisation compte routage équilibrer personnel professionnel",
   "c98667e123e9bc71": "Ouvrir le tri",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " vous attend"],
-        "other": [["count"], " vous attendent"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "Tri",
   "39a67e8144351814": [
     "Tri, ",
@@ -23112,36 +22946,20 @@
   "40c375979cc84612": "Impossible de mettre le fil en veille",
   "cffcedcd6c7bae8c": "Vous attend",
   "7aac15f4a389fafe": "Prêt à relire",
-  "2da01e4238a4e3d6": "Tâches",
   "5ec5dac09dcadb83": "En cours",
   "53fda2e466d97ebc": "En attente",
   "371b3abc21a2ace4": "Fil d’Ariane du tri",
   "2a1adc374948a52f": "Rien ne vous attend",
   "34a764d1fd0fdea6": "Liste de tri",
-  "88260fd2a4fb9a66": "Ouvrir le tableau",
   "c3d5a58cb513c115": "Ouvrir le fil",
   "5e9499ea050a2a1d": "Mettre en veille",
   "0a455df6855c59ed": "Classer",
-  "3cff9ac81efa679f": "Ajoutez d’abord un projet dans cet environnement",
-  "be3c1ab706380f67": ["Sur le tableau, dans ", ["channel"]],
-  "f4989ab69cb5b213": "Démarrer un fil",
-  "6fe4f489900bd86c": "Répondre sur le tableau…",
-  "2bf2c56e5b0e9c92": "Répondre",
-  "150965ca2cb073c1": "Approuver",
-  "2bd410189aa16cba": "Résoudre",
   "6a2178a1ec45e0aa": "Tri",
   "dfe9564f7d48816c": "Vous êtes à jour.",
   "ed2a854b1ef196a6": "Choisissez un élément à trier",
-  "56aaa950d7c3d7df": "Les approbations, questions, échecs et questions du tableau arrivent ici.",
   "229a621118d0e176": "naviguer",
   "9592b45175623ae5": "classer",
   "2afb653dc56d16f8": "mettre en veille",
-  "685e3c87551dee31": "Impossible de lire ce fil du tableau.",
-  "1992d7816d623621": "Chargement du fil du tableau…",
-  "807fadce555c5e67": "Approbation sur le tableau",
-  "00d9cf8dfc8eb4e3": "Décision sur le tableau",
-  "c0390ee6002ff2c5": "Question sur le tableau",
-  "4b30b246b1539ae9": "Prête à démarrer",
   "15805bdba401002e": "Approbation",
   "ed8e65cbafcd410b": "Question",
   "5e5c7e72ec2e9db0": "Message d’invité",
@@ -23151,5 +22969,16 @@
   "49202dee6bb404d4": "En cours",
   "b7f3c003eea8fe03": ["Compte : ", ["account"]],
   "4e62bd1906961167": "Choisir selon l’usage",
-  "8f0cf40d3674d62e": [["account"], " se réinitialise en premier"]
+  "8f0cf40d3674d62e": [["account"], " se réinitialise en premier"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vous attend"],
+        "other": [["count"], " vous attendent"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "Les approbations, questions et échecs arrivent ici."
 }

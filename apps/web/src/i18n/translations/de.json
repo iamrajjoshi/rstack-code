@@ -21980,26 +21980,6 @@
     ["app"],
     " in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "Dieser Client benötigt einen neueren Server. Aktualisiere ",
     ["app"],
@@ -22094,104 +22074,6 @@
     "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. ",
     ["app"],
     " kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "Dieser Prompt ist länger als ",
@@ -22326,7 +22208,6 @@
   "2146229c844c526d": "In Abschnitt verschieben",
   "d7c528feb327d83e": "Neuer Abschnitt…",
   "73a96153219f5db4": "Aus Abschnitt entfernen",
-  "356a431abecdb994": "Auf dem Board öffnen",
   "93645641c2bac591": [
     ["label"],
     " verwendet ",
@@ -22358,8 +22239,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "Board wird geprüft …",
-  "5a47d75b6b26d399": ["Mit rstack-board ", ["version"], " verbunden"],
   "b5ebfb2b64ee0506": "Koordinator: delegiert die Umsetzung an Worker",
   "805e1688900ae457": "Diesen Thread zum Koordinator machen",
   "69a7565a8138c673": "Automatisches Erledigen ist für diesen Thread aus",
@@ -22562,35 +22441,6 @@
   "22392eb5589a090e": "Beim Starten eines Threads kürzlich aktive Threads unter dem Eingabefeld anzeigen.",
   "a0cb5dc04c02df8a": "Letzte Threads auf Standard zurücksetzen",
   "aa4b86c2bc39dc9f": "Letzte Threads auf dem Bildschirm für neue Threads anzeigen",
-  "ba8ad68ef0fa46a0": "Antworten: an",
-  "55ba4e390a8e7467": "Antworten: aus",
-  "7c3163126f019c7d": "Antworten: Board-Update nötig",
-  "c9e227816fc2a680": "Auto-Status: an",
-  "19b946c532c9e0d0": "Auto-Status: aus",
-  "23b08ee1ad561e8b": "Deine Board-Antworten werden erst an Threads gesendet, wenn rstack-board auf dem Server aktualisiert ist.",
-  "ee4051c08ebe723c": ["Board-Seite: ", ["url"], " auf dem Server."],
-  "b48e2c6dff5352a9": "Führe rstack-board auf dem Server aus, um seine Seite zu öffnen.",
-  "7c1ed02d6310b075": "Dieser Server kann den Status des Boards nicht melden.",
-  "8bd7c4a230951341": "Board",
-  "9193da1bd10e6a31": "Gibt Agenten in jedem Thread Werkzeuge, um Status und Fragen an rstack-board zu senden, ein lokales Nachrichtenboard auf dem Rechner des Servers.",
-  "f0232d4c99dd5d01": "Board-Verbindung auf Standard zurücksetzen",
-  "044b2cc9f591b198": "Verbindung testen",
-  "ac084fa947efe9cf": "rstack-board verbinden",
-  "9d7286a6ab57dbb9": "Die rstack-board-Programmdatei auf dem Server. Leer lassen, um sie im PATH und dann in ~/.local/bin zu suchen.",
-  "ae0eddcc3d4e6eb4": "Board-CLI-Pfad auf Standard zurücksetzen",
-  "8a023ad0d4eae28c": "Board-CLI-Pfad",
-  "319d54f50b0ab28f": "Wo Agenten Board-Threads beginnen, wenn sie keinen Kanal nennen. Leer lassen, um den Projektnamen zu verwenden.",
-  "2cafc273866ea388": "Standard-Board-Kanal auf Standard zurücksetzen",
-  "c40af4f432251411": "Standard-Board-Kanal",
-  "9cc7dd35c543f99f": "Unter einem Namen aus dem Titel jedes Threads posten, Worker unter ihrem Koordinator. Aus überlässt den Namen dem Board.",
-  "b399315dc9e92b17": "Automatische Board-Identität auf Standard zurücksetzen",
-  "9794612cae3a2904": "Automatische Board-Identität",
-  "1a782639c06a5472": "Deine Antworten in den Board-Threads eines Threads sowie Freigeben, Anhalten und Fortsetzen als Nachrichten an diesen Thread senden. Board-Beiträge von Agenten werden nie gesendet.",
-  "36a0688d42428162": "Board-Antworten an Threads auf Standard zurücksetzen",
-  "6af64365d04ac7b6": "Board-Antworten an Threads",
-  "a46c83799c1e579a": "Die Worker eines Koordinators auf dem Board einchecken, wenn sie starten, auf dich warten und fertig sind oder fehlschlagen, auch wenn ihre Agenten es vergessen.",
-  "be86fe63c474e9bf": "Automatischen Board-Status auf Standard zurücksetzen",
-  "863f9b7d9c682dc5": "Automatischer Board-Status",
   "64c87e474820caed": [
     "Der Zugriff ist weiterhin erforderlich. Beende ",
     ["app"],
@@ -22950,12 +22800,6 @@
   "2565b49d312e2c88": "koordinator delegieren worker isolation worktree geteilt checkout branch",
   "7296aa4fb5e25bdd": "koordinator delegieren worker limit obergrenze gleichzeitig parallel",
   "3d69194d9e24c67c": "koordinator delegieren worker prompt eigene regeln aufgabe",
-  "3366e9b1bf1f0c60": "rstack-board board nachricht status check-in agenten koordinator worker",
-  "a19185b28bcd749e": "rstack-board programm binärdatei pfad installieren",
-  "928301314f15311f": "rstack-board kanal posten projekt",
-  "103b05d85d248d45": "rstack-board name identität profil koordinator",
-  "6eebf8324ed00e9d": "rstack-board antwort freigeben anhalten nachricht zustellen thread",
-  "389c8b9ff02be49f": "rstack-board check-in status worker koordinator automatisch",
   "572ad87f85aff0a2": "koordinator worker seitenleiste gruppe threads abschnitt",
   "1d332513876a4091": ["Subagents ausblenden: ", ["summary"]],
   "d296acbe8f04d0e9": ["Subagents einblenden: ", ["summary"]],
@@ -23051,16 +22895,6 @@
   "97c740aa290d23d4": "Startet neue Threads mit dem angemeldeten Konto, dessen Limit am frühesten zurückgesetzt wird, und überspringt Konten kurz vor einem Limit. Ein Thread behält sein Konto, und ein selbst gewähltes Konto bleibt erhalten.",
   "8f9ba4bbaffb0f47": "Nutzungslimit Konto Weiterleitung Ausgleich privat geschäftlich",
   "c98667e123e9bc71": "Triage öffnen",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " braucht dich"],
-        "other": [["count"], " brauchen dich"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "Triage",
   "39a67e8144351814": [
     "Triage, ",
@@ -23079,36 +22913,20 @@
   "40c375979cc84612": "Thread konnte nicht zurückgestellt werden",
   "cffcedcd6c7bae8c": "Braucht dich",
   "7aac15f4a389fafe": "Bereit zur Durchsicht",
-  "2da01e4238a4e3d6": "Aufgaben",
   "5ec5dac09dcadb83": "In Arbeit",
   "53fda2e466d97ebc": "Geparkt",
   "371b3abc21a2ace4": "Triage-Navigationspfad",
   "2a1adc374948a52f": "Nichts braucht dich",
   "34a764d1fd0fdea6": "Triage-Liste",
-  "88260fd2a4fb9a66": "Board öffnen",
   "c3d5a58cb513c115": "Thread öffnen",
   "5e9499ea050a2a1d": "Zurückstellen",
   "0a455df6855c59ed": "Ablegen",
-  "3cff9ac81efa679f": "Füge zuerst ein Projekt in dieser Umgebung hinzu",
-  "be3c1ab706380f67": ["Auf dem Board in ", ["channel"]],
-  "f4989ab69cb5b213": "Thread starten",
-  "6fe4f489900bd86c": "Auf dem Board antworten…",
-  "2bf2c56e5b0e9c92": "Antworten",
-  "150965ca2cb073c1": "Genehmigen",
-  "2bd410189aa16cba": "Erledigt",
   "6a2178a1ec45e0aa": "Triage",
   "dfe9564f7d48816c": "Alles erledigt.",
   "ed2a854b1ef196a6": "Wähle etwas zum Sichten",
-  "56aaa950d7c3d7df": "Freigaben, Fragen, Fehler und Board-Fragen landen hier.",
   "229a621118d0e176": "bewegen",
   "9592b45175623ae5": "ablegen",
   "2afb653dc56d16f8": "zurückstellen",
-  "685e3c87551dee31": "Dieser Board-Thread konnte nicht gelesen werden.",
-  "1992d7816d623621": "Board-Thread wird geladen…",
-  "807fadce555c5e67": "Freigabe auf dem Board",
-  "00d9cf8dfc8eb4e3": "Entscheidung auf dem Board",
-  "c0390ee6002ff2c5": "Frage auf dem Board",
-  "4b30b246b1539ae9": "Startbereit",
   "15805bdba401002e": "Freigabe",
   "ed8e65cbafcd410b": "Frage",
   "5e5c7e72ec2e9db0": "Gastnachricht",
@@ -23118,5 +22936,16 @@
   "49202dee6bb404d4": "In Arbeit",
   "b7f3c003eea8fe03": ["Konto: ", ["account"]],
   "4e62bd1906961167": "Nach Nutzung wählen",
-  "8f0cf40d3674d62e": [["account"], " wird am frühesten zurückgesetzt"]
+  "8f0cf40d3674d62e": [["account"], " wird am frühesten zurückgesetzt"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " braucht dich"],
+        "other": [["count"], " brauchen dich"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "Freigaben, Fragen und Fehler landen hier."
 }

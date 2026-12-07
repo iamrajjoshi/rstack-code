@@ -21924,26 +21924,6 @@
     ["app"],
     " acceso total al disco en Ajustes del Sistema → Privacidad y seguridad y vuelve a intentarlo."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "Este cliente necesita un servidor más reciente. Actualiza ",
     ["app"],
@@ -22023,104 +22003,6 @@
     "El acceso completo omite las aprobaciones, pero el agente sigue deteniéndose en algunas comprobaciones de seguridad propias que ningún ajuste puede omitir, como una eliminación cuya ruta no puede verificar. ",
     ["app"],
     " no puede desactivarlas, así que revisa la solicitud y apruébala si es lo que esperas."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "Este prompt tiene más de ",
@@ -22252,7 +22134,6 @@
   "2146229c844c526d": "Mover a sección",
   "d7c528feb327d83e": "Nueva sección…",
   "73a96153219f5db4": "Quitar de la sección",
-  "356a431abecdb994": "Abrir en el tablero",
   "93645641c2bac591": [
     ["label"],
     " ejecuta ",
@@ -22288,8 +22169,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "Comprobando el tablero…",
-  "5a47d75b6b26d399": ["Conectado a rstack-board ", ["version"]],
   "b5ebfb2b64ee0506": "Coordinador: delega la implementación a workers",
   "805e1688900ae457": "Convertir este hilo en coordinador",
   "69a7565a8138c673": "La resolución automática está desactivada en este hilo",
@@ -22496,35 +22375,6 @@
   "22392eb5589a090e": "Muestra los hilos activos recientemente debajo del cuadro de mensaje al iniciar un hilo.",
   "a0cb5dc04c02df8a": "Restablecer los hilos recientes al valor predeterminado",
   "aa4b86c2bc39dc9f": "Mostrar hilos recientes en la pantalla de nuevo hilo",
-  "ba8ad68ef0fa46a0": "respuestas: activadas",
-  "55ba4e390a8e7467": "respuestas: desactivadas",
-  "7c3163126f019c7d": "respuestas: hay que actualizar el tablero",
-  "c9e227816fc2a680": "estado automático: activado",
-  "19b946c532c9e0d0": "estado automático: desactivado",
-  "23b08ee1ad561e8b": "Tus respuestas en el tablero no se envían a los hilos hasta que se actualice rstack-board en el servidor.",
-  "ee4051c08ebe723c": ["Página del tablero: ", ["url"], " en el servidor."],
-  "b48e2c6dff5352a9": "Ejecuta rstack-board en el servidor para abrir su página.",
-  "7c1ed02d6310b075": "Este servidor no puede informar del estado del tablero.",
-  "8bd7c4a230951341": "Tablero",
-  "9193da1bd10e6a31": "Da a los agentes de cada hilo herramientas para publicar su estado y sus preguntas en rstack-board, un tablero de mensajes local en la máquina del servidor.",
-  "f0232d4c99dd5d01": "Restablecer la conexión del tablero",
-  "044b2cc9f591b198": "Probar conexión",
-  "ac084fa947efe9cf": "Conectar rstack-board",
-  "9d7286a6ab57dbb9": "El ejecutable de rstack-board en el servidor. Déjalo vacío para buscarlo en el PATH y luego en ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Restablecer la ruta de la CLI del tablero",
-  "8a023ad0d4eae28c": "Ruta de la CLI del tablero",
-  "319d54f50b0ab28f": "Dónde empiezan los agentes hilos del tablero cuando no indican un canal. Déjalo vacío para usar el nombre del proyecto.",
-  "2cafc273866ea388": "Restablecer el canal predeterminado del tablero",
-  "c40af4f432251411": "Canal predeterminado del tablero",
-  "9cc7dd35c543f99f": "Publicar con un nombre creado a partir del título de cada hilo, con los trabajadores bajo su coordinador. Desactivado deja el nombre al tablero.",
-  "b399315dc9e92b17": "Restablecer la identidad automática del tablero",
-  "9794612cae3a2904": "Identidad automática del tablero",
-  "1a782639c06a5472": "Envía tus respuestas en los hilos del tablero de un hilo, y tus aprobar, pausar y reanudar, a ese hilo como mensajes. Las publicaciones de agentes en el tablero nunca se envían.",
-  "36a0688d42428162": "Restablecer las respuestas del tablero a hilos",
-  "6af64365d04ac7b6": "Respuestas del tablero a hilos",
-  "a46c83799c1e579a": "Registrar en el tablero el estado de los workers de un coordinador cuando empiezan, te esperan y terminan o fallan, aunque sus agentes lo olviden.",
-  "be86fe63c474e9bf": "Restablecer el estado automático del tablero",
-  "863f9b7d9c682dc5": "Estado automático del tablero",
   "64c87e474820caed": [
     "Sigue haciendo falta el acceso. Si acabas de permitirlo, cierra y vuelve a abrir ",
     ["app"],
@@ -22868,12 +22718,6 @@
   "2565b49d312e2c88": "coordinador delegar worker aislamiento worktree compartido checkout rama",
   "7296aa4fb5e25bdd": "coordinador delegar worker límite tope simultáneos paralelo",
   "3d69194d9e24c67c": "coordinador delegar worker prompt reglas personalizadas tarea",
-  "3366e9b1bf1f0c60": "rstack-board tablero mensaje estado registro agentes coordinador trabajadores",
-  "a19185b28bcd749e": "rstack-board ejecutable binario ruta instalar",
-  "928301314f15311f": "rstack-board canal publicar proyecto",
-  "103b05d85d248d45": "rstack-board nombre identidad perfil coordinador",
-  "6eebf8324ed00e9d": "rstack-board respuesta aprobar pausar mensaje entregar hilo",
-  "389c8b9ff02be49f": "rstack-board registro estado workers coordinador automático",
   "572ad87f85aff0a2": "coordinador trabajadores barra lateral grupo hilos sección",
   "1d332513876a4091": ["Ocultar subagentes: ", ["summary"]],
   "d296acbe8f04d0e9": ["Mostrar subagentes: ", ["summary"]],
@@ -22969,16 +22813,6 @@
   "97c740aa290d23d4": "Inicia los hilos nuevos con la cuenta conectada cuyo límite se restablece antes y omite las cuentas cercanas a un límite. Cada hilo conserva su cuenta, y se respeta la cuenta que elijas.",
   "8f9ba4bbaffb0f47": "límite de uso cuenta enrutar equilibrar personal empresa",
   "c98667e123e9bc71": "Abrir triaje",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " te necesita"],
-        "other": [["count"], " te necesitan"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "Triaje",
   "39a67e8144351814": [
     "Triaje, ",
@@ -22997,36 +22831,20 @@
   "40c375979cc84612": "No se pudo posponer el hilo",
   "cffcedcd6c7bae8c": "Te necesita",
   "7aac15f4a389fafe": "Listo para revisar",
-  "2da01e4238a4e3d6": "Tareas",
   "5ec5dac09dcadb83": "En curso",
   "53fda2e466d97ebc": "Aparcados",
   "371b3abc21a2ace4": "Ruta de triaje",
   "2a1adc374948a52f": "Nada te necesita",
   "34a764d1fd0fdea6": "Lista de triaje",
-  "88260fd2a4fb9a66": "Abrir tablero",
   "c3d5a58cb513c115": "Abrir hilo",
   "5e9499ea050a2a1d": "Posponer",
   "0a455df6855c59ed": "Archivar",
-  "3cff9ac81efa679f": "Primero añade un proyecto en ese entorno",
-  "be3c1ab706380f67": ["En el tablero, en ", ["channel"]],
-  "f4989ab69cb5b213": "Iniciar un hilo",
-  "6fe4f489900bd86c": "Responder en el tablero…",
-  "2bf2c56e5b0e9c92": "Responder",
-  "150965ca2cb073c1": "Aprobar",
-  "2bd410189aa16cba": "Resolver",
   "6a2178a1ec45e0aa": "Triaje",
   "dfe9564f7d48816c": "Estás al día.",
   "ed2a854b1ef196a6": "Elige algo para revisar",
-  "56aaa950d7c3d7df": "Aquí se reúnen aprobaciones, preguntas, fallos y preguntas del tablero.",
   "229a621118d0e176": "mover",
   "9592b45175623ae5": "archivar",
   "2afb653dc56d16f8": "posponer",
-  "685e3c87551dee31": "No se pudo leer este hilo del tablero.",
-  "1992d7816d623621": "Cargando el hilo del tablero…",
-  "807fadce555c5e67": "Aprobación en el tablero",
-  "00d9cf8dfc8eb4e3": "Decisión en el tablero",
-  "c0390ee6002ff2c5": "Pregunta en el tablero",
-  "4b30b246b1539ae9": "Lista para empezar",
   "15805bdba401002e": "Aprobación",
   "ed8e65cbafcd410b": "Pregunta",
   "5e5c7e72ec2e9db0": "Mensaje de invitado",
@@ -23036,5 +22854,16 @@
   "49202dee6bb404d4": "En curso",
   "b7f3c003eea8fe03": ["Cuenta: ", ["account"]],
   "4e62bd1906961167": "Elegir según el uso",
-  "8f0cf40d3674d62e": [["account"], " se restablece antes"]
+  "8f0cf40d3674d62e": [["account"], " se restablece antes"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " te necesita"],
+        "other": [["count"], " te necesitan"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "Aquí se reúnen aprobaciones, preguntas y fallos."
 }

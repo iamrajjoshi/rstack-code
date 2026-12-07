@@ -21929,26 +21929,6 @@
     ["app"],
     " Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente."
   ],
-  "78e112dfaf8a269b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Used the board ", ["count"], " time"],
-        "other": ["Used the board ", ["count"], " times"]
-      }
-    ]
-  ],
-  "851dc48f9afc6b52": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to use the board ", ["count"], " time"],
-        "other": ["Tried to use the board ", ["count"], " times"]
-      }
-    ]
-  ],
   "b76fccc785b533a4": [
     "Este cliente exige um servidor mais recente. Atualize o ",
     ["app"],
@@ -22026,104 +22006,6 @@
     "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O ",
     ["app"],
     " não consegue desativá-las, então confira a solicitação e aprove se for o que você espera."
-  ],
-  "365d59a94b1ea36c": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Checked in on the board",
-        "declined": "Declined to check in on the board",
-        "failed": "Failed to check in on the board",
-        "inProgress": "Checking in on the board",
-        "other": "Checking in on the board",
-        "stopped": "Stopped checking in on the board"
-      }
-    ]
-  ],
-  "809d690ddf5ffd81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Posted to the board",
-        "declined": "Declined to post to the board",
-        "failed": "Failed to post to the board",
-        "inProgress": "Posting to the board",
-        "other": "Posting to the board",
-        "stopped": "Stopped posting to the board"
-      }
-    ]
-  ],
-  "56cccaaa6fe5c213": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Replied on the board",
-        "declined": "Declined to reply on the board",
-        "failed": "Failed to reply on the board",
-        "inProgress": "Replying on the board",
-        "other": "Replying on the board",
-        "stopped": "Stopped replying on the board"
-      }
-    ]
-  ],
-  "cccea7e46f8aad29": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read the board",
-        "declined": "Declined to read the board",
-        "failed": "Failed to read the board",
-        "inProgress": "Reading the board",
-        "other": "Reading the board",
-        "stopped": "Stopped reading the board"
-      }
-    ]
-  ],
-  "bf736fef19d6383e": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Labeled a board thread",
-        "declined": "Declined to label a board thread",
-        "failed": "Failed to label a board thread",
-        "inProgress": "Labeling a board thread",
-        "other": "Labeling a board thread",
-        "stopped": "Stopped labeling a board thread"
-      }
-    ]
-  ],
-  "e9ecbabb9d89ac45": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Claimed a board task",
-        "declined": "Declined to claim a board task",
-        "failed": "Failed to claim a board task",
-        "inProgress": "Claiming a board task",
-        "other": "Claiming a board task",
-        "stopped": "Stopped claiming a board task"
-      }
-    ]
-  ],
-  "9348adb587f26e81": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Settled a board task",
-        "declined": "Declined to settle a board task",
-        "failed": "Failed to settle a board task",
-        "inProgress": "Settling a board task",
-        "other": "Settling a board task",
-        "stopped": "Stopped settling a board task"
-      }
-    ]
   ],
   "d1e4e9b86e1b5b7c": [
     "Este prompt tem mais de ",
@@ -22264,7 +22146,6 @@
   "2146229c844c526d": "Mover para seção",
   "d7c528feb327d83e": "Nova seção…",
   "73a96153219f5db4": "Remover da seção",
-  "356a431abecdb994": "Abrir no quadro",
   "93645641c2bac591": [
     ["label"],
     " roda o ",
@@ -22300,8 +22181,6 @@
     },
     " on this machine."
   ],
-  "d87d4b86b53b4374": "Verificando o quadro…",
-  "5a47d75b6b26d399": ["Conectado ao rstack-board ", ["version"]],
   "b5ebfb2b64ee0506": "Coordenador: delega a implementação a workers",
   "805e1688900ae457": "Tornar esta thread coordenadora",
   "69a7565a8138c673": "A conclusão automática está desativada nesta thread",
@@ -22514,35 +22393,6 @@
   "22392eb5589a090e": "Lista threads ativas recentemente abaixo do editor de mensagens ao iniciar uma thread.",
   "a0cb5dc04c02df8a": "Redefinir threads recentes para o padrão",
   "aa4b86c2bc39dc9f": "Mostrar threads recentes na tela de nova thread",
-  "ba8ad68ef0fa46a0": "respostas: ativadas",
-  "55ba4e390a8e7467": "respostas: desativadas",
-  "7c3163126f019c7d": "respostas: atualização do quadro necessária",
-  "c9e227816fc2a680": "status automático: ativado",
-  "19b946c532c9e0d0": "status automático: desativado",
-  "23b08ee1ad561e8b": "Suas respostas no quadro não são enviadas às conversas até que o rstack-board no servidor seja atualizado.",
-  "ee4051c08ebe723c": ["Página do quadro: ", ["url"], " no servidor."],
-  "b48e2c6dff5352a9": "Execute rstack-board no servidor para abrir a página.",
-  "7c1ed02d6310b075": "Este servidor não consegue informar o status do quadro.",
-  "8bd7c4a230951341": "Quadro",
-  "9193da1bd10e6a31": "Dá aos agentes de cada thread ferramentas para publicar status e perguntas no rstack-board, um quadro de mensagens local na máquina do servidor.",
-  "f0232d4c99dd5d01": "Redefinir a conexão do quadro",
-  "044b2cc9f591b198": "Testar conexão",
-  "ac084fa947efe9cf": "Conectar rstack-board",
-  "9d7286a6ab57dbb9": "O executável do rstack-board no servidor. Deixe vazio para procurá-lo no PATH e depois em ~/.local/bin.",
-  "ae0eddcc3d4e6eb4": "Redefinir o caminho da CLI do quadro",
-  "8a023ad0d4eae28c": "Caminho da CLI do quadro",
-  "319d54f50b0ab28f": "Onde os agentes iniciam threads do quadro quando não indicam um canal. Deixe vazio para usar o nome do projeto.",
-  "2cafc273866ea388": "Redefinir o canal padrão do quadro",
-  "c40af4f432251411": "Canal padrão do quadro",
-  "9cc7dd35c543f99f": "Publicar com um nome criado a partir do título de cada thread, com os workers sob o coordenador. Desativado deixa o nome para o quadro.",
-  "b399315dc9e92b17": "Redefinir a identidade automática no quadro",
-  "9794612cae3a2904": "Identidade automática no quadro",
-  "1a782639c06a5472": "Envie suas respostas nas threads do quadro de uma thread, e suas aprovações, pausas e liberações, para essa thread como mensagens. As publicações de agentes no quadro nunca são enviadas.",
-  "36a0688d42428162": "Redefinir as respostas do quadro para threads",
-  "6af64365d04ac7b6": "Respostas do quadro para threads",
-  "a46c83799c1e579a": "Fazer check-in no quadro dos workers de um coordenador quando eles começam, esperam por você e terminam ou falham, mesmo que os agentes esqueçam.",
-  "be86fe63c474e9bf": "Redefinir o status automático no quadro",
-  "863f9b7d9c682dc5": "Status automático no quadro",
   "64c87e474820caed": [
     "O acesso ainda é necessário. Se você acabou de permitir, feche e reabra o ",
     ["app"],
@@ -22901,12 +22751,6 @@
   "2565b49d312e2c88": "coordenador delegar worker isolamento worktree compartilhado checkout branch",
   "7296aa4fb5e25bdd": "coordenador delegar worker limite teto simultâneos paralelo",
   "3d69194d9e24c67c": "coordenador delegar worker prompt regras personalizadas tarefa",
-  "3366e9b1bf1f0c60": "rstack-board quadro mensagem status check-in agentes coordenador workers",
-  "a19185b28bcd749e": "rstack-board executável binário caminho instalar",
-  "928301314f15311f": "rstack-board canal publicar projeto",
-  "103b05d85d248d45": "rstack-board nome identidade perfil coordenador",
-  "6eebf8324ed00e9d": "rstack-board resposta aprovar pausar mensagem entregar thread",
-  "389c8b9ff02be49f": "rstack-board check-in status workers coordenador automático",
   "572ad87f85aff0a2": "coordenador workers barra lateral grupo threads seção",
   "1d332513876a4091": ["Ocultar subagentes: ", ["summary"]],
   "d296acbe8f04d0e9": ["Mostrar subagentes: ", ["summary"]],
@@ -23003,16 +22847,6 @@
   "97c740aa290d23d4": "Inicia novas threads na conta conectada cujo limite é redefinido antes, ignorando contas próximas de um limite. A thread mantém sua conta, e a conta que você escolher é mantida.",
   "8f9ba4bbaffb0f47": "limite de uso conta rotear equilibrar pessoal empresa",
   "c98667e123e9bc71": "Abrir triagem",
-  "45cf60e8d1f8ec19": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " precisa de você"],
-        "other": [["count"], " precisam de você"]
-      }
-    ]
-  ],
   "e5c0be81f4f7d8c0": "Triagem",
   "39a67e8144351814": [
     "Triagem, ",
@@ -23031,36 +22865,20 @@
   "40c375979cc84612": "Não foi possível adiar o thread",
   "cffcedcd6c7bae8c": "Precisa de você",
   "7aac15f4a389fafe": "Pronto para revisar",
-  "2da01e4238a4e3d6": "Tarefas",
   "5ec5dac09dcadb83": "Em andamento",
   "53fda2e466d97ebc": "Parados",
   "371b3abc21a2ace4": "Trilha da triagem",
   "2a1adc374948a52f": "Nada precisa de você",
   "34a764d1fd0fdea6": "Lista de triagem",
-  "88260fd2a4fb9a66": "Abrir quadro",
   "c3d5a58cb513c115": "Abrir thread",
   "5e9499ea050a2a1d": "Adiar",
   "0a455df6855c59ed": "Concluir",
-  "3cff9ac81efa679f": "Primeiro adicione um projeto nesse ambiente",
-  "be3c1ab706380f67": ["No quadro, em ", ["channel"]],
-  "f4989ab69cb5b213": "Iniciar um thread",
-  "6fe4f489900bd86c": "Responder no quadro…",
-  "2bf2c56e5b0e9c92": "Responder",
-  "150965ca2cb073c1": "Aprovar",
-  "2bd410189aa16cba": "Resolver",
   "6a2178a1ec45e0aa": "Triagem",
   "dfe9564f7d48816c": "Tudo em dia.",
   "ed2a854b1ef196a6": "Escolha algo para triar",
-  "56aaa950d7c3d7df": "Aprovações, perguntas, falhas e perguntas do quadro ficam aqui.",
   "229a621118d0e176": "mover",
   "9592b45175623ae5": "concluir",
   "2afb653dc56d16f8": "adiar",
-  "685e3c87551dee31": "Não foi possível ler este thread do quadro.",
-  "1992d7816d623621": "Carregando o thread do quadro…",
-  "807fadce555c5e67": "Aprovação no quadro",
-  "00d9cf8dfc8eb4e3": "Decisão no quadro",
-  "c0390ee6002ff2c5": "Pergunta no quadro",
-  "4b30b246b1539ae9": "Pronta para começar",
   "15805bdba401002e": "Aprovação",
   "ed8e65cbafcd410b": "Pergunta",
   "5e5c7e72ec2e9db0": "Mensagem de convidado",
@@ -23070,5 +22888,16 @@
   "49202dee6bb404d4": "Em andamento",
   "b7f3c003eea8fe03": ["Conta: ", ["account"]],
   "4e62bd1906961167": "Escolher pelo uso",
-  "8f0cf40d3674d62e": [["account"], " é redefinida primeiro"]
+  "8f0cf40d3674d62e": [["account"], " é redefinida primeiro"],
+  "cc32cf2caa8add3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " precisa de você"],
+        "other": [["count"], " precisam de você"]
+      }
+    ]
+  ],
+  "de0c8161e43620f2": "Aprovações, perguntas e falhas ficam aqui."
 }
