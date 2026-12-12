@@ -160,6 +160,7 @@ describe("DesktopAppIdentity", () => {
     ),
   );
 
+<<<<<<< HEAD
   it.effect("ignores T3 Code's legacy development profile", () =>
     withIdentity(
       Effect.gen(function* () {
@@ -207,4 +208,30 @@ describe("DesktopAppIdentity", () => {
       { calls, environment },
     );
   });
+=======
+  it.effect.each([{ stage: "Beta", environment: {} }])(
+    "uses a valid native User-Agent product name for $stage",
+    ({ stage, environment }) => {
+      const calls: ElectronAppCalls = {
+        setAboutPanelOptions: [],
+        setDockIcon: [],
+        setName: [],
+      };
+
+      return withIdentity(
+        Effect.gen(function* () {
+          const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
+          yield* identity.configure;
+
+          const runtimeName = calls.setName[0];
+          assert.isDefined(runtimeName);
+          assert.equal(runtimeName, `T3 Code ${stage}`);
+          assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
+          assert.equal(calls.setAboutPanelOptions[0]?.applicationName, `T3 Code (${stage})`);
+        }),
+        { calls, environment },
+      );
+    },
+  );
+>>>>>>> 64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff
 });

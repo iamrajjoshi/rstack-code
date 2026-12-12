@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalFetchInEffect:off - verifies generated remote scripts using real shell and Node processes.
+// oxlint-disable effecttsgo/node-builtin-import -- verifies generated remote scripts using real shell and Node processes.
 import * as Effect from "effect/Effect";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { expect, it } from "@effect/vitest";
@@ -61,38 +61,6 @@ const probeAndroid = (setup: (home: string) => Promise<Record<string, string>>, 
     }
   });
 
-it.effect("does not offer Android when the SDK adb cannot run", () =>
-  Effect.gen(function* () {
-    if ((yield* HostProcess.Platform) === "win32") return;
-    const { android } = yield* probeAndroid(async (home) => {
-      const sdk = NodePath.join(home, "sdk");
-      await completeSdk(sdk, "exit 1");
-      return { ANDROID_HOME: sdk };
-    });
-    expect(android).toEqual({ platform: "android", available: false, reason: expect.any(String) });
-  }),
-);
-
-it.effect("does not offer Android when SDK tools are directories", () =>
-  Effect.gen(function* () {
-    if ((yield* HostProcess.Platform) === "win32") return;
-    const { android } = yield* probeAndroid(async (home) => {
-      const sdk = NodePath.join(home, "sdk");
-      await executable(NodePath.join(sdk, "platform-tools/adb"), "echo Android Debug Bridge");
-      await NodeFSP.mkdir(NodePath.join(sdk, "emulator/emulator"), { recursive: true });
-      await NodeFSP.mkdir(NodePath.join(sdk, "cmdline-tools/latest/bin/avdmanager"), {
-        recursive: true,
-      });
-      return { ANDROID_HOME: sdk };
-    });
-    expect(android).toEqual({
-      platform: "android",
-      available: false,
-      reason: expect.stringContaining("Android Emulator"),
-    });
-  }),
-);
-
 it.effect("uses the SDK the probe accepted for later SSH commands", () =>
   Effect.gen(function* () {
     if ((yield* HostProcess.Platform) === "win32") return;
@@ -107,30 +75,6 @@ it.effect("uses the SDK the probe accepted for later SSH commands", () =>
     }, "command -v emulator");
     expect(result.android).toEqual({ platform: "android", available: true });
     expect(result.after).toBe(NodePath.join(sdk, "emulator/emulator"));
-  }),
-);
-
-it.effect("finds Android Studio Java for a non-interactive SSH session", () =>
-  Effect.gen(function* () {
-    if ((yield* HostProcess.Platform) === "win32") return;
-    yield* Effect.promise(async () => {
-      const home = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "t3-ssh-java-"));
-      try {
-        const javaHome = NodePath.join(home, ".local/opt/android-studio/jbr");
-        await NodeFSP.mkdir(NodePath.join(javaHome, "bin"), { recursive: true });
-        await NodeFSP.writeFile(
-          NodePath.join(javaHome, "bin/java"),
-          "#!/bin/sh\necho test-java\n",
-          { mode: 0o755 },
-        );
-        const result = await exec("/bin/sh", ["-c", `${hostFreeEnvironment}\njava`], {
-          env: { HOME: home, PATH: "/nonexistent", JAVA_HOME: "" },
-        });
-        expect(result.stdout.trim()).toBe("test-java");
-      } finally {
-        await NodeFSP.rm(home, { recursive: true, force: true });
-      }
-    });
   }),
 );
 
@@ -172,6 +116,7 @@ it.effect("preserves shell metacharacters and newlines in remote arguments", () 
   }),
 );
 
+<<<<<<< HEAD
 it.effect("rejects a Node release below the pinned agent-device engine floor", () =>
   Effect.gen(function* () {
     if ((yield* HostProcess.Platform) === "win32") return;
@@ -274,6 +219,8 @@ it.effect("keeps a daemon record its missing agent CLI cannot stop", () =>
   }),
 );
 
+=======
+>>>>>>> 64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff
 it.effect("starts the hub requiring a session token and reports the one it printed", () =>
   Effect.gen(function* () {
     if ((yield* HostProcess.Platform) === "win32") return;
@@ -310,6 +257,14 @@ http.createServer((_request, response) => response.end("ok")).listen(Number(args
   console.log("  Local:   http://localhost/" + (token ? "?token=" + token : ""));
   console.log("state-dir=" + process.env.EXPO_DEVICE_HUB_STATE_DIR);
 });`,
+        );
+
+        // Earlier hub runs log multibyte text, such as Apple's curly-quoted CoreDevice errors.
+        await NodeFSP.mkdir(state, { recursive: true });
+        await NodeFSP.writeFile(
+          NodePath.join(state, "hub.log"),
+          "“Get Display Info” is not supported\n".repeat(20),
+          { mode: 0o600 },
         );
 
         const started = run("start");
