@@ -748,17 +748,27 @@ export function renderIssueBody(
   // What is left to merge: the blocked commit after a partial merge, else this run's target.
   const blocked = report.blocked;
   const remaining = blocked?.target ?? report.target;
-  const from = blocked ? report.target : report.mergeBase;
+  const failed = (report.checks ?? []).filter((check) => !check.ok);
+  // A partial merge reaches main only when its checks passed.
+  const landed = blocked !== undefined && failed.length === 0;
+  const from = landed ? report.target : report.mergeBase;
+  // `blocked.commits` counts from the merge base too.
+  const commits = (blocked ?? report).commits - (landed ? report.commits : 0);
   const out = [
-    blocked
+    landed
       ? `The upstream sync merged upstream only up to \`${short(report.target)}\`; the rest conflicts. Run: ${context.runUrl}`
       : `The scheduled upstream sync could not update \`main\`. Run: ${context.runUrl}`,
     "",
-    `- Upstream range left to merge: [\`${short(from)}..${short(remaining)}\`](${UPSTREAM_REPOSITORY}/compare/${from}...${remaining}) (${blocked?.commits ?? report.commits} commits, upstream version ${blocked?.upstreamVersion ?? report.upstreamVersion})`,
+    `- Upstream range left to merge: [\`${short(from)}..${short(remaining)}\`](${UPSTREAM_REPOSITORY}/compare/${from}...${remaining}) (${commits} commits, upstream version ${blocked?.upstreamVersion ?? report.upstreamVersion})`,
     `- Upstream commit to merge: \`${remaining}\``,
     `- Fork tip before this run: \`${short(report.forkTip)}\``,
   ];
-  if (blocked) out.push(`- \`main\` now contains upstream \`${report.target}\``);
+  if (landed) out.push(`- \`main\` now contains upstream \`${report.target}\``);
+  else if (blocked) {
+    out.push(
+      `- Upstream merges cleanly up to \`${report.target}\`, but that merge failed its checks, so \`main\` did not change`,
+    );
+  }
   if (context.agentFailed) {
     out.push(
       `- A Claude Code agent tried to resolve this merge and did not pass the gate${context.branch ? `; its attempt is on \`${context.branch}\` (to read; never merge it)` : ""}`,
@@ -778,7 +788,6 @@ export function renderIssueBody(
       for (const commit of conflict.forkCommits.slice(0, 10)) out.push(`  - ${commit}`);
     }
   }
-  const failed = (report.checks ?? []).filter((check) => !check.ok);
   if (failed.length > 0) {
     out.push("", "### Failing checks", "");
     for (const check of failed) out.push(`- \`${check.name}\`: logs at ${context.runUrl}`);

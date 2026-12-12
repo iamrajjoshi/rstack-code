@@ -255,7 +255,7 @@ it("gives the commands to finish a blocked partial sync", () => {
   };
   const body = renderIssueBody(report, { runUrl: "https://example.test/run" });
   expect(body).toContain("merged upstream only up to `cccccccccc`");
-  expect(body).toContain(`compare/${"c".repeat(40)}...${"d".repeat(40)}`);
+  expect(body).toContain(`compare/${"c".repeat(40)}...${"d".repeat(40)}) (2 commits`);
   expect(body).toContain("- `src.ts`\n  - 1234567890 fork change");
   for (const command of [
     `node scripts/rstack-sync-upstream.ts merge --ref ${"d".repeat(40)}`,
@@ -275,6 +275,13 @@ it("gives the commands to finish a blocked partial sync", () => {
   ).toContain(
     "agent tried to resolve this merge and did not pass the gate; its attempt is on `rstack-sync/dddddddddd`",
   );
+  const failed = renderIssueBody(
+    { ...report, checks: [{ name: "check:changed", ok: false }] },
+    { runUrl: "https://example.test/run" },
+  );
+  expect(failed).not.toContain("`main` now contains");
+  expect(failed).toContain("so `main` did not change");
+  expect(failed).toContain(`compare/${"b".repeat(40)}...${"d".repeat(40)}) (5 commits`);
 });
 
 const fakeAgentRepo = () => {

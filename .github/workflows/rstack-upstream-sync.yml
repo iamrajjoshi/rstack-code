@@ -187,6 +187,12 @@ jobs:
           OLD_MAIN: ${{ steps.check.outputs.old_main }}
         run: |
           set -euo pipefail
+          # Claude Code isolates the agent's commands with bubblewrap and will not start without it.
+          # Ubuntu 24.04 blocks the user namespaces it needs, so prove one works before the agent runs.
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --unshare-all true
           npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.330
           start="$(git rev-parse HEAD)"
           # HEAD is committed conflict markers, or a merge of the whole tip that failed the gate:
