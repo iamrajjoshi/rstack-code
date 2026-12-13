@@ -3,6 +3,10 @@ import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environ
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import { effectiveSnoozed } from "@t3tools/client-runtime/state/thread-settled";
 import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
+import {
+  hasUnseenCompletion,
+  resolveThreadListRowStatus,
+} from "@t3tools/client-runtime/state/thread-status";
 import type {
   ContextMenuSource,
   EnvironmentMachineKind,
@@ -36,11 +40,7 @@ import {
 import { buildThreadRouteParams } from "~/threadRoutes";
 import { useUiStateStore } from "~/uiStateStore";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import {
-  hasUnseenCompletion,
-  resolveSidebarRowStatus,
-  resolveThreadLastVisitedAt,
-} from "../Sidebar.logic";
+import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
 import { prStatusIndicator, useLinkedThreadPullRequest } from "../ThreadStatusIndicators";
 import { summarizeChildThreads } from "../sidebar/SidebarChildThreads.logic";
 import { sidebarProviderEntriesAtom } from "../sidebar/sidebarProviderEntries";
@@ -265,7 +265,7 @@ const RecentSessionRow = memo(function RecentSessionRow(props: {
     messages,
   );
   const lastVisitedAt = resolveThreadLastVisitedAt(thread.lastVisitedAt, localLastVisitedAt);
-  const status = resolveSidebarRowStatus({ ...thread, lastVisitedAt });
+  const status = resolveThreadListRowStatus({ ...thread, lastVisitedAt });
   const isUnread = status === "ready" && hasUnseenCompletion({ ...thread, lastVisitedAt });
   const showsStatus = status !== "ready" || isUnread;
   const statusLabel = statusLabels[status];

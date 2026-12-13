@@ -122,15 +122,22 @@ export function sectionIdOfSidebarGroup(group: string | null): string | null {
 
 /**
  * Splits the active list into the user's sections, in their order, and the default groups.
- * A thread outside every section goes to coordinators or others as before. With a filter or
+ * A thread outside every section goes to coordinators or others as before, except that a thread
+ * in a thread group lists with that group among the others. With a filter or
  * search narrowing the list, sections left without a visible thread hide.
  */
 export function groupSidebarActiveThreads<
-  T extends { readonly sectionId?: string; readonly coordinator?: boolean },
+  T extends {
+    readonly sectionId?: string;
+    readonly coordinator?: boolean;
+    readonly group?: object | null | undefined;
+  },
 >(input: {
   readonly threads: readonly T[];
   readonly sections: readonly SidebarSectionView[];
   readonly coordinatorGroupsEnabled: boolean;
+  /** Off where the list draws no thread groups, so a grouped coordinator still leads. */
+  readonly threadGroupsShown?: boolean;
   readonly filtered: boolean;
 }): {
   readonly sections: ReadonlyArray<{ readonly section: SidebarSectionView; readonly threads: T[] }>;
@@ -145,7 +152,11 @@ export function groupSidebarActiveThreads<
   for (const thread of input.threads) {
     const section = thread.sectionId === undefined ? undefined : byId.get(thread.sectionId);
     if (section) section.threads.push(thread);
-    else if (input.coordinatorGroupsEnabled && thread.coordinator === true)
+    else if (
+      input.coordinatorGroupsEnabled &&
+      thread.coordinator === true &&
+      !(input.threadGroupsShown && thread.group)
+    )
       coordinators.push(thread);
     else others.push(thread);
   }
@@ -159,9 +170,13 @@ export function groupSidebarActiveThreads<
 /** Where a thread lands when dropped into the active list: a section, or its default group. */
 export function resolveSidebarDropGroup(input: {
   readonly slotGroup: string | null;
+  /** The thread group the drop puts the thread in. */
+  readonly threadGroup?: string | null;
   readonly coordinator: boolean;
   readonly coordinatorGroups: boolean;
 }): string {
   if (sectionIdOfSidebarGroup(input.slotGroup) !== null) return input.slotGroup!;
-  return input.coordinatorGroups && input.coordinator ? "coordinators" : "threads";
+  return input.coordinatorGroups && input.coordinator && !input.threadGroup
+    ? "coordinators"
+    : "threads";
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics nodeBuiltinImport:off globalConsole:off - A git driver run by hand and by rstack-upstream-sync.yml.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console -- A git driver run by hand and by rstack-upstream-sync.yml.
 // rstack-code: merges upstream T3 Code into the fork with fixed path rules, then gates the result.
 // The scheduled workflow and a person finishing a merge by hand run this same file.
 //
@@ -503,9 +503,8 @@ export const AGENT_ALLOWED_TOOLS = [
   "Bash(git add *)",
   "Bash(node scripts/rstack-sync-upstream.ts status *)",
   "Bash(vp test run *)",
-  "Bash(vp run --filter * typecheck)",
+  "Bash(vp run check *)",
   "Bash(vp fmt *)",
-  "Bash(vp lint *)",
 ];
 const AGENT_DENIED_TOOLS = [
   "Edit(.github/**)",

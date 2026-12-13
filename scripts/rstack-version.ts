@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics nodeBuiltinImport:off globalConsole:off - Runs in a release preflight with no workspace install.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console -- Runs in a release preflight with no workspace install.
 // rstack-code: the fork's release version. Upstream T3 Code publishes plain X.Y.Z, so the fork
 // encodes upstream's version and a fork build counter in a plain X.Y.Z of its own:
 //

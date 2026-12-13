@@ -1,9 +1,8 @@
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
 import { childRequestReachingUser } from "@t3tools/client-runtime/state/threads";
 import { isListedThreadLineage } from "@t3tools/contracts";
-
-import { resolveSidebarThreadStatus } from "../Sidebar.logic";
 
 type NestedThread = Pick<
   EnvironmentThreadShell,
@@ -11,7 +10,7 @@ type NestedThread = Pick<
 >;
 
 type ChildThreadStatusInput = NestedThread &
-  Parameters<typeof resolveSidebarThreadStatus>[0] &
+  Parameters<typeof resolveThreadListStatus>[0] &
   Pick<EnvironmentThreadShell, "updatedAt" | "source">;
 
 type ChildThreadRollupKind = "working" | "input" | "failed" | "done";
@@ -44,7 +43,7 @@ function ownRollupKind(thread: ChildThreadStatusInput): ChildThreadRollupKind {
   ) {
     return "input";
   }
-  switch (resolveSidebarThreadStatus(thread)) {
+  switch (resolveThreadListStatus(thread)) {
     // A child on an unreachable machine has not finished as far as the parent can tell.
     case "connecting":
     case "reconnecting":

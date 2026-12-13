@@ -1,10 +1,10 @@
+import type { ThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
 import { useGT, plural, part } from "gt-react";
 
-import type { SidebarThreadStatus } from "../Sidebar.logic";
 import type { summarizeChildThreads } from "./SidebarChildThreads.logic";
 
 /** The status words compact thread rows show, coloured as the sidebar shows them. */
-export function useSidebarThreadStatusLabels(): Readonly<Record<SidebarThreadStatus, string>> {
+export function useSidebarThreadStatusLabels(): Readonly<Record<ThreadListStatus, string>> {
   const gt = useGT();
   return {
     connecting: gt`Connecting`,
@@ -22,7 +22,7 @@ export function useSidebarThreadStatusLabels(): Readonly<Record<SidebarThreadSta
   };
 }
 
-export const SIDEBAR_THREAD_STATUS_COLOR: Readonly<Record<SidebarThreadStatus, string>> = {
+export const SIDEBAR_THREAD_STATUS_COLOR: Readonly<Record<ThreadListStatus, string>> = {
   connecting: "text-muted-foreground",
   reconnecting: "text-muted-foreground",
   offline: "text-muted-foreground",

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Drives the sync script against a throwaway git repository.
+// oxlint-disable effecttsgo/node-builtin-import -- Drives the sync script against a throwaway git repository.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

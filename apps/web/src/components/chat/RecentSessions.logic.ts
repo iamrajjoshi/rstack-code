@@ -1,7 +1,6 @@
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";
 import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-
-import { filterSidebarV2VisibleThreads } from "../Sidebar.logic";
 
 export const RECENT_SESSIONS_PAGE_SIZE = 12;
 
@@ -32,7 +31,9 @@ export function selectRecentSessions<T extends RecentSessionThread>(input: {
   readonly otherThreads: ReadonlyArray<T>;
   readonly hasMore: boolean;
 } {
-  const ranked = filterSidebarV2VisibleThreads(input.threads, null, input.delegatedUnderParent)
+  const ranked = filterVisibleThreadListThreads(input.threads, {
+    delegatedUnderParent: input.delegatedUnderParent,
+  })
     .map((thread) => {
       const timestamp = resolveThreadActivityTimestamp(thread);
       return { thread, ms: timestamp === null ? 0 : Date.parse(timestamp) };

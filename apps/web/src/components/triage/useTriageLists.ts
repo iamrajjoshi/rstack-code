@@ -1,8 +1,9 @@
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";
 
 import { useDelegatedUnderParent, useQuietThreadShells } from "../../state/entities";
 import { useUiStateStore } from "../../uiStateStore";
-import { filterSidebarV2VisibleThreads, resolveThreadLastVisitedAt } from "../Sidebar.logic";
+import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
 import { buildTriageLists, type TriageGroup } from "./triage.logic";
 
 /** Every listed thread, grouped by what it needs from the person. */
@@ -12,7 +13,7 @@ export function useTriageLists(
   const shells = useQuietThreadShells();
   const delegatedUnderParent = useDelegatedUnderParent();
   const localLastVisitedAtById = useUiStateStore((state) => state.threadLastVisitedAtById);
-  const threads = filterSidebarV2VisibleThreads(shells, null, delegatedUnderParent).map(
+  const threads = filterVisibleThreadListThreads(shells, { delegatedUnderParent }).map(
     (thread) => ({
       ...thread,
       lastVisitedAt: resolveThreadLastVisitedAt(

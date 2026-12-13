@@ -1,5 +1,10 @@
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import {
+  hasUnseenCompletion,
+  resolveThreadListRowStatus,
+  type ThreadListStatus,
+} from "@t3tools/client-runtime/state/thread-status";
 import type { ContextMenuSource, ScopedThreadRef } from "@t3tools/contracts";
 import {
   ChevronDownIcon,
@@ -31,12 +36,7 @@ import {
 import { threadFamilies } from "../../state/threads";
 import { useUiStateStore } from "../../uiStateStore";
 import { getTriggerDisplayModelName } from "../chat/providerIconUtils";
-import {
-  hasUnseenCompletion,
-  resolveSidebarRowStatus,
-  resolveThreadLastVisitedAt,
-  type SidebarThreadStatus,
-} from "../Sidebar.logic";
+import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
 import { prStatusIndicator, useLinkedThreadPullRequest } from "../ThreadStatusIndicators";
 import {
   openThreadAncestry,
@@ -164,7 +164,7 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   );
 }
 
-const STATUS_ICON: Record<SidebarThreadStatus, typeof CircleDashedIcon> = {
+const STATUS_ICON: Record<ThreadListStatus, typeof CircleDashedIcon> = {
   connecting: CircleDashedIcon,
   reconnecting: CircleDashedIcon,
   offline: CircleDotDashedIcon,
@@ -208,7 +208,7 @@ function SidebarChildThreadRow(props: {
     messages,
   );
   const lastVisitedAt = resolveThreadLastVisitedAt(thread.lastVisitedAt, localLastVisitedAt);
-  const status = resolveSidebarRowStatus({ ...thread, lastVisitedAt });
+  const status = resolveThreadListRowStatus({ ...thread, lastVisitedAt });
   const isUnread = status === "ready" && hasUnseenCompletion({ ...thread, lastVisitedAt });
   const statusLabel = statusLabels[status];
   const StatusIcon = STATUS_ICON[status];

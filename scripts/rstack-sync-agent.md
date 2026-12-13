@@ -32,10 +32,9 @@ Run only targeted checks; each can take minutes, so give long commands a timeout
 minutes.
 
 - `git diff --name-only --diff-filter=U` is empty, and no `<<<<<<<` or `>>>>>>>` lines remain.
-- `vp run --filter <package> typecheck` for each package you touched (`t3` is apps/server,
-  `@t3tools/web`, `@t3tools/contracts`, `@t3tools/client-runtime`, ...).
+- `vp run check <paths>` for every directory you touched: format, lint and type errors in one pass.
 - `vp test run <test file>` for the tests beside the files you changed.
-- `vp fmt <files>` and `vp lint <files>`.
+- `vp fmt <files>` to fix formatting. Plain `vp lint` does not work here.
 
 If the state includes gate output, the merge is already committed and the gate failed: fix what it
 reports, `git add` the fixes and stop; the caller amends the merge and runs the gate again. A

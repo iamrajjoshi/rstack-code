@@ -1,11 +1,10 @@
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-
 import {
   hasUnseenCompletion,
-  resolveSidebarRowStatus,
-  type SidebarThreadStatus,
-} from "../Sidebar.logic";
+  resolveThreadListRowStatus,
+  type ThreadListStatus,
+} from "@t3tools/client-runtime/state/thread-status";
 
 export type TriageGroup = "needsYou" | "review" | "working" | "parked";
 
@@ -20,13 +19,13 @@ export interface TriageEntry {
   readonly key: string;
   readonly group: TriageGroup;
   readonly thread: TriageThread;
-  readonly status: SidebarThreadStatus;
+  readonly status: ThreadListStatus;
   readonly since: string;
 }
 
 export type TriageLists = Readonly<Record<TriageGroup, ReadonlyArray<TriageEntry>>>;
 
-const NEEDS_YOU_STATUSES: ReadonlySet<SidebarThreadStatus> = new Set([
+const NEEDS_YOU_STATUSES: ReadonlySet<ThreadListStatus> = new Set([
   "approval",
   "input",
   "request",
@@ -39,7 +38,7 @@ export type TriageThread = Omit<EnvironmentThreadShell, "lastVisitedAt"> & {
   readonly lastVisitedAt?: string | null | undefined;
 };
 
-function threadGroup(thread: TriageThread, status: SidebarThreadStatus): TriageGroup | null {
+function threadGroup(thread: TriageThread, status: ThreadListStatus): TriageGroup | null {
   if (NEEDS_YOU_STATUSES.has(status)) return "needsYou";
   if (thread.settledOverride === "settled") return null;
   if (status === "working" || status === "preparing") return "working";
@@ -75,7 +74,7 @@ export function buildTriageLists(input: {
 }): TriageLists {
   const entries: TriageEntry[] = [];
   for (const thread of input.threads) {
-    const status = resolveSidebarRowStatus(thread);
+    const status = resolveThreadListRowStatus(thread);
     const group = threadGroup(thread, status);
     if (group === null) continue;
     const since =
