@@ -3,7 +3,7 @@ import type { SortingStrategy } from "@dnd-kit/sortable";
 import {
   resolveSidebarDropTarget,
   scopeSidebarActiveDropToGroup,
-  sidebarGroupHeaderMarker,
+  SIDEBAR_ACTIVE_GROUPS,
   sidebarListItemId,
   sidebarMarkerId,
   type SidebarActiveGroups,
@@ -188,7 +188,7 @@ export function createSidebarSortingStrategy(input: {
   settledVisibleCount?: number;
   routeThreadKey?: string | null;
   snoozedThreadCount?: number;
-  /** Set while the active list shows headed groups (sections, coordinators, threads). */
+  /** Set while the active list shows its Coordinators and Threads headings. */
   groups?: SidebarActiveGroups | null;
   cardHeight?: number;
   slimHeight?: number;
@@ -311,8 +311,8 @@ export function createSidebarSortingStrategy(input: {
               ? dropGroup
               : activeGroups.groupOf.get(item.key);
         if (groups.active.length === 0) marker("active-placeholder");
-        for (const group of activeGroups.order) {
-          marker(sidebarGroupHeaderMarker(group));
+        for (const group of SIDEBAR_ACTIVE_GROUPS) {
+          marker(`${group}-header`);
           projected.push(...groups.active.filter((item) => groupOf(item) === group));
         }
         return;

@@ -8076,25 +8076,6 @@
   "c09ae2eda0c0bdb5": "Esta conexão não pode alterar uma ou mais das threads selecionadas.",
   "7f1ecb85ce32596b": "Falha ao copiar o branch",
   "373e4ba119612e4e": "Falha ao copiar o ID da thread",
-  "726c1ca1320813bf": "Não foi possível mover a thread",
-  "8cf42ef95d7d5615": "Nova seção",
-  "8b5c8ec81363b2b3": "Não foi possível criar a seção",
-  "f012a451cbd591b5": "Não foi possível renomear a seção",
-  "b16d56d13461ec30": "Não foi possível reordenar as seções",
-  "51446d019c07b66a": "Renomear seção",
-  "3ae883447b83eebe": "Excluir seção",
-  "aebe52afb32d9be0": ["Excluir a seção \"", ["section"], "\"?"],
-  "fab27fa0764ca8c7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "Its thread moves back to Threads.",
-        "other": ["Its ", ["count"], " threads move back to Threads."]
-      }
-    ]
-  ],
-  "c2830b15ae434cd8": "Não foi possível excluir a seção",
   "98fc8937fe327596": "O título da thread não pode ficar vazio",
   "44d341907571bd4f": "Falha ao renomear a thread",
   "19180f7cff28da58": "Falha ao concluir a thread",
@@ -8914,9 +8895,6 @@
   "acddde18cffaf642": "Mover para o grupo",
   "f5abe37d221769d7": "Novo grupo…",
   "78b96e6088c4cb45": "Remover do grupo",
-  "2146229c844c526d": "Mover para seção",
-  "d7c528feb327d83e": "Nova seção…",
-  "73a96153219f5db4": "Remover da seção",
   "53f81ff92ff07943": "ID da thread",
   "5d17cc8341b19ee1": "Link da thread",
   "f9849d33b5718e2e": "Desafixar",
@@ -22490,7 +22468,6 @@
       }
     ]
   ],
-  "064031158ffb297d": "Nome da seção",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -22617,7 +22594,6 @@
   "f2c2d92538d121a6": "Falhou",
   "615d2fdc0a93bb24": "Despertou",
   "3289313a9cc92802": "Pronta",
-  "1ce888f9fd54ffb2": ["Mover para ", ["section"]],
   "915c92ecde05b381": "Pendente",
   "5d951bbad16901a1": "Fixadas",
   "c44f94c59e5d5430": [
@@ -22648,8 +22624,6 @@
   "8e800a9dfe7f9487": "Concluir",
   "dd46b84dfd8849bd": "Reabrir",
   "5c3e33c17a1c7cf2": "Despertar",
-  "a3af4f3aa9e7da8c": "Mover para seção",
-  "3926a796edaa9656": "Remover da seção",
   "f8fec76a8dea38d4": "Rascunho não enviado",
   "b0b811c800c8af57": "Desafixar thread",
   "4851fe12e61ec84b": "Dispensar notificação de despertar",

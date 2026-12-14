@@ -49,12 +49,6 @@ import {
   type ThreadSortInput,
 } from "@t3tools/client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
-import {
-  resolveSidebarDropGroup,
-  sectionIdOfSidebarGroup,
-  SIDEBAR_SECTION_HEADER_PREFIX,
-  sidebarSectionGroupId,
-} from "./sidebar/SidebarSections.logic";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
 import { THREAD_STATUS_TEXT } from "@t3tools/client-runtime/state/thread-activity-announcement";
@@ -226,8 +220,7 @@ export type SidebarListMarker =
   | "snoozed-header"
   | "settled-header"
   | "coordinators-header"
-  | "threads-header"
-  | `${typeof SIDEBAR_SECTION_HEADER_PREFIX}${string}`;
+  | "threads-header";
 
 export function sidebarMarkerId(marker: SidebarListMarker): string {
   return `${SIDEBAR_MARKER_PREFIX}${marker}`;
@@ -270,46 +263,53 @@ function sectionAtSidebarSlot(items: readonly SidebarListItem[], index: number):
   return section;
 }
 
-/**
- * The active list's headed groups while any show: the user's sections, then coordinators and
- * threads. Each group opens with its header marker.
- */
+/** The headed blocks that split the active list while it holds a coordinator, in display order. */
+export const SIDEBAR_ACTIVE_GROUPS = ["coordinators", "threads"] as const;
+export type SidebarActiveGroup = (typeof SIDEBAR_ACTIVE_GROUPS)[number];
+
 export type SidebarActiveGroups = {
-  /** Group ids in display order. */
-  readonly order: readonly string[];
   /** The group of each active thread. */
-  readonly groupOf: ReadonlyMap<string, string>;
-  /** Coordinator thread keys while coordinator groups show; they pick a thread's default group. */
-  readonly coordinatorKeys: ReadonlySet<string> | null;
+  readonly groupOf: ReadonlyMap<string, SidebarActiveGroup>;
+  readonly coordinatorKeys: ReadonlySet<string>;
 };
 
-export function sidebarGroupHeaderMarker(group: string): SidebarListMarker {
-  if (group === "coordinators") return "coordinators-header";
-  if (group === "threads") return "threads-header";
-  return `${SIDEBAR_SECTION_HEADER_PREFIX}${sectionIdOfSidebarGroup(group) ?? group}`;
-}
-
-function sidebarGroupOfMarker(marker: SidebarListMarker): string | null {
-  if (marker === "coordinators-header") return "coordinators";
-  if (marker === "threads-header") return "threads";
-  return marker.startsWith(SIDEBAR_SECTION_HEADER_PREFIX)
-    ? sidebarSectionGroupId(marker.slice(SIDEBAR_SECTION_HEADER_PREFIX.length))
-    : null;
-}
-
-function activeGroupAtSidebarSlot(items: readonly SidebarListItem[], index: number): string | null {
-  let group: string | null = null;
+function activeGroupAtSidebarSlot(
+  items: readonly SidebarListItem[],
+  index: number,
+): SidebarActiveGroup | null {
+  let group: SidebarActiveGroup | null = null;
   for (const item of items.slice(0, index)) {
-    if (item.kind === "marker") group = sidebarGroupOfMarker(item.marker) ?? group;
+    if (item.kind !== "marker") continue;
+    if (item.marker === "coordinators-header") group = "coordinators";
+    else if (item.marker === "threads-header") group = "threads";
   }
   return group;
 }
 
 /**
- * With groups shown, an active drop orders the thread only among the group it lands in, so its
- * order key lands between that group's rows and other groups keep their keys. A drop under a
- * section header moves the thread into that section; anywhere else it returns to its default
- * group. A thread group lists among the other threads, so a drop into one lands there.
+ * Splits the active list into coordinators and the rest. A coordinator in a thread group lists
+ * with that group among the other threads.
+ */
+export function splitSidebarCoordinators<
+  T extends { readonly coordinator?: boolean; readonly group?: object | null | undefined },
+>(input: {
+  readonly threads: readonly T[];
+  /** Off where the list draws no thread groups, so a grouped coordinator still leads. */
+  readonly threadGroupsShown: boolean;
+}): { readonly coordinators: T[]; readonly others: T[] } {
+  const coordinators: T[] = [];
+  const others: T[] = [];
+  for (const thread of input.threads) {
+    const leads = thread.coordinator === true && !(input.threadGroupsShown && thread.group);
+    (leads ? coordinators : others).push(thread);
+  }
+  return { coordinators, others };
+}
+
+/**
+ * With groups shown, an active drop orders the thread only among its own group, so its order key
+ * lands between that group's rows and the other group keeps its keys. A thread group lists among
+ * the other threads, so a drop into one lands there.
  */
 export function scopeSidebarActiveDropToGroup(input: {
   readonly target: SidebarDropTarget;
@@ -319,24 +319,19 @@ export function scopeSidebarActiveDropToGroup(input: {
 }): {
   readonly target: SidebarDropTarget;
   readonly activeOrder: readonly string[];
-  readonly group: string | null;
+  readonly group: SidebarActiveGroup | null;
 } {
   const { target, activeOrder, activeKey, groups } = input;
   if (groups === null || target.section !== "active") return { target, activeOrder, group: null };
-  const slotGroup = target.activeGroup ?? null;
-  const group = resolveSidebarDropGroup({
-    slotGroup,
-    threadGroup: target.group,
-    coordinator: groups.coordinatorKeys?.has(activeKey) ?? false,
-    coordinatorGroups: groups.coordinatorKeys !== null,
-  });
+  const group =
+    groups.coordinatorKeys.has(activeKey) && target.group === null ? "coordinators" : "threads";
   const listed = (key: string) => groups.groupOf.get(key) === group;
   // The bounds around a slot in another block name that block's rows.
   const { bounds, ...unbounded } = target;
   return {
     target: {
       ...unbounded,
-      ...(bounds && slotGroup === group ? { bounds } : {}),
+      ...(bounds && target.activeGroup === group ? { bounds } : {}),
       activeOrder: target.activeOrder.filter((key) => key === activeKey || listed(key)),
     },
     activeOrder: activeOrder.filter(listed),
@@ -350,27 +345,22 @@ export function mergeSidebarGroupDropOrder(input: {
   readonly activeOrder: readonly string[];
   readonly activeKey: string;
   readonly groups: SidebarActiveGroups | null;
-  readonly group: string | null;
+  readonly group: SidebarActiveGroup | null;
 }): readonly string[] {
   const { groupOrder, activeOrder, activeKey, groups, group } = input;
   if (groups === null || group === null) return groupOrder;
   const rest = activeOrder.filter((key) => key !== activeKey);
-  return [
-    ...groups.order.flatMap((candidate) =>
-      candidate === group
-        ? groupOrder
-        : rest.filter((key) => groups.groupOf.get(key) === candidate),
-    ),
-    ...(groups.order.includes(group) ? [] : groupOrder),
-  ];
+  return SIDEBAR_ACTIVE_GROUPS.flatMap((candidate) =>
+    candidate === group ? groupOrder : rest.filter((key) => groups.groupOf.get(key) === candidate),
+  );
 }
 
 export type SidebarDropTarget = {
   readonly section: "pinned" | "active" | "settled";
   readonly pinnedOrder: readonly string[];
   readonly activeOrder: readonly string[];
-  /** The headed block (section, coordinators, threads) the slot sits in, while any show. */
-  readonly activeGroup?: string | null;
+  /** The headed block (coordinators or threads) the slot sits in, while they show. */
+  readonly activeGroup?: SidebarActiveGroup | null;
   /** The headings and threads of the target section, in the order the drop gives them. */
   readonly rows: readonly string[];
   /** The group the dropped thread ends in. */
@@ -566,8 +556,7 @@ type SidebarThreadDropPlan =
     }
   | {
       readonly kind: "move-active";
-      /** Null when the move leaves the active order alone. */
-      readonly order: readonly string[] | null;
+      readonly order: readonly string[];
       readonly assignments: ReadonlyArray<{ readonly id: string; readonly orderKey: string }>;
       readonly unpin: boolean;
       readonly unsettle: boolean;
@@ -575,15 +564,7 @@ type SidebarThreadDropPlan =
     }
   | { readonly kind: "settle" };
 
-/** `section` moves a thread into a section and `unsection` takes it out, from any section. */
-export type SidebarDropVerb =
-  | "pin"
-  | "unpin"
-  | "settle"
-  | "unsettle"
-  | "wake"
-  | "section"
-  | "unsection";
+export type SidebarDropVerb = "pin" | "unpin" | "settle" | "unsettle" | "wake";
 
 export function resolveSidebarDropVerb(
   from: SidebarSection,
@@ -705,8 +686,6 @@ export function planSidebarThreadDrop(input: {
   readonly reorderableKeys: ReadonlySet<string>;
   readonly activeOrder: readonly string[];
   readonly activeKeysById: ReadonlyMap<string, string | null | undefined>;
-  /** An active drop moves the thread into or out of a section, so it is a move even in place. */
-  readonly sectionChange?: boolean;
 }): SidebarThreadDropPlan {
   const {
     activeKey,
@@ -722,8 +701,7 @@ export function planSidebarThreadDrop(input: {
   } = input;
   // An unpinned member of a pinned group has a section other than its row's. Without this, a
   // drop back on its own place would pin it.
-  if (activeSection === "working" || (target.stays && !input.sectionChange))
-    return { kind: "none" };
+  if (activeSection === "working" || target.stays) return { kind: "none" };
   if (input.supportsSettlement === false && (target.section === "settled" || activeSettled)) {
     return { kind: "none" };
   }
@@ -832,14 +810,6 @@ export function planSidebarThreadDrop(input: {
   };
   switch (target.section) {
     case "active": {
-      const sectionMove = {
-        kind: "move-active",
-        order: null,
-        assignments: [],
-        unpin: activePinned,
-        unsettle: activeSettled,
-        unsnooze: activeSection === "snoozed",
-      } as const;
       const order = target.activeOrder;
       if (
         activeSection === "active" &&
@@ -847,10 +817,10 @@ export function planSidebarThreadDrop(input: {
         order.length === activeOrder.length &&
         order.every((key, index) => key === activeOrder[index])
       ) {
-        return input.sectionChange ? sectionMove : { kind: "none" };
+        return { kind: "none" };
       }
       const assignments = arrange(order, activeKeysById);
-      if (assignments === null) return input.sectionChange ? sectionMove : { kind: "none" };
+      if (assignments === null) return { kind: "none" };
       return {
         kind: "move-active",
         order,

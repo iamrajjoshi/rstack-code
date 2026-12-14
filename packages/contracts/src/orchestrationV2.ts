@@ -658,8 +658,6 @@ export const OrchestrationV2AppThread = Schema.Struct({
   coordinator: Schema.optional(Schema.Boolean),
   /** This thread's `sidebarAutoSettleOnMerge`; absent or null follows the setting. */
   settleOnMerge: Schema.optional(Schema.NullOr(Schema.Boolean)),
-  /** The user's sidebar section; ids name entries in the `sidebarSections` setting. */
-  sectionId: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   rollbackRequestId: Schema.optional(CommandId),
   rollbackFailure: Schema.optional(
     Schema.NullOr(
@@ -2446,7 +2444,6 @@ export const OrchestrationV2DomainEvent = Schema.Union([
       "thread.unpinned",
       "thread.pin-reordered",
       "thread.active-reordered",
-      "thread.section-set",
       "thread.tags-updated",
       "thread.tool-overrides-updated",
       "thread.visited",
@@ -2741,8 +2738,6 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
   lastTitleRegeneration: Schema.optional(Schema.NullOr(OrchestrationV2LastTitleRegeneration)),
   /** Sent only when true, so regular threads cost no shell bytes. */
   coordinator: Schema.optional(Schema.Boolean),
-  /** Sent only when set, like `coordinator`. */
-  sectionId: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   deletedAt: Schema.NullOr(Schema.DateTimeUtc),
 });
 export type OrchestrationV2ThreadShell = typeof OrchestrationV2ThreadShell.Type;
@@ -2825,7 +2820,6 @@ export const OrchestrationV2ThreadShellPatch = Schema.Struct({
   titleRegeneration: OrchestrationV2ThreadShell.fields.titleRegeneration,
   lastTitleRegeneration: OrchestrationV2ThreadShell.fields.lastTitleRegeneration,
   coordinator: OrchestrationV2ThreadShell.fields.coordinator,
-  sectionId: OrchestrationV2ThreadShell.fields.sectionId,
   deletedAt: Schema.optionalKey(OrchestrationV2ThreadShell.fields.deletedAt),
 } satisfies Record<Exclude<keyof typeof OrchestrationV2ThreadShell.fields, "id">, unknown>);
 export type OrchestrationV2ThreadShellPatch = typeof OrchestrationV2ThreadShellPatch.Type;
@@ -3344,7 +3338,6 @@ export const OrchestrationV2DomainEventJson = Schema.Union([
       "thread.unpinned",
       "thread.pin-reordered",
       "thread.active-reordered",
-      "thread.section-set",
       "thread.tags-updated",
       "thread.tool-overrides-updated",
       "thread.visited",
@@ -3660,12 +3653,6 @@ export const OrchestrationV2Command = Schema.Union([
     commandId: CommandId,
     threadId: ThreadId,
     orderKey: TrimmedNonEmptyString,
-  }),
-  Schema.Struct({
-    type: Schema.Literal("thread.section.set"),
-    commandId: CommandId,
-    threadId: ThreadId,
-    sectionId: Schema.NullOr(TrimmedNonEmptyString),
   }),
   Schema.Struct({
     type: Schema.Literal("thread.visit"),

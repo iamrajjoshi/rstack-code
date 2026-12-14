@@ -49,9 +49,7 @@ import {
   useServerConfigs,
 } from "../state/entities";
 import { projectFaviconUrlAtom } from "../state/assets";
-import { useConnectedEnvironmentIds, useEnvironmentIdentities } from "../state/environments";
-import { moveThreadToSidebarSection } from "./sidebar/sidebarSectionActions";
-import { readEnvironmentScope, useEnvironmentScope } from "../state/session";
+import { useEnvironmentIdentities } from "../state/environments";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
@@ -78,7 +76,6 @@ vi.mock("./sidebar/SidebarThreadRow", { spy: true });
 vi.mock("../state/session", { spy: true });
 vi.mock("../state/use-orchestration-command", { spy: true });
 vi.mock("../localApi", { spy: true });
-vi.mock("./sidebar/sidebarSectionActions", { spy: true });
 vi.mock("../state/terminalSessions", { spy: true });
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
@@ -500,10 +497,7 @@ describe("sidebar render isolation", () => {
       new Map([
         [
           activeProject.environmentId,
-          {
-            environment: { capabilities: {} },
-            settings: { sidebarSections: [] },
-          } as unknown as EnvironmentServerConfig,
+          { environment: { capabilities: {} } } as unknown as EnvironmentServerConfig,
         ],
       ]),
     );
@@ -606,10 +600,7 @@ describe("sidebar settle sweep", () => {
       new Map([
         [
           activeProject.environmentId,
-          {
-            environment: { capabilities: {} },
-            settings: { sidebarSections: [] },
-          } as unknown as EnvironmentServerConfig,
+          { environment: { capabilities: {} } } as unknown as EnvironmentServerConfig,
         ],
       ]),
     );
@@ -793,10 +784,7 @@ describe("sidebar working shelf", () => {
       new Map([
         [
           activeProject.environmentId,
-          {
-            environment: { capabilities: {} },
-            settings: { sidebarSections: [] },
-          } as unknown as EnvironmentServerConfig,
+          { environment: { capabilities: {} } } as unknown as EnvironmentServerConfig,
         ],
       ]),
     );
@@ -829,123 +817,24 @@ describe("sidebar working shelf", () => {
   });
 });
 
-describe("sidebar sections", () => {
-  it("lists a section above Threads and moves a thread dragged under its header into it", async () => {
-    using stack = new DisposableStack();
-    const previousSettings = getClientSettings();
-    stack.defer(() => __setClientSettingsForTests(previousSettings));
-    __setClientSettingsForTests({ ...DEFAULT_CLIENT_SETTINGS, sidebarWorkingShelfEnabled: false });
-    const activeProject = project("active");
-    const first = { ...threadShell(activeProject.id, 0), sectionId: "review" };
-    const second = threadShell(activeProject.id, 1);
-    const threadRef = { environmentId: activeProject.environmentId, threadId: first.id };
-    vi.mocked(readEnvironmentScope).mockReturnValue(true);
-    vi.mocked(useEnvironmentScope).mockReturnValue(true);
-    vi.mocked(useProjects).mockReturnValue([activeProject]);
-    vi.mocked(useQuietThreadShells).mockReturnValue([first, second]);
-    vi.mocked(useConnectedEnvironmentIds).mockReturnValue([activeProject.environmentId]);
-    stack.defer(() => vi.mocked(useConnectedEnvironmentIds).mockReset());
-    vi.mocked(useServerConfigs).mockReturnValue(
-      new Map([
-        [
-          activeProject.environmentId,
-          {
-            scratchWorkspaceRoot: null,
-            shellThreadFamilies: false,
-            environment: { capabilities: {} },
-            settings: { sidebarSections: [{ id: "review", name: "Review" }] },
-          } as unknown as EnvironmentServerConfig,
-        ],
-      ]),
-    );
-    const move = vi
-      .mocked(moveThreadToSidebarSection)
-      .mockResolvedValue(AsyncResult.success(undefined));
-    stack.defer(() => move.mockReset());
-    vi.mocked(useThreadRouteTarget).mockReturnValue({ kind: "server", threadRef });
-    vi.mocked(useHandleNewThread).mockReturnValue({
-      activeDraftThread: null,
-      activeThread: null,
-      defaultProjectRef: {
-        environmentId: activeProject.environmentId,
-        projectId: activeProject.id,
-      },
-      defaultProjectFallbackReady: true,
-      handleNewThread: vi.fn().mockResolvedValue(null),
-      routeDraftId: null,
-      routeThreadRef: threadRef,
-    });
-    await using screen = await render(
-      <SidebarProvider>
-        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
-      </SidebarProvider>,
-    );
-    await expect.element(screen.getByTestId("sidebar-section-toggle-review")).toBeVisible();
-    const rowOrder = () =>
-      Array.from(document.querySelectorAll<HTMLElement>("[data-sidebar-row]"), (row) => {
-        const id = row.dataset.sidebarRow ?? "";
-        return id.endsWith(first.id) ? "first" : id.endsWith(second.id) ? "second" : id;
-      }).filter((id) => id === "first" || id === "second" || id.includes(":"));
-    expect(rowOrder()).toEqual(
-      expect.arrayContaining(["section:review", "first", "group:threads", "second"]),
-    );
-    expect(rowOrder().indexOf("first")).toBeLessThan(rowOrder().indexOf("group:threads"));
-
-    const rowOf = (thread: EnvironmentThreadShell) =>
-      document.querySelector<HTMLElement>(
-        `li[data-thread-item="${thread.environmentId}:${thread.id}"]`,
-      )!;
-    const from = rowOf(second).getBoundingClientRect();
-    const to = rowOf(first).getBoundingClientRect();
-    const pointer = (type: string, y: number) =>
-      new PointerEvent(type, {
-        bubbles: true,
-        cancelable: true,
-        pointerId: 1,
-        isPrimary: true,
-        button: 0,
-        buttons: type === "pointerup" ? 0 : 1,
-        clientX: from.x + 40,
-        clientY: y,
-      });
-    const handle = rowOf(second).querySelector<HTMLElement>("[data-sidebar-row]")!;
-    await act(() => handle.dispatchEvent(pointer("pointerdown", from.y + 10)));
-    for (const y of [from.y, to.y + to.height / 2, to.y + 4]) {
-      await act(() => document.dispatchEvent(pointer("pointermove", y)));
-    }
-    await act(() => document.dispatchEvent(pointer("pointerup", to.y + 4)));
-    // A finished drag swallows the document's next click until another press.
-    stack.defer(() => document.dispatchEvent(pointer("pointerdown", -100)));
-    await vi.waitFor(() =>
-      expect(move).toHaveBeenCalledWith(
-        expect.objectContaining({
-          threadRef: { environmentId: second.environmentId, threadId: second.id },
-          section: expect.objectContaining({ id: "review" }),
-        }),
-      ),
-    );
-  });
-
-  it("lists a thread in its section without its thread group, and the group under Threads", async () => {
+describe("coordinators with thread groups", () => {
+  it("lists a grouped coordinator with its thread group and the others under Coordinators", async () => {
     using stack = new DisposableStack();
     const previousSettings = getClientSettings();
     stack.defer(() => __setClientSettingsForTests(previousSettings));
     __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
     const proj = project("active");
     const group = { id: "shared-group", name: "Shared Group" };
-    const filed = { ...threadShell(proj.id, 0), group, sectionId: "review" };
-    const coordinator = { ...threadShell(proj.id, 1), group, coordinator: true };
+    const leading = { ...threadShell(proj.id, 0), coordinator: true };
+    const grouped = { ...threadShell(proj.id, 1), group, coordinator: true };
     const loose = threadShell(proj.id, 2);
     vi.mocked(useProjects).mockReturnValue([proj]);
-    vi.mocked(useQuietThreadShells).mockReturnValue([loose, coordinator, filed]);
+    vi.mocked(useQuietThreadShells).mockReturnValue([loose, grouped, leading]);
     vi.mocked(useServerConfigs).mockReturnValue(
       new Map([
         [
           proj.environmentId,
-          {
-            environment: { capabilities: {} },
-            settings: { sidebarSections: [{ id: "review", name: "Review" }] },
-          } as unknown as EnvironmentServerConfig,
+          { environment: { capabilities: {} } } as unknown as EnvironmentServerConfig,
         ],
       ]),
     );
@@ -964,13 +853,13 @@ describe("sidebar sections", () => {
         <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
       </SidebarProvider>,
     );
-    await expect.element(screen.getByTestId("sidebar-section-toggle-review")).toBeVisible();
+    await expect.element(screen.getByTestId("sidebar-coordinators-group-toggle")).toBeVisible();
     const rows = Array.from(
       screen.container.querySelectorAll<HTMLElement>("[data-sidebar-row]"),
       (row) => row.dataset.sidebarRow,
     );
     expect(rows.slice(0, 6)).toEqual([
-      "section:review",
+      "group:coordinators",
       "local:thread-0",
       "group:threads",
       "group:active:shared-group",
@@ -1020,7 +909,6 @@ describe("sidebar settled pagination", () => {
           {
             scratchWorkspaceRoot: null,
             shellThreadFamilies: false,
-            settings: { sidebarSections: [] },
           } as unknown as EnvironmentServerConfig,
         ],
       ]),
@@ -1360,7 +1248,6 @@ describe("sidebar thread card layout", () => {
     // A server config is what lets rows show linked pull requests and issues.
     const serverConfig = {
       environment: { capabilities: {} },
-      settings: { sidebarSections: [] },
     } as unknown as EnvironmentServerConfig;
     vi.mocked(useServerConfigs).mockReturnValue(
       new Map([
@@ -1615,13 +1502,7 @@ describe("sidebar thread group collapse", () => {
     ]);
     vi.mocked(useServerConfigs).mockReturnValue(
       new Map([
-        [
-          proj.environmentId,
-          {
-            environment: { environmentId: proj.environmentId },
-            settings: { sidebarSections: [] },
-          } as never,
-        ],
+        [proj.environmentId, { environment: { environmentId: proj.environmentId } } as never],
       ]),
     );
     vi.mocked(useThreadRouteTarget).mockReturnValue(null);

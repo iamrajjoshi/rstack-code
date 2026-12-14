@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { HistoryIcon, ListPlusIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { HistoryIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -32,8 +32,6 @@ export interface SidebarThreadHeaderProps {
   searchResultCount: number;
   activeSearchResultIndex: number;
   onClearSearch: () => void;
-  /** Absent where sections do not show, such as the project-grouped sidebar. */
-  onNewSection?: (() => void) | undefined;
 }
 
 export function SidebarThreadHeader({
@@ -52,7 +50,6 @@ export function SidebarThreadHeader({
   searchResultCount,
   activeSearchResultIndex,
   onClearSearch,
-  onNewSection,
 }: SidebarThreadHeaderProps) {
   const gt = useGT();
   const history = useSearchQueryHistoryStore();
@@ -133,11 +130,6 @@ export function SidebarThreadHeader({
       </div>
       <div className="flex shrink-0 items-center">
         {hasProjects ? projectScope : null}
-        {onNewSection ? (
-          <SidebarHeaderIconButton label={gt`New section`} onClick={onNewSection}>
-            <ListPlusIcon />
-          </SidebarHeaderIconButton>
-        ) : null}
         <SidebarHeaderIconButton
           label={gt`New thread`}
           tooltip={

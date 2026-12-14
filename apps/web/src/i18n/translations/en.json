@@ -7895,25 +7895,6 @@
   "c09ae2eda0c0bdb5": "This connection cannot change one or more selected threads.",
   "7f1ecb85ce32596b": "Failed to copy branch",
   "373e4ba119612e4e": "Failed to copy thread ID",
-  "726c1ca1320813bf": "Failed to move thread",
-  "8cf42ef95d7d5615": "New section",
-  "8b5c8ec81363b2b3": "Failed to create section",
-  "f012a451cbd591b5": "Failed to rename section",
-  "b16d56d13461ec30": "Failed to reorder sections",
-  "51446d019c07b66a": "Rename section",
-  "3ae883447b83eebe": "Delete section",
-  "aebe52afb32d9be0": ["Delete section \"", ["section"], "\"?"],
-  "fab27fa0764ca8c7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "Its thread moves back to Threads.",
-        "other": ["Its ", ["count"], " threads move back to Threads."]
-      }
-    ]
-  ],
-  "c2830b15ae434cd8": "Failed to delete section",
   "98fc8937fe327596": "Thread title cannot be empty",
   "44d341907571bd4f": "Failed to rename thread",
   "19180f7cff28da58": "Failed to settle thread",
@@ -8694,9 +8675,6 @@
   "acddde18cffaf642": "Move to group",
   "f5abe37d221769d7": "New group…",
   "78b96e6088c4cb45": "Remove from group",
-  "2146229c844c526d": "Move to section",
-  "d7c528feb327d83e": "New section…",
-  "73a96153219f5db4": "Remove from section",
   "53f81ff92ff07943": "Thread ID",
   "5d17cc8341b19ee1": "Thread link",
   "f9849d33b5718e2e": "Unpin",
@@ -22109,7 +22087,6 @@
       }
     ]
   ],
-  "064031158ffb297d": "Section name",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -22235,7 +22212,6 @@
   "f2c2d92538d121a6": "Failed",
   "615d2fdc0a93bb24": "Woke",
   "3289313a9cc92802": "Done",
-  "1ce888f9fd54ffb2": ["Move to ", ["section"]],
   "915c92ecde05b381": "Pending",
   "5d951bbad16901a1": "Pinned",
   "c44f94c59e5d5430": [
@@ -22266,8 +22242,6 @@
   "8e800a9dfe7f9487": "Settle",
   "dd46b84dfd8849bd": "Un-settle",
   "5c3e33c17a1c7cf2": "Wake",
-  "a3af4f3aa9e7da8c": "Move to section",
-  "3926a796edaa9656": "Remove from section",
   "f8fec76a8dea38d4": "Unsent draft",
   "b0b811c800c8af57": "Unpin thread",
   "4851fe12e61ec84b": "Dismiss Woke notification",

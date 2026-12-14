@@ -20,10 +20,6 @@ export type ThreadActionMenuId =
   | "snooze"
   | `snooze:${string}`
   | "unsnooze"
-  | "section"
-  | `section-move:${string}`
-  | "section-new"
-  | "section-remove"
   | GroupMenuId
   | "rename"
   | "regenerate-title"
@@ -159,11 +155,6 @@ export type SidebarThreadMenuState = Omit<
   readonly supports: Omit<ThreadActionMenuState["supports"], "autoSettleOptOut">;
   /** Delete asks first only while the confirm setting is on, so only then does it read Delete…. */
   readonly confirmsDelete: boolean;
-  /** The user's sidebar sections, for a top-level thread on a web or desktop sidebar. */
-  readonly sections?: {
-    readonly options: ReadonlyArray<{ readonly id: string; readonly name: string }>;
-    readonly currentId: string | null;
-  };
 };
 
 /**
@@ -292,31 +283,6 @@ function snoozeChildren(
       separatorBefore: presets.length > 0,
     },
   ];
-}
-
-function sectionMenuItem(
-  sections: NonNullable<SidebarThreadMenuState["sections"]>,
-  resolve: MessageResolver,
-): ContextMenuItem<ThreadActionMenuId> {
-  return {
-    id: "section",
-    label: resolve(msg("Move to section")),
-    children: [
-      ...sections.options.map((section) => ({
-        id: `section-move:${section.id}` as const,
-        label: section.name,
-        checked: section.id === sections.currentId,
-      })),
-      {
-        id: "section-new" as const,
-        label: resolve(msg("New section…")),
-        separatorBefore: sections.options.length > 0,
-      },
-      ...(sections.currentId !== null
-        ? [{ id: "section-remove" as const, label: resolve(msg("Remove from section")) }]
-        : []),
-    ],
-  };
 }
 
 /** Thread identifiers first, then workspace details. */
@@ -514,7 +480,6 @@ export function buildSidebarThreadMenuItems(
             },
           ]
         : []),
-      ...(state.sections ? [sectionMenuItem(state.sections, resolve)] : []),
       ...submenuOrSingle(
         {
           id: "organize",

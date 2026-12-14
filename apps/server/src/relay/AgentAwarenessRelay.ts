@@ -119,7 +119,6 @@ function shouldPublishAgentAwarenessEvent(
     case "thread.unpinned":
     case "thread.pin-reordered":
     case "thread.active-reordered":
-    case "thread.section-set":
     case "thread.tags-updated":
     case "thread.tool-overrides-updated":
     case "thread.visited":

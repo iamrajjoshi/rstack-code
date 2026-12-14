@@ -7994,25 +7994,6 @@
   "c09ae2eda0c0bdb5": "Den här anslutningen kan inte ändra en eller flera av de valda trådarna.",
   "7f1ecb85ce32596b": "Det gick inte att kopiera grenen",
   "373e4ba119612e4e": "Det gick inte att kopiera tråd-ID",
-  "726c1ca1320813bf": "Det gick inte att flytta tråden",
-  "8cf42ef95d7d5615": "Nytt avsnitt",
-  "8b5c8ec81363b2b3": "Det gick inte att skapa avsnittet",
-  "f012a451cbd591b5": "Det gick inte att byta namn på avsnittet",
-  "b16d56d13461ec30": "Det gick inte att ändra ordning på avsnitten",
-  "51446d019c07b66a": "Byt namn på avsnitt",
-  "3ae883447b83eebe": "Ta bort avsnitt",
-  "aebe52afb32d9be0": ["Ta bort avsnittet ”", ["section"], "”?"],
-  "fab27fa0764ca8c7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "Its thread moves back to Threads.",
-        "other": ["Its ", ["count"], " threads move back to Threads."]
-      }
-    ]
-  ],
-  "c2830b15ae434cd8": "Det gick inte att ta bort avsnittet",
   "98fc8937fe327596": "Trådens titel får inte vara tom",
   "44d341907571bd4f": "Det gick inte att byta namn på tråden",
   "19180f7cff28da58": "Det gick inte att markera tråden som klar",
@@ -8812,9 +8793,6 @@
   "acddde18cffaf642": "Flytta till grupp",
   "f5abe37d221769d7": "Ny grupp…",
   "78b96e6088c4cb45": "Ta bort från grupp",
-  "2146229c844c526d": "Flytta till avsnitt",
-  "d7c528feb327d83e": "Nytt avsnitt…",
-  "73a96153219f5db4": "Ta bort från avsnitt",
   "53f81ff92ff07943": "Tråd-ID",
   "5d17cc8341b19ee1": "Trådlänk",
   "f9849d33b5718e2e": "Lossa",
@@ -22304,7 +22282,6 @@
       }
     ]
   ],
-  "064031158ffb297d": "Avsnittets namn",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -22430,7 +22407,6 @@
   "f2c2d92538d121a6": "Misslyckades",
   "615d2fdc0a93bb24": "Väckt",
   "3289313a9cc92802": "Klar",
-  "1ce888f9fd54ffb2": ["Flytta till ", ["section"]],
   "915c92ecde05b381": "Väntar",
   "5d951bbad16901a1": "Fäst",
   "c44f94c59e5d5430": [
@@ -22461,8 +22437,6 @@
   "8e800a9dfe7f9487": "Markera som klar",
   "dd46b84dfd8849bd": "Markera som ej klar",
   "5c3e33c17a1c7cf2": "Väck",
-  "a3af4f3aa9e7da8c": "Flytta till avsnitt",
-  "3926a796edaa9656": "Ta bort från avsnitt",
   "f8fec76a8dea38d4": "Ej skickat utkast",
   "b0b811c800c8af57": "Lossa tråd",
   "4851fe12e61ec84b": "Stäng aviseringen Väckt",

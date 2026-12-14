@@ -29,6 +29,8 @@ import {
   shouldNavigateAfterThreadPark,
   type SidebarListItem,
   type SidebarListMarker,
+  splitSidebarCoordinators,
+  type SidebarActiveGroup,
   type SidebarSection,
   resolveSidebarDropVerb,
   groupSidebarThreadsByProject,
@@ -1093,8 +1095,7 @@ describe("shouldCreateNewThreadInCurrentProject", () => {
 describe("coordinator groups", () => {
   const coordinatorKeys = new Set(["c1", "c2"]);
   const groups = {
-    order: ["coordinators", "threads"],
-    groupOf: new Map([
+    groupOf: new Map<string, SidebarActiveGroup>([
       ["c1", "coordinators"],
       ["c2", "coordinators"],
       ["r1", "threads"],
@@ -1138,7 +1139,7 @@ describe("coordinator groups", () => {
       activeKeysById,
     });
     expect(plan.kind).toBe("move-active");
-    if (plan.kind !== "move-active" || plan.order === null) return;
+    if (plan.kind !== "move-active") return;
     // Interleaved keys across groups would otherwise respread every active thread's key.
     expect(plan.assignments).toHaveLength(1);
     expect(plan.assignments[0]!.id).toBe("r2");
@@ -1173,166 +1174,71 @@ describe("coordinator groups", () => {
   });
 });
 
-describe("sidebar section drops", () => {
+describe("coordinators with thread groups", () => {
   const marker = (name: SidebarListMarker): SidebarListItem => ({ kind: "marker", marker: name });
-  const row = (key: string, section: "pinned" | "active" = "active"): SidebarListItem => ({
+  const row = (key: string, group?: string): SidebarListItem => ({
     kind: "thread",
     key,
-    section,
+    section: "active",
+    ...(group === undefined ? {} : { group }),
   });
-  // A section "s", then coordinators and threads; c1 is a coordinator in s with its own order.
+  // c1 is a coordinator outside any thread group; the thread group g holds r1 and r2.
   const items: readonly SidebarListItem[] = [
     marker("pinned-header"),
-    row("p1", "pinned"),
     marker("pinned-divider"),
     marker("active-placeholder"),
-    marker("section-header:s"),
-    row("c1"),
-    row("s1"),
     marker("coordinators-header"),
-    row("c2"),
+    row("c1"),
     marker("threads-header"),
-    row("r1"),
-    row("r2"),
+    { kind: "group", key: "group:active:g", section: "active", group: "g" },
+    row("r1", "g"),
+    row("r2", "g"),
+    row("r3"),
     marker("settled-header"),
   ];
-  const groups = {
-    order: ["section:s", "coordinators", "threads"],
-    groupOf: new Map([
-      ["c1", "section:s"],
-      ["s1", "section:s"],
-      ["c2", "coordinators"],
-      ["r1", "threads"],
-      ["r2", "threads"],
-    ]),
-    coordinatorKeys: new Set(["c1", "c2"]),
-  };
-  const activeKeysById = new Map([
-    ["c1", "b"],
-    ["s1", "c"],
-    ["c2", "d"],
-    ["r1", "e"],
-    ["r2", "f"],
-  ]);
-  const plan = (activeKey: string, overId: string, from: "pinned" | "active" = "active") => {
-    const unscoped = resolveSidebarDropTarget(items, activeKey, overId)!;
-    const scoped = scopeSidebarActiveDropToGroup({
-      target: unscoped,
-      activeOrder: ["c1", "s1", "c2", "r1", "r2"],
-      activeKey,
-      groups,
-    });
-    return {
-      group: scoped.group,
-      plan: planSidebarThreadDrop({
+  const drop = (activeKey: string, overId: string) => {
+    const target = resolveSidebarDropTarget(items, activeKey, overId);
+    return (
+      target &&
+      scopeSidebarActiveDropToGroup({
+        target,
+        activeOrder: ["c1", "r1", "r2", "r3"],
         activeKey,
-        activeSection: from,
-        target: scoped.target,
-        pinnedOrder: ["p1"],
-        pinnedKeysById: new Map([["p1", "m"]]),
-        reorderableKeys: new Set(["p1", ...activeKeysById.keys()]),
-        activeOrder: scoped.activeOrder,
-        activeKeysById,
-        sectionChange: (groups.groupOf.get(activeKey) ?? null) !== scoped.group,
-      }),
-    };
+        groups: {
+          groupOf: new Map<string, SidebarActiveGroup>([
+            ["c1", "coordinators"],
+            ["r1", "threads"],
+            ["r2", "threads"],
+            ["r3", "threads"],
+          ]),
+          coordinatorKeys: new Set(["c1"]),
+        },
+      })
+    );
   };
 
-  it("moves a thread dropped under a section header into that section, ordered among it", () => {
-    const { group, plan: drop } = plan("r2", "s1");
-    expect(group).toBe("section:s");
-    expect(drop.kind === "move-active" && drop.order).toEqual(["c1", "r2", "s1"]);
+  it("lists a coordinator with the group it joins, and with the coordinators otherwise", () => {
+    expect(drop("c1", "r1")).toMatchObject({ group: "threads", target: { group: "g" } });
+    expect(drop("c1", "r3")).toMatchObject({ group: "coordinators", target: { group: null } });
   });
 
-  it("takes a thread out of its section when dropped in the default groups", () => {
-    // A coordinator returns to Coordinators wherever below the sections it lands.
-    expect(plan("c1", "r1").group).toBe("coordinators");
-    expect(plan("s1", "r1").group).toBe("threads");
-    expect(plan("s1", "r1").plan.kind).toBe("move-active");
+  it("keeps a dragged group heading under Threads", () => {
+    expect(drop("group:active:g", "c1")).toBeNull();
   });
 
-  it("unpins a pinned thread dropped into a section", () => {
-    const { group, plan: drop } = plan("p1", "s1", "pinned");
-    expect(group).toBe("section:s");
-    expect(drop.kind === "move-active" && drop.unpin).toBe(true);
-  });
-
-  it("still moves a thread into a section when its order cannot be written", () => {
-    const unscoped = resolveSidebarDropTarget(items, "r2", "s1")!;
-    expect(
-      planSidebarThreadDrop({
-        activeKey: "r2",
-        activeSection: "active",
-        target: unscoped,
-        pinnedOrder: [],
-        pinnedKeysById: new Map(),
-        reorderableKeys: new Set(),
-        activeOrder: [],
-        activeKeysById,
-        sectionChange: true,
-      }),
-    ).toMatchObject({ kind: "move-active", order: null, assignments: [] });
-  });
-
-  describe("with a thread group under Threads", () => {
-    const grouped: readonly SidebarListItem[] = [
-      marker("pinned-header"),
-      marker("pinned-divider"),
-      marker("active-placeholder"),
-      marker("section-header:s"),
-      row("s1"),
-      marker("coordinators-header"),
-      row("c2"),
-      marker("threads-header"),
-      { kind: "group", key: "group:active:g", section: "active", group: "g" },
-      { kind: "thread", key: "r1", section: "active", group: "g" },
-      { kind: "thread", key: "r2", section: "active", group: "g" },
-      row("r3"),
-      marker("settled-header"),
+  it("leads with coordinators, except those a shown thread group lists", () => {
+    const group = { id: "g", name: "Group" };
+    const threads = [
+      { id: "plain" },
+      { id: "grouped", coordinator: true, group },
+      { id: "loose", coordinator: true, group: null },
     ];
-    const drop = (activeKey: string, overId: string) => {
-      const target = resolveSidebarDropTarget(grouped, activeKey, overId);
-      return (
-        target &&
-        scopeSidebarActiveDropToGroup({
-          target,
-          activeOrder: ["s1", "c2", "r1", "r2", "r3"],
-          activeKey,
-          groups: {
-            order: ["section:s", "coordinators", "threads"],
-            groupOf: new Map([
-              ["s1", "section:s"],
-              ["c2", "coordinators"],
-              ["r1", "threads"],
-              ["r2", "threads"],
-              ["r3", "threads"],
-            ]),
-            coordinatorKeys: new Set(["c2"]),
-          },
-        })
-      );
+    const ids = (threadGroupsShown: boolean) => {
+      const split = splitSidebarCoordinators({ threads, threadGroupsShown });
+      return [split.coordinators.map(({ id }) => id), split.others.map(({ id }) => id)];
     };
-
-    it("takes a thread out of its section into the group it is dropped in", () => {
-      expect(drop("s1", "r1")).toMatchObject({ group: "threads", target: { group: "g" } });
-    });
-
-    it("lists a coordinator with the group it joins, and with the coordinators otherwise", () => {
-      expect(drop("c2", "r1")).toMatchObject({ group: "threads", target: { group: "g" } });
-      expect(drop("c2", "r3")).toMatchObject({ group: "coordinators", target: { group: null } });
-    });
-
-    it("puts a grouped thread in a section, bounded by that section's rows", () => {
-      expect(drop("r2", "s1")).toMatchObject({
-        group: "section:s",
-        target: { group: null, bounds: { before: null, after: "s1" } },
-      });
-    });
-
-    it("keeps a dragged group heading under Threads", () => {
-      expect(drop("group:active:g", "s1")).toBeNull();
-      expect(drop("group:active:g", "c2")).toBeNull();
-    });
+    expect(ids(true)).toEqual([["loose"], ["plain", "grouped"]]);
+    expect(ids(false)).toEqual([["grouped", "loose"], ["plain"]]);
   });
 });
 

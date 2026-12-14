@@ -8118,25 +8118,6 @@
   "c09ae2eda0c0bdb5": "Cette connexion ne peut pas modifier un ou plusieurs des fils sélectionnés.",
   "7f1ecb85ce32596b": "Échec de la copie de la branche",
   "373e4ba119612e4e": "Échec de la copie de l’ID du fil",
-  "726c1ca1320813bf": "Impossible de déplacer le fil",
-  "8cf42ef95d7d5615": "Nouvelle section",
-  "8b5c8ec81363b2b3": "Impossible de créer la section",
-  "f012a451cbd591b5": "Impossible de renommer la section",
-  "b16d56d13461ec30": "Impossible de réorganiser les sections",
-  "51446d019c07b66a": "Renommer la section",
-  "3ae883447b83eebe": "Supprimer la section",
-  "aebe52afb32d9be0": ["Supprimer la section « ", ["section"], " » ?"],
-  "fab27fa0764ca8c7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "Its thread moves back to Threads.",
-        "other": ["Its ", ["count"], " threads move back to Threads."]
-      }
-    ]
-  ],
-  "c2830b15ae434cd8": "Impossible de supprimer la section",
   "98fc8937fe327596": "Le titre du fil ne peut pas être vide",
   "44d341907571bd4f": "Échec du renommage du fil",
   "19180f7cff28da58": "Échec de la clôture du fil",
@@ -8928,9 +8909,6 @@
   "acddde18cffaf642": "Déplacer vers un groupe",
   "f5abe37d221769d7": "Nouveau groupe…",
   "78b96e6088c4cb45": "Retirer du groupe",
-  "2146229c844c526d": "Déplacer vers une section",
-  "d7c528feb327d83e": "Nouvelle section…",
-  "73a96153219f5db4": "Retirer de la section",
   "53f81ff92ff07943": "ID du fil",
   "5d17cc8341b19ee1": "Lien du fil",
   "f9849d33b5718e2e": "Désépingler",
@@ -22568,7 +22546,6 @@
       }
     ]
   ],
-  "064031158ffb297d": "Nom de la section",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -22695,7 +22672,6 @@
   "f2c2d92538d121a6": "Échec",
   "615d2fdc0a93bb24": "Réveillé",
   "3289313a9cc92802": "Terminé",
-  "1ce888f9fd54ffb2": ["Déplacer vers ", ["section"]],
   "915c92ecde05b381": "En attente",
   "5d951bbad16901a1": "Épinglés",
   "c44f94c59e5d5430": [
@@ -22726,8 +22702,6 @@
   "8e800a9dfe7f9487": "Clore",
   "dd46b84dfd8849bd": "Rouvrir",
   "5c3e33c17a1c7cf2": "Réveiller",
-  "a3af4f3aa9e7da8c": "Déplacer vers une section",
-  "3926a796edaa9656": "Retirer de la section",
   "f8fec76a8dea38d4": "Brouillon non envoyé",
   "b0b811c800c8af57": "Désépingler le fil",
   "4851fe12e61ec84b": "Ignorer la notification Réveillé",
