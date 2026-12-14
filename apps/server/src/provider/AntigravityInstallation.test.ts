@@ -986,6 +986,20 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("Antigravity inst
           });
         }
 
+        // snapd runs every snap command by its invoked name, so it passes the version probe.
+        const snapDirectory = path.join(baseDir, "snap-bin");
+        const snapd = path.join(baseDir, "snapd");
+        yield* fs.makeDirectory(snapDirectory);
+        yield* writeFakeAgy(snapd, "1.5.30");
+        yield* fs.symlink(snapd, path.join(snapDirectory, "agy"));
+        expect(yield* installation.resolve(undefined, { PATH: snapDirectory })).toMatchObject({
+          source: "managed",
+          version: previousVersion,
+        });
+        expect(
+          yield* installation.resolve(undefined, { PATH: `${snapDirectory}:${externalDirectory}` }),
+        ).toMatchObject({ source: "path", executablePath: externalExecutable });
+
         // Removing the managed runtime leaves PATH resolution working, including surfacing an
         // incompatible PATH agy (even one that predates `acp --help`) so setup can offer `agy update`.
         yield* installation.remove();

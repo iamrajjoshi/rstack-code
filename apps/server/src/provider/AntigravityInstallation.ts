@@ -882,6 +882,9 @@ export const makeAntigravityInstallation = Effect.fn("AntigravityInstallation.ma
       const realExecutablePath = resolved.value;
       if (yield* isInsideManagedDirectory(realExecutablePath)) continue;
       if (!isAntigravityCli(candidate, realExecutablePath)) continue;
+      // Snap confinement hides dot-directories in the home folder, where the agy profile lives,
+      // so a snap answers the probes below but cannot open a session.
+      if (path.basename(realExecutablePath) === "snapd") continue;
       const probed = yield* probeExternalVersion(candidate, realExecutablePath, processEnvironment);
       if (probed === null) {
         // A failed or slow probe must not hide a PATH CLI; the ACP handshake still checks its version.
