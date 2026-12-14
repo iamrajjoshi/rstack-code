@@ -445,11 +445,22 @@ describe("double Escape with a draft in the composer", () => {
       options,
     );
 
-    await userEvent.keyboard("{Escape}");
+    // Set times, so a slow machine cannot spread the presses apart.
+    const pressEscapeAt = (timeStamp: number) => {
+      const event = new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      });
+      Object.defineProperty(event, "timeStamp", { value: timeStamp });
+      document.activeElement!.dispatchEvent(event);
+    };
+    pressEscapeAt(1_000);
+    pressEscapeAt(2_000);
     expect(stops).toEqual([]);
-    await userEvent.keyboard("{Escape}");
+    pressEscapeAt(2_200);
     expect(stops).toEqual(["main"]);
-    await userEvent.keyboard("{Escape}");
+    pressEscapeAt(2_400);
     expect(stops).toEqual(["main"]);
   });
 
