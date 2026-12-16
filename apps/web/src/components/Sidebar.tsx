@@ -101,6 +101,7 @@ import { isElectron } from "../env";
 import {
   resolveShortcutCommand,
   shortcutLabelForCommand,
+  threadCycleDirectionFromCommand,
   threadJumpCommandForIndex,
   threadJumpIndexFromCommand,
   threadTraversalDirectionFromCommand,
@@ -141,7 +142,7 @@ import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerAdvanceToNextThread } from "../advanceToNextThread";
 import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
-import { useClientSettings } from "../hooks/useSettings";
+import { getClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useNowMinute } from "../hooks/useNowMinute";
@@ -3491,11 +3492,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         return;
       }
       if (isInsideKeybindingCapture(event.target)) return;
+      // ThreadSwitcher handles cycling in recently viewed order.
+      const cyclesInSidebarOrder = getClientSettings().threadCycleOrder === "sidebar";
+      const traversalDirectionOf = (candidate: string | null) =>
+        threadTraversalDirectionFromCommand(candidate) ??
+        (cyclesInSidebarOrder ? threadCycleDirectionFromCommand(candidate) : null);
       const command = resolveShortcutCommand(event, keybindings, {
         platform: navigator.platform,
         matchCommand: (candidate) =>
           capture
-            ? threadTraversalDirectionFromCommand(candidate) !== null
+            ? traversalDirectionOf(candidate) !== null
             : threadJumpIndexFromCommand(candidate) !== null,
         readContext: () => threadShortcutContext(routeThreadRef),
       });
@@ -3513,7 +3519,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       };
       // Traversal runs before a focused editor can consume the key. Jumps wait for the
       // bubble phase, because focused widgets (the SSH host suggestions) claim them.
-      const traversalDirection = capture ? threadTraversalDirectionFromCommand(command) : null;
+      const traversalDirection = capture ? traversalDirectionOf(command) : null;
       const jumpIndex = capture ? null : threadJumpIndexFromCommand(command ?? "");
       if (traversalDirection === null && jumpIndex === null) return;
       if (blockConfirmationShortcut(event)) return;

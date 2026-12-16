@@ -608,6 +608,20 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("hide fold running monitoring threads inbox sidebar shelf")],
   },
   {
+    id: "thread-cycle-order",
+    title: msg("Cycle threads by"),
+    to: "/settings/general",
+    searchTerms: [
+      msg("ctrl tab control switch recent recently viewed mru history sidebar order next previous"),
+    ],
+  },
+  {
+    id: "thread-cycle-switcher",
+    title: msg("Show thread switcher"),
+    to: "/settings/general",
+    searchTerms: [msg("ctrl tab control overlay popup list recent threads switcher")],
+  },
+  {
     id: "coordinator-groups",
     title: msg("Group coordinators"),
     to: "/settings/general",

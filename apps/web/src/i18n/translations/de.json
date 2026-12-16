@@ -24196,5 +24196,24 @@
       "v": "v"
     },
     " kann für ChatGPT-Verbindungen keine Limits anzeigen. Sieh dir deine Nutzung in ChatGPT an oder verwende ein Codex-CLI-Abo-Login, um die Limits hier zu sehen."
-  ]
+  ],
+  "14439adb877015f3": "Zuletzt angesehene Threads",
+  "2eddc97898b40420": "Thread: Weiter durchschalten",
+  "cc31080f7b2294b7": "Thread: Zurück durchschalten",
+  "d64ab855d8b7ab8d": "Threads durchschalten nach",
+  "e3660ab34664520d": "Thread-Umschalter anzeigen",
+  "74a9e498e9e7964b": "Threads wechseln",
+  "06505a35a712feb6": "Zuletzt angesehen",
+  "dd0d2db2b132053b": "Reihenfolge der Seitenleiste",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " springt zum Thread zurück, den du davor angesehen hast, wie beim Wechseln von Browser-Tabs. Halte die Zusatztaste gedrückt und drücke erneut Tab, um weiter zurückzugehen."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " wechselt zum nächsten Thread in der Seitenleiste."],
+  "3dc49579825f2e93": "Reihenfolge beim Durchschalten von Threads zurücksetzen",
+  "14956da4421e4ded": "Listet die letzten Threads auf, solange die Zusatztaste gedrückt ist, und öffnet beim Loslassen den markierten. Wenn aus, öffnet jeder Tastendruck seinen Thread sofort.",
+  "851746eed457ab21": "Wird nur beim Durchschalten der zuletzt angesehenen Threads verwendet.",
+  "2230bd3a502685ca": "Thread-Umschalter zurücksetzen",
+  "89c5c437aff85bf0": "strg ctrl tab wechseln umschalten zuletzt angesehen verlauf mru seitenleiste reihenfolge nächster vorheriger",
+  "cda427d3ddbab4e4": "strg ctrl tab überlagerung popup liste letzte threads umschalter"
 }

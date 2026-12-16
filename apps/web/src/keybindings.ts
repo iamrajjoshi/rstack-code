@@ -424,6 +424,14 @@ export function threadTraversalDirectionFromCommand(
   return null;
 }
 
+export function threadCycleDirectionFromCommand(
+  command: string | null,
+): "previous" | "next" | null {
+  if (command === "thread.cycle.previous") return "previous";
+  if (command === "thread.cycle.next") return "next";
+  return null;
+}
+
 export function isThreadNavigationShortcut(
   event: ShortcutEventLike,
   keybindings: ResolvedKeybindingsConfig,
@@ -432,6 +440,7 @@ export function isThreadNavigationShortcut(
   const command = resolveShortcutCommand(event, keybindings, options);
   return (
     threadTraversalDirectionFromCommand(command) !== null ||
+    threadCycleDirectionFromCommand(command) !== null ||
     threadJumpIndexFromCommand(command ?? "") !== null
   );
 }

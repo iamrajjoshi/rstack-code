@@ -24224,5 +24224,24 @@
       "v": "v"
     },
     " ne peut pas afficher les limites des connexions ChatGPT. Consultez votre utilisation dans ChatGPT ou utilisez une connexion par abonnement Codex CLI pour voir les limites ici."
-  ]
+  ],
+  "14439adb877015f3": "Fils consultés récemment",
+  "2eddc97898b40420": "Fil : parcourir vers le suivant",
+  "cc31080f7b2294b7": "Fil : parcourir vers le précédent",
+  "d64ab855d8b7ab8d": "Parcourir les fils par",
+  "e3660ab34664520d": "Afficher le sélecteur de fils",
+  "74a9e498e9e7964b": "Changement de fil",
+  "06505a35a712feb6": "Consultés récemment",
+  "dd0d2db2b132053b": "Ordre de la barre latérale",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " revient au fil consulté avant celui-ci, comme pour changer d’onglet dans un navigateur. Maintenez la touche de modification et appuyez à nouveau sur Tab pour remonter plus loin."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " passe au fil suivant de la barre latérale."],
+  "3dc49579825f2e93": "Rétablir l’ordre de parcours des fils par défaut",
+  "14956da4421e4ded": "Liste les fils récents tant que la touche de modification est maintenue et ouvre celui en surbrillance quand vous la relâchez. Désactivé, chaque appui ouvre son fil immédiatement.",
+  "851746eed457ab21": "Utilisé uniquement pour parcourir les fils consultés récemment.",
+  "2230bd3a502685ca": "Rétablir le sélecteur de fils par défaut",
+  "89c5c437aff85bf0": "ctrl tab contrôle changer basculer récents consultés récemment historique mru barre latérale ordre suivant précédent",
+  "cda427d3ddbab4e4": "ctrl tab contrôle superposition fenêtre liste fils récents sélecteur"
 }

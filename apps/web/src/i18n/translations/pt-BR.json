@@ -24145,5 +24145,24 @@
       "v": "v"
     },
     " não consegue mostrar os limites das conexões do ChatGPT. Veja seu uso no ChatGPT ou use um login de assinatura do Codex CLI para ver os limites aqui."
-  ]
+  ],
+  "14439adb877015f3": "Threads vistas recentemente",
+  "2eddc97898b40420": "Thread: alternar para a próxima",
+  "cc31080f7b2294b7": "Thread: alternar para a anterior",
+  "d64ab855d8b7ab8d": "Alternar threads por",
+  "e3660ab34664520d": "Mostrar seletor de threads",
+  "74a9e498e9e7964b": "Troca de threads",
+  "06505a35a712feb6": "Vistas recentemente",
+  "dd0d2db2b132053b": "Ordem da barra lateral",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " volta para a thread que você viu antes desta, como ao trocar de aba no navegador. Mantenha a tecla modificadora pressionada e pressione Tab de novo para voltar mais."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " vai para a próxima thread da barra lateral."],
+  "3dc49579825f2e93": "Redefinir a ordem de alternância de threads para o padrão",
+  "14956da4421e4ded": "Lista as threads recentes enquanto a tecla modificadora está pressionada e abre a destacada quando você a solta. Desativado, cada toque abre a thread na hora.",
+  "851746eed457ab21": "Usado apenas ao alternar entre threads vistas recentemente.",
+  "2230bd3a502685ca": "Redefinir o seletor de threads para o padrão",
+  "89c5c437aff85bf0": "ctrl tab control trocar alternar recentes vistas recentemente histórico mru barra lateral ordem próxima anterior",
+  "cda427d3ddbab4e4": "ctrl tab control sobreposição pop-up lista threads recentes seletor"
 }

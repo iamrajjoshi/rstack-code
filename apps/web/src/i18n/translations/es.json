@@ -24111,5 +24111,24 @@
       "v": "v"
     },
     " no puede mostrar los límites de las conexiones de ChatGPT. Consulta tu uso en ChatGPT o usa un inicio de sesión con suscripción de Codex CLI para ver los límites aquí."
-  ]
+  ],
+  "14439adb877015f3": "Hilos vistos recientemente",
+  "2eddc97898b40420": "Hilo: alternar al siguiente",
+  "cc31080f7b2294b7": "Hilo: alternar al anterior",
+  "d64ab855d8b7ab8d": "Alternar hilos por",
+  "e3660ab34664520d": "Mostrar selector de hilos",
+  "74a9e498e9e7964b": "Cambio de hilos",
+  "06505a35a712feb6": "Vistos recientemente",
+  "dd0d2db2b132053b": "Orden de la barra lateral",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " vuelve al hilo que viste antes de este, como al cambiar de pestaña en el navegador. Mantén pulsada la tecla modificadora y vuelve a pulsar Tab para retroceder más."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " pasa al siguiente hilo de la barra lateral."],
+  "3dc49579825f2e93": "Restablecer el orden de alternancia de hilos",
+  "14956da4421e4ded": "Muestra los hilos recientes mientras mantienes pulsada la tecla modificadora y abre el resaltado al soltarla. Si está desactivado, cada pulsación abre su hilo al instante.",
+  "851746eed457ab21": "Solo se usa al alternar entre hilos vistos recientemente.",
+  "2230bd3a502685ca": "Restablecer el selector de hilos",
+  "89c5c437aff85bf0": "ctrl tab control cambiar alternar recientes vistos recientemente historial mru barra lateral orden siguiente anterior",
+  "cda427d3ddbab4e4": "ctrl tab control superposición ventana emergente lista hilos recientes selector"
 }

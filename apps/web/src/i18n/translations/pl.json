@@ -25738,5 +25738,24 @@
       "v": "v"
     },
     " nie może pokazać limitów dla połączeń ChatGPT. Sprawdź użycie w ChatGPT albo użyj logowania subskrypcją Codex CLI, aby zobaczyć limity tutaj."
-  ]
+  ],
+  "14439adb877015f3": "Ostatnio oglądane wątki",
+  "2eddc97898b40420": "Wątek: Przełącz na następny",
+  "cc31080f7b2294b7": "Wątek: Przełącz na poprzedni",
+  "d64ab855d8b7ab8d": "Przełączaj wątki według",
+  "e3660ab34664520d": "Pokaż przełącznik wątków",
+  "74a9e498e9e7964b": "Przełączanie wątków",
+  "06505a35a712feb6": "Ostatnio oglądane",
+  "dd0d2db2b132053b": "Kolejność panelu bocznego",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " wraca do wątku oglądanego przed tym, jak przy przełączaniu kart przeglądarki. Przytrzymaj klawisz modyfikujący i naciśnij ponownie Tab, aby cofnąć się dalej."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " przechodzi do następnego wątku w panelu bocznym."],
+  "3dc49579825f2e93": "Przywróć domyślną kolejność przełączania wątków",
+  "14956da4421e4ded": "Pokazuje ostatnie wątki, gdy klawisz modyfikujący jest przytrzymany, i otwiera podświetlony po jego puszczeniu. Gdy wyłączone, każde naciśnięcie od razu otwiera swój wątek.",
+  "851746eed457ab21": "Używane tylko przy przełączaniu ostatnio oglądanych wątków.",
+  "2230bd3a502685ca": "Przywróć domyślny przełącznik wątków",
+  "89c5c437aff85bf0": "ctrl tab control przełącz ostatnie ostatnio oglądane historia mru panel boczny kolejność następny poprzedni",
+  "cda427d3ddbab4e4": "ctrl tab control nakładka okienko lista ostatnie wątki przełącznik"
 }

@@ -23735,5 +23735,24 @@
       "v": "v"
     },
     " cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here."
-  ]
+  ],
+  "14439adb877015f3": "Recently viewed threads",
+  "2eddc97898b40420": "Thread: Cycle Next",
+  "cc31080f7b2294b7": "Thread: Cycle Previous",
+  "d64ab855d8b7ab8d": "Cycle threads by",
+  "e3660ab34664520d": "Show thread switcher",
+  "74a9e498e9e7964b": "Thread switching",
+  "06505a35a712feb6": "Recently viewed",
+  "dd0d2db2b132053b": "Sidebar order",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " goes back to the thread you viewed before this one, like switching browser tabs. Keep holding the modifier and press Tab again to go further back."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " moves to the next thread in the sidebar."],
+  "3dc49579825f2e93": "Reset thread cycling order to default",
+  "14956da4421e4ded": "List recent threads while the modifier is held and open the highlighted one when you let go. When off, each press opens its thread right away.",
+  "851746eed457ab21": "Only used when cycling through recently viewed threads.",
+  "2230bd3a502685ca": "Reset thread switcher to default",
+  "89c5c437aff85bf0": "ctrl tab control switch recent recently viewed mru history sidebar order next previous",
+  "cda427d3ddbab4e4": "ctrl tab control overlay popup list recent threads switcher"
 }

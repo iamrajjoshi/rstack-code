@@ -3,6 +3,7 @@ import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
 import { SidebarNavigationSettings } from "./SidebarNavigationSettings";
+import { ThreadCycleSettings } from "./ThreadCycleSettings";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
 import {
   DEFAULT_RESIZE_IMAGE_ATTACHMENTS,
@@ -645,6 +646,12 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.sideThreadOpenTarget !== DEFAULT_UNIFIED_SETTINGS.sideThreadOpenTarget
       ? [gt`Open subagents and side chats in`]
       : []),
+    ...(settings.threadCycleOrder !== DEFAULT_UNIFIED_SETTINGS.threadCycleOrder
+      ? [gt`Cycle threads by`]
+      : []),
+    ...(settings.threadCycleSwitcher !== DEFAULT_UNIFIED_SETTINGS.threadCycleSwitcher
+      ? [gt`Show thread switcher`]
+      : []),
     ...(settings.toolCallVisibility !== DEFAULT_UNIFIED_SETTINGS.toolCallVisibility
       ? [gt`Tool calls in chat`]
       : []),
@@ -780,6 +787,8 @@ export function useSettingsRestore(onRestored?: () => void) {
       sendShortcut: DEFAULT_UNIFIED_SETTINGS.sendShortcut,
       followUpBehavior: DEFAULT_UNIFIED_SETTINGS.followUpBehavior,
       sideThreadOpenTarget: DEFAULT_UNIFIED_SETTINGS.sideThreadOpenTarget,
+      threadCycleOrder: DEFAULT_UNIFIED_SETTINGS.threadCycleOrder,
+      threadCycleSwitcher: DEFAULT_UNIFIED_SETTINGS.threadCycleSwitcher,
       toolCallVisibility: DEFAULT_UNIFIED_SETTINGS.toolCallVisibility,
       screenReaderAnnouncements: DEFAULT_UNIFIED_SETTINGS.screenReaderAnnouncements,
       screenReaderWindowTitle: DEFAULT_UNIFIED_SETTINGS.screenReaderWindowTitle,
@@ -1080,6 +1089,10 @@ export function GeneralSettingsPanel() {
             />
           }
         />
+      </SettingsSection>
+
+      <SettingsSection id="thread-switching" title={gt`Thread switching`}>
+        <ThreadCycleSettings />
       </SettingsSection>
 
       <SettingsSection id="confirmations" title={gt`Confirmations`}>

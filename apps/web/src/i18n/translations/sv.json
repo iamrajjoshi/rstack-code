@@ -23921,5 +23921,24 @@
       "v": "v"
     },
     " kan inte visa gränser för ChatGPT-anslutningar. Visa din användning i ChatGPT eller använd en prenumerationsinloggning i Codex CLI för att se gränserna här."
-  ]
+  ],
+  "14439adb877015f3": "Senast visade trådar",
+  "2eddc97898b40420": "Tråd: växla till nästa",
+  "cc31080f7b2294b7": "Tråd: växla till föregående",
+  "d64ab855d8b7ab8d": "Växla trådar efter",
+  "e3660ab34664520d": "Visa trådväxlare",
+  "74a9e498e9e7964b": "Byta tråd",
+  "06505a35a712feb6": "Senast visade",
+  "dd0d2db2b132053b": "Sidofältets ordning",
+  "59bc1c44592ad720": [
+    ["shortcut"],
+    " går tillbaka till tråden du visade före den här, som när du byter flik i webbläsaren. Håll ned modifieraren och tryck på Tab igen för att gå längre bakåt."
+  ],
+  "f35ec1d4254163df": [["shortcut"], " går till nästa tråd i sidofältet."],
+  "3dc49579825f2e93": "Återställ ordningen för trådväxling till standard",
+  "14956da4421e4ded": "Listar senaste trådar medan modifieraren hålls ned och öppnar den markerade när du släpper. När det är av öppnar varje tryck sin tråd direkt.",
+  "851746eed457ab21": "Används bara när du växlar mellan senast visade trådar.",
+  "2230bd3a502685ca": "Återställ trådväxlaren till standard",
+  "89c5c437aff85bf0": "ctrl tab control växla byta senaste senast visade historik mru sidofält ordning nästa föregående",
+  "cda427d3ddbab4e4": "ctrl tab control överlägg popup lista senaste trådar växlare"
 }
