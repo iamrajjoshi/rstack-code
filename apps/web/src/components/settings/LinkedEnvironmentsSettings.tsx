@@ -70,7 +70,7 @@ import { LinkAddressWarning, LinkMachineSelect, LinkPairingWait } from "./LinkMa
 import { LinkSeveralEnvironmentsAction } from "./LinkSeveralEnvironments";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
 import { useLiveRefresh } from "../../hooks/useLiveRefresh";
-import { m as resolveMessage } from "../../i18n/messages";
+
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useSearchableSetting } from "./settingsSearch";
 import { APP_BASE_NAME } from "~/branding";
@@ -212,7 +212,9 @@ function LinkedEnvironmentRow({
               }
               pingClassName={null}
             />
-            <h3 className="text-sm font-medium text-foreground">{link.label}</h3>
+            <h3 className="text-sm font-medium text-foreground" dir={textDirection(link.label)}>
+              {link.label}
+            </h3>
           </div>
           <p className="text-xs text-muted-foreground">
             {m(accessConfig[link.access].label)} · {status}
@@ -466,10 +468,7 @@ export function LinkEnvironmentDialog({
     const minted = await mintPairingCodeOn(targetId, access);
     if (Result.isSuccess(minted)) return minted.success;
     setMintFailed((failed) => new Set(failed).add(targetId));
-    failureToast(
-      gt`Could not link the environment`,
-      linkRequestFailureMessage(minted.failure, resolveMessage),
-    );
+    failureToast(gt`Could not link the environment`, linkRequestFailureMessage(minted.failure, m));
     return null;
   };
   const submit = async () => {
@@ -666,6 +665,7 @@ export function LinkEnvironmentDialog({
                   <T>Pairing code</T>
                 </span>
                 <Input
+                  data-broadcast-field
                   value={pairingCode}
                   onChange={(event) => setPasted({ key: targetKey, code: event.target.value })}
                   placeholder={

@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
 
-import { Provider, Story, Thread } from "./story/Story.ts";
+import { Provider, Story, Thread } from "../../testkit/story/Story.ts";
 
 const story = Story.make({
   name: "transient-failure-retry",

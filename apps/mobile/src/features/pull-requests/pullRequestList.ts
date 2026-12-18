@@ -17,9 +17,9 @@ import {
   type PullRequestListResult,
   type PullRequestListStatsInput,
 } from "@t3tools/contracts";
-import { msg, plural, part, type Msg } from "gt-react-native";
+import { mSource, msg, plural, part, type Msg } from "gt-react-native";
 import { compareTimestamps } from "../../lib/time";
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 
 export const PR_LIST_PAGE_SIZE = 30;
 export {
@@ -292,7 +292,7 @@ export function appendPullRequestListPage(
 
 export function pullRequestListReviewStatus(
   entry: Pick<PullRequestListEntry, "reviewDecision" | "viewerReviewRequested">,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   if (entry.reviewDecision === "changes-requested")
     return {
@@ -341,7 +341,7 @@ const NEXT_STEP_PRESENTATION = {
 
 export function pullRequestNextStepPresentation(
   step: PullRequestNextStep,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   const presentation = NEXT_STEP_PRESENTATION[step];
   return { label: resolve(presentation.label), tone: presentation.tone };
@@ -349,7 +349,7 @@ export function pullRequestNextStepPresentation(
 
 export function pullRequestListDiffStatsLabel(
   entry: Pick<PullRequestListEntry, "additions" | "deletions">,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   return resolve(
     msg`${plural(

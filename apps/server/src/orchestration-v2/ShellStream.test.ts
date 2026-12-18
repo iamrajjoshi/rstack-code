@@ -21,6 +21,9 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
+import * as SqlClient from "effect/sql/SqlClient";
+
+import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import {
   applyShellStreamWireOptions,
   bufferShellLiveStream,
@@ -29,6 +32,7 @@ import {
   dedupeShellEnrichment,
   diffThreadShell,
   guardShellChains,
+  loadSubscriberShellSnapshot,
   omitIdleSubagentShells,
   omitOlderSettledShells,
   shellStreamItemFromEnrichmentRefresh,
@@ -506,6 +510,205 @@ describe("omitOlderSettledShells", () => {
     ]);
     expect(result.olderSettled.counts).toEqual([{ projectId: "project-a", count: 5 }]);
   });
+
+  it.effect(
+    "keeps older settled threads that were moved here or host remote tasks, and idle subagents that host them, when trimming",
+    () =>
+      Effect.gen(function* () {
+        const sql = yield* SqlClient.SqlClient;
+        const remoteParent = row("remote-parent", 40);
+        const remoteChildParent = shellFixture({
+          id: ThreadId.make("remote-child-parent"),
+          projectId: ProjectId.make("project-a"),
+          lineage: {
+            parentThreadId: ThreadId.make("new-0"),
+            relationshipToParent: "subagent",
+            rootThreadId: ThreadId.make("new-0"),
+          },
+          settledOverride: null,
+          settledAt: null,
+        });
+        const idleChild = shellFixture({
+          id: ThreadId.make("idle-child"),
+          projectId: ProjectId.make("project-a"),
+          lineage: {
+            parentThreadId: ThreadId.make("new-0"),
+            relationshipToParent: "subagent",
+            rootThreadId: ThreadId.make("new-0"),
+          },
+          settledOverride: null,
+          settledAt: null,
+        });
+        const old = row("old", 30);
+        const moved = row("thread:import:moved", 35);
+        const all = [...newest, old, moved, remoteParent, remoteChildParent, idleChild];
+        const { snapshot } = yield* loadSubscriberShellSnapshot({
+          sql,
+          listShellIndex: Effect.succeed(
+            all.map((thread) => ({
+              ...thread,
+              pinnedAt: null,
+              snoozedUntil: null,
+              mayBeLive: false,
+              hasRemoteTasks: thread.id.startsWith("remote-"),
+            })),
+          ),
+          readThreads: (threadIds) =>
+            Effect.succeed(
+              Effect.succeed({
+                schemaVersion: 1,
+                snapshotSequence: 0,
+                threads: all.filter((thread) => threadIds?.includes(thread.id) ?? true),
+                archivedThreads: [],
+              }),
+            ),
+          listProjects: Effect.succeed([]),
+          latestSequence: Effect.succeed(0),
+          options: { omitIdleSubagents: true, omitOlderSettled: true },
+        });
+        expect(snapshot.threads.map((thread) => thread.id)).toEqual([
+          ...newest.map((thread) => thread.id),
+          "thread:import:moved",
+          "remote-parent",
+          "remote-child-parent",
+        ]);
+        expect(snapshot.olderSettled?.counts).toEqual([{ projectId: "project-a", count: 3 }]);
+        // Trimming full shells, as the HTTP snapshot does, keeps the same rows.
+        expect(omit(all).threads.map((thread) => thread.id)).toContain("thread:import:moved");
+      }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
+  );
+
+  // rstack-code: listed parents nest their newest idle children and count the rest.
+  it.effect("shell snapshots omit idle children and older settled threads only on request", () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      const shell = (
+        id: string,
+        parent: string | null,
+        activityRunStatus: "running" | null,
+        settledDaysAgo: number | null = null,
+        updatedAtMs = 0,
+        root = parent ?? id,
+      ) =>
+        ({
+          id: ThreadId.make(id),
+          projectId: "project",
+          updatedAt: DateTime.makeUnsafe(updatedAtMs),
+          archivedAt: null,
+          status: activityRunStatus ?? "completed",
+          activityRunStatus,
+          pendingRuntimeRequest: null,
+          pendingBackgroundTasks: [],
+          settledOverride: settledDaysAgo === null ? null : "settled",
+          settledAt:
+            settledDaysAgo === null ? null : DateTime.makeUnsafe(-settledDaysAgo * 86_400_000),
+          lineage: {
+            parentThreadId: parent === null ? null : ThreadId.make(parent),
+            relationshipToParent: parent === null ? null : "subagent",
+            rootThreadId: ThreadId.make(root),
+          },
+        }) as unknown as OrchestrationV2ThreadShell;
+      const threads = [
+        shell("parent", null, null),
+        // Under an older settled thread, which leaves the sidebar's list.
+        shell("idle", "old", null),
+        shell("live", "parent", "running"),
+        ...Array.from({ length: 25 }, (_, index) => shell(`recent-${index}`, null, null, 1)),
+        shell("old", null, null, 30),
+        shell("remote-parent", null, null, 40),
+        shell("remote-child-parent", "parent", null),
+        // A live grandchild keeps the idle subagent between it and its root.
+        shell("chain-middle", "parent", null),
+        shell("chain-leaf", "chain-middle", "running", null, 0, "parent"),
+        // A dormant chain is left out, but its older settled root stays listed.
+        shell("nested-root", null, null, 50),
+        shell("nested-middle", "nested-root", null),
+        shell("nested-leaf", "nested-middle", null, null, 0, "nested-root"),
+        // A listed thread's sidebar row nests its idle children.
+        shell("nested", "parent", null),
+        // A parent with many idle children sends its newest five and counts the rest.
+        shell("coordinator", null, null),
+        ...Array.from({ length: 40 }, (_, index) =>
+          shell(`worker-${index}`, "coordinator", null, null, index),
+        ),
+      ];
+      const firstSnapshot = (options: {
+        readonly omitIdleSubagents: boolean;
+        readonly omitOlderSettled: boolean;
+      }) =>
+        loadSubscriberShellSnapshot({
+          sql,
+          listShellIndex: Effect.succeed(
+            threads.map((thread) => ({
+              ...thread,
+              pinnedAt: null,
+              snoozedUntil: null,
+              mayBeLive: thread.activityRunStatus !== null,
+              hasRemoteTasks: thread.id.startsWith("remote-"),
+            })),
+          ),
+          readThreads: (threadIds) =>
+            Effect.succeed(
+              Effect.succeed({
+                schemaVersion: 1,
+                snapshotSequence: 0,
+                threads: threads.filter((thread) => threadIds?.includes(thread.id) ?? true),
+                archivedThreads: [],
+              }),
+            ),
+          listProjects: Effect.succeed([]),
+          latestSequence: Effect.succeed(0),
+          options,
+        }).pipe(Effect.map(({ snapshot }) => snapshot));
+
+      const recent = threads.slice(3, 28).map((thread) => thread.id);
+      const newestWorkers = ["worker-35", "worker-36", "worker-37", "worker-38", "worker-39"];
+      const full = yield* firstSnapshot({ omitIdleSubagents: false, omitOlderSettled: false });
+      expect(full.threads.map((thread) => thread.id)).toEqual(threads.map((thread) => thread.id));
+      expect(full.olderSettled).toBeUndefined();
+      expect(full.omittedSubagents).toBeUndefined();
+      const withoutChildren = yield* firstSnapshot({
+        omitIdleSubagents: true,
+        omitOlderSettled: false,
+      });
+      expect(withoutChildren.threads.map((thread) => thread.id)).toEqual([
+        "parent",
+        "live",
+        ...recent,
+        "old",
+        "remote-parent",
+        "remote-child-parent",
+        "chain-middle",
+        "chain-leaf",
+        "nested-root",
+        "nested",
+        "coordinator",
+        ...newestWorkers,
+      ]);
+      expect(withoutChildren.omittedSubagents).toEqual([
+        { parentThreadId: ThreadId.make("coordinator"), count: 35 },
+      ]);
+      // A linked environment's clients nest its task under its parent, so that parent stays: an
+      // older settled thread or an idle subagent.
+      const withoutOld = yield* firstSnapshot({ omitIdleSubagents: true, omitOlderSettled: true });
+      expect(withoutOld.threads.map((thread) => thread.id)).toEqual([
+        "parent",
+        "live",
+        ...recent,
+        "remote-parent",
+        "remote-child-parent",
+        "chain-middle",
+        "chain-leaf",
+        "nested-root",
+        "nested",
+        "coordinator",
+        ...newestWorkers,
+      ]);
+      expect(withoutOld.olderSettled?.counts).toEqual([
+        { projectId: ProjectId.make("project"), count: 3 },
+      ]);
+    }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
+  );
 });
 
 describe("shellStreamItemsFromInitialSnapshot", () => {
