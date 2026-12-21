@@ -15,6 +15,9 @@ export function useSidebarThreadStatusLabels(): Readonly<Record<ThreadListStatus
     waiting: gt({ context: "thread status" })`Waiting`,
     approval: gt({ context: "thread status: needs approval" })`Approval`,
     input: gt({ context: "thread status: needs user input" })`Input`,
+    action: gt({
+      context: "thread status: the agent waits until the user does something outside the thread",
+    })`Needs you`,
     request: gt({ context: "thread status: guest request" })`Request`,
     limited: gt({ context: "thread status: usage limited" })`Limited`,
     failed: gt({ context: "thread status" })`Failed`,
@@ -31,6 +34,7 @@ export const SIDEBAR_THREAD_STATUS_COLOR: Readonly<Record<ThreadListStatus, stri
   waiting: "text-muted-foreground",
   approval: "text-warning-foreground",
   input: "text-indigo-600 dark:text-indigo-300",
+  action: "text-indigo-600 dark:text-indigo-300",
   request: "text-guest-foreground",
   limited: "text-warning-foreground",
   failed: "text-error-foreground",

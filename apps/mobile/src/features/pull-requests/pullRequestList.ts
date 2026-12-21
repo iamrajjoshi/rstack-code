@@ -1,5 +1,6 @@
 import {
   pullRequestListKey,
+  sortByUpdatedAtDesc,
   type PullRequestListControls,
 } from "@t3tools/client-runtime/pull-request-list";
 import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
@@ -17,9 +18,8 @@ import {
   type PullRequestListResult,
   type PullRequestListStatsInput,
 } from "@t3tools/contracts";
-import { msg, plural, part, type Msg } from "gt-react-native";
-import { compareTimestamps } from "../../lib/time";
-import { m, type MessageResolver } from "../../i18n/messages";
+import { mSource, msg, plural, part, type Msg } from "gt-react-native";
+import type { MessageResolver } from "../../i18n/messages";
 
 export const PR_LIST_PAGE_SIZE = 30;
 export {
@@ -192,7 +192,7 @@ export function mergePullRequestListEntries(
     const held = entries.get(key);
     if (!held || (entry.observedAt ?? 0) >= (held.observedAt ?? 0)) entries.set(key, entry);
   }
-  return [...entries.values()].sort((a, b) => compareTimestamps(b.updatedAt, a.updatedAt));
+  return sortByUpdatedAtDesc([...entries.values()]);
 }
 
 export interface PullRequestListPages {
@@ -292,7 +292,7 @@ export function appendPullRequestListPage(
 
 export function pullRequestListReviewStatus(
   entry: Pick<PullRequestListEntry, "reviewDecision" | "viewerReviewRequested">,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   if (entry.reviewDecision === "changes-requested")
     return {
@@ -341,7 +341,7 @@ const NEXT_STEP_PRESENTATION = {
 
 export function pullRequestNextStepPresentation(
   step: PullRequestNextStep,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   const presentation = NEXT_STEP_PRESENTATION[step];
   return { label: resolve(presentation.label), tone: presentation.tone };
@@ -349,7 +349,7 @@ export function pullRequestNextStepPresentation(
 
 export function pullRequestListDiffStatsLabel(
   entry: Pick<PullRequestListEntry, "additions" | "deletions">,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   return resolve(
     msg`${plural(

@@ -36,6 +36,7 @@ import {
 import { threadFamilies } from "../../state/threads";
 import { useUiStateStore } from "../../uiStateStore";
 import { getTriggerDisplayModelName } from "../chat/providerIconUtils";
+import { type Icon, UserAlertFilledIcon } from "../Icons";
 import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
 import { prStatusIndicator, useLinkedThreadPullRequest } from "../ThreadStatusIndicators";
 import {
@@ -164,7 +165,7 @@ export function SidebarChildThreads(props: SidebarChildThreadsProps) {
   );
 }
 
-const STATUS_ICON: Record<ThreadListStatus, typeof CircleDashedIcon> = {
+const STATUS_ICON: Record<ThreadListStatus, Icon | typeof CircleDashedIcon> = {
   connecting: CircleDashedIcon,
   reconnecting: CircleDashedIcon,
   offline: CircleDotDashedIcon,
@@ -173,6 +174,7 @@ const STATUS_ICON: Record<ThreadListStatus, typeof CircleDashedIcon> = {
   waiting: CircleDotDashedIcon,
   approval: ShieldQuestionIcon,
   input: MessageCircleQuestionIcon,
+  action: UserAlertFilledIcon,
   request: UserRoundIcon,
   limited: CircleAlertIcon,
   failed: CircleAlertIcon,

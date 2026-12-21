@@ -50,6 +50,7 @@ function ownRollupKind(thread: ChildThreadStatusInput): ChildThreadRollupKind {
     case "offline":
     case "approval":
     case "input":
+    case "action":
     case "request":
     case "preparing":
     case "working":

@@ -3,14 +3,13 @@ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { part, plural, T, useGT } from "gt-react";
+import { part, plural, T, useGT, useMessages } from "gt-react";
 import { InboxIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState } from "react";
 
 import { isElectron } from "../../env";
 import { useClientSettings } from "../../hooks/useSettings";
 import { useThreadActions } from "../../hooks/useThreadActions";
-import { m } from "../../i18n/messages";
 import { isEditableFocused } from "../../lib/editableFocus";
 import { cn } from "../../lib/utils";
 import { formatDayAwareTimestamp } from "../../timestampFormat";
@@ -33,6 +32,7 @@ const threadRefOf = (entry: TriageEntry): ScopedThreadRef =>
 
 export function TriagePage() {
   const gt = useGT();
+  const m = useMessages();
   const search = useSearch({ from: "/_chat/triage" });
   const navigate = useNavigate();
   const openThreadPage = useOpenThreadPage();
