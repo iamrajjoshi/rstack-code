@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
 import type { PullRequestAction } from "@t3tools/contracts";
+=======
+import type { PullRequestAction } from "@t3tools/contracts/pullRequest";
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
 import { type EnvironmentPullRequestEntry } from "@t3tools/client-runtime/pull-request-list-merge";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
@@ -341,7 +345,9 @@ function PullRequestRowImpl({
               />
               {showProjectTitle ? <span className="truncate">{entry.repository}</span> : null}
               {environmentLabel ? (
-                <span className="min-w-0 max-w-32 truncate">{environmentLabel}</span>
+                <span dir="auto" className="min-w-0 max-w-32 truncate">
+                  {environmentLabel}
+                </span>
               ) : null}
               {entry.labels.length > 0 ? <PullRequestRowLabels labels={entry.labels} /> : null}
             </>

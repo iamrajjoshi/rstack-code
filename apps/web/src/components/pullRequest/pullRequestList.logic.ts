@@ -5,25 +5,24 @@ import {
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import { resolvePullRequestAuthorFilter } from "@t3tools/contracts";
-import type {
-  EnvironmentId,
-  PullRequestListEntry,
-  PullRequestListResult,
-  ProjectId,
-  RepositoryIdentity,
-  PullRequestAction,
-  PullRequestActor,
-  PullRequestDiffStat,
-  PullRequestInvolvement,
-  PullRequestLabel,
-  PullRequestListCursors,
-  PullRequestListFilters,
-  PullRequestListState,
-  PullRequestState,
-  PullRequestSummary,
-  ThreadPullRequestSnapshot,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@t3tools/contracts/environment";
+import {
+  resolvePullRequestAuthorFilter,
+  type PullRequestListEntry,
+  type PullRequestListResult,
+  type PullRequestAction,
+  type PullRequestActor,
+  type PullRequestDiffStat,
+  type PullRequestInvolvement,
+  type PullRequestLabel,
+  type PullRequestListCursors,
+  type PullRequestListFilters,
+  type PullRequestListState,
+  type PullRequestState,
+  type PullRequestSummary,
+} from "@t3tools/contracts/pullRequest";
+import type { ThreadPullRequestSnapshot } from "@t3tools/contracts/threadPullRequest";
 
 import {
   pullRequestNextStep,
@@ -300,6 +299,7 @@ function isAuthoredByViewer(entry: ScopedEntry, viewers: PullRequestViewers): bo
   return viewer !== null && normalize(entry.author?.login) === viewer;
 }
 
+<<<<<<< HEAD
 export function pullRequestEntryNextStep(
   entry: ScopedEntry,
   viewers: PullRequestViewers,
@@ -320,6 +320,8 @@ export function matchesPullRequestQuery(entry: PullRequestListEntry, query: stri
   return normalizedQuery.split(/\s+/u).every((term) => haystack.includes(term));
 }
 
+=======
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
 export function filterPullRequestsByInvolvement<Entry extends ScopedEntry>(
   entries: ReadonlyArray<Entry>,
   viewers: PullRequestViewers,

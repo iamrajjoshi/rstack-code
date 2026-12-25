@@ -12,6 +12,7 @@ import {
   combinePullRequestFilters,
   parsePullRequestQuery,
 } from "@t3tools/client-runtime/pull-request-query";
+<<<<<<< HEAD
 import {
   type EnvironmentId,
   type ProjectId,
@@ -21,6 +22,15 @@ import {
   type PullRequestListState,
 } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
+=======
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type {
+  PullRequestInvolvement,
+  PullRequestListFilters,
+  PullRequestListResult,
+  PullRequestListState,
+} from "@t3tools/contracts/pullRequest";
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
 import { useEffect, useState } from "react";
 
 import { useAllEnvironmentShellsBootstrapped, useProjects } from "~/state/entities";

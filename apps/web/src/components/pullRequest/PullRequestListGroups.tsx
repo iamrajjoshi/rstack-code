@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 import type { PullRequestNextStep } from "@t3tools/client-runtime/pull-request-next-step";
 import type { EnvironmentId, PullRequestAction } from "@t3tools/contracts";
+=======
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PullRequestAction } from "@t3tools/contracts/pullRequest";
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
 import { type EnvironmentPullRequestEntry } from "@t3tools/client-runtime/pull-request-list-merge";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";

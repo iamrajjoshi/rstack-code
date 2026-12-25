@@ -114,7 +114,10 @@ function ThemeJsonEditor({
   const gt = useGT();
   const highlightRef = useRef<HTMLPreElement>(null);
   const isPlainText = value.length > MAX_HIGHLIGHTED_JSON_LENGTH;
-  const highlightedJson = isPlainText ? "" : highlightJson(value);
+  // Browsers collapse one trailing newline in <pre><code>, whereas <textarea> renders a blank line box;
+  // a lone trailing \r needs two \n so HTML doesn't fold \r\n into a single newline.
+  const trailingNewline = value.endsWith("\r") ? "\n\n" : value.endsWith("\n") ? "\n" : "";
+  const highlightedJson = isPlainText ? "" : `${highlightJson(value)}${trailingNewline}`;
 
   const syncScroll = (event: UIEvent<HTMLTextAreaElement>) => {
     const highlightElement = highlightRef.current;
@@ -565,8 +568,13 @@ function ThemeImportBody({
                 <p className="text-sm font-medium">
                   <T>Theme file</T>
                 </p>
+<<<<<<< HEAD
                 <p className="truncate text-xs text-muted-foreground">
                   {fileName ?? gt`Drop ${{ app: APP_BASE_NAME }} or VS Code .json files`}
+=======
+                <p dir="ltr" className="truncate text-xs text-muted-foreground">
+                  {fileName ?? gt`Drop T3 Code or VS Code .json files`}
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
                 </p>
               </div>
               {chooseButton()}

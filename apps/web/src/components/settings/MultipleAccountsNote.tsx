@@ -1,10 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProviderDriverKind } from "@t3tools/contracts";
+import {
+  hasSignedInAccount,
+  MULTIPLE_ACCOUNTS_FAQ_URL,
+} from "@t3tools/client-runtime/new-provider";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { T, Var } from "gt-react";
-import { InfoIcon } from "lucide-react";
+import { ExternalLinkIcon, InfoIcon } from "lucide-react";
 
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { Alert, AlertDescription } from "../ui/alert";
+<<<<<<< HEAD
 import { APP_BASE_NAME } from "~/branding";
 
 const MULTIPLE_ACCOUNTS_FAQ_URL =
@@ -14,6 +20,10 @@ const PROVIDER_NAMES = new Map<string, string>([
   ["codex", "Codex"],
   ["claudeAgent", "Claude"],
 ]);
+=======
+import { InlineButton } from "../ui/button";
+import { providerClients } from "./providerDriverMeta";
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
 
 /** Shown while adding a Claude or Codex account when the environment already has one signed in. */
 export function MultipleAccountsNote({
@@ -23,22 +33,17 @@ export function MultipleAccountsNote({
   readonly environmentId: EnvironmentId;
   readonly driver: ProviderDriverKind;
 }) {
-  const providerName = PROVIDER_NAMES.get(driver);
-  const hasSignedInAccount = useAtomValue(
-    providersIgnoringCheckedAtAtom(environmentId),
-    (providers) =>
-      providerName !== undefined &&
-      providers.some(
-        (provider) => provider.driver === driver && provider.auth.status === "authenticated",
-      ),
+  const show = useAtomValue(providersIgnoringCheckedAtAtom(environmentId), (providers) =>
+    hasSignedInAccount([{ providers }], driver),
   );
-  if (!hasSignedInAccount) return null;
+  if (!show) return null;
   return (
     <Alert variant="info" role="note">
       <InfoIcon aria-hidden />
       <AlertDescription>
         <p>
           <T>
+<<<<<<< HEAD
             We do not recommend managing multiple <Var>{providerName}</Var> accounts in{" "}
             <Var>{APP_BASE_NAME}</Var>.{" "}
             <a
@@ -46,9 +51,16 @@ export function MultipleAccountsNote({
               target="_blank"
               rel="noreferrer"
               className="underline underline-offset-2 hover:text-foreground"
+=======
+            We do not recommend managing multiple{" "}
+            <Var>{providerClients.get(driver)?.label ?? driver}</Var> accounts in T3 Code.{" "}
+            <InlineButton
+              render={<a href={MULTIPLE_ACCOUNTS_FAQ_URL} target="_blank" rel="noreferrer" />}
+>>>>>>> 44d713302d5108a96164e1154286793350b5f192
             >
               More info
-            </a>
+              <ExternalLinkIcon aria-hidden className="size-3" />
+            </InlineButton>
           </T>
         </p>
       </AlertDescription>
