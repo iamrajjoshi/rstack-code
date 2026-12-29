@@ -1,19 +1,23 @@
 import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
+import {
+  collectComposerModelMentions,
+  composerModelMentionsToPlainText,
+} from "@t3tools/client-runtime/composer-model-mentions";
 import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
+import { atomCommandFailureMessage } from "@t3tools/client-runtime/state/runtime";
 import { queuedRunMoves } from "@t3tools/client-runtime/state/thread-workflows";
 import {
   resolveUserMessagePresentation,
   withoutVoiceReferences,
 } from "@t3tools/client-runtime/user-message";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type RunId,
-  type ScheduledTaskId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type {
+  EnvironmentId,
+  RunId,
+  ScheduledTaskId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
@@ -27,8 +31,7 @@ import {
 } from "@t3tools/shared/composerInlineTokens";
 import { markdownMathRanges } from "@t3tools/shared/markdownMath";
 import { T3UIKit } from "app-t3uikit";
-import * as Cause from "effect/Cause";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, plural, part } from "gt-i18n";
 import { useEffect, useRef, useState } from "react";
 import { renderRoot, Text, View, ViewController } from "nitro-ui-renderer";
@@ -54,6 +57,7 @@ import { MenuOverlay } from "../../ui/MenuButton.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { ScrollPage } from "../../ui/ScrollPage.tsx";
 import { useTheme } from "../../ui/theme.ts";
+import { useMentionedModels } from "./mentionLinks.ts";
 import { useMissingWorkspace } from "./useThreadWorkspace.ts";
 
 type QueueTarget = { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
@@ -117,6 +121,10 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
   const [resuming, setResuming] = useState(false);
   const [failure, setFailure] = useState<{ reason: string; move?: boolean } | null>(null);
   const queuedRuns = workflow?.queuedRuns ?? [];
+  const mentionedModels = useMentionedModels(
+    target.environmentId,
+    queuedRuns.map(({ text, message }) => message?.text ?? text).join("\n"),
+  );
   const canOperate = useEnvironmentScope(target.environmentId, AuthOrchestrationOperateScope);
   const movesFor = (index: number) => (canOperate ? queuedRunMoves(queuedRuns, index, m) : []);
   const editBlockedReason = queuedRunEditBlockedReason(
@@ -181,7 +189,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
           : await sendQueuedRunNow(target, runId);
     setBusyRunId(null);
     if (action !== "remove" && result?._tag === "Failure") {
-      const reason = Cause.pretty(result.cause).split("\n")[0] ?? mNow(msg("Try again."));
+      const reason = atomCommandFailureMessage(result, mNow);
       setFailure({ reason, move: beforeRunId !== undefined });
     }
   };
@@ -202,8 +210,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
               void resumeQueue(target).then((result) => {
                 setResuming(false);
                 if (result._tag === "Failure") {
-                  const reason =
-                    Cause.pretty(result.cause).split("\n")[0] ?? mNow(msg("Try again."));
+                  const reason = atomCommandFailureMessage(result, mNow);
                   setFailure({ reason });
                 }
               });
@@ -256,8 +263,11 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
           editBlockedReason === null;
         const presentation = message ? resolveUserMessagePresentation(message) : null;
         const attribution = presentation?.attribution ?? null;
-        const displayText = queuedDisplayText(
-          withoutVoiceReferences(presentation?.text ?? text, context, attachments),
+        const displayText = composerModelMentionsToPlainText(
+          queuedDisplayText(
+            withoutVoiceReferences(presentation?.text ?? text, context, attachments),
+          ),
+          (source) => mentionedModels.find((model) => model.source === source)?.label,
         );
         const title =
           displayText ||
@@ -298,10 +308,10 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                   </Text>
                 </View>
                 {isEditing ? (
-                  <Text fontSize={11} color={theme.primary}>
+                  <Text fontSize={11} color={theme.primaryText}>
                     {m(
                       msg({ context: "status badge on the queued message being edited" })`Editing`,
-                    ).toLocaleUpperCase()}
+                    ).toUpperCase()}
                   </Text>
                 ) : null}
                 <MenuOverlay

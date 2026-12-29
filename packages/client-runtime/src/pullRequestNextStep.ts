@@ -1,4 +1,5 @@
-import type { PullRequestListEntry, ThreadPullRequestLink } from "@t3tools/contracts";
+import type { PullRequestListEntry } from "@t3tools/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 
 import { threadPullRequestKeyOf, visibleThreadPullRequests } from "./threadPullRequests.ts";
 

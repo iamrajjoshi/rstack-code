@@ -1,4 +1,5 @@
-import type { CoordinatorWorkerIsolation, ModelSelection } from "@t3tools/contracts";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { CoordinatorWorkerIsolation } from "@t3tools/contracts/settings";
 import { DEFAULT_UNIFIED_SETTINGS } from "@t3tools/contracts/settings";
 import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
 import { msg, useGT, useMessages } from "gt-react";
@@ -72,7 +73,11 @@ export function CoordinatorSettings() {
     selection?.instanceId ?? null,
     selection?.model ?? null,
   );
-  const modelDisabledReason = useScopedModelDisabledReason(settings, entries);
+  const modelDisabledReason = useScopedModelDisabledReason(
+    "coordinatorWorkerModelSelection",
+    settings,
+    entries,
+  );
   const mixedModel = useScopedSettingsMixed(["coordinatorWorkerModelSelection"]);
   const mixedIsolation = useScopedSettingsMixed(["coordinatorWorkerIsolation"]);
   const mixedMaxWorkers = useScopedSettingsMixed(["coordinatorMaxParallelWorkers"]);
@@ -119,7 +124,7 @@ export function CoordinatorSettings() {
                   instanceEntries={entries}
                   modelOptionsByInstance={modelOptions}
                   triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
-                  triggerAriaLabel={gt`Worker model`}
+                  settingLabel={gt`Worker model`}
                   {...(mixedModel
                     ? { triggerLabel: gt({ context: "values differ across targets" })`Mixed` }
                     : {})}

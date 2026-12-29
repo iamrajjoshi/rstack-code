@@ -1,5 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ThreadId, type ClaudeSessionTreeManifest } from "@t3tools/contracts";
+import type { ClaudeSessionTreeManifest } from "@t3tools/contracts/agentSessions";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
 
 import {
   buildClaudeSessionTreeManifest,
