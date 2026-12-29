@@ -852,6 +852,42 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
     }
   }
 
+  return moveWrapUpsToRunEnd(entries);
+}
+
+function timelineEntryRunId(entry: TimelineEntry): RunId | null {
+  switch (entry.kind) {
+    case "message":
+      return entry.message.runId ?? null;
+    case "work":
+      return entry.entry.runId ?? null;
+    case "event":
+      return entry.projectedItem.item.runId;
+    case "proposed-plan":
+      return null;
+    default:
+      return entry.runId;
+  }
+}
+
+/**
+ * rstack-code: agents call wrap_up before their closing reply, so its card would sit
+ * above that reply. Show it after the run's last row, never past a user message.
+ */
+function moveWrapUpsToRunEnd(entries: TimelineEntry[]): TimelineEntry[] {
+  for (let index = entries.length - 1; index >= 0; index -= 1) {
+    const entry = entries[index]!;
+    if (entry.kind !== "wrap-up" || entry.runId === null) continue;
+    let to = index;
+    for (let next = index + 1; next < entries.length; next += 1) {
+      const candidate = entries[next]!;
+      if (candidate.kind === "message" && candidate.message.role === "user") break;
+      if (candidate.kind !== "wrap-up" && timelineEntryRunId(candidate) === entry.runId) to = next;
+    }
+    if (to === index) continue;
+    entries.splice(index, 1);
+    entries.splice(to, 0, entry);
+  }
   return entries;
 }
 

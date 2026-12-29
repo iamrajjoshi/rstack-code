@@ -113,6 +113,34 @@ it("offers wrap-up replies only on the latest card that no user message answered
   );
 });
 
+it("shows a wrap-up card below the turn's final reply", () => {
+  const card = { recap: "Fixed it. Not committed.", ask: "Commit?", actions: [{ label: "Yes" }] };
+  const wrapUp: OrchestrationV2TurnItem = {
+    ...base("wrap", "2026-06-20T00:00:02.500Z", 2),
+    type: "dynamic_tool",
+    toolName: "mcp__t3-code__wrap_up",
+    input: card,
+    output: { structuredContent: { wrapUp: card } },
+  };
+  const items = [
+    projected(userMessage(), 0),
+    projected(command(), 1),
+    projected(wrapUp, 2),
+    projected({ ...assistantMessage(), ordinal: 3 }, 3),
+  ];
+  expect(buildThreadFeed(items).map((entry) => entry.type)).toEqual([
+    "message",
+    "activity-group",
+    "message",
+    "wrap-up",
+  ]);
+  expect(
+    deriveThreadFeedPresentation(buildThreadFeed(items), null, new Set()).map(
+      (entry) => entry.type,
+    ),
+  ).toEqual(["message", "run-fold", "message", "wrap-up"]);
+});
+
 it("keeps an MCP app call's tool activity beside its app card", () => {
   const mcpApp = {
     attachmentId: "repro-app-html",

@@ -3350,6 +3350,8 @@ interface ThreadFeedBuild {
   readonly foldedAnswerRunIdByMessageId: ReadonlyMap<string, RunId | null>;
   readonly delegatedChildrenByRun: ReadonlyMap<RunId, ReadonlySet<string>>;
   readonly feed: ReadonlyArray<ThreadFeedEntry>;
+  /** `feed` with each wrap-up moved to the end of its run; what callers get. */
+  readonly ordered: ReadonlyArray<ThreadFeedEntry>;
   /** Grouping is empty before `row`: the rows before it produced `feed.slice(0, feedLength)`. */
   readonly restarts: ReadonlyArray<{ readonly row: number; readonly feedLength: number }>;
 }
@@ -3427,7 +3429,7 @@ export function buildThreadFeed(
     previous.nodes === options?.nodes &&
     previous.restarts.length > 0
   ) {
-    return previous.feed;
+    return previous.ordered;
   }
   const hasAttempts = (options?.attempts?.length ?? 0) > 0;
   let attemptByRootNodeId:
@@ -3515,7 +3517,7 @@ export function buildThreadFeed(
     }
   }
   // Unchanged rows rebuild the same feed; returning it keeps the screen's props equal.
-  if (restartIndex !== -1 && previous!.rows === visibleTurnItems) return previous!.feed;
+  if (restartIndex !== -1 && previous!.rows === visibleTurnItems) return previous!.ordered;
   const restart = restartIndex === -1 ? null : previous!.restarts[restartIndex]!;
   const prefix = restart === null ? [] : previous!.feed.slice(0, restart.feedLength);
   const restarts = restart === null ? [] : previous!.restarts.slice(0, restartIndex + 1);
@@ -3751,6 +3753,7 @@ export function buildThreadFeed(
           }),
   );
   const feed = prefix.length === 0 ? grouped : prefix.concat(grouped);
+  const ordered = moveWrapUpsToRunEnd(feed);
   if (cache) {
     cache.feedBuild =
       anchoredMessages.length > 0
@@ -3763,8 +3766,35 @@ export function buildThreadFeed(
             foldedAnswerRunIdByMessageId,
             delegatedChildrenByRun,
             feed,
+            ordered,
             restarts,
           };
   }
-  return feed;
+  return ordered;
+}
+
+/**
+ * rstack-code: agents call wrap_up before their closing reply, so its card would sit
+ * above that reply. Show it after the run's last row, never past a user message. Kept out of the cached
+ * feed because restarts slice that feed by row order.
+ */
+function moveWrapUpsToRunEnd(feed: ReadonlyArray<ThreadFeedEntry>): ReadonlyArray<ThreadFeedEntry> {
+  let ordered: ThreadFeedEntry[] | null = null;
+  for (let index = feed.length - 1; index >= 0; index -= 1) {
+    const entry = feed[index]!;
+    if (entry.type !== "wrap-up" || entry.runId === null) continue;
+    const current = ordered ?? feed;
+    const from = current.indexOf(entry);
+    let to = from;
+    for (let next = from + 1; next < current.length; next += 1) {
+      const candidate = current[next]!;
+      if (isUserMessageEntry(candidate)) break;
+      if (candidate.type !== "wrap-up" && feedEntryRunId(candidate) === entry.runId) to = next;
+    }
+    if (to === from) continue;
+    ordered ??= [...feed];
+    ordered.splice(from, 1);
+    ordered.splice(to, 0, entry);
+  }
+  return ordered ?? feed;
 }

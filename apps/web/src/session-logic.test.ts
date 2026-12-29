@@ -1287,7 +1287,7 @@ describe("HTML renders in the timeline", () => {
     expect(turn(send("running")).some((entry) => entry.kind === "sent-message")).toBe(false);
   });
 
-  it("shows a wrap-up card through the turn fold, and only once completed", () => {
+  it("shows a wrap-up card below the turn's reply, and only once completed", () => {
     const wrapUp = {
       recap: "Fixed it. Not committed.",
       ask: "Commit?",
@@ -1303,7 +1303,7 @@ describe("HTML renders in the timeline", () => {
     });
     const entries = turn(call("completed"));
     expect(entries.find((entry) => entry.kind === "wrap-up")).toMatchObject({ runId, wrapUp });
-    expect(rowsFor(entries, false)).toEqual(["message", "turn-fold", "wrap-up", "message"]);
+    expect(rowsFor(entries, false)).toEqual(["message", "turn-fold", "message", "wrap-up"]);
     expect(turn(call("running")).some((entry) => entry.kind === "wrap-up")).toBe(false);
   });
 
