@@ -18,6 +18,7 @@ import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { T, useGT, useMessages } from "gt-react";
+import { APP_BASE_NAME } from "~/branding";
 import { Fragment, type ReactNode, useRef, useState } from "react";
 
 import { useFinishedToast } from "../../hooks/useFinishedToast";
@@ -295,7 +296,7 @@ function ProviderInstallationRow(
       : program.customBinary
         ? gt`Check the command below.`
         : provider.setup?.canInstall !== true
-          ? gt`T3 Code can't install it here. Install it yourself or set its command below.`
+          ? gt`${{ app: APP_BASE_NAME }} can't install it here. Install it yourself or set its command below.`
           : installerNote === null
             ? null
             : m(installerNote);

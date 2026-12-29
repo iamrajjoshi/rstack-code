@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 
 import type { MessageResolver } from "../i18n/messages.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 /** What the native Home Screen widget reads; see ios/ReactNitroWidgets/HomeWidget.swift. */
 export const HomeWidgetEntry = Schema.Struct({
@@ -76,7 +77,7 @@ export function mergeHomeWidgetCache(
 
 export function homeWidgetText(resolve: MessageResolver) {
   return {
-    empty: resolve(msg("Ask an agent in T3 Code to make a widget")),
+    empty: resolve(msg`Ask an agent in ${{ app: PRODUCT_NAME }} to make a widget`),
     deleted: resolve(msg("This widget was deleted")),
     updated: resolve(msg("Updated {time}")),
     chooseWidget: resolve(msg("Choose a widget")),

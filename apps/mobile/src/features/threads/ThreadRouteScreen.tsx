@@ -176,6 +176,7 @@ import {
   forgetWorkspaceThread,
   workspaceThreadReopening,
 } from "../layout/workspace/workspace-selection-store";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 const selectHasDeferredTurnWork = (rows: ReadonlyArray<ThreadStructureVisibleTurnItem>) =>
   rows.some((row) => row.item.deferredWork?.deferredTurn === true);
@@ -1177,7 +1178,7 @@ function ThreadRouteContent(
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: selectedThread.environmentId,
       threadTitle: selectedThread.title,
-      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "T3 Code",
+      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? PRODUCT_NAME,
     });
   };
 
@@ -1456,7 +1457,7 @@ function ThreadRouteContent(
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: selectedThread.environmentId,
       threadTitle: selectedThread.title,
-      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "T3 Code",
+      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? PRODUCT_NAME,
     });
     navigation.dispatch(
       StackActions.replace("Thread", {

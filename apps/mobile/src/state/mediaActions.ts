@@ -34,6 +34,7 @@ import {
 import { copyTextWithHaptic } from "../lib/copyTextWithHaptic";
 import { loadLocalAttachmentPreview } from "../lib/localAttachmentPreview";
 import { mediaLibraryKind, saveToMediaLibrary } from "../lib/saveToMediaLibrary";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 type MediaMenuActionId = MediaActionId | "add-to-chat";
 
@@ -200,7 +201,8 @@ export function useMediaActions(
       }
       // The menu or viewer stays as it was, so Android says where the file went.
       if (Platform.OS === "android") {
-        const folder = libraryKind === "video" ? "Movies/T3 Code" : "Pictures/T3 Code";
+        const folder =
+          libraryKind === "video" ? `Movies/${PRODUCT_NAME}` : `Pictures/${PRODUCT_NAME}`;
         ToastAndroid.show(gt`Saved to ${{ folder }}`, ToastAndroid.SHORT);
       } else if (Platform.OS === "ios") {
         AccessibilityInfo.announceForAccessibility(m(msg("Saved to Photos")));

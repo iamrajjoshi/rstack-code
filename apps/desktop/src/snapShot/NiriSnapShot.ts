@@ -1,4 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Niri exposes its compositor API through a local Unix socket.
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 // oxlint-disable effecttsgo/global-timers -- Bound native socket operations outside Effect fibers.
 
 import * as NodeFSP from "node:fs/promises";
@@ -173,7 +174,7 @@ async function activateNiriWindow(path: string, title: string, signal: AbortSign
         (window) => window.pid === process.pid && window.title === title,
       );
       if (matches.length > 1)
-        throw new Error("More than one T3 Code window matches the capture destination.");
+        throw new Error(`More than one ${PRODUCT_NAME} window matches the capture destination.`);
       return matches[0];
     });
     connection.send("EventStream");

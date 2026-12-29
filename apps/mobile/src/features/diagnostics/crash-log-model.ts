@@ -1,3 +1,5 @@
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
+
 export interface UpdatesLogEntryLike {
   readonly timestamp: number;
   readonly message: string;
@@ -94,7 +96,7 @@ export function formatStartupCrashReport(
   records: ReadonlyArray<StartupCrashRecord>,
   app: { readonly version: string; readonly build: string },
 ): string {
-  const header = `T3 Code ${app.version} (${app.build})`;
+  const header = `${PRODUCT_NAME} ${app.version} (${app.build})`;
   // oxlint-disable-next-line t3code/no-untranslated-copy -- crash report text shared with maintainers
   if (records.length === 0) return `${header}\nNo startup crashes recorded.`;
   return [

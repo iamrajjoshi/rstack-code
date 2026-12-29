@@ -9,6 +9,7 @@ import { getMessages, msg, T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { APP_BASE_NAME } from "../../branding";
 import { requestConfirmDialog } from "../../confirmDialog";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -520,7 +521,9 @@ function SidebarUpdateControl() {
       rows={everything.rows}
       notes={[
         ...(manualVersion
-          ? [gt`Update T3 Code to ${{ version: manualVersion }} manually on this machine.`]
+          ? [
+              gt`Update ${{ app: APP_BASE_NAME }} to ${{ version: manualVersion }} manually on this machine.`,
+            ]
           : []),
         ...(everything.uncheckedProvidersNote === null ? [] : [everything.uncheckedProvidersNote]),
       ]}

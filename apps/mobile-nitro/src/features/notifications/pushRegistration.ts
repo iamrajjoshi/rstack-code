@@ -26,6 +26,7 @@ import {
   agentActivityText,
   publishAgentActivityWidget,
 } from "../../widgets/agentActivityWidget.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 export interface PushRegistrationState {
   readonly status: "unknown" | "pending" | "registered" | "failed";
@@ -412,7 +413,7 @@ export function armLiveActivityForLocalWork(input: {
       const nowIso = new Date().toISOString();
       const props = {
         text: agentActivityText(1, m),
-        title: "T3 Code",
+        title: PRODUCT_NAME,
         subtitle: m(msg("Agent work in progress")),
         activeCount: 1,
         updatedAt: nowIso,

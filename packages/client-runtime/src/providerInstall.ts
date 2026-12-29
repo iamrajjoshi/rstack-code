@@ -1,5 +1,6 @@
 import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
 import type { ServerProvider } from "@t3tools/contracts/server";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import { type M, mSource, msg, type Msg } from "gt-i18n";
 
 import { providerClients } from "./providerClients.ts";
@@ -267,12 +268,15 @@ export function managedCodexStatus(
   }
   const version = installation?.installedVersion;
   if (version == null) {
-    return installation?.message ?? resolve(msg("T3 Code downloads and manages Codex for you."));
+    return (
+      installation?.message ??
+      resolve(msg`${{ app: PRODUCT_NAME }} downloads and manages Codex for you.`)
+    );
   }
   return resolve(
     installation?.source === "local"
       ? msg`Using your installed Codex · v${{ version }}.`
-      : msg`Managed by T3 Code · v${{ version }}.`,
+      : msg`Managed by ${{ app: PRODUCT_NAME }} · v${{ version }}.`,
   );
 }
 
@@ -366,7 +370,7 @@ export function providerProgram(
       : installerNote !== null && !signInInstalls
         ? [resolve(installerNote)]
         : !runtime.installed && provider.setup?.canInstall !== true
-          ? [resolve(msg("T3 Code can't install it here."))]
+          ? [resolve(msg`${{ app: PRODUCT_NAME }} can't install it here.`)]
           : [],
     action:
       runtime.install === null || signInInstalls || (runtime.install.isUpdate && updateOffered)

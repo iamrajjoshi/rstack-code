@@ -110,6 +110,7 @@ import {
   useScheduledTaskDestinationLabel,
   useScheduledTaskThread,
 } from "./ScheduledTaskPickers.tsx";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 type Navigation = StackNavigationProp<SettingsRoutes>;
 
@@ -664,7 +665,7 @@ function ScheduledTaskEditor(props: {
       void showAlert(
         m(msg("Once is not available here")),
         m(
-          msg`This environment runs an older ${{ product: "T3 Code" }}. Update it to schedule a one-time task, or pick another schedule.`,
+          msg`This environment runs an older ${{ app: PRODUCT_NAME }}. Update it to schedule a one-time task, or pick another schedule.`,
         ),
       );
       return;

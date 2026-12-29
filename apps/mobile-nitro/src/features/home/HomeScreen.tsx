@@ -207,6 +207,7 @@ import {
 } from "./ThreadListRow.tsx";
 import { useBottomInset, useListBottomPadding } from "../../ui/bottomInsets.ts";
 import { useSafeArea } from "../../ui/safeArea.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 type ShelfKind = "working" | "snoozed" | "settled";
 
@@ -1866,7 +1867,7 @@ function ChatsContent() {
       {focused ? null : <HiddenInboxObserver searching={searching} />}
       <NavigationBar
         title={{
-          text: "T3 Code",
+          text: PRODUCT_NAME,
           brand: true,
           ...(connectionStatus === null
             ? {}

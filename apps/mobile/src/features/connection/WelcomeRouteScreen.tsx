@@ -19,6 +19,7 @@ import { resetRootStack } from "../../lib/root-stack-reset";
 import { rootNavigationRef, whenRootNavigationReady } from "../../lib/rootNavigation";
 import { environmentCatalog } from "../../connection/catalog";
 import { accountSheetPresentedAtom, openAccount } from "../layout/account-presentation";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 // Backgrounds match the native splash and the edges of the welcome artwork.
 const palettes = {
@@ -117,7 +118,7 @@ export function WelcomeRouteScreen() {
             className="text-center font-t3-bold"
             style={{ fontSize: 32, lineHeight: 39, letterSpacing: -1.25, color: colors.foreground }}
           >
-            {gt`Welcome to ${{ product: "T3 Code" }}`}
+            {gt`Welcome to ${{ app: PRODUCT_NAME }}`}
           </Text>
           <Text
             className="mt-3 max-w-[246px] text-center"

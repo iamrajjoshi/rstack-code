@@ -1,4 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Bundled Wayland helper installed only by explicit setup.
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
@@ -96,7 +97,7 @@ export class HyprlandCaptureSetup {
       const bundle = await regularFile(this.paths.bundle);
       if (!bundle)
         throw new Error(
-          "The Hyprland capture helper is missing from this build. Update or reinstall T3 Code.",
+          `The Hyprland capture helper is missing from this build. Update or reinstall ${PRODUCT_NAME}.`,
         );
       if (!installed.equals(bundle))
         return {

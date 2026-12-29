@@ -12,6 +12,7 @@ import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Data from "effect/Data";
 import * as Duration from "effect/Duration";
+import { PRODUCT_NAME } from "./appIdentity.ts";
 import { resolveEntryType } from "./directoryEntries.ts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -631,7 +632,7 @@ export const makeCloudflaredRelayClient = Effect.fn("cloudflared.make")(function
     if (!releaseAsset) {
       return yield* new RelayClientInstallError({
         reason: "unsupported_platform",
-        message: `T3 Code does not provide a managed relay client binary for ${platform}-${arch}.`,
+        message: `${PRODUCT_NAME} does not provide a managed relay client binary for ${platform}-${arch}.`,
       });
     }
 

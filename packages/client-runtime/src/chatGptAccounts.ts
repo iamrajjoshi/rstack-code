@@ -1,4 +1,5 @@
 import type { ProviderAuthMethod, ProviderAuthState } from "@t3tools/contracts/providerSetup";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import { type Msg, msg } from "gt-i18n";
 
 export const CHATGPT_METHOD = "chatgpt";
@@ -46,7 +47,7 @@ export function chatGptSignInHint(
 }
 
 /** The same, in one line. */
-export const CHATGPT_SIGN_OUT_HINT = msg("Disconnect T3 Code in ChatGPT's settings too.");
+export const CHATGPT_SIGN_OUT_HINT = msg`Disconnect ${{ app: PRODUCT_NAME }} in ChatGPT's settings too.`;
 
 /** Said after a sign-out that OpenAI did not confirm. */
 export const chatGptSignOutWarning = (

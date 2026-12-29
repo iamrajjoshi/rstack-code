@@ -24,6 +24,7 @@ import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@t3tools/shared/aut
 import { CheckIcon, PlusIcon, QrCodeIcon } from "lucide-react";
 import { type ReactNode, memo, useId, useRef, useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
+import { APP_BASE_NAME } from "~/branding";
 import {
   AuthAccessWriteScope,
   AuthStandardClientScopes,
@@ -305,8 +306,8 @@ export const PairingLinkListRow = memo(function PairingLinkListRow({
               {canEnableNetworkAccess ? (
                 <T>
                   Network access is off, so this link has no QR code. To pair over your local
-                  network, turn on Network access in Sharing &amp; access. After <Var>T3 Code</Var>{" "}
-                  restarts, create a new link.
+                  network, turn on Network access in Sharing &amp; access. After{" "}
+                  <Var>{APP_BASE_NAME}</Var> restarts, create a new link.
                 </T>
               ) : (
                 <T>

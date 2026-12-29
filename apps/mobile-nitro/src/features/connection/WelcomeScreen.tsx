@@ -9,6 +9,7 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { useBottomInset } from "../../ui/bottomInsets.ts";
 import { useSafeArea } from "../../ui/safeArea.ts";
 import { useTheme } from "../../ui/theme.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 // Backgrounds match the edges of the welcome artwork.
 const palettes = {
@@ -70,7 +71,7 @@ export function WelcomeScreen(props: {
             numberOfLines={0}
             textAlign="center"
           >
-            {m(msg`Welcome to ${{ product: "T3 Code" }}`)}
+            {m(msg`Welcome to ${{ app: PRODUCT_NAME }}`)}
           </Text>
           <Text
             fontSize={17}

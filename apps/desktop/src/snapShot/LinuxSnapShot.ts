@@ -1,5 +1,6 @@
 // oxlint-disable effecttsgo/global-timers -- D-Bus deadlines run at a native async boundary.
 // oxlint-disable effecttsgo/node-builtin-import -- Read the portal file through one bounded file descriptor at the native adapter boundary.
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 import * as NodeCrypto from "node:crypto";
 import {
@@ -303,7 +304,7 @@ class LinuxCaptureConnection {
       this.bus.requestName(`${appId}.SnapShot`, NameFlag.DO_NOT_QUEUE),
     );
     if (result !== RequestNameReply.PRIMARY_OWNER) {
-      throw new Error("Another T3 Code instance is capturing a window. Try again.");
+      throw new Error(`Another ${PRODUCT_NAME} instance is capturing a window. Try again.`);
     }
     const withFeedback = this.feedbackAvailable && options !== undefined;
     const reply = await this.call({

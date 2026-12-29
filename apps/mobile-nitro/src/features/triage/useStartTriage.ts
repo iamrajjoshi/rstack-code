@@ -18,6 +18,7 @@ import { projectEnvironment } from "../../state/projects.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment } from "../../state/server.ts";
 import { copyText, showAlert } from "../../ui/uikit.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 const CLI_COMMAND = "t3 triage";
 
@@ -27,7 +28,7 @@ function nitroClientMetadata(): AuthClientPresentationMetadata {
   const deviceModel = build.deviceName.trim();
   return {
     // oxlint-disable-next-line t3code/no-untranslated-copy -- product name
-    label: "T3 Code Mobile",
+    label: `${PRODUCT_NAME} Mobile`,
     deviceType: "mobile",
     ...(Platform.OS === "ios"
       ? { os: "iOS" as const }

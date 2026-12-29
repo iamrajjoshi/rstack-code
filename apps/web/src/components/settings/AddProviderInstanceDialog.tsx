@@ -30,6 +30,7 @@ import {
 import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
 import * as Schema from "effect/Schema";
 import { T, useGT, useMessages, Var } from "gt-react";
+import { APP_BASE_NAME } from "~/branding";
 import { AlertTriangleIcon, CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -210,8 +211,8 @@ function CodexAccountChoice({
       <AlertDescription>
         <p className="text-muted-foreground">
           <T>
-            With a ChatGPT account, T3 Code installs its own copy of Codex and signs it in with your
-            browser.
+            With a ChatGPT account, <Var>{APP_BASE_NAME}</Var> installs its own copy of Codex and
+            signs it in with your browser.
           </T>
         </p>
       </AlertDescription>

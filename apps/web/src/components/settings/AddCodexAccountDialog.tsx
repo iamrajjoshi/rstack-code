@@ -8,6 +8,7 @@ import type { ServerProvider } from "@t3tools/contracts/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
+import { APP_BASE_NAME } from "~/branding";
 import { useRef, useState, type ReactNode } from "react";
 import { usesChatGptSharing } from "@t3tools/shared/usageLimits";
 
@@ -108,7 +109,7 @@ export function AddCodexAccountDialog({
       <WizardPopup size="wide">
         <WizardHeader
           title={instanceId ? displayName : gt`Add ChatGPT account`}
-          description={gt`T3 Code installs its own copy of Codex, then signs in with your browser.`}
+          description={gt`${{ app: APP_BASE_NAME }} installs its own copy of Codex, then signs in with your browser.`}
         />
         <WizardPanel>
           {instanceId ? (

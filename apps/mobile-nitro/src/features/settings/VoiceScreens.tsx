@@ -102,6 +102,7 @@ import {
   TextBlock,
   ToggleRow,
 } from "./controls.tsx";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 const isDownloading = (model: EnvironmentSpeechModel) =>
   model.state === "downloading" || model.state === "verifying";
@@ -268,7 +269,7 @@ function LocalModelMethodRow(props: {
       : canManage
         ? m(msg("No model installed · Choose one to download"))
         : m(
-            msg`No model installed · Add one using ${{ product: "T3 Code" }} on ${{ environment: props.label }}`,
+            msg`No model installed · Add one using ${{ app: PRODUCT_NAME }} on ${{ environment: props.label }}`,
           );
 
   return (
@@ -544,7 +545,7 @@ function EnvironmentVoiceStatus(props: {
         icon="waveform"
         title={m(msg("Local model"))}
         subtitle={m(
-          msg`No model installed · Add one using ${{ product: "T3 Code" }} on ${{ environment: props.label }}`,
+          msg`No model installed · Add one using ${{ app: PRODUCT_NAME }} on ${{ environment: props.label }}`,
         )}
       />
     );

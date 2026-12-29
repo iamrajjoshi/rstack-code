@@ -10,7 +10,8 @@ import type { ServerSettings } from "@t3tools/contracts/settings";
 import { mcpServerStartsEagerly } from "@t3tools/shared/agentTools";
 import { isWebUrl } from "@t3tools/shared/url";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-i18n";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
+import { msg, type Msg } from "gt-i18n";
 
 import { type ArgumentRow, commandArgumentsEqual, newArgumentRow } from "./argumentRows.ts";
 import type { AtomCommandResult } from "./state/runtime.ts";
@@ -195,11 +196,11 @@ export type McpServerDraftProblem =
       readonly reason: "name" | "duplicate" | "value";
     };
 
-export function draftProblemCopy(problem: McpServerDraftProblem): string {
+export function draftProblemCopy(problem: McpServerDraftProblem): string | Msg {
   switch (problem.field) {
     case "name":
       return problem.reason === "taken"
-        ? msg("T3 Code already has a server with this name.")
+        ? msg`${{ app: PRODUCT_NAME }} already has a server with this name.`
         : msg("Use lowercase letters, digits, - and _, starting with a letter.");
     case "command":
       return msg("Enter the command that starts the server.");

@@ -13,7 +13,7 @@ import type { RelayClientEnvironmentRecord } from "@t3tools/contracts/relay";
 import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@t3tools/shared/wrappedReport";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
-import { T, useGT, useLocale } from "gt-react-native";
+import { T, useGT, useLocale, Var } from "gt-react-native";
 import { useEffect, useEffectEvent, useState } from "react";
 import { Alert, Pressable, ScrollView, StatusBar, useWindowDimensions, View } from "react-native";
 import Animated, { Easing, FadeIn } from "react-native-reanimated";
@@ -35,6 +35,7 @@ import { markWrappedOpened } from "../../state/wrapped-notice";
 import { UsageAccessCard } from "../usage/UsageAccessCard";
 import { T3Reflection } from "./WrappedHorizonVisuals";
 import wrappedBundle from "./wrappedWebBundle.generated.json";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 const EASE = Easing.bezier(0.22, 1, 0.36, 1);
 
@@ -140,7 +141,7 @@ function WrappedWebViewStage({
     };
   }, [report, topInset, bottomInset, appearance, locale, bundleVersion]);
 
-  const filename = `t3-code-wrapped-${report.year}.png`;
+  const filename = `rstack-code-wrapped-${report.year}.png`;
   const handleMessage = (event: WebViewMessageEvent) => {
     const payload = parseWrappedWebViewMessage(event.nativeEvent.data);
     if (!payload) return;
@@ -261,7 +262,7 @@ export function WrappedRouteScreen() {
     ready: null,
     loading: gt`reading…`,
     offline: gt`offline`,
-    outdated: gt`update T3 Code there`,
+    outdated: gt`update ${{ app: PRODUCT_NAME }} there`,
     denied: gt`no access to its history`,
     failed: gt`could not be read`,
   };
@@ -338,7 +339,13 @@ export function WrappedRouteScreen() {
           paddingHorizontal: 24,
         }}
       >
-        {isTooFew ? <T>Not enough prompts.</T> : <T>Your year in T3 Code.</T>}
+        {isTooFew ? (
+          <T>Not enough prompts.</T>
+        ) : (
+          <T>
+            Your year in <Var>{PRODUCT_NAME}</Var>.
+          </T>
+        )}
       </Text>
 
       <Animated.View entering={FadeIn.duration(650).easing(EASE)}>

@@ -14,9 +14,10 @@ import {
 } from "@t3tools/client-runtime/state/wrapped";
 import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@t3tools/shared/wrappedReport";
 import { useNavigate } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
+import { T, useGT, Var } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
+import { APP_BASE_NAME } from "~/branding";
 import { isElectron } from "~/env";
 import { useTheme } from "~/hooks/useTheme";
 import { cn } from "~/lib/utils";
@@ -30,14 +31,12 @@ import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useWrapped } from "../../state/wrapped";
 import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
+import { AppMark } from "../AppMark";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
-import { T3_WORDMARK_PATH, T3_WORDMARK_VIEWBOX } from "../t3WordmarkPath";
 import { Button } from "../ui/button";
 import { ENDING } from "./slides";
 import { cssVars } from "./stage";
 import { WrappedStory } from "./WrappedStory";
-
-const MARK_BOX = `${T3_WORDMARK_VIEWBOX.x} ${T3_WORDMARK_VIEWBOX.y} ${T3_WORDMARK_VIEWBOX.width} ${T3_WORDMARK_VIEWBOX.height}`;
 
 const START_CSS = `
 .wr-mark{animation:wrMark 720ms cubic-bezier(.22,1,.36,1) both}
@@ -49,18 +48,15 @@ const START_CSS = `
 
 function Mark({ className }: { readonly className: string }) {
   return (
-    <svg
-      viewBox={MARK_BOX}
+    <AppMark
       preserveAspectRatio="xMinYMax meet"
       aria-hidden="true"
       className={cn("block h-[clamp(132px,33vh,420px)] w-auto max-w-full fill-current", className)}
-    >
-      <path d={T3_WORDMARK_PATH} />
-    </svg>
+    />
   );
 }
 
-/** The first slide: a sentence, the T3 on its own reflection, and what to do next. */
+/** The first slide: a sentence, the mark on its own reflection, and what to do next. */
 function StartSlide({
   title,
   machines,
@@ -119,7 +115,7 @@ function Machine({ env }: { readonly env: EnvironmentWrappedStatus }) {
     ready: null,
     loading: gt`reading…`,
     offline: gt`offline`,
-    outdated: gt`update T3 Code there`,
+    outdated: gt`update ${{ app: APP_BASE_NAME }} there`,
     denied: gt`no access to its history`,
     failed: gt`could not be read`,
   }[env.status];
@@ -265,7 +261,15 @@ function StartPage({
   return (
     <>
       <StartSlide
-        title={isTooFew ? <T>Not enough prompts.</T> : <T>Your year in T3 Code.</T>}
+        title={
+          isTooFew ? (
+            <T>Not enough prompts.</T>
+          ) : (
+            <T>
+              Your year in <Var>{APP_BASE_NAME}</Var>.
+            </T>
+          )
+        }
         machines={
           <>
             {machines.map((env) => (

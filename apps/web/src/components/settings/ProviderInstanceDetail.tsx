@@ -37,6 +37,7 @@ import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
 import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
 import type { CustomModelDefinition } from "@t3tools/shared/model";
 import { T, useGT, useMessages, Var } from "gt-react";
+import { APP_BASE_NAME } from "~/branding";
 import {
   AlertTriangleIcon,
   ArrowUpCircleIcon,
@@ -665,7 +666,8 @@ export function ProviderInstanceDetail({
                     <code className="text-foreground">
                       <Var>{String(instance.driver)}</Var>
                     </code>
-                    , which this version of T3 Code doesn't include. Its settings are kept.
+                    , which this version of <Var>{APP_BASE_NAME}</Var> doesn't include. Its settings
+                    are kept.
                   </T>
                 )
               }

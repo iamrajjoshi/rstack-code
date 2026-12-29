@@ -30,6 +30,8 @@ export function AgentActivityWidget(
   // Before the app's first publish, the embedded layout renders with no props.
   const props = publishedProps ?? {};
   const text = props.text;
+  // PRODUCT_NAME, inlined because the extension evaluates this without module scope.
+  const productName = "rstack code";
   const family = environment.widgetFamily;
   const accessory = family === "accessoryRectangular";
   const small = family === "systemSmall";
@@ -194,7 +196,7 @@ export function AgentActivityWidget(
             lineLimit(1),
           ]}
         >
-          {summary || (accessory ? "T3 Code" : "")}
+          {summary || (accessory ? productName : "")}
         </Text>
         <Spacer minLength={0} />
       </HStack>

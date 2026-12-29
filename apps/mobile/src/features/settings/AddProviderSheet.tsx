@@ -69,6 +69,7 @@ import { FormEnvironments } from "./FormEnvironments";
 import { ProviderConfigSections } from "./ProviderFields";
 import { ProviderVariableSections, SecretValueSections } from "./ProviderSecretSheets";
 import { ProviderAccount } from "./ProviderAccount";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 type Step = "environments" | "agent" | "details" | "sign-in";
 type DetailsScroller = ReturnType<typeof detailsScroller>;
@@ -596,7 +597,7 @@ function ProviderDetails(props: {
     draft.driver === "claudeAgent" && !fixed
       ? gt`To use an account that is already signed in, enter its config folder below.`
       : undefined,
-    chatGpt ? gt`T3 Code downloads and manages Codex for you.` : undefined,
+    chatGpt ? gt`${{ app: PRODUCT_NAME }} downloads and manages Codex for you.` : undefined,
     !view.downloads || fixed
       ? undefined
       : view.picked.length === 1
@@ -656,7 +657,7 @@ function ProviderDetails(props: {
           <ListActionRow
             icon="globe"
             label={gt`More info`}
-            description={gt`We do not recommend managing multiple ${{ provider }} accounts in T3 Code.`}
+            description={gt`We do not recommend managing multiple ${{ provider }} accounts in ${{ app: PRODUCT_NAME }}.`}
             onPress={() => void tryOpenExternalUrl(MULTIPLE_ACCOUNTS_FAQ_URL, "external-link")}
           />
         </ListSection>

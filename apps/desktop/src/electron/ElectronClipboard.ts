@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -19,7 +20,7 @@ class ClipboardUnfocusedError extends Schema.TaggedError<ClipboardUnfocusedError
   {},
 ) {
   override get message(): string {
-    return "T3 Code lost focus before the image was copied. Copy it again.";
+    return `${PRODUCT_NAME} lost focus before the image was copied. Copy it again.`;
   }
 }
 

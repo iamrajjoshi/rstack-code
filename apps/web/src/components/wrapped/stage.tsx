@@ -1,5 +1,6 @@
 /* oxlint-disable shadcn/no-unknown-classes -- the story's own stylesheet is in styles.ts */
 
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import { T, useGT } from "gt-react";
 import { ChevronLeftIcon, CopyIcon, DownloadIcon, RotateCwIcon, ShareIcon } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
@@ -383,7 +384,7 @@ export function CardStage({
           <SceneSvg
             scene={scene}
             id={`card-${portrait ? "port" : "land"}-${frame}`}
-            label={gt`T3 Code Wrapped ${{ year }} share card`}
+            label={gt`${{ app: PRODUCT_NAME }} Wrapped ${{ year }} share card`}
           />
         </div>
       </div>

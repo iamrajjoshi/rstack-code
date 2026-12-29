@@ -1,7 +1,9 @@
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import type { WrappedReport } from "@t3tools/shared/wrappedReport";
 
 import { FAMILIES, familyColor, familyLogo, familyName, shownFamilies } from "./families";
 import {
+  APP_MARK,
   CARD_INSET,
   type CardFrame,
   type CardLayout,
@@ -14,7 +16,6 @@ import {
   formatHourLabel,
   type Rect,
   type Scene,
-  T3_MARK,
   text,
 } from "./scene";
 import * as format from "./format";
@@ -36,7 +37,7 @@ export interface ShareCardCopy {
 
 const SANS_TRACK = -0.05;
 const NAME_TRACK = -0.045;
-/** Inter's capitals as a part of the font size, to set "Code" as tall as the T3 beside it. */
+/** Inter's capitals as a part of the font size, to set the name's capitals as tall as the mark. */
 const CAP_HEIGHT = 0.727;
 
 /** The image people post. It names public models only: no projects, computers or money. */
@@ -92,17 +93,17 @@ export function buildShareCard(
   const nameDim = frame === "light" ? "rgba(11,13,18,.62)" : "rgba(244,239,230,.66)";
   const nameSize = capH / CAP_HEIGHT;
   const nameBase = edge + (band - capH) / 2 - 7 + capH;
-  const markScale = capH / T3_MARK.h;
-  const codeX = edge + 8 + T3_MARK.w * markScale + capH * 0.3;
+  const markScale = capH / APP_MARK.h;
+  const nameX = edge + 8 + APP_MARK.w * markScale + capH * 0.3;
   o.push({
     k: "mark",
-    mark: T3_MARK,
+    mark: APP_MARK,
     x: edge + 8,
     y: nameBase - capH,
     scale: markScale,
     fill: nameInk,
   });
-  o.push(text(codeX, nameBase, "Code", nameSize, 600, nameInk, { track: NAME_TRACK }));
+  o.push(text(nameX, nameBase, PRODUCT_NAME, nameSize, 600, nameInk, { track: NAME_TRACK }));
   o.push(
     text(W - edge - 8, nameBase, copy.wrapped, port ? 40 : 34, 600, nameDim, {
       anchor: "end",

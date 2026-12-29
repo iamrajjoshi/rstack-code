@@ -23,6 +23,7 @@ import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import { msg, part, plural, type Msg } from "gt-i18n";
 
 import type { EnvironmentPresentation } from "./connection/presentation.ts";
@@ -1064,10 +1065,10 @@ export function toolRemovalCopy(
             environments: labels(cells.map((cell) => cell.environment)),
           }}`,
         ]
-      : [msg("Agents stop getting it from T3 Code.")]),
+      : [msg`Agents stop getting it from ${{ app: PRODUCT_NAME }}.`]),
     ...(kept.length > 0 ? [msg`It stays on: ${{ environments: labels(kept) }}`] : []),
     ...(cells.some((cell) => cell.config?.transport.type === "http")
-      ? [msg("T3 Code signs out unless another configuration uses this sign-in.")]
+      ? [msg`${{ app: PRODUCT_NAME }} signs out unless another configuration uses this sign-in.`]
       : []),
   ];
 }
@@ -1322,8 +1323,11 @@ export const toolAgentWhere = ({ environments }: ToolAgent): string | Msg =>
       )}`;
 
 /** What the agents section explains: turning a copy off only where the page offers it. */
-export const toolAgentsCopy = (row: ToolRow, projectSelected: boolean): ReadonlyArray<string> => [
-  msg("These are in the agents' own configs, which T3 Code never changes."),
+export const toolAgentsCopy = (
+  row: ToolRow,
+  projectSelected: boolean,
+): ReadonlyArray<string | Msg> => [
+  msg`These are in the agents' own configs, which ${{ app: PRODUCT_NAME }} never changes.`,
   ...(row.cells.some(
     (cell) =>
       cell.config === undefined &&

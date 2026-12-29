@@ -59,6 +59,7 @@ import {
   revokeToolApprovalWrites,
   supportsSharedSettingsSync,
 } from "@t3tools/client-runtime/state/shared-settings";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 type SettingsPage = "threads" | "source-control" | "worktrees" | "maintenance";
 
@@ -733,7 +734,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
 const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   readonly mode: AgentFeedbackMode;
   readonly label: string;
-  readonly description: string;
+  readonly description: string | Msg;
 }> = [
   { mode: "off", label: msg("Off"), description: msg("Agents send no feedback to the T3 team.") },
   {
@@ -744,7 +745,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   {
     mode: "auto",
     label: msg("Automatic"),
-    description: msg("Agents also report T3 Code problems they hit on their own."),
+    description: msg`Agents also report ${{ app: PRODUCT_NAME }} problems they hit on their own.`,
   },
 ];
 

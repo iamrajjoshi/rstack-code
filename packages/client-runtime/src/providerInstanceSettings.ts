@@ -31,6 +31,7 @@ import {
   type ServerSettingsPatch,
 } from "@t3tools/contracts/settings";
 import type { ProviderSignInKey } from "@t3tools/provider-core/client";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import { mSource, msg, type M } from "gt-i18n";
 
 import {
@@ -557,7 +558,7 @@ export function settleProviderInstanceSave(
     ? {
         saved: false,
         error: resolve(
-          msg("This environment does not support this setting. Update T3 Code on it."),
+          msg`This environment does not support this setting. Update ${{ app: PRODUCT_NAME }} on it.`,
         ),
       }
     : { saved: true, instance };
@@ -695,7 +696,9 @@ export function describeProviderInstance(
             msg`The selected project has no checkout on ${{ environment: config.environment.label }}.`,
           )
         : enablement.projectDenial === "unsupported"
-          ? resolve(msg("This environment does not support this setting. Update T3 Code on it."))
+          ? resolve(
+              msg`This environment does not support this setting. Update ${{ app: PRODUCT_NAME }} on it.`,
+            )
           : enablement.mixed
             ? resolve(msg("On in some of this project's checkouts, off in others."))
             : enablement.overridden

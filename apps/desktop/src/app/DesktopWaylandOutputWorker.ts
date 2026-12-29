@@ -1,4 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers -- Runs on its own thread while Chromium blocks the main one, so no Effect runtime can exist.
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeNet from "node:net";
@@ -25,7 +26,10 @@ const { args, canRestart } = NodeWorkerThreads.workerData as DesktopWaylandOutpu
 
 function report(message: string): void {
   try {
-    NodeFS.writeSync(2, `T3 Code cannot start on Wayland: no display is connected. ${message}\n`);
+    NodeFS.writeSync(
+      2,
+      `${PRODUCT_NAME} cannot start on Wayland: no display is connected. ${message}\n`,
+    );
   } catch {
     // A closed stderr must not prevent the restart.
   }
