@@ -5,7 +5,7 @@ import type {
 import type { ClientOs } from "@t3tools/contracts/baseSchemas";
 import type { DesktopBridge } from "@t3tools/contracts/ipc";
 
-import { APP_BASE_NAME } from "../branding";
+import { PRODUCT_NAME } from "@t3tools/shared/appIdentity";
 
 export interface BrowserIdentity {
   readonly userAgent: string;
@@ -80,7 +80,7 @@ export function clientPresentationMetadata(input: {
   if (input.desktopBridge !== undefined) {
     return {
       // oxlint-disable-next-line t3code/no-untranslated-copy -- client label stored on the server
-      label: `${APP_BASE_NAME} Desktop`,
+      label: `${PRODUCT_NAME} Desktop`,
       deviceType: "desktop",
       os: clientOsFromElectronPlatform(input.desktopBridge.getClientPlatform()),
       surface: "desktop",
@@ -90,7 +90,7 @@ export function clientPresentationMetadata(input: {
 
   return {
     // oxlint-disable-next-line t3code/no-untranslated-copy -- client label stored on the server
-    label: `${APP_BASE_NAME} Web`,
+    label: `${PRODUCT_NAME} Web`,
     deviceType: browserDeviceType(input.identity),
     os: browserClientOs(input.identity),
     surface: "web",

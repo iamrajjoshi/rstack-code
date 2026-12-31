@@ -39,7 +39,8 @@ export function ComposerSettleOnMergeToggle(props: {
   );
   const autoSettleOff = serverThread?.autoSettleDisabledAt != null;
   const settleOnMerge =
-    !autoSettleOff && ((serverThread ?? draftSession)?.settleOnMerge ?? setting);
+    !autoSettleOff &&
+    ((serverThread ? serverThread.settleOnMergeOverride : draftSession?.settleOnMerge) ?? setting);
   const label = autoSettleOff
     ? gt`Auto-settle is off for this thread`
     : settleOnMerge

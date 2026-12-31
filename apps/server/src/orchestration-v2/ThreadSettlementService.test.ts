@@ -174,6 +174,38 @@ describe("resolveAutoSettlementAt", () => {
     };
     expect(ThreadSettlementService.resolveAutoSettlementAt(input)).toBeNull();
 
+    const upper = {
+      ...link,
+      number: 43,
+      url: "https://example.test/owner/repository/pull/43",
+      snapshot: {
+        ...link.snapshot!,
+        baseBranch: "feature",
+        headBranch: "follow-up",
+        mergedAt: DateTime.formatIso(at(-500)),
+      },
+    };
+    const optedOut = {
+      ...thread,
+      pullRequests: [link, upper],
+      settleOnMerge: { "example.test/owner/repository#42": false },
+    };
+    expect(
+      ThreadSettlementService.resolveAutoSettlementAt({ ...input, thread: optedOut }),
+    ).toBeNull();
+
+    const requested = { ...thread, settleOnMerge: { "example.test/owner/repository#42": true } };
+    expect(
+      ThreadSettlementService.resolveAutoSettlementAt({ ...input, thread: requested }),
+    ).toEqual(thread.latestRunCompletedAt);
+    expect(
+      ThreadSettlementService.resolveAutoSettlementAt({
+        ...input,
+        thread: requested,
+        autoSettleOnMerge: false,
+      }),
+    ).toBeNull();
+
     const review = { ...link, reviewTarget: true };
     const worktree = {
       ...thread,
@@ -240,7 +272,10 @@ describe("resolveAutoSettlementAt", () => {
   it("lets a thread's own settle-on-merge choice win over the setting", () => {
     const settledAt = (settleOnMerge: boolean | null, autoSettleOnMerge: boolean) =>
       ThreadSettlementService.resolveAutoSettlementAt({
-        thread: { ...shell({ latestUserMessageAt: at(-DAY_MS) }), settleOnMerge },
+        thread: {
+          ...shell({ latestUserMessageAt: at(-DAY_MS) }),
+          settleOnMergeOverride: settleOnMerge,
+        },
         pullRequest: { state: "merged", mergedAt: DateTime.formatIso(at(-1)) },
         nowMs: NOW_MS,
         autoSettleAfterDays: null,
@@ -392,7 +427,7 @@ describe("resolveAutoSettlementAt", () => {
       expect(
         ThreadSettlementService.resolveAutoSettlementAt({
           ...input,
-          thread: { ...thread, settleOnMerge },
+          thread: { ...thread, settleOnMergeOverride: settleOnMerge },
           autoSettleOnMerge: !settleOnMerge,
         }),
       ).toEqual(settleOnMerge ? at(-90 * 60 * 1_000) : null);

@@ -167,7 +167,7 @@ it when it is older; upstream leaves such a server running.
 `t3 claude-sessions` (`apps/server/src/cli/claudeSessions.ts`) exports the Claude desktop app's
 session metadata to a manifest on the Mac and applies it on the server through the internal
 `thread.lineage.set` command plus the usual metadata and unsettle commands; see
-[the user guide](../user/welcome-page.md#claude-desktop-app-session-trees). Tests use synthetic
+[the user guide](../user/install.md#claude-desktop-app-session-trees). Tests use synthetic
 fixtures; never commit real desktop metadata.
 
 ## Upstream sync
