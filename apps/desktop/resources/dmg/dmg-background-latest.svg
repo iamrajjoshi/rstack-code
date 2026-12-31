@@ -17,10 +17,8 @@
   <path d="M-60 306C113 252 223 298 367 272S553 242 707 280" stroke="url(#silk)" stroke-width="86" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M-60 266C113 212 223 258 367 232S553 202 707 240" stroke="#F5F5F5" stroke-width="0.8" fill="none" opacity="0.42" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- Mark from apps/web/src/components/AppMark.tsx. -->
-  <svg x="32" y="23" width="19.5" height="18" viewBox="24 27 80 74" fill="#303034">
-    <path d="M24 27H84V45H24Z"/>
-    <path d="M34 55H94V73H34Z"/>
-    <path d="M44 83H104V101H44Z"/>
+  <svg x="32" y="23" width="19.5" height="18" viewBox="1 1 14 13" fill="#303034">
+    <path d="M6 1H10V2H6ZM4 2H12V3H4ZM3 3H13V4H3ZM1 4H2V5H1ZM3 4H13V5H3ZM14 4H15V5H14ZM1 5H2V6H1ZM3 5H13V6H3ZM14 5H15V6H14ZM1 6H2V7H1ZM3 6H4V7H3ZM5 6H13V7H5ZM14 6H15V7H14ZM1 7H5V8H1ZM6 7H15V8H6ZM2 8H4V9H2ZM5 8H9V9H5ZM11 8H14V9H11ZM3 9H13V10H3ZM3 10H13V11H3ZM2 11H4V12H2ZM5 11H7V12H5ZM9 11H11V12H9ZM12 11H14V12H12ZM1 12H3V13H1ZM4 12H6V13H4ZM10 12H12V13H10ZM13 12H15V13H13ZM1 13H2V14H1ZM4 13H5V14H4ZM11 13H12V14H11ZM14 13H15V14H14Z"/>
   </svg>
   <text x="320" y="104" fill="#303034" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="middle">Drag rstack code into Applications.</text>
   <path d="M270 204Q320 179 370 204M358 190L370 204L351 209" stroke="#505057" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>

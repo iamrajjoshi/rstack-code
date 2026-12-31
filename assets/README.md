@@ -6,7 +6,9 @@ The three Icon Composer projects are the source of truth for full application ic
 - `nightly/app-icon.icon`
 - `prod/app-icon.icon`
 
-Each project uses `text.svg` for rstack code's mark, three offset bars, on a flat `#131318` fill with shadow, specular and translucency turned off. The variants differ only in bar colours: production has a magenta top bar over blue, development a light top bar over blue, and nightly a blue top bar over magenta. Additional layers use semantic names that describe their role and placement.
+Each project uses `text.svg` for rstack code's mark, a dot-matrix octopus with a `>_` face over an offset copy of itself, on a flat `#131318` fill with shadow, specular and translucency turned off. The variants differ only in colour: production is magenta over blue, development light over blue, and nightly blue over magenta. Additional layers use semantic names that describe their role and placement.
+
+Dots blur at favicon sizes, so each variant also has an `app-icon-small.icon` project with the same octopus on a 16-pixel grid. The export renders sizes up to 64 pixels from it, which keeps every cell on whole pixels at 16, 32 and 64. The in-app mark in `apps/web/src/components/appMarkPath.ts` is that 16-pixel silhouette in one colour.
 
 Run `vp run icons:export` from the repository root to regenerate the tracked iOS, Linux, Windows, and web assets. The development web exports are also copied to `apps/web/public` for the browser favicon, web app manifest icons, and splash screen. Run `vp run icons:check` to verify that the generated assets and public copies match their sources without changing files.
 

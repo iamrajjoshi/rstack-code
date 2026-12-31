@@ -19,6 +19,8 @@ import { BRAND_ASSET_PATHS, DEVELOPMENT_PUBLIC_ICON_OVERRIDES } from "./lib/bran
 import { encodePngIco, readPngDimensions, WINDOWS_ICON_SIZES } from "./lib/icon-export.ts";
 
 const DESIGN_GENERATION = 26;
+// The dot artwork blurs below this size, so smaller renditions come from the pixel artwork.
+const SMALL_ICON_MAX_SIZE = 64;
 const ICON_COMPOSER_EXECUTABLE_PARTS = [
   "Contents",
   "Applications",
@@ -61,6 +63,7 @@ interface VariantOutputs {
 interface IconVariant {
   readonly label: string;
   readonly source: string;
+  readonly smallSource: string;
   readonly outputs: VariantOutputs;
 }
 
@@ -207,6 +210,7 @@ const ICON_VARIANTS = [
   {
     label: "development",
     source: BRAND_ASSET_PATHS.developmentIconComposerProject,
+    smallSource: BRAND_ASSET_PATHS.developmentSmallIconComposerProject,
     outputs: {
       ios: BRAND_ASSET_PATHS.developmentIosIconPng,
       macos: BRAND_ASSET_PATHS.developmentDesktopIconPng,
@@ -223,6 +227,7 @@ const ICON_VARIANTS = [
   {
     label: "preview",
     source: BRAND_ASSET_PATHS.nightlyIconComposerProject,
+    smallSource: BRAND_ASSET_PATHS.nightlySmallIconComposerProject,
     outputs: {
       ios: BRAND_ASSET_PATHS.nightlyIosIconPng,
       macos: BRAND_ASSET_PATHS.nightlyMacIconPng,
@@ -239,6 +244,7 @@ const ICON_VARIANTS = [
   {
     label: "production",
     source: BRAND_ASSET_PATHS.productionIconComposerProject,
+    smallSource: BRAND_ASSET_PATHS.productionSmallIconComposerProject,
     outputs: {
       ios: BRAND_ASSET_PATHS.productionIosIconPng,
       macos: BRAND_ASSET_PATHS.productionMacIconPng,
@@ -547,18 +553,24 @@ const renderVariant = Effect.fn("iconExport.renderVariant")(function* (
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const sourcePath = path.join(repositoryRoot, variant.source);
-  const sourceExists = yield* fs.exists(sourcePath).pipe(
-    Effect.mapError(
-      (cause) =>
-        new IconExportFileSystemError({
-          operation: "check-path",
-          path: sourcePath,
-          cause,
-        }),
-    ),
-  );
-  if (!sourceExists) {
-    return yield* new IconExportSourceMissingError({ sourcePath: variant.source });
+  const smallSourcePath = path.join(repositoryRoot, variant.smallSource);
+  for (const [absolutePath, relativePath] of [
+    [sourcePath, variant.source],
+    [smallSourcePath, variant.smallSource],
+  ] as const) {
+    const sourceExists = yield* fs.exists(absolutePath).pipe(
+      Effect.mapError(
+        (cause) =>
+          new IconExportFileSystemError({
+            operation: "check-path",
+            path: absolutePath,
+            cause,
+          }),
+      ),
+    );
+    if (!sourceExists) {
+      return yield* new IconExportSourceMissingError({ sourcePath: relativePath });
+    }
   }
 
   const renditionCache = new Map<string, Buffer>();
@@ -571,7 +583,8 @@ const renderVariant = Effect.fn("iconExport.renderVariant")(function* (
     if (cached) return cached;
 
     const outputPath = path.join(temporaryDirectory, `${variant.label}-${platform}-${size}.png`);
-    const contents = yield* renderIcon(tool, sourcePath, outputPath, platform, size);
+    const source = size <= SMALL_ICON_MAX_SIZE ? smallSourcePath : sourcePath;
+    const contents = yield* renderIcon(tool, source, outputPath, platform, size);
     renditionCache.set(cacheKey, contents);
     return contents;
   });
