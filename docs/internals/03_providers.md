@@ -28,10 +28,14 @@ Use `ProviderHost` instead of importing the server. Keep client exports browser 
   installer-owned binaries. Keep uploads outside the workspace.
 - Gate Stop on the provider's turn-start signal. Settle pending tools, subagents and requests
   on every exit. Check pending work and listening servers before recycling a process.
-- Report quota and rate limits as `usage_limit` with the reset time when known; they wait for the
-  reset. Report a dropped connection as `transport_error` and an overload or server error as
-  `provider_error` with `retryable: true`. The server continues those runs from the provider's own
-  history a few times with backoff, so it never replays tools. Mark a failure that repeats on retry
-  `retryable: false`, and keep in-adapter retries out of that class once they give up.
+- Report quota limits as `usage_limit` with the reset time when known; they wait for the reset.
+  When the provider tells a short rate limit apart, keep the ordinary failure class and set
+  `rateLimited` on the event. Report a dropped connection as `transport_error` and an overload or
+  server error as `provider_error` with `retryable: true`. The server continues those runs from
+  the provider's own history a few times with backoff, so it never replays tools. Mark a failure
+  that repeats on retry `retryable: false`, and keep in-adapter retries out of that class once
+  they give up.
 - Bump `updatedAt` on every [manifest](../../apps/server/src/provider/model-manifest.json) edit.
   Replay real recordings through orchestration. Register every adapter in `adapterContract`.
+- A captain only talks and coordinates. Leave out T3's general instructions and remove the agent's own
+  tools where the provider allows it. Never narrow the modes of the threads it runs.

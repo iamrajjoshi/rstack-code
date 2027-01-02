@@ -64,7 +64,7 @@ export function makeSubagentChildThread(input: {
 }): OrchestrationV2AppThread {
   // The remote parent delegated the parent thread, and an agent launched it, not its subagents;
   // a child is a plain worker.
-  // Nor does a subagent take part in its parent's move, or join its group.
+  // Nor does a subagent take part in its parent's move, join its group, or speak as its captain.
   const {
     delegatedFrom: _delegatedFrom,
     launchedFrom: _launchedFrom,
@@ -72,6 +72,10 @@ export function makeSubagentChildThread(input: {
     coordinator: _coordinator,
     movedFrom: _movedFrom,
     group: _group,
+    captain: _captain,
+    linkedThreads: _linkedThreads,
+    captainEndedAt: _captainEndedAt,
+    takenOver: _takenOver,
     ...inherited
   } = input.parentThread;
   return {

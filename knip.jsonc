@@ -137,9 +137,9 @@
       "ignoreDependencies": ["@astrojs/check", "@t3tools/docs"],
     },
     "apps/mobile-nitro": {
-      // Nitro UI loads the bundler plugin by its path in app.json.
+      // Nitro UI loads the bundler plugins by their paths in app.json.
       // rstack-code: only upstream's mobile-nitro-cd workflow runs the release identity script.
-      "ignore": ["bundler/stripImportMetaEnv.ts", "scripts/ios-release-identity.ts"],
+      "ignore": ["bundler/*.ts", "scripts/ios-release-identity.ts"],
     },
     "apps/mobile": {
       // Read the resolver and transformer without bundling WebViews or generating licenses.
